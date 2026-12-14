@@ -1,0 +1,305 @@
+{
+  "date": "2026-12-14",
+  "camera_model": {
+    "front": {
+      "model": "fisheye_equidistant",
+      "fov_deg": 190.0
+    },
+    "rear": {
+      "model": "fisheye_equidistant",
+      "fov_deg": 190.0
+    },
+    "left": {
+      "model": "fisheye_equidistant",
+      "fov_deg": 190.0
+    },
+    "right": {
+      "model": "fisheye_equidistant",
+      "fov_deg": 190.0
+    }
+  },
+  "pinhole_baseline_coverage_by_radius": {
+    "0-3m": {
+      "covered_ge1_pct": 36.6,
+      "covered_ge2_pct": 0.0,
+      "blind_area_m2": 12.26
+    },
+    "3-6m": {
+      "covered_ge1_pct": 94.7,
+      "covered_ge2_pct": 3.7,
+      "blind_area_m2": 4.48
+    },
+    "6-10m": {
+      "covered_ge1_pct": 100.0,
+      "covered_ge2_pct": 15.1,
+      "blind_area_m2": 0.0
+    },
+    "10-15m": {
+      "covered_ge1_pct": 100.0,
+      "covered_ge2_pct": 21.2,
+      "blind_area_m2": 0.0
+    },
+    "0-15m": {
+      "covered_ge1_pct": 97.6,
+      "covered_ge2_pct": 16.7,
+      "blind_area_m2": 16.74
+    }
+  },
+  "method": "합성 바닥 장면(체커보드+마커+기둥)을 rig.yaml 카메라 모델로 렌더링 후 IPM BEV 합성. 실제 CARLA 미사용.",
+  "bev": {
+    "extent_m": 15.0,
+    "res_m_per_px": 0.05,
+    "size_px": 600
+  },
+  "markers": [
+    {
+      "name": "front",
+      "truth": [
+        8.0,
+        0.0
+      ],
+      "found": true,
+      "centroid": [
+        7.987,
+        0.002
+      ],
+      "error_m": 0.013,
+      "pixels": 175
+    },
+    {
+      "name": "rear",
+      "truth": [
+        -8.0,
+        0.0
+      ],
+      "found": true,
+      "centroid": [
+        -8.002,
+        0.001
+      ],
+      "error_m": 0.002,
+      "pixels": 189
+    },
+    {
+      "name": "left",
+      "truth": [
+        0.0,
+        -8.0
+      ],
+      "found": true,
+      "centroid": [
+        -0.0,
+        -7.994
+      ],
+      "error_m": 0.006,
+      "pixels": 178
+    },
+    {
+      "name": "right",
+      "truth": [
+        0.0,
+        8.0
+      ],
+      "found": true,
+      "centroid": [
+        -0.0,
+        8.007
+      ],
+      "error_m": 0.007,
+      "pixels": 184
+    },
+    {
+      "name": "front_left",
+      "truth": [
+        7.0,
+        -7.0
+      ],
+      "found": true,
+      "centroid": [
+        6.983,
+        -7.007
+      ],
+      "error_m": 0.018,
+      "pixels": 165
+    },
+    {
+      "name": "front_right",
+      "truth": [
+        7.0,
+        7.0
+      ],
+      "found": true,
+      "centroid": [
+        6.981,
+        7.007
+      ],
+      "error_m": 0.02,
+      "pixels": 169
+    },
+    {
+      "name": "rear_left",
+      "truth": [
+        -7.0,
+        -7.0
+      ],
+      "found": true,
+      "centroid": [
+        -6.996,
+        -7.005
+      ],
+      "error_m": 0.006,
+      "pixels": 169
+    },
+    {
+      "name": "rear_right",
+      "truth": [
+        -7.0,
+        7.0
+      ],
+      "found": true,
+      "centroid": [
+        -7.0,
+        7.009
+      ],
+      "error_m": 0.009,
+      "pixels": 173
+    },
+    {
+      "name": "front_far",
+      "truth": [
+        13.0,
+        0.0
+      ],
+      "found": true,
+      "centroid": [
+        13.013,
+        0.0
+      ],
+      "error_m": 0.013,
+      "pixels": 231
+    }
+  ],
+  "coverage_by_radius": {
+    "0-3m": {
+      "covered_ge1_pct": 100.0,
+      "covered_ge2_pct": 32.0,
+      "blind_area_m2": 0.0
+    },
+    "3-6m": {
+      "covered_ge1_pct": 100.0,
+      "covered_ge2_pct": 77.0,
+      "blind_area_m2": 0.0
+    },
+    "6-10m": {
+      "covered_ge1_pct": 100.0,
+      "covered_ge2_pct": 91.1,
+      "blind_area_m2": 0.0
+    },
+    "10-15m": {
+      "covered_ge1_pct": 100.0,
+      "covered_ge2_pct": 96.3,
+      "blind_area_m2": 0.0
+    },
+    "0-15m": {
+      "covered_ge1_pct": 100.0,
+      "covered_ge2_pct": 90.7,
+      "blind_area_m2": 0.0
+    }
+  },
+  "pitch_sweep": [
+    {
+      "pitch_front_rear_deg": -10,
+      "pitch_side_deg": -15,
+      "label": "현재 rig",
+      "covered_0_3m_pct": 100.0,
+      "covered_3_6m_pct": 100.0,
+      "blind_0_15m_m2": 0.0
+    },
+    {
+      "pitch_front_rear_deg": -20,
+      "pitch_side_deg": -25,
+      "label": "-20/-25",
+      "covered_0_3m_pct": 100.0,
+      "covered_3_6m_pct": 100.0,
+      "blind_0_15m_m2": 0.0
+    },
+    {
+      "pitch_front_rear_deg": -30,
+      "pitch_side_deg": -35,
+      "label": "-30/-35",
+      "covered_0_3m_pct": 100.0,
+      "covered_3_6m_pct": 100.0,
+      "blind_0_15m_m2": 0.0
+    },
+    {
+      "pitch_front_rear_deg": -40,
+      "pitch_side_deg": -45,
+      "label": "-40/-45",
+      "covered_0_3m_pct": 100.0,
+      "covered_3_6m_pct": 100.0,
+      "blind_0_15m_m2": 0.0
+    }
+  ],
+  "checks": [
+    {
+      "name": "합성 카메라 이미지 4장 생성 (1280x720)",
+      "ok": true,
+      "detail": {
+        "front": [
+          720,
+          1280,
+          3
+        ],
+        "rear": [
+          720,
+          1280,
+          3
+        ],
+        "left": [
+          720,
+          1280,
+          3
+        ],
+        "right": [
+          720,
+          1280,
+          3
+        ]
+      }
+    },
+    {
+      "name": "BEV 마커 9개 전부 검출",
+      "ok": true,
+      "detail": "found=9/9"
+    },
+    {
+      "name": "마커 위치 오차 최대 < 0.20m",
+      "ok": true,
+      "detail": "max_error_m=0.02"
+    },
+    {
+      "name": "반경 6-15m 구간 커버리지(>=1대) > 95%",
+      "ok": true,
+      "detail": {
+        "6-10m": 100.0,
+        "10-15m": 100.0
+      }
+    },
+    {
+      "name": "사각지대 정량화 (0-15m blind area 계산)",
+      "ok": true,
+      "detail": {
+        "covered_ge1_pct": 100.0,
+        "covered_ge2_pct": 90.7,
+        "blind_area_m2": 0.0
+      }
+    }
+  ],
+  "passed": 5,
+  "total": 5,
+  "unverified": [
+    "실제 CARLA 카메라 모델(렌즈 왜곡·FOV 해석)과의 일치",
+    "ego 차체에 의한 가림(합성 렌더링은 차체를 통과해 봄; BEV에서 footprint만 마스킹)",
+    "바닥이 아닌 물체의 위치 정확도 (IPM은 원리상 늘어짐 발생, 기둥으로 시각 확인만)"
+  ]
+}

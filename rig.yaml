@@ -1,0 +1,34 @@
+# 카메라 리그 초기값 — CARLA 좌표계: x=전방, y=오른쪽, z=위 (단위 m, 각도 deg)
+# ego 차량 모델이 정해지면 차체 치수에 맞게 조정할 것.
+image:
+  width: 1280
+  height: 720
+  # 2026-12-14 Lee 확인: 실제 차량 카메라는 어안(fisheye).
+  # 기존 핀홀 값: fov_deg: 120 (수평 화각, 왜곡 없음) — 아래 어안 값으로 교체.
+  model: fisheye_equidistant  # 등거리 투영 r = f*theta (theta=광축과의 각도)
+  fov_deg: 190        # 어안 원형 화각(지름 방향). 이미지 높이에 원이 내접한다고 가정.
+  # Kannala-Brandt 왜곡 계수 (r_d = f*(theta + k1*theta^3 + k2*theta^5 + ...)).
+  # 실물 캘리브레이션 전이라 0 = 순수 등거리. 실측 계수를 받으면 여기에 넣는다.
+  distortion: {k1: 0.0, k2: 0.0, k3: 0.0, k4: 0.0}
+
+cameras:
+  front: {x: 2.0,  y: 0.0,  z: 1.5, pitch: -10, yaw: 0,    roll: 0}
+  rear:  {x: -2.2, y: 0.0,  z: 1.5, pitch: -10, yaw: 180,  roll: 0}
+  left:  {x: 0.0,  y: -1.0, z: 1.5, pitch: -15, yaw: -90,  roll: 0}
+  right: {x: 0.0,  y: 1.0,  z: 1.5, pitch: -15, yaw: 90,   roll: 0}
+
+# 정답(GT) 관전 카메라: 입력으로 쓰지 않고 평가/학습 타깃으로만 쓴다.
+gt_camera:
+  x: -8.0       # 차량 뒤 8m
+  y: 0.0
+  z: 5.0        # 높이 5m
+  pitch: -25
+  yaw: 0
+  roll: 0
+  width: 1280
+  height: 720
+  fov_deg: 90
+
+simulation:
+  fixed_delta_seconds: 0.05   # 20 FPS 동기 모드
+  synchronous: true

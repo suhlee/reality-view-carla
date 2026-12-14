@@ -1,0 +1,70 @@
+#!/usr/bin/env python3
+"""bev.py 단위 테스트 (CARLA 불필요). 실행: python3 tests/test_bev.py"""
+
+import os
+import re
+import sys
+import tempfile
+
+import numpy as np
+
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
+import bev  # noqa: E402
+
+ROOT = os.path.join(os.path.dirname(__file__), "..")
+checks = []
+
+
+def check(name, ok, detail=""):
+    checks.append((name, bool(ok), detail))
+    print(f"{'PASS' if ok else 'FAIL'}  {name}  {detail}")
+
+
+cams = bev.load_rig(os.path.join(ROOT, "rig.yaml"))
+
+# 1. rig.yaml ↔ collect.py CAMERAS 좌표 일치 (collect.py는 carla import라 텍스트 파싱)
+src = open(os.path.join(ROOT, "collect.py")).read()
+for name in bev.CAMERA_NAMES:
+    m = re.search(rf'"{name}": \(([\d., -]+)\)', src)
+    vals = [float(v) for v in m.group(1).split(",")]
+    cam = cams[name]
+    mine = [*cam["pos"], cam["pitch"], cam["yaw"], cam["roll"]]
+    check(f"rig↔collect {name}", np.allclose(vals, mine), f"{vals} vs {mine}")
+
+# 2. 광축 위 점은 이미지 중심에 투영
+for name in bev.CAMERA_NAMES:
+    cam = cams[name]
+    f, _r, _u = bev.camera_axes(cam["pitch"], cam["yaw"], cam["roll"])
+    uv, depth, valid = bev.project((cam["pos"] + 10 * f)[None, :], cam)
+    check(f"{name} 광축 중심 투영",
+          valid[0] and abs(uv[0, 0] - 640) < 1e-6 and abs(uv[0, 1] - 360) < 1e-6,
+          f"uv={uv[0]} depth={depth[0]:.2f}")
+
+# 3. pitch=-90 카메라는 수직 하방 (CARLA 관례)
+f, _r, _u = bev.camera_axes(-90, 0, 0)
+check("pitch=-90 수직 하방", np.allclose(f, [0, 0, -1], atol=1e-9), f"f={f}")
+
+# 4. 뒤쪽 점은 invalid
+uv, depth, valid = bev.project(np.array([[-5.0, 0.0, 0.0]]), cams["front"])
+check("전방 카메라 뒤쪽 점 invalid", not valid[0], f"depth={depth[0]:.2f}")
+
+# 4b. 어안: 광축에서 90도 넘는 근거리 바닥점도 valid (핀홀이면 invalid)
+uv, depth, valid = bev.project(np.array([[2.0, 0.0, 0.0]]), cams["front"])
+check("어안 근거리(전방 카메라 아래쪽 바닥) valid", valid[0], f"uv={uv[0]}")
+check("rig 모델 어안 190도", cams["front"].get("model") == "fisheye_equidistant"
+      and cams["front"]["fov_deg"] == 190, str(cams["front"].get("model")))
+
+# 5. 합성 검증 전체 실행: 마커 오차·커버리지
+with tempfile.TemporaryDirectory() as tmp:
+    report = bev.run_synthetic(os.path.join(ROOT, "rig.yaml"), tmp)
+    check("합성 검증 checks 전부 통과", report["passed"] == report["total"],
+          f"{report['passed']}/{report['total']}")
+    errs = [m["error_m"] for m in report["markers"] if m["found"]]
+    check("마커 최대 오차 < 0.20m", max(errs) < 0.20, f"max={max(errs)}m")
+    for fname in ("bev.png", "coverage.png", "report.json",
+                  "synth_front.png", "synth_rear.png", "synth_left.png", "synth_right.png"):
+        check(f"산출물 {fname}", os.path.exists(os.path.join(tmp, fname)))
+
+passed = sum(ok for _n, ok, _d in checks)
+print(f"\n{passed}/{len(checks)} passed")
+sys.exit(0 if passed == len(checks) else 1)

@@ -1,0 +1,63 @@
+{
+  "date": "2026-12-13",
+  "method": "mock CARLA API로 collect.main() 실제 실행 (실제 CARLA 서버 미사용)",
+  "checks": [
+    {
+      "name": "프레임 폴더 5개 생성",
+      "ok": true,
+      "detail": "['frame_000000', 'frame_000001', 'frame_000002', 'frame_000003', 'frame_000004']"
+    },
+    {
+      "name": "PNG 25개(5프레임×5카메라) 유효 + 1280×720",
+      "ok": true,
+      "detail": "count=25"
+    },
+    {
+      "name": "meta.json 구조 (frame/ego/카메라 5개 변환)",
+      "ok": true,
+      "detail": "{\"location\": {\"x\": 12.0, \"y\": 20.0, \"z\": 2.0}, \"rotation\": {\"pitch\": -10, \"yaw\": 0, \"roll\": 0}}"
+    },
+    {
+      "name": "카메라 속성 (입력 FOV 120 / GT FOV 90, Rigid 부착)",
+      "ok": true,
+      "detail": "{'front': '120', 'rear': '120', 'left': '120', 'right': '120', 'gt': '90'}"
+    },
+    {
+      "name": "동기 모드 적용 후 원래 설정 복원",
+      "ok": true,
+      "detail": "[(True, 0.05), (False, None)]"
+    },
+    {
+      "name": "액터 전부 destroy + ego autopilot",
+      "ok": true,
+      "detail": "actors=6"
+    },
+    {
+      "name": "rig.yaml ↔ collect.CAMERAS 좌표 일치",
+      "ok": true,
+      "detail": "{'front': (2.0, 0.0, 1.5, -10, 0, 0), 'rear': (-2.2, 0.0, 1.5, -10, 180, 0), 'left': (0.0, -1.0, 1.5, -15, -90, 0), 'right': (0.0, 1.0, 1.5, -15, 90, 0), 'gt': (-8.0, 0.0, 5.0, -25, 0, 0)}"
+    },
+    {
+      "name": "프레임 불일치 시 AssertionError 중단",
+      "ok": true,
+      "detail": "frame mismatch at tick 1001: {'front': 1001, 'rear': 1001, 'left': 1000, 'right': 1001, 'gt': 1001}"
+    },
+    {
+      "name": "불일치 중단 후에도 설정 복원 + 액터 정리",
+      "ok": true,
+      "detail": "[(True, 0.05), (False, None)]"
+    },
+    {
+      "name": "컨택트시트 생성",
+      "ok": true,
+      "detail": "/home/hatch/workspace/projects/reality-view-carla/results/2026-12-13_mock_collect/contact_sheet_frame0.png"
+    }
+  ],
+  "passed": 10,
+  "total": 10,
+  "unverified": [
+    "실제 CARLA 서버 렌더링/센서 타이밍/차량 물리",
+    "carla 패키지 실제 API와의 호환성 (버전 일치 필요)",
+    "실제 이미지 내용과 사각지대"
+  ]
+}
