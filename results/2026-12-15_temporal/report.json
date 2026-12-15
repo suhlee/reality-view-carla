@@ -1,0 +1,473 @@
+{
+  "date": "2026-12-15",
+  "method": "surface rig 어안 4대 BEV를 ego 자세(카메라 월드 위치 유도)로 warp해 누적. seen 마스크는 기하 커버리지에서 차체 2-box 가림을 제외. 현재 관측 우선, 과거는 decay 감쇠.",
+  "params": {
+    "stride": 2,
+    "decay": 0.9,
+    "extent_m": 15.0,
+    "res_m_per_px": 0.05,
+    "rig_section": "cameras_surface"
+  },
+  "frames_used": 80,
+  "path_length_m": 56.9,
+  "displacement_m": 51.4,
+  "overlap_mae_mean": 4.11,
+  "overlap_mae_median": 3.77,
+  "first_frame_zones": {
+    "footprint_under_body": {
+      "current_seen_pct": 0.0,
+      "accumulated_seen_pct": 0.0
+    },
+    "near_ring_0-0.5m": {
+      "current_seen_pct": 100.0,
+      "accumulated_seen_pct": 100.0
+    },
+    "near_ring_0-1m": {
+      "current_seen_pct": 100.0,
+      "accumulated_seen_pct": 100.0
+    },
+    "radius_0-3m": {
+      "current_seen_pct": 100.0,
+      "accumulated_seen_pct": 100.0
+    },
+    "radius_0-15m": {
+      "current_seen_pct": 100.0,
+      "accumulated_seen_pct": 100.0
+    }
+  },
+  "last_frame_zones": {
+    "footprint_under_body": {
+      "current_seen_pct": 0.0,
+      "accumulated_seen_pct": 100.0
+    },
+    "near_ring_0-0.5m": {
+      "current_seen_pct": 100.0,
+      "accumulated_seen_pct": 100.0
+    },
+    "near_ring_0-1m": {
+      "current_seen_pct": 100.0,
+      "accumulated_seen_pct": 100.0
+    },
+    "radius_0-3m": {
+      "current_seen_pct": 100.0,
+      "accumulated_seen_pct": 100.0
+    },
+    "radius_0-15m": {
+      "current_seen_pct": 100.0,
+      "accumulated_seen_pct": 100.0
+    }
+  },
+  "last_frame": {
+    "index": 158,
+    "filled_cells": 3478,
+    "filled_age_mean": 3.85,
+    "overlap_mae": 6.14
+  },
+  "series": [
+    {
+      "index": 0,
+      "filled_cells": 0,
+      "overlap_mae": null
+    },
+    {
+      "index": 2,
+      "filled_cells": 307,
+      "overlap_mae": 4.43
+    },
+    {
+      "index": 4,
+      "filled_cells": 634,
+      "overlap_mae": 4.33
+    },
+    {
+      "index": 6,
+      "filled_cells": 960,
+      "overlap_mae": 4.0
+    },
+    {
+      "index": 8,
+      "filled_cells": 1297,
+      "overlap_mae": 3.98
+    },
+    {
+      "index": 10,
+      "filled_cells": 1644,
+      "overlap_mae": 3.94
+    },
+    {
+      "index": 12,
+      "filled_cells": 1994,
+      "overlap_mae": 3.7
+    },
+    {
+      "index": 14,
+      "filled_cells": 2347,
+      "overlap_mae": 3.65
+    },
+    {
+      "index": 16,
+      "filled_cells": 2692,
+      "overlap_mae": 3.89
+    },
+    {
+      "index": 18,
+      "filled_cells": 3042,
+      "overlap_mae": 3.77
+    },
+    {
+      "index": 20,
+      "filled_cells": 3389,
+      "overlap_mae": 3.61
+    },
+    {
+      "index": 22,
+      "filled_cells": 3478,
+      "overlap_mae": 3.54
+    },
+    {
+      "index": 24,
+      "filled_cells": 3478,
+      "overlap_mae": 3.74
+    },
+    {
+      "index": 26,
+      "filled_cells": 3478,
+      "overlap_mae": 3.81
+    },
+    {
+      "index": 28,
+      "filled_cells": 3478,
+      "overlap_mae": 3.61
+    },
+    {
+      "index": 30,
+      "filled_cells": 3478,
+      "overlap_mae": 3.59
+    },
+    {
+      "index": 32,
+      "filled_cells": 3478,
+      "overlap_mae": 3.66
+    },
+    {
+      "index": 34,
+      "filled_cells": 3478,
+      "overlap_mae": 3.66
+    },
+    {
+      "index": 36,
+      "filled_cells": 3478,
+      "overlap_mae": 3.67
+    },
+    {
+      "index": 38,
+      "filled_cells": 3478,
+      "overlap_mae": 3.57
+    },
+    {
+      "index": 40,
+      "filled_cells": 3478,
+      "overlap_mae": 3.44
+    },
+    {
+      "index": 42,
+      "filled_cells": 3478,
+      "overlap_mae": 5.74
+    },
+    {
+      "index": 44,
+      "filled_cells": 3478,
+      "overlap_mae": 5.77
+    },
+    {
+      "index": 46,
+      "filled_cells": 3478,
+      "overlap_mae": 5.23
+    },
+    {
+      "index": 48,
+      "filled_cells": 3478,
+      "overlap_mae": 4.1
+    },
+    {
+      "index": 50,
+      "filled_cells": 3478,
+      "overlap_mae": 3.46
+    },
+    {
+      "index": 52,
+      "filled_cells": 3478,
+      "overlap_mae": 4.3
+    },
+    {
+      "index": 54,
+      "filled_cells": 3478,
+      "overlap_mae": 4.33
+    },
+    {
+      "index": 56,
+      "filled_cells": 3478,
+      "overlap_mae": 3.95
+    },
+    {
+      "index": 58,
+      "filled_cells": 3478,
+      "overlap_mae": 3.83
+    },
+    {
+      "index": 60,
+      "filled_cells": 3478,
+      "overlap_mae": 3.92
+    },
+    {
+      "index": 62,
+      "filled_cells": 3478,
+      "overlap_mae": 3.89
+    },
+    {
+      "index": 64,
+      "filled_cells": 3478,
+      "overlap_mae": 4.2
+    },
+    {
+      "index": 66,
+      "filled_cells": 3478,
+      "overlap_mae": 3.54
+    },
+    {
+      "index": 68,
+      "filled_cells": 3478,
+      "overlap_mae": 3.61
+    },
+    {
+      "index": 70,
+      "filled_cells": 3478,
+      "overlap_mae": 3.66
+    },
+    {
+      "index": 72,
+      "filled_cells": 3478,
+      "overlap_mae": 4.04
+    },
+    {
+      "index": 74,
+      "filled_cells": 3478,
+      "overlap_mae": 5.42
+    },
+    {
+      "index": 76,
+      "filled_cells": 3478,
+      "overlap_mae": 4.98
+    },
+    {
+      "index": 78,
+      "filled_cells": 3478,
+      "overlap_mae": 4.17
+    },
+    {
+      "index": 80,
+      "filled_cells": 3478,
+      "overlap_mae": 3.59
+    },
+    {
+      "index": 82,
+      "filled_cells": 3478,
+      "overlap_mae": 3.61
+    },
+    {
+      "index": 84,
+      "filled_cells": 3478,
+      "overlap_mae": 3.55
+    },
+    {
+      "index": 86,
+      "filled_cells": 3478,
+      "overlap_mae": 3.5
+    },
+    {
+      "index": 88,
+      "filled_cells": 3478,
+      "overlap_mae": 6.37
+    },
+    {
+      "index": 90,
+      "filled_cells": 3478,
+      "overlap_mae": 3.89
+    },
+    {
+      "index": 92,
+      "filled_cells": 3478,
+      "overlap_mae": 4.32
+    },
+    {
+      "index": 94,
+      "filled_cells": 3478,
+      "overlap_mae": 4.24
+    },
+    {
+      "index": 96,
+      "filled_cells": 3478,
+      "overlap_mae": 4.7
+    },
+    {
+      "index": 98,
+      "filled_cells": 3478,
+      "overlap_mae": 3.76
+    },
+    {
+      "index": 100,
+      "filled_cells": 3478,
+      "overlap_mae": 3.54
+    },
+    {
+      "index": 102,
+      "filled_cells": 3478,
+      "overlap_mae": 3.47
+    },
+    {
+      "index": 104,
+      "filled_cells": 3478,
+      "overlap_mae": 3.35
+    },
+    {
+      "index": 106,
+      "filled_cells": 3478,
+      "overlap_mae": 3.49
+    },
+    {
+      "index": 108,
+      "filled_cells": 3478,
+      "overlap_mae": 3.72
+    },
+    {
+      "index": 110,
+      "filled_cells": 3478,
+      "overlap_mae": 4.56
+    },
+    {
+      "index": 112,
+      "filled_cells": 3478,
+      "overlap_mae": 4.9
+    },
+    {
+      "index": 114,
+      "filled_cells": 3478,
+      "overlap_mae": 4.98
+    },
+    {
+      "index": 116,
+      "filled_cells": 3478,
+      "overlap_mae": 4.15
+    },
+    {
+      "index": 118,
+      "filled_cells": 3478,
+      "overlap_mae": 3.85
+    },
+    {
+      "index": 120,
+      "filled_cells": 3478,
+      "overlap_mae": 3.68
+    },
+    {
+      "index": 122,
+      "filled_cells": 3478,
+      "overlap_mae": 3.64
+    },
+    {
+      "index": 124,
+      "filled_cells": 3478,
+      "overlap_mae": 3.54
+    },
+    {
+      "index": 126,
+      "filled_cells": 3478,
+      "overlap_mae": 3.59
+    },
+    {
+      "index": 128,
+      "filled_cells": 3478,
+      "overlap_mae": 3.7
+    },
+    {
+      "index": 130,
+      "filled_cells": 3478,
+      "overlap_mae": 3.8
+    },
+    {
+      "index": 132,
+      "filled_cells": 3478,
+      "overlap_mae": 3.63
+    },
+    {
+      "index": 134,
+      "filled_cells": 3478,
+      "overlap_mae": 3.53
+    },
+    {
+      "index": 136,
+      "filled_cells": 3478,
+      "overlap_mae": 3.29
+    },
+    {
+      "index": 138,
+      "filled_cells": 3478,
+      "overlap_mae": 3.23
+    },
+    {
+      "index": 140,
+      "filled_cells": 3478,
+      "overlap_mae": 3.28
+    },
+    {
+      "index": 142,
+      "filled_cells": 3478,
+      "overlap_mae": 3.45
+    },
+    {
+      "index": 144,
+      "filled_cells": 3478,
+      "overlap_mae": 3.59
+    },
+    {
+      "index": 146,
+      "filled_cells": 3478,
+      "overlap_mae": 8.41
+    },
+    {
+      "index": 148,
+      "filled_cells": 3478,
+      "overlap_mae": 3.95
+    },
+    {
+      "index": 150,
+      "filled_cells": 3478,
+      "overlap_mae": 5.12
+    },
+    {
+      "index": 152,
+      "filled_cells": 3478,
+      "overlap_mae": 3.45
+    },
+    {
+      "index": 154,
+      "filled_cells": 3478,
+      "overlap_mae": 7.14
+    },
+    {
+      "index": 156,
+      "filled_cells": 3478,
+      "overlap_mae": 5.07
+    },
+    {
+      "index": 158,
+      "filled_cells": 3478,
+      "overlap_mae": 6.14
+    }
+  ],
+  "unverified": [
+    "동적 물체(다른 차량·보행자) 잔상 제거 — 감쇠만 적용, 분할 기반 제거 미구현",
+    "실물 카메라 자세 추정 오차(여기서는 CARLA GT 자세 사용)",
+    "회전이 큰 구간(교차로 회전)에서의 정합 오차 추이"
+  ]
+}

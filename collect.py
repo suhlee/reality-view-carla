@@ -217,6 +217,7 @@ def main():
                 "camera_mode": args.camera_mode,
                 "rig": args.rig,
                 "ego_location": location_dict(ego.get_location()),
+                "ego_rotation": rotation_dict(ego.get_transform().rotation),
                 "ego_velocity": location_dict(velocity),
                 "cameras": {
                     name: {

@@ -106,6 +106,9 @@ class Actor:
     def get_location(self):
         return self.transform.location
 
+    def get_transform(self):
+        return self.transform
+
     def get_velocity(self):
         return Vector3D(x=3.0, y=0.0, z=0.0)
 
