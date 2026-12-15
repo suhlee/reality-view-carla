@@ -1,0 +1,124 @@
+{
+  "current": {
+    "front_band_0_0.62m": {
+      "bright_bodycolor_pct": 0.0,
+      "mean_rgb": [
+        74.7,
+        78.4,
+        79.3
+      ]
+    },
+    "front_band_0.62_1.5m": {
+      "bright_bodycolor_pct": 0.0,
+      "mean_rgb": [
+        80.6,
+        83.0,
+        81.6
+      ]
+    },
+    "rear_band_0_0.26m": {
+      "bright_bodycolor_pct": 86.7,
+      "mean_rgb": [
+        185.8,
+        187.8,
+        186.5
+      ]
+    },
+    "rear_band_0.26_1.0m": {
+      "bright_bodycolor_pct": 9.1,
+      "mean_rgb": [
+        88.7,
+        91.6,
+        91.0
+      ]
+    },
+    "coverage": {
+      "0-3m": {
+        "covered_ge1_pct": 100.0,
+        "covered_ge2_pct": 91.3,
+        "blind_area_m2": 0.0
+      },
+      "3-6m": {
+        "covered_ge1_pct": 100.0,
+        "covered_ge2_pct": 100.0,
+        "blind_area_m2": 0.0
+      },
+      "6-10m": {
+        "covered_ge1_pct": 100.0,
+        "covered_ge2_pct": 100.0,
+        "blind_area_m2": 0.0
+      },
+      "10-15m": {
+        "covered_ge1_pct": 100.0,
+        "covered_ge2_pct": 100.0,
+        "blind_area_m2": 0.0
+      },
+      "0-15m": {
+        "covered_ge1_pct": 100.0,
+        "covered_ge2_pct": 99.8,
+        "blind_area_m2": 0.0
+      }
+    }
+  },
+  "surface": {
+    "front_band_0_0.62m": {
+      "bright_bodycolor_pct": 0.0,
+      "mean_rgb": [
+        72.9,
+        76.4,
+        77.3
+      ]
+    },
+    "front_band_0.62_1.5m": {
+      "bright_bodycolor_pct": 0.0,
+      "mean_rgb": [
+        80.9,
+        83.3,
+        81.9
+      ]
+    },
+    "rear_band_0_0.26m": {
+      "bright_bodycolor_pct": 12.2,
+      "mean_rgb": [
+        106.3,
+        108.9,
+        108.3
+      ]
+    },
+    "rear_band_0.26_1.0m": {
+      "bright_bodycolor_pct": 0.0,
+      "mean_rgb": [
+        76.4,
+        79.7,
+        79.3
+      ]
+    },
+    "coverage": {
+      "0-3m": {
+        "covered_ge1_pct": 100.0,
+        "covered_ge2_pct": 95.6,
+        "blind_area_m2": 0.0
+      },
+      "3-6m": {
+        "covered_ge1_pct": 100.0,
+        "covered_ge2_pct": 100.0,
+        "blind_area_m2": 0.0
+      },
+      "6-10m": {
+        "covered_ge1_pct": 100.0,
+        "covered_ge2_pct": 100.0,
+        "blind_area_m2": 0.0
+      },
+      "10-15m": {
+        "covered_ge1_pct": 100.0,
+        "covered_ge2_pct": 100.0,
+        "blind_area_m2": 0.0
+      },
+      "0-15m": {
+        "covered_ge1_pct": 100.0,
+        "covered_ge2_pct": 99.9,
+        "blind_area_m2": 0.0
+      }
+    }
+  }
+}

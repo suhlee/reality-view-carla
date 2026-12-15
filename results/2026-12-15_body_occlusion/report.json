@@ -1,0 +1,54 @@
+{
+  "assumptions": "2-box body 4.72x1.85m, lower h0.95 + cabin h1.44; current rig cameras; ground plane only; FOV/resolution not applied; footprint excluded (rendered car body)",
+  "current_rig": {
+    "band_0_0.5m": {
+      "visible_pct": 80.5,
+      "blind_m2": 1.43
+    },
+    "band_0_1.0m": {
+      "visible_pct": 89.9,
+      "blind_m2": 1.65
+    },
+    "band_0_3.0m": {
+      "visible_pct": 97.5,
+      "blind_m2": 1.65
+    },
+    "front_blind_width_m": 0.62,
+    "rear_blind_width_m": 0.26,
+    "side_blind_width_m": 0.0
+  },
+  "cameras_z1.3": {
+    "band_0_0.5m": {
+      "visible_pct": 76.6,
+      "blind_m2": 1.72
+    },
+    "band_0_1.0m": {
+      "visible_pct": 84.3,
+      "blind_m2": 2.55
+    },
+    "band_0_3.0m": {
+      "visible_pct": 96.1,
+      "blind_m2": 2.55
+    },
+    "front_blind_width_m": 0.96,
+    "rear_blind_width_m": 0.42,
+    "side_blind_width_m": 0.0
+  },
+  "cameras_at_body_surface": {
+    "band_0_0.5m": {
+      "visible_pct": 100.0,
+      "blind_m2": 0.0
+    },
+    "band_0_1.0m": {
+      "visible_pct": 100.0,
+      "blind_m2": 0.0
+    },
+    "band_0_3.0m": {
+      "visible_pct": 100.0,
+      "blind_m2": 0.0
+    },
+    "front_blind_width_m": 0.0,
+    "rear_blind_width_m": 0.0,
+    "side_blind_width_m": 0.0
+  }
+}

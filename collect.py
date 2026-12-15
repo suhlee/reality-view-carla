@@ -44,6 +44,18 @@ CAMERAS = {
     "gt": (-8.0, 0.0, 5.0, -25, 0, 0),  # 정답 화면 전용, 입력 아님
 }
 
+# rig 선택: current=기존(앞뒤 안쪽), surface=앞뒤 범퍼 끝 (rig.yaml cameras_surface와 동일)
+RIGS = {
+    "current": CAMERAS,
+    "surface": {
+        "front": (2.40, 0.0, 0.75, -10, 0, 0),
+        "rear": (-2.40, 0.0, 0.85, -10, 180, 0),
+        "left": (0.0, -1.0, 1.5, -15, -90, 0),
+        "right": (0.0, 1.0, 1.5, -15, 90, 0),
+        "gt": CAMERAS["gt"],
+    },
+}
+
 # CARLA 1.0 공식 어안 속성 (rig.yaml image 섹션과 동일하게 유지할 것)
 FISHEYE10_ATTRS = {
     "camera_model": "equidistant",
@@ -118,6 +130,10 @@ def main():
                         default="fisheye10",
                         help="fisheye10=CARLA 1.0 공식 어안(기본), "
                              "legacy0916=0.9.16 핀홀+렌즈왜곡 근사")
+    parser.add_argument("--rig", choices=sorted(RIGS), default="current",
+                        help="current=기존 rig, surface=앞뒤 범퍼 끝 rig")
+    parser.add_argument("--stationary", action="store_true",
+                        help="autopilot 없이 정지 상태로 수집 (같은 장면 비교용)")
     parser.add_argument("--face-size", type=int, default=512,
                         help="어안 큐브면 해상도. 8GiB VRAM에서는 512 유지")
     parser.add_argument("--warmup", type=int, default=10,
@@ -143,7 +159,7 @@ def main():
         spawn = world.get_map().get_spawn_points()[0]
         ego = world.spawn_actor(ego_bp, spawn)
         actors.append(ego)
-        ego.set_autopilot(True)
+        ego.set_autopilot(not args.stationary)
 
         if args.camera_mode == "fisheye10":
             # VRAM 8GiB에서는 첫 어안 tick에서 VRAM이 상한(약 7.8GiB)까지
@@ -151,7 +167,7 @@ def main():
             # 난다(2026-12-15 재현). 더미 센서로 먼저 워밍업하고 destroy한
             # 뒤 본 센서를 한 번에 스폰하면 안정적임을 검증했다.
             for dummy in ("gt", "front"):
-                sensor, q = make_camera(world, ego, dummy, CAMERAS[dummy],
+                sensor, q = make_camera(world, ego, dummy, RIGS[args.rig][dummy],
                                         1280, 720, mode=args.camera_mode,
                                         face_size=args.face_size,
                                         role_name="prewarm")
@@ -162,7 +178,7 @@ def main():
                 world.tick()
 
         queues = {}
-        for name, pose in CAMERAS.items():
+        for name, pose in RIGS[args.rig].items():
             sensor, q = make_camera(world, ego, name, pose, 1280, 720,
                                     mode=args.camera_mode,
                                     face_size=args.face_size)
@@ -199,6 +215,7 @@ def main():
                 "frame": frame,
                 "index": i,
                 "camera_mode": args.camera_mode,
+                "rig": args.rig,
                 "ego_location": location_dict(ego.get_location()),
                 "ego_velocity": location_dict(velocity),
                 "cameras": {

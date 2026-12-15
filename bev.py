@@ -61,12 +61,12 @@ MARKERS = [
 POLE = {"x": 6.0, "y": -3.0, "r": 0.08, "h": 3.0, "color": (10, 10, 10)}
 
 
-def load_rig(path):
+def load_rig(path, section="cameras"):
     with open(path) as f:
         rig = yaml.safe_load(f)
     cams = {}
     for name in CAMERA_NAMES:
-        c = rig["cameras"][name]
+        c = rig[section][name]
         cams[name] = {
             "pos": np.array([c["x"], c["y"], c["z"]], dtype=float),
             "pitch": float(c["pitch"]),
@@ -461,6 +461,8 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--rig", default=os.path.join(os.path.dirname(__file__), "rig.yaml"))
     parser.add_argument("--synthetic", action="store_true", help="합성 장면 자체 검증 모드")
+    parser.add_argument("--rig-section", default="cameras",
+                        help="rig.yaml 카메라 섹션 (cameras|cameras_surface)")
     parser.add_argument("--frame-dir", help="collect.py 프레임 폴더 (front.png 등)")
     parser.add_argument("--out", required=True)
     args = parser.parse_args()
@@ -470,7 +472,7 @@ def main():
         return
     if not args.frame_dir:
         parser.error("--synthetic 또는 --frame-dir 중 하나가 필요합니다")
-    cams = load_rig(args.rig)
+    cams = load_rig(args.rig, args.rig_section)
     images = {
         name: np.asarray(Image.open(os.path.join(args.frame_dir, f"{name}.png")).convert("RGB"))
         for name in CAMERA_NAMES

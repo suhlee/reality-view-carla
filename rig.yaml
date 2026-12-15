@@ -41,6 +41,17 @@ cameras:
   left:  {x: 0.0,  y: -1.0, z: 1.5, pitch: -15, yaw: -90,  roll: 0}
   right: {x: 0.0,  y: 1.0,  z: 1.5, pitch: -15, yaw: 90,   roll: 0}
 
+# 차체 표면 rig (2026-12-15, 차체 가림 1단계): 앞뒤 카메라를 범퍼 끝으로 이동.
+# 기하 모델(results/2026-12-15_body_occlusion)에서 앞 띠 0.62m/뒤 0.26m 가림이
+# 표면 이동 시 0이 됐다. x=±2.40은 차체 끝(±2.36)보다 0.04m 바깥(메시 클리핑 회피),
+# z는 범퍼/그릴 실장 높이 가정(front 0.75, rear 0.85). pitch는 비교를 위해 기존과 동일.
+# 좌우는 가림이 없어 기존 위치 유지. 기존 cameras는 비교용으로 보존.
+cameras_surface:
+  front: {x: 2.40,  y: 0.0,  z: 0.75, pitch: -10, yaw: 0,    roll: 0}
+  rear:  {x: -2.40, y: 0.0,  z: 0.85, pitch: -10, yaw: 180,  roll: 0}
+  left:  {x: 0.0,   y: -1.0, z: 1.5,  pitch: -15, yaw: -90,  roll: 0}
+  right: {x: 0.0,   y: 1.0,  z: 1.5,  pitch: -15, yaw: 90,   roll: 0}
+
 # 정답(GT) 관전 카메라: 입력으로 쓰지 않고 평가/학습 타깃으로만 쓴다.
 gt_camera:
   x: -8.0       # 차량 뒤 8m
