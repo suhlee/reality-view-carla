@@ -21,8 +21,10 @@ image:
   # 기존 핀홀 값: fov_deg: 120 — 어안으로 교체됨.
   # 2026-12-15: CARLA 1.0 공식 어안은 원형(높이 내접)이 아닌 풀프레임이다.
   # 이전 가정(어안 원이 이미지 높이에 내접, 55.8% 검은 영역)은 폐기.
-  # 주의: bev.py의 fisheye_f는 아직 원 높이 내접 가정을 쓰므로 풀프레임
-  # 수집 이미지에 그대로 적용하면 안 된다 (bev 풀프레임 대응은 미검증/후속).
+  # bev.py fisheye_f: 렌즈 원 지름=이미지 높이 (f=(height/2)/(fov/2 rad)).
+  # full_frame은 원 밖 픽셀(theta>fov/2)까지 유효하다는 뜻이다.
+  # fov가 가로 폭을 span한다는 해석은 실제 프레임 BEV에서 틀렸음을 확인.
+  # 2026-12-15 풀프레임 BEV 합성 검증: results/2026-12-15_bev_fullframe/
   model: fisheye_equidistant  # 등거리 투영 r = f*theta (theta=광축과의 각도)
   frame_type: full_frame      # 풀프레임 어안 (검은 원 밖 영역 없음)
   blueprint: sensor.camera.rgb_fisheye

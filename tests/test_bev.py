@@ -48,11 +48,34 @@ check("pitch=-90 수직 하방", np.allclose(f, [0, 0, -1], atol=1e-9), f"f={f}"
 uv, depth, valid = bev.project(np.array([[-5.0, 0.0, 0.0]]), cams["front"])
 check("전방 카메라 뒤쪽 점 invalid", not valid[0], f"depth={depth[0]:.2f}")
 
-# 4b. 어안: 광축에서 90도 넘는 근거리 바닥점도 valid (핀홀이면 invalid)
+# 4b. 어안: 카메라 바로 아래 바닥(theta=80도)도 valid (핀홀이면 invalid)
 uv, depth, valid = bev.project(np.array([[2.0, 0.0, 0.0]]), cams["front"])
 check("어안 근거리(전방 카메라 아래쪽 바닥) valid", valid[0], f"uv={uv[0]}")
 check("rig 모델 어안 190도", cams["front"].get("model") == "fisheye_equidistant"
       and cams["front"]["fov_deg"] == 190, str(cams["front"].get("model")))
+
+# 4c. 풀프레임 f: 렌즈 원 지름=이미지 높이, f=(360)/(95도 rad).
+# 실제 수집 프레임 BEV로 확인된 해석 (가로 span 해석은 차선이 어긋남).
+import math as _math
+check("풀프레임 frame_type", cams["front"].get("frame_type") == "full_frame",
+      str(cams["front"].get("frame_type")))
+check("풀프레임 fisheye_f", abs(bev.fisheye_f(cams["front"])
+      - 360.0 / _math.radians(95.0)) < 1e-9, f"f={bev.fisheye_f(cams['front']):.2f}px")
+# 광축에서 수평 95도 방향 점: u=640+f*rad(95)=1000, full_frame에서는 valid
+_f, _r, _u = bev.camera_axes(cams["front"]["pitch"], cams["front"]["yaw"], 0)
+_dir = _math.cos(_math.radians(95)) * _f + _math.sin(_math.radians(95)) * _r
+uv, _d, valid = bev.project((cams["front"]["pos"] + 10 * _dir)[None, :], cams["front"])
+check("수평 95도 -> u=1000 valid", valid[0] and abs(uv[0, 0] - 1000) < 1.0
+      and abs(uv[0, 1] - 360) < 1e-6, f"uv={uv[0]}")
+# theta=120도 점도 full_frame 프레임 안이면 valid, circular에서는 invalid
+_dir120 = _math.cos(_math.radians(120)) * _f + _math.sin(_math.radians(120)) * _r
+uv, _d, valid = bev.project((cams["front"]["pos"] + 10 * _dir120)[None, :], cams["front"])
+check("full_frame theta=120도 valid", valid[0], f"uv={uv[0]}")
+_circ = {**cams["front"], "frame_type": "circular"}
+check("circular fisheye_f 동일", bev.fisheye_f(_circ) == bev.fisheye_f(cams["front"]),
+      f"f={bev.fisheye_f(_circ):.2f}px")
+uv, _d, valid = bev.project((cams["front"]["pos"] + 10 * _dir120)[None, :], _circ)
+check("circular theta=120도 invalid", not valid[0], f"uv={uv[0]}")
 
 # 5. 합성 검증 전체 실행: 마커 오차·커버리지
 with tempfile.TemporaryDirectory() as tmp:

@@ -11,7 +11,13 @@ pitch 음수 = 아래를 봄 (CARLA 관례: pitch=-90이면 수직 하방).
 카메라 모델은 rig.yaml의 image.model을 따른다.
 - fisheye_equidistant (기본, 2026-12-14 Lee 확인: 실물 어안): 등거리 투영
   r = f*(theta + k1*theta^3 + k2*theta^5 + k3*theta^7 + k4*theta^9),
-  theta=광축과의 각도, f=(height/2)/(fov/2) — 어안 원이 이미지 높이에 내접.
+  theta=광축과의 각도. f는 rig.yaml image.frame_type을 따른다.
+  f=(height/2)/(fov/2 rad) — 렌즈 원 지름이 이미지 높이에 내접한다.
+  full_frame (CARLA 1.0 공식 어안, 기본): 원 밖 픽셀도 theta가 fov/2를
+  넘어 계속 확장돼 프레임 전체가 유효하다 (가로 가장자리 theta 약 169도).
+  circular (옵션): theta<=fov/2인 원 안쪽만 유효로 본다.
+  주의: fov가 가로 폭을 span한다는 해석(f=(width/2)/(fov/2))은 실제 수집
+  프레임 BEV에서 차선이 어긋나 틀렸음을 확인했다 (2026-12-15).
 - pinhole (기존 비교용): FOV를 수평 화각으로 해석, 정사각 픽셀 가정.
 
 사용법:
@@ -21,9 +27,10 @@ pitch 음수 = 아래를 봄 (CARLA 관례: pitch=-90이면 수직 하방).
     # collect.py로 수집한 실제 프레임에 적용
     python bev.py --frame-dir data/run1/frame_000000 --out bev.png
 
-주의: 실제 CARLA 이미지로는 아직 검증되지 않았다. 합성 렌더링은 이 파일의
-카메라 모델과 같은 수식을 쓰므로, 검증되는 것은 투영·합성 코드의 정합성과
-rig 배치의 커버리지이지 CARLA 실물 카메라 모델과의 일치가 아니다.
+주의: 합성 렌더링은 이 파일의 카메라 모델과 같은 수식을 쓰므로, 합성
+검증으로 확인되는 것은 투영·합성 코드의 정합성과 rig 배치의 커버리지다.
+CARLA 1.0 풀프레임 f 해석은 실제 수집 프레임 BEV 합성으로 확인했다
+(results/2026-12-15_bev_fullframe/).
 """
 
 import argparse
@@ -69,6 +76,7 @@ def load_rig(path):
             "height": int(rig["image"]["height"]),
             "fov_deg": float(rig["image"]["fov_deg"]),
             "model": rig["image"].get("model", "pinhole"),
+            "frame_type": rig["image"].get("frame_type", "circular"),
             "distortion": rig["image"].get("distortion", {}),
         }
     return cams
@@ -92,7 +100,11 @@ def intrinsics(cam):
 
 
 def fisheye_f(cam):
-    """등거리 어안 초점거리(px): 어안 원 지름 = 이미지 높이 가정."""
+    """등거리 어안 초점거리(px): 렌즈 원 지름 = 이미지 높이.
+
+    full_frame/circular 모두 같은 f를 쓴다. 차이는 유효 영역뿐이다:
+    full_frame은 원 밖(theta>fov/2) 픽셀까지, circular는 원 안쪽만.
+    """
     return (cam["height"] / 2.0) / math.radians(cam["fov_deg"] / 2.0)
 
 
@@ -124,9 +136,11 @@ def project(points, cam):
                              / np.where(perp > 1e-12, perp, 1.0), 0.0)
         u_px = cx + scale * perp_r
         v_px = cy - scale * perp_u
+        theta_max = (math.pi if cam.get("frame_type") == "full_frame"
+                     else math.radians(cam["fov_deg"] / 2.0))
         valid = (
             (dist > 0.1)
-            & (theta <= math.radians(cam["fov_deg"] / 2.0))
+            & (theta <= theta_max)
             & (u_px >= 0) & (u_px <= cam["width"] - 1)
             & (v_px >= 0) & (v_px <= cam["height"] - 1)
         )
@@ -177,7 +191,10 @@ def render_synthetic(cam):
         dirs = (np.cos(theta)[..., None] * f[None, None, :]
                 + a[..., None] * r[None, None, :]
                 + b[..., None] * u[None, None, :])
-        in_circle = theta <= math.radians(cam["fov_deg"] / 2.0)
+        # full_frame: 모서리까지 전부 유효 픽셀 (theta가 fov/2를 넘어도 렌더됨)
+        in_circle = (np.ones(us.shape, dtype=bool)
+                     if cam.get("frame_type") == "full_frame"
+                     else theta <= math.radians(cam["fov_deg"] / 2.0))
     else:
         dirs = (
             f[None, None, :]
@@ -411,9 +428,12 @@ def run_synthetic(rig_path, out_dir):
                     for n in CAMERA_NAMES}
     _b, ph_cov, _x, _y, _f = make_bev(images, pinhole_cams, extent, res)
     report = {
-        "date": "2026-12-14",
+        "date": "2026-12-15",
         "camera_model": {n: {"model": cams[n].get("model"),
-                             "fov_deg": cams[n]["fov_deg"]} for n in CAMERA_NAMES},
+                             "frame_type": cams[n].get("frame_type"),
+                             "fov_deg": cams[n]["fov_deg"],
+                             "fisheye_f_px": round(fisheye_f(cams[n]), 2)}
+                         for n in CAMERA_NAMES},
         "pinhole_baseline_coverage_by_radius": coverage_stats(ph_cov, xx, yy, footprint),
         "method": "합성 바닥 장면(체커보드+마커+기둥)을 rig.yaml 카메라 모델로 렌더링 후 IPM BEV 합성. 실제 CARLA 미사용.",
         "bev": {"extent_m": extent, "res_m_per_px": res, "size_px": bev_img.shape[0]},

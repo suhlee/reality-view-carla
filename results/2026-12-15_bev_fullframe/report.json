@@ -1,0 +1,76 @@
+{
+  "frame": "collect10-switch/frame_000150 (JPEG q92 전송, tar SHA-256 일치)",
+  "model": "equidistant full_frame, f=(height/2)/(fov/2 rad)",
+  "fisheye_f_px": 217.12,
+  "coverage_by_radius": {
+    "0-3m": {
+      "covered_ge1_pct": 100.0,
+      "covered_ge2_pct": 91.3,
+      "blind_area_m2": 0.0
+    },
+    "3-6m": {
+      "covered_ge1_pct": 100.0,
+      "covered_ge2_pct": 100.0,
+      "blind_area_m2": 0.0
+    },
+    "6-10m": {
+      "covered_ge1_pct": 100.0,
+      "covered_ge2_pct": 100.0,
+      "blind_area_m2": 0.0
+    },
+    "10-15m": {
+      "covered_ge1_pct": 100.0,
+      "covered_ge2_pct": 100.0,
+      "blind_area_m2": 0.0
+    },
+    "0-15m": {
+      "covered_ge1_pct": 100.0,
+      "covered_ge2_pct": 99.8,
+      "blind_area_m2": 0.0
+    }
+  },
+  "pitch_sweep": [
+    {
+      "pitch_front_rear_deg": -10,
+      "pitch_side_deg": -15,
+      "label": "현재 rig",
+      "covered_0_3m_pct": 100.0,
+      "covered_3_6m_pct": 100.0,
+      "blind_0_15m_m2": 0.0
+    },
+    {
+      "pitch_front_rear_deg": -20,
+      "pitch_side_deg": -25,
+      "label": "-20/-25",
+      "covered_0_3m_pct": 100.0,
+      "covered_3_6m_pct": 100.0,
+      "blind_0_15m_m2": 0.0
+    },
+    {
+      "pitch_front_rear_deg": -30,
+      "pitch_side_deg": -35,
+      "label": "-30/-35",
+      "covered_0_3m_pct": 100.0,
+      "covered_3_6m_pct": 100.0,
+      "blind_0_15m_m2": 0.0
+    },
+    {
+      "pitch_front_rear_deg": -40,
+      "pitch_side_deg": -45,
+      "label": "-40/-45",
+      "covered_0_3m_pct": 100.0,
+      "covered_3_6m_pct": 100.0,
+      "blind_0_15m_m2": 0.0
+    }
+  ],
+  "synthetic_checks": "5/5",
+  "synthetic_max_marker_error_m": 0.021,
+  "overlap_consistency_mean_std_rgb": {
+    "3-10m": 13.11,
+    "0-15m": 12.82
+  },
+  "wrong_width_span_f_consistency_mean_std_rgb": {
+    "3-10m": 23.21,
+    "0-15m": 25.99
+  }
+}
