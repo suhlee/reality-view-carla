@@ -80,9 +80,20 @@
   미구현). 권고는 0.9.16+큐브맵 재투영, CARLA 1.0 업그레이드와 최종 확정은
   Lee 결정 대기. 결과: `results/2026-12-15_camera_compare/`.
 
+- 2026-12-15: Lee 결정으로 **CARLA 1.0 공식 어안으로 전환**.
+  `collect.py` 기본 모드 fisheye10(sensor.camera.rgb_fisheye equidistant
+  190° face_size 512 풀프레임 + GT rgb 90), 0.9.16 방식은
+  --camera-mode legacy0916으로 보존. `rig.yaml` 풀프레임 기준 갱신.
+  전환 직후 OOM 크래시 재현 → 더미 센서 prewarm 후 본 센서 일괄 스폰
+  방식으로 해결. 실제 서버에서 autopilot 300프레임 수집 성공(프레임 일치
+  통과), VRAM 안정 구간 약 5.9~6.2GiB, tick 중앙값 894ms(서버 고부하
+  조건, 저부하 이전 검증은 약 3.1FPS). mock 10/10.
+  결과: `results/2026-12-15_carla10_switch/`.
+  **미검증**: 저부하 속도 재측정, 수천 프레임 장시간, bev.py 풀프레임 대응.
+
 ## 아직 정해야 할 것 (Lee 결정 필요)
 
-- ~~CARLA 버전과 실행 환경~~ → 2026-12-14 메인 서버에 CARLA 0.9.16 설치·실행 검증 완료 (results/2026-12-14_carla_install/report.md)
+- ~~CARLA 버전과 실행 환경~~ → 2026-12-15 Lee 결정으로 CARLA 1.0 공식 어안 기준 전환 완료 (results/2026-12-15_carla10_switch/report.md). 0.9.16은 레거시로 보존
 - ego 차량 모델 (카메라 배치 좌표 확정용)
 - 목표 출력 시점: 기본값은 차량 뒤 8m, 높이 5m
 - 실제 차량 카메라 4개의 정확한 어안 FOV/왜곡 계수/해상도 (어안인 것은 2026-12-14 확정, 현재 가정 FOV 190·등거리·1280×720)

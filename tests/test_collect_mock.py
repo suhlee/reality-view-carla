@@ -6,7 +6,7 @@
 
 검증 항목:
 1. 정상 수집: 5프레임 × 카메라 5개 PNG + meta.json 생성, PNG 크기/유효성
-2. 카메라 블루프린트 속성: 입력 4개 1280×720 어안 FOV 190+렌즈 왜곡 속성, GT FOV 90
+2. 카메라 블루프린트 속성: 입력 4개 sensor.camera.rgb_fisheye equidistant FOV 190 face_size 512 (CARLA 1.0 공식 어안), GT rgb FOV 90
 3. rig.yaml ↔ collect.CAMERAS 좌표 일치 (드리프트 방지)
 4. 동기 모드 설정 적용 → 종료 시 원래 설정 복원, 액터 전부 destroy
 5. 프레임 불일치 주입 시 AssertionError로 중단되고 그래도 복원/정리됨
@@ -209,7 +209,9 @@ def run_collect(world, out_dir, frames):
     def spawn_with_name(bp, transform, attach_to=None, attachment_type=None):
         actor = orig_spawn(bp, transform, attach_to, attachment_type)
         if attach_to is not None:
-            actor.mock_name = next(names)
+            # prewarm 더미 센서는 CAMERAS 이름 순서를 소비하지 않는다
+            actor.mock_name = ("prewarm" if bp.attributes.get("role_name") == "prewarm"
+                               else next(names))
         return actor
 
     world.spawn_actor = spawn_with_name
@@ -259,7 +261,7 @@ def main():
     with open(os.path.join(sample_out, "frame_000000", "meta.json")) as f:
         meta = json.load(f)
     check("meta.json 구조 (frame/ego/카메라 5개 변환)",
-          meta["frame"] == 1001
+          meta["frame"] == 1043  # prewarm 32 tick + warmup 10 tick 후 첫 저장 프레임
           and meta["ego_location"] == {"x": 10.0, "y": 20.0, "z": 0.5}
           and meta["ego_velocity"] == {"x": 3.0, "y": 0.0, "z": 0.0}
           and set(meta["cameras"]) == set(collect.CAMERAS)
@@ -267,24 +269,29 @@ def main():
           and meta["cameras"]["rear"]["rotation"]["yaw"] == 180,
           json.dumps(meta["cameras"]["front"], ensure_ascii=False))
 
-    sensors = world.actors[1:]
-    attrs_ok = all(
-        s.bp.attributes["image_size_x"] == "1280"
-        and s.bp.attributes["image_size_y"] == "720"
-        and s.bp.attributes["fov"] == ("90" if s.mock_name == "gt" else "190")
-        and (("lens_k" in s.bp.attributes) == (s.mock_name != "gt"))
-        and s.attachment_type == "Rigid"
-        for s in sensors)
-    check("카메라 속성 (입력 어안 FOV 190+렌즈 왜곡 / GT FOV 90, Rigid 부착)",
+    sensors = [a for a in world.actors[1:] if a.mock_name != "prewarm"]
+    def attrs_ok_one(s):
+        if s.bp.attributes["image_size_x"] != "1280": return False
+        if s.bp.attributes["image_size_y"] != "720": return False
+        if s.attachment_type != "Rigid": return False
+        if s.mock_name == "gt":
+            return s.bp.id == "sensor.camera.rgb" and s.bp.attributes["fov"] == "90"
+        return (s.bp.id == "sensor.camera.rgb_fisheye"
+                and s.bp.attributes["camera_model"] == "equidistant"
+                and s.bp.attributes["fov"] == "190"
+                and s.bp.attributes["face_size"] == "512"
+                and "lens_k" not in s.bp.attributes)
+    attrs_ok = all(attrs_ok_one(s) for s in sensors)
+    check("카메라 속성 (입력 1.0 공식 어안 rgb_fisheye equidistant 190 face512 / GT rgb 90, Rigid)",
           attrs_ok and len(sensors) == 5,
-          str({s.mock_name: s.bp.attributes.get("fov") for s in sensors}))
+          str({s.mock_name: (s.bp.id, s.bp.attributes.get("fov")) for s in sensors}))
 
     check("동기 모드 적용 후 원래 설정 복원",
           world.applied_settings == [(True, 0.05), (False, None)],
           str(world.applied_settings))
     check("액터 전부 destroy + ego autopilot",
           all(a.destroyed for a in world.actors) and world.actors[0].autopilot is True,
-          f"actors={len(world.actors)}")
+          f"actors={len(world.actors)} (prewarm 더미 2 포함)")
 
     # --- 2. rig.yaml ↔ collect.CAMERAS 일치
     import yaml
@@ -298,6 +305,9 @@ def main():
           rig_poses == {k: tuple(v) for k, v in collect.CAMERAS.items()}
           and rig["image"]["width"] == 1280 and rig["image"]["fov_deg"] == 190
           and rig["image"]["model"] == "fisheye_equidistant"
+          and rig["image"]["frame_type"] == "full_frame"
+          and rig["image"]["blueprint"] == "sensor.camera.rgb_fisheye"
+          and rig["image"]["face_size"] == 512
           and g["fov_deg"] == 90,
           str(rig_poses))
 

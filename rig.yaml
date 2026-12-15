@@ -1,12 +1,34 @@
-# 카메라 리그 초기값 — CARLA 좌표계: x=전방, y=오른쪽, z=위 (단위 m, 각도 deg)
+# 카메라 리그 — CARLA 좌표계: x=전방, y=오른쪽, z=위 (단위 m, 각도 deg)
 # ego 차량 모델이 정해지면 차체 치수에 맞게 조정할 것.
+# 2026-12-15 Lee 결정: CARLA 1.0 공식 어안(sensor.camera.rgb_fisheye)으로 전환.
+# 0.9.16(공식 어안 없음, 큐브맵 재투영/핀홀+렌즈왜곡 근사)은 레거시로만 남긴다.
+carla:
+  version: "1.0"            # UE5.8. 클라이언트 wheel도 1.0으로 맞출 것
+  server_dir: "~/carla-1.0/Carla-1.0-Linux-Shipping"
+  client_venv: "~/carla-work/venv10"
+  # VRAM 8GiB(RTX 3070 Ti)에서는 아래 기동 옵션이 사실상 필수.
+  # 기본값은 어안 4대 스폰 시 Vulkan OOM 크래시 (2026-12-15 검증).
+  launch: >-
+    DISPLAY=:0 ./CarlaUnreal.sh -RenderOffScreen -quality-level=Low
+    -carla-rpc-port=2000 -nosound
+    '-ini:Engine:[/Script/Engine.RendererSettings]:r.Streaming.PoolSize=1000'
+  legacy_0916: "~/carla-0.9.16 (삭제하지 않음, collect.py --camera-mode legacy0916)"
+
 image:
   width: 1280
   height: 720
   # 2026-12-14 Lee 확인: 실제 차량 카메라는 어안(fisheye).
-  # 기존 핀홀 값: fov_deg: 120 (수평 화각, 왜곡 없음) — 아래 어안 값으로 교체.
+  # 기존 핀홀 값: fov_deg: 120 — 어안으로 교체됨.
+  # 2026-12-15: CARLA 1.0 공식 어안은 원형(높이 내접)이 아닌 풀프레임이다.
+  # 이전 가정(어안 원이 이미지 높이에 내접, 55.8% 검은 영역)은 폐기.
+  # 주의: bev.py의 fisheye_f는 아직 원 높이 내접 가정을 쓰므로 풀프레임
+  # 수집 이미지에 그대로 적용하면 안 된다 (bev 풀프레임 대응은 미검증/후속).
   model: fisheye_equidistant  # 등거리 투영 r = f*theta (theta=광축과의 각도)
-  fov_deg: 190        # 어안 원형 화각(지름 방향). 이미지 높이에 원이 내접한다고 가정.
+  frame_type: full_frame      # 풀프레임 어안 (검은 원 밖 영역 없음)
+  blueprint: sensor.camera.rgb_fisheye
+  camera_model: equidistant
+  fov_deg: 190
+  face_size: 512              # 큐브면 해상도. 기본 1280은 VRAM 과다 (8GiB)
   # Kannala-Brandt 왜곡 계수 (r_d = f*(theta + k1*theta^3 + k2*theta^5 + ...)).
   # 실물 캘리브레이션 전이라 0 = 순수 등거리. 실측 계수를 받으면 여기에 넣는다.
   distortion: {k1: 0.0, k2: 0.0, k3: 0.0, k4: 0.0}
@@ -28,7 +50,9 @@ gt_camera:
   width: 1280
   height: 720
   fov_deg: 90
+  blueprint: sensor.camera.rgb
 
 simulation:
-  fixed_delta_seconds: 0.05   # 20 FPS 동기 모드
+  fixed_delta_seconds: 0.05   # 20 FPS 동기 모드 (시뮬레이션 시간 기준)
   synchronous: true
+  # 실제 수집 속도(벽시계): 어안 4대+GT 720p 약 3 FPS (2026-12-15 검증 기준)
