@@ -268,7 +268,8 @@ def run_collect(world, out_dir, frames, extra_argv=()):
 
     orig_spawn = world.spawn_actor
     names = iter(list(collect.CAMERAS.keys())
-                 + [f"{n}_semantic" for n in ("front", "rear", "left", "right")])
+                 + [f"{n}_semantic" for n in ("front", "rear", "left", "right")]
+                 + [f"{n}_depth" for n in ("front", "rear", "left", "right")])
 
     def spawn_with_name(bp, transform, attach_to=None, attachment_type=None):
         actor = orig_spawn(bp, transform, attach_to, attachment_type)
@@ -402,7 +403,7 @@ def main():
     with tempfile.TemporaryDirectory() as tmp:
         sem_out = os.path.join(tmp, "sem")
         run_collect(sem_world, sem_out, frames=2,
-                    extra_argv=["--semantic", "--traffic", "3",
+                    extra_argv=["--semantic", "--depth", "--traffic", "3",
                                 "--pedestrians", "2"])
         sem_files = sorted(os.listdir(os.path.join(sem_out, "frame_000000")))
         with PILImage.open(os.path.join(
@@ -423,11 +424,20 @@ def main():
                       if a.bp.id == "vehicle.mock.car"]
     walker_actors = [a for a in sem_world.actors
                      if a.bp.id == "walker.pedestrian.mock"]
-    check("시맨틱 수집 (640x360 semantic_segmentation_fisheye equidistant 190 face256)",
-          sem_size == (640, 360) and sem_bp_ok
+    depth_sensors = [a for a in sem_sensors if a.mock_name.endswith("_depth")]
+    depth_bp_ok = len(depth_sensors) == 4 and all(
+        a.bp.id == "sensor.camera.depth_fisheye"
+        and a.bp.attributes["camera_model"] == "equidistant"
+        and a.bp.attributes["fov"] == "190"
+        and a.bp.attributes["face_size"] == "256"
+        for a in depth_sensors)
+    check("시맨틱+깊이 GT 수집 (640x360 semantic/depth fisheye equidistant 190 face256)",
+          sem_size == (640, 360) and sem_bp_ok and depth_bp_ok
           and "front_semantic.png" in sem_files
-          and sem_meta["semantic"] is True
-          and "front_semantic" in sem_meta["cameras"],
+          and "front_depth.png" in sem_files
+          and sem_meta["semantic"] is True and sem_meta["depth"] is True
+          and "front_semantic" in sem_meta["cameras"]
+          and "front_depth" in sem_meta["cameras"],
           f"files={sem_files} size={sem_size}")
     check("교통 차량 3대 + 보행자 2명 스폰, TM 동기 모드 해제, 전부 destroy",
           len(traffic_actors) == 3 and len(walker_actors) == 2

@@ -71,6 +71,13 @@ FISHEYE10_ATTRS = {
 SEMANTIC_BLUEPRINT = "sensor.camera.semantic_segmentation_fisheye"
 SEMANTIC_ATTRS = {"camera_model": "equidistant", "fov": "190", "face_size": "256"}
 
+# 깊이 GT 어안 (--depth, 2026-12-15 추가): RGB/시맨틱과 같은 자세·모델.
+# 해상도는 640x360 face256. CARLA depth 인코딩은 RGB 24비트 정규화값
+# (R + G*256 + B*256^2)/(256^3-1) * 1000m 가 기본이며, 실제 프레임에서
+# 지면 광선 거리와 대조해 검증한다 (da3_multiview.py decode_carla_depth).
+DEPTH_BLUEPRINT = "sensor.camera.depth_fisheye"
+DEPTH_ATTRS = {"camera_model": "equidistant", "fov": "190", "face_size": "256"}
+
 # 레거시 0.9.16 어안 근사 속성 (CARLA 렌즈 왜곡). 비교/재현용으로만 남긴다.
 FISHEYE_LENS_ATTRS = {
     "lens_circle_multiplier": "1.0",
@@ -97,11 +104,13 @@ def make_camera(world, ego, name, pose, width, height, mode="fisheye10",
     if name == "gt":
         bp = world.get_blueprint_library().find("sensor.camera.rgb")
         bp.set_attribute("fov", "90")
-    elif name.endswith("_semantic"):
+    elif name.endswith(("_semantic", "_depth")):
         if mode != "fisheye10":
-            raise ValueError("semantic fisheye는 fisheye10 모드에서만 지원")
-        bp = world.get_blueprint_library().find(SEMANTIC_BLUEPRINT)
-        attrs = dict(SEMANTIC_ATTRS)
+            raise ValueError("semantic/depth fisheye는 fisheye10 모드에서만 지원")
+        is_depth = name.endswith("_depth")
+        bp = world.get_blueprint_library().find(
+            DEPTH_BLUEPRINT if is_depth else SEMANTIC_BLUEPRINT)
+        attrs = dict(DEPTH_ATTRS if is_depth else SEMANTIC_ATTRS)
         attrs["face_size"] = str(face_size)
         for key, value in attrs.items():
             bp.set_attribute(key, value)
@@ -160,6 +169,10 @@ def main():
                         help="카메라별 시맨틱 세그멘테이션 어안 동시 수집 "
                              "({name}_semantic.png, 640x360, 동적 잔상 제거용)")
     parser.add_argument("--semantic-face-size", type=int, default=256)
+    parser.add_argument("--depth", action="store_true",
+                        help="카메라별 깊이 GT 어안 동시 수집 "
+                             "({name}_depth.png, 640x360, 깊이 평가 기준 강화용)")
+    parser.add_argument("--depth-face-size", type=int, default=256)
     parser.add_argument("--traffic", type=int, default=0,
                         help="autopilot 교통 차량 수 (동적 물체 장면 검증용)")
     parser.add_argument("--traffic-seed", type=int, default=42)
@@ -198,8 +211,12 @@ def main():
             if args.semantic:
                 dummies.append(("front_semantic", 640, 360,
                                 args.semantic_face_size))
+            # depth 더미는 넣지 않는다: 2026-12-15 실측, depth prewarm
+            # 단계에서 Vulkan OOM 크래시 (semantic 더미로 어안 경로는
+            # 이미 워밍업됨). 본 depth 센서는 일괄 스폰에 포함된다.
             for dummy, dw, dh, dfs in dummies:
-                pose = RIGS[args.rig][dummy.replace("_semantic", "")]
+                pose = RIGS[args.rig][dummy.replace("_semantic", "")
+                                      .replace("_depth", "")]
                 sensor, q = make_camera(world, ego, dummy, pose,
                                         dw, dh, mode=args.camera_mode,
                                         face_size=dfs,
@@ -225,6 +242,14 @@ def main():
                     face_size=args.semantic_face_size)
                 actors.append(sensor)
                 queues[f"{name}_semantic"] = q
+        if args.depth:
+            for name in ("front", "rear", "left", "right"):
+                sensor, q = make_camera(
+                    world, ego, f"{name}_depth", RIGS[args.rig][name],
+                    640, 360, mode=args.camera_mode,
+                    face_size=args.depth_face_size)
+                actors.append(sensor)
+                queues[f"{name}_depth"] = q
 
         def drain_ticks(count):
             for _ in range(count):
@@ -317,6 +342,7 @@ def main():
                 "camera_mode": args.camera_mode,
                 "rig": args.rig,
                 "semantic": bool(args.semantic),
+                "depth": bool(args.depth),
                 "traffic": args.traffic,
                 "ego_location": location_dict(ego.get_location()),
                 "ego_rotation": rotation_dict(ego.get_transform().rotation),
