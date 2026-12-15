@@ -1,0 +1,1477 @@
+{
+  "frame_dirs": [
+    "~/carla-work/depth-data/frame_000000",
+    "~/carla-work/depth-data/frame_000010",
+    "~/carla-work/depth-data/frame_000020",
+    "~/carla-work/depth-data/frame_000030",
+    "~/carla-work/depth-data/frame_000040",
+    "~/carla-work/depth-data/frame_000050",
+    "~/carla-work/depth-data/frame_000060",
+    "~/carla-work/depth-data/frame_000070"
+  ],
+  "views_per_camera": [
+    "center",
+    "left",
+    "right"
+  ],
+  "input": [
+    504,
+    378
+  ],
+  "feature_grid": [
+    36,
+    27
+  ],
+  "pca_dim": 64,
+  "bev_extent_m": 15.0,
+  "bev_res_m": 0.25,
+  "depth_bins_m": [
+    1.0,
+    1.16,
+    1.34,
+    1.56,
+    1.81,
+    2.09,
+    2.43,
+    2.82,
+    3.26,
+    3.78,
+    4.39,
+    5.09,
+    5.9,
+    6.84,
+    7.93,
+    9.19,
+    10.66,
+    12.35,
+    14.32,
+    16.6,
+    19.25,
+    22.32,
+    25.88,
+    30.0
+  ],
+  "dino_load": {
+    "missing": [],
+    "unexpected": [
+      "mask_token"
+    ]
+  },
+  "dino_load_s": 0.3974614143371582,
+  "da3_load_s": 1.1664962768554688,
+  "vram_peak_mib": 825.33447265625,
+  "frames": [
+    {
+      "frame": "frame_000000",
+      "dino_ms_per_view_median": 14.948844909667969,
+      "da3_ms_per_view_median": 63.057541847229004,
+      "pca64_var_ratio_pooled": 0.8655631093508734,
+      "label_cells": 4887,
+      "label_class_cells": {
+        "road": 4789,
+        "sidewalk_ground": 10,
+        "building": 4,
+        "vegetation": 0,
+        "vehicle": 0,
+        "pole_sign": 84
+      },
+      "coverage": {
+        "da3_gauss": {
+          "bev_coverage_pct": 43.8,
+          "labeled_cell_coverage_pct": 59.5,
+          "vehicle_cell_coverage_pct": null,
+          "vehicle_cells": 0
+        },
+        "da3_point": {
+          "bev_coverage_pct": 21.6,
+          "labeled_cell_coverage_pct": 36.1,
+          "vehicle_cell_coverage_pct": null,
+          "vehicle_cells": 0
+        },
+        "uniform": {
+          "bev_coverage_pct": 99.0,
+          "labeled_cell_coverage_pct": 99.2,
+          "vehicle_cell_coverage_pct": null,
+          "vehicle_cells": 0
+        },
+        "gt_point": {
+          "bev_coverage_pct": 19.0,
+          "labeled_cell_coverage_pct": 34.2,
+          "vehicle_cell_coverage_pct": null,
+          "vehicle_cells": 0
+        },
+        "ipm_ground": {
+          "bev_coverage_pct": 18.7,
+          "labeled_cell_coverage_pct": 33.6,
+          "vehicle_cell_coverage_pct": null,
+          "vehicle_cells": 0
+        }
+      }
+    },
+    {
+      "frame": "frame_000010",
+      "dino_ms_per_view_median": 14.77956771850586,
+      "da3_ms_per_view_median": 61.66541576385498,
+      "pca64_var_ratio_pooled": 0.8655631093508734,
+      "label_cells": 4825,
+      "label_class_cells": {
+        "road": 4696,
+        "sidewalk_ground": 40,
+        "building": 13,
+        "vegetation": 0,
+        "vehicle": 0,
+        "pole_sign": 76
+      },
+      "coverage": {
+        "da3_gauss": {
+          "bev_coverage_pct": 45.0,
+          "labeled_cell_coverage_pct": 59.8,
+          "vehicle_cell_coverage_pct": null,
+          "vehicle_cells": 0
+        },
+        "da3_point": {
+          "bev_coverage_pct": 22.4,
+          "labeled_cell_coverage_pct": 37.5,
+          "vehicle_cell_coverage_pct": null,
+          "vehicle_cells": 0
+        },
+        "uniform": {
+          "bev_coverage_pct": 99.0,
+          "labeled_cell_coverage_pct": 99.3,
+          "vehicle_cell_coverage_pct": null,
+          "vehicle_cells": 0
+        },
+        "gt_point": {
+          "bev_coverage_pct": 18.6,
+          "labeled_cell_coverage_pct": 34.3,
+          "vehicle_cell_coverage_pct": null,
+          "vehicle_cells": 0
+        },
+        "ipm_ground": {
+          "bev_coverage_pct": 18.7,
+          "labeled_cell_coverage_pct": 34.3,
+          "vehicle_cell_coverage_pct": null,
+          "vehicle_cells": 0
+        }
+      }
+    },
+    {
+      "frame": "frame_000020",
+      "dino_ms_per_view_median": 14.930129051208496,
+      "da3_ms_per_view_median": 63.07721138000488,
+      "pca64_var_ratio_pooled": 0.8655631093508734,
+      "label_cells": 4780,
+      "label_class_cells": {
+        "road": 4560,
+        "sidewalk_ground": 130,
+        "building": 25,
+        "vegetation": 1,
+        "vehicle": 0,
+        "pole_sign": 64
+      },
+      "coverage": {
+        "da3_gauss": {
+          "bev_coverage_pct": 45.7,
+          "labeled_cell_coverage_pct": 61.1,
+          "vehicle_cell_coverage_pct": null,
+          "vehicle_cells": 0
+        },
+        "da3_point": {
+          "bev_coverage_pct": 22.5,
+          "labeled_cell_coverage_pct": 37.5,
+          "vehicle_cell_coverage_pct": null,
+          "vehicle_cells": 0
+        },
+        "uniform": {
+          "bev_coverage_pct": 99.0,
+          "labeled_cell_coverage_pct": 99.2,
+          "vehicle_cell_coverage_pct": null,
+          "vehicle_cells": 0
+        },
+        "gt_point": {
+          "bev_coverage_pct": 18.8,
+          "labeled_cell_coverage_pct": 34.5,
+          "vehicle_cell_coverage_pct": null,
+          "vehicle_cells": 0
+        },
+        "ipm_ground": {
+          "bev_coverage_pct": 18.7,
+          "labeled_cell_coverage_pct": 34.4,
+          "vehicle_cell_coverage_pct": null,
+          "vehicle_cells": 0
+        }
+      }
+    },
+    {
+      "frame": "frame_000030",
+      "dino_ms_per_view_median": 14.823436737060547,
+      "da3_ms_per_view_median": 61.905503273010254,
+      "pca64_var_ratio_pooled": 0.8655631093508734,
+      "label_cells": 4804,
+      "label_class_cells": {
+        "road": 4475,
+        "sidewalk_ground": 286,
+        "building": 15,
+        "vegetation": 4,
+        "vehicle": 0,
+        "pole_sign": 24
+      },
+      "coverage": {
+        "da3_gauss": {
+          "bev_coverage_pct": 47.2,
+          "labeled_cell_coverage_pct": 61.0,
+          "vehicle_cell_coverage_pct": null,
+          "vehicle_cells": 0
+        },
+        "da3_point": {
+          "bev_coverage_pct": 23.7,
+          "labeled_cell_coverage_pct": 37.6,
+          "vehicle_cell_coverage_pct": null,
+          "vehicle_cells": 0
+        },
+        "uniform": {
+          "bev_coverage_pct": 99.0,
+          "labeled_cell_coverage_pct": 99.3,
+          "vehicle_cell_coverage_pct": null,
+          "vehicle_cells": 0
+        },
+        "gt_point": {
+          "bev_coverage_pct": 18.8,
+          "labeled_cell_coverage_pct": 34.1,
+          "vehicle_cell_coverage_pct": null,
+          "vehicle_cells": 0
+        },
+        "ipm_ground": {
+          "bev_coverage_pct": 18.7,
+          "labeled_cell_coverage_pct": 34.0,
+          "vehicle_cell_coverage_pct": null,
+          "vehicle_cells": 0
+        }
+      }
+    },
+    {
+      "frame": "frame_000040",
+      "dino_ms_per_view_median": 14.893531799316406,
+      "da3_ms_per_view_median": 62.29376792907715,
+      "pca64_var_ratio_pooled": 0.8655631093508734,
+      "label_cells": 4829,
+      "label_class_cells": {
+        "road": 4397,
+        "sidewalk_ground": 393,
+        "building": 27,
+        "vegetation": 1,
+        "vehicle": 0,
+        "pole_sign": 11
+      },
+      "coverage": {
+        "da3_gauss": {
+          "bev_coverage_pct": 48.5,
+          "labeled_cell_coverage_pct": 61.8,
+          "vehicle_cell_coverage_pct": null,
+          "vehicle_cells": 0
+        },
+        "da3_point": {
+          "bev_coverage_pct": 24.7,
+          "labeled_cell_coverage_pct": 38.4,
+          "vehicle_cell_coverage_pct": null,
+          "vehicle_cells": 0
+        },
+        "uniform": {
+          "bev_coverage_pct": 99.0,
+          "labeled_cell_coverage_pct": 99.3,
+          "vehicle_cell_coverage_pct": null,
+          "vehicle_cells": 0
+        },
+        "gt_point": {
+          "bev_coverage_pct": 19.1,
+          "labeled_cell_coverage_pct": 34.4,
+          "vehicle_cell_coverage_pct": null,
+          "vehicle_cells": 0
+        },
+        "ipm_ground": {
+          "bev_coverage_pct": 18.7,
+          "labeled_cell_coverage_pct": 34.0,
+          "vehicle_cell_coverage_pct": null,
+          "vehicle_cells": 0
+        }
+      }
+    },
+    {
+      "frame": "frame_000050",
+      "dino_ms_per_view_median": 14.883875846862793,
+      "da3_ms_per_view_median": 61.58947944641113,
+      "pca64_var_ratio_pooled": 0.8655631093508734,
+      "label_cells": 4818,
+      "label_class_cells": {
+        "road": 4225,
+        "sidewalk_ground": 536,
+        "building": 40,
+        "vegetation": 0,
+        "vehicle": 5,
+        "pole_sign": 12
+      },
+      "coverage": {
+        "da3_gauss": {
+          "bev_coverage_pct": 48.6,
+          "labeled_cell_coverage_pct": 62.5,
+          "vehicle_cell_coverage_pct": 80.0,
+          "vehicle_cells": 5
+        },
+        "da3_point": {
+          "bev_coverage_pct": 25.2,
+          "labeled_cell_coverage_pct": 38.2,
+          "vehicle_cell_coverage_pct": 60.0,
+          "vehicle_cells": 5
+        },
+        "uniform": {
+          "bev_coverage_pct": 99.0,
+          "labeled_cell_coverage_pct": 99.4,
+          "vehicle_cell_coverage_pct": 100.0,
+          "vehicle_cells": 5
+        },
+        "gt_point": {
+          "bev_coverage_pct": 19.6,
+          "labeled_cell_coverage_pct": 35.0,
+          "vehicle_cell_coverage_pct": 20.0,
+          "vehicle_cells": 5
+        },
+        "ipm_ground": {
+          "bev_coverage_pct": 18.7,
+          "labeled_cell_coverage_pct": 34.4,
+          "vehicle_cell_coverage_pct": 20.0,
+          "vehicle_cells": 5
+        }
+      }
+    },
+    {
+      "frame": "frame_000060",
+      "dino_ms_per_view_median": 15.04528522491455,
+      "da3_ms_per_view_median": 61.475157737731934,
+      "pca64_var_ratio_pooled": 0.8655631093508734,
+      "label_cells": 4849,
+      "label_class_cells": {
+        "road": 4079,
+        "sidewalk_ground": 560,
+        "building": 86,
+        "vegetation": 1,
+        "vehicle": 97,
+        "pole_sign": 26
+      },
+      "coverage": {
+        "da3_gauss": {
+          "bev_coverage_pct": 50.2,
+          "labeled_cell_coverage_pct": 62.7,
+          "vehicle_cell_coverage_pct": 25.8,
+          "vehicle_cells": 97
+        },
+        "da3_point": {
+          "bev_coverage_pct": 24.8,
+          "labeled_cell_coverage_pct": 38.8,
+          "vehicle_cell_coverage_pct": 12.4,
+          "vehicle_cells": 97
+        },
+        "uniform": {
+          "bev_coverage_pct": 99.0,
+          "labeled_cell_coverage_pct": 99.1,
+          "vehicle_cell_coverage_pct": 100.0,
+          "vehicle_cells": 97
+        },
+        "gt_point": {
+          "bev_coverage_pct": 19.3,
+          "labeled_cell_coverage_pct": 34.5,
+          "vehicle_cell_coverage_pct": 20.6,
+          "vehicle_cells": 97
+        },
+        "ipm_ground": {
+          "bev_coverage_pct": 18.7,
+          "labeled_cell_coverage_pct": 34.2,
+          "vehicle_cell_coverage_pct": 8.2,
+          "vehicle_cells": 97
+        }
+      }
+    },
+    {
+      "frame": "frame_000070",
+      "dino_ms_per_view_median": 14.9078369140625,
+      "da3_ms_per_view_median": 61.84124946594238,
+      "pca64_var_ratio_pooled": 0.8655631093508734,
+      "label_cells": 4775,
+      "label_class_cells": {
+        "road": 4006,
+        "sidewalk_ground": 519,
+        "building": 138,
+        "vegetation": 0,
+        "vehicle": 101,
+        "pole_sign": 11
+      },
+      "coverage": {
+        "da3_gauss": {
+          "bev_coverage_pct": 51.1,
+          "labeled_cell_coverage_pct": 64.7,
+          "vehicle_cell_coverage_pct": 68.3,
+          "vehicle_cells": 101
+        },
+        "da3_point": {
+          "bev_coverage_pct": 25.9,
+          "labeled_cell_coverage_pct": 39.4,
+          "vehicle_cell_coverage_pct": 35.6,
+          "vehicle_cells": 101
+        },
+        "uniform": {
+          "bev_coverage_pct": 99.0,
+          "labeled_cell_coverage_pct": 99.3,
+          "vehicle_cell_coverage_pct": 99.0,
+          "vehicle_cells": 101
+        },
+        "gt_point": {
+          "bev_coverage_pct": 19.1,
+          "labeled_cell_coverage_pct": 36.0,
+          "vehicle_cell_coverage_pct": 41.6,
+          "vehicle_cells": 101
+        },
+        "ipm_ground": {
+          "bev_coverage_pct": 18.7,
+          "labeled_cell_coverage_pct": 34.8,
+          "vehicle_cell_coverage_pct": 24.8,
+          "vehicle_cells": 101
+        }
+      }
+    }
+  ],
+  "cross_frame_probe": {
+    "da3_gauss": {
+      "directions": [
+        {
+          "ridge_acc": 0.2484587450384258,
+          "ridge_balanced_acc": 0.5727448952119167,
+          "centroid_cosine_acc": 0.606283253103623,
+          "centroid_balanced_acc": 0.6091323065068857,
+          "per_class_ridge": {
+            "road": 0.21471663619744058,
+            "sidewalk_ground": 0.6489795918367347,
+            "building": 0.672566371681416,
+            "pole_sign": 0.7547169811320755
+          },
+          "n_train": 11827,
+          "n_test": 11841,
+          "classes": [
+            "road",
+            "sidewalk_ground",
+            "building",
+            "pole_sign"
+          ],
+          "test_class_cells": {
+            "road": 10940,
+            "sidewalk_ground": 735,
+            "building": 113,
+            "pole_sign": 53
+          },
+          "majority_baseline": 0.9239084536778989,
+          "chance_balanced": 0.25
+        },
+        {
+          "ridge_acc": 0.21899044559059777,
+          "ridge_balanced_acc": 0.5331544888507052,
+          "centroid_cosine_acc": 0.5380908091654688,
+          "centroid_balanced_acc": 0.6558133360075252,
+          "per_class_ridge": {
+            "road": 0.18625678119349007,
+            "sidewalk_ground": 0.7084745762711865,
+            "building": 0.475,
+            "pole_sign": 0.7628865979381443
+          },
+          "n_train": 11841,
+          "n_test": 11827,
+          "classes": [
+            "road",
+            "sidewalk_ground",
+            "building",
+            "pole_sign"
+          ],
+          "test_class_cells": {
+            "road": 11060,
+            "sidewalk_ground": 590,
+            "building": 80,
+            "pole_sign": 97
+          },
+          "majority_baseline": 0.9351483892787689,
+          "chance_balanced": 0.25
+        }
+      ],
+      "ridge_balanced_acc_mean": 0.552949692031311,
+      "ridge_acc_mean": 0.23372459531451178,
+      "centroid_balanced_acc_mean": 0.6324728212572055
+    },
+    "da3_point": {
+      "directions": [
+        {
+          "ridge_acc": 0.29965635738831614,
+          "ridge_balanced_acc": 0.4922151132927,
+          "centroid_cosine_acc": 0.6160824742268042,
+          "centroid_balanced_acc": 0.6255615824744624,
+          "per_class_ridge": {
+            "road": 0.27581718252820364,
+            "sidewalk_ground": 0.8095238095238095,
+            "building": 0.391304347826087
+          },
+          "n_train": 7237,
+          "n_test": 7275,
+          "classes": [
+            "road",
+            "sidewalk_ground",
+            "building"
+          ],
+          "test_class_cells": {
+            "road": 6914,
+            "sidewalk_ground": 315,
+            "building": 46
+          },
+          "majority_baseline": 0.9503780068728522,
+          "chance_balanced": 0.3333333333333333
+        },
+        {
+          "ridge_acc": 0.26723780572060246,
+          "ridge_balanced_acc": 0.5762653734364055,
+          "centroid_cosine_acc": 0.6640873290037308,
+          "centroid_balanced_acc": 0.7311838087466508,
+          "per_class_ridge": {
+            "road": 0.2469420060440351,
+            "sidewalk_ground": 0.7644628099173554,
+            "building": 0.717391304347826
+          },
+          "n_train": 7275,
+          "n_test": 7237,
+          "classes": [
+            "road",
+            "sidewalk_ground",
+            "building"
+          ],
+          "test_class_cells": {
+            "road": 6949,
+            "sidewalk_ground": 242,
+            "building": 46
+          },
+          "majority_baseline": 0.9602045046289899,
+          "chance_balanced": 0.3333333333333333
+        }
+      ],
+      "ridge_balanced_acc_mean": 0.5342402433645528,
+      "ridge_acc_mean": 0.2834470815544593,
+      "centroid_balanced_acc_mean": 0.6783726956105566
+    },
+    "uniform": {
+      "directions": [
+        {
+          "ridge_acc": 0.19857487163365817,
+          "ridge_balanced_acc": 0.5909907284344207,
+          "centroid_cosine_acc": 0.35030912710887563,
+          "centroid_balanced_acc": 0.5905753903596814,
+          "per_class_ridge": {
+            "road": 0.15815647950037587,
+            "sidewalk_ground": 0.5487894350696992,
+            "building": 0.6138613861386139,
+            "vehicle": 1.0,
+            "pole_sign": 0.6341463414634146
+          },
+          "n_train": 19191,
+          "n_test": 19086,
+          "classes": [
+            "road",
+            "sidewalk_ground",
+            "building",
+            "vehicle",
+            "pole_sign"
+          ],
+          "test_class_cells": {
+            "road": 17293,
+            "sidewalk_ground": 1363,
+            "building": 202,
+            "vehicle": 105,
+            "pole_sign": 123
+          },
+          "majority_baseline": 0.9060567955569527,
+          "chance_balanced": 0.2
+        },
+        {
+          "ridge_acc": 0.19926006982439684,
+          "ridge_balanced_acc": 0.5908651856454481,
+          "centroid_cosine_acc": 0.3952373508415403,
+          "centroid_balanced_acc": 0.60793039436416,
+          "per_class_ridge": {
+            "road": 0.16833305089532846,
+            "sidewalk_ground": 0.4976613657623948,
+            "building": 0.5323741007194245,
+            "vehicle": 0.9690721649484536,
+            "pole_sign": 0.7868852459016393
+          },
+          "n_train": 19086,
+          "n_test": 19191,
+          "classes": [
+            "road",
+            "sidewalk_ground",
+            "building",
+            "vehicle",
+            "pole_sign"
+          ],
+          "test_class_cells": {
+            "road": 17703,
+            "sidewalk_ground": 1069,
+            "building": 139,
+            "vehicle": 97,
+            "pole_sign": 183
+          },
+          "majority_baseline": 0.9224636548382054,
+          "chance_balanced": 0.2
+        }
+      ],
+      "ridge_balanced_acc_mean": 0.5909279570399344,
+      "ridge_acc_mean": 0.1989174707290275,
+      "centroid_balanced_acc_mean": 0.5992528923619207
+    },
+    "gt_point": {
+      "directions": [
+        {
+          "ridge_acc": 0.2665158371040724,
+          "ridge_balanced_acc": 0.647808348132359,
+          "centroid_cosine_acc": 0.5950226244343891,
+          "centroid_balanced_acc": 0.765591257798898,
+          "per_class_ridge": {
+            "road": 0.24282802947170404,
+            "sidewalk_ground": 0.8805970149253731,
+            "building": 0.82
+          },
+          "n_train": 6581,
+          "n_test": 6630,
+          "classes": [
+            "road",
+            "sidewalk_ground",
+            "building"
+          ],
+          "test_class_cells": {
+            "road": 6379,
+            "sidewalk_ground": 201,
+            "building": 50
+          },
+          "majority_baseline": 0.9621417797888386,
+          "chance_balanced": 0.3333333333333333
+        },
+        {
+          "ridge_acc": 0.2662209390670111,
+          "ridge_balanced_acc": 0.6482177256247278,
+          "centroid_cosine_acc": 0.6002127336271084,
+          "centroid_balanced_acc": 0.7825800708732875,
+          "per_class_ridge": {
+            "road": 0.24914035636136292,
+            "sidewalk_ground": 0.875,
+            "building": 0.8205128205128205
+          },
+          "n_train": 6630,
+          "n_test": 6581,
+          "classes": [
+            "road",
+            "sidewalk_ground",
+            "building"
+          ],
+          "test_class_cells": {
+            "road": 6398,
+            "sidewalk_ground": 144,
+            "building": 39
+          },
+          "majority_baseline": 0.9721926758851238,
+          "chance_balanced": 0.3333333333333333
+        }
+      ],
+      "ridge_balanced_acc_mean": 0.6480130368785434,
+      "ridge_acc_mean": 0.26636838808554175,
+      "centroid_balanced_acc_mean": 0.7740856643360927
+    },
+    "ipm_ground": {
+      "directions": [
+        {
+          "ridge_acc": 0.6476423012360751,
+          "ridge_balanced_acc": 0.8130107334209351,
+          "centroid_cosine_acc": 0.6659545246452007,
+          "centroid_balanced_acc": 0.8293044291952589,
+          "per_class_ridge": {
+            "road": 0.6402058640049907,
+            "sidewalk_ground": 0.9858156028368794
+          },
+          "n_train": 6549,
+          "n_test": 6553,
+          "classes": [
+            "road",
+            "sidewalk_ground"
+          ],
+          "test_class_cells": {
+            "road": 6412,
+            "sidewalk_ground": 141
+          },
+          "majority_baseline": 0.9784831374942774,
+          "chance_balanced": 0.5
+        },
+        {
+          "ridge_acc": 0.6576576576576577,
+          "ridge_balanced_acc": 0.8260127269905324,
+          "centroid_cosine_acc": 0.6692624828218049,
+          "centroid_balanced_acc": 0.8319106006518702,
+          "per_class_ridge": {
+            "road": 0.6520254539810647,
+            "sidewalk_ground": 1.0
+          },
+          "n_train": 6553,
+          "n_test": 6549,
+          "classes": [
+            "road",
+            "sidewalk_ground"
+          ],
+          "test_class_cells": {
+            "road": 6443,
+            "sidewalk_ground": 106
+          },
+          "majority_baseline": 0.9838143227973737,
+          "chance_balanced": 0.5
+        }
+      ],
+      "ridge_balanced_acc_mean": 0.8195117302057338,
+      "ridge_acc_mean": 0.6526499794468664,
+      "centroid_balanced_acc_mean": 0.8306075149235645
+    },
+    "rgb_lss_da3_gauss": {
+      "directions": [
+        {
+          "ridge_acc": 0.4772400979646989,
+          "ridge_balanced_acc": 0.40012024349523745,
+          "centroid_cosine_acc": 0.6110970357233342,
+          "centroid_balanced_acc": 0.38419574086046615,
+          "per_class_ridge": {
+            "road": 0.493235831809872,
+            "sidewalk_ground": 0.2870748299319728,
+            "building": 0.008849557522123894,
+            "pole_sign": 0.8113207547169812
+          },
+          "n_train": 11827,
+          "n_test": 11841,
+          "classes": [
+            "road",
+            "sidewalk_ground",
+            "building",
+            "pole_sign"
+          ],
+          "test_class_cells": {
+            "road": 10940,
+            "sidewalk_ground": 735,
+            "building": 113,
+            "pole_sign": 53
+          },
+          "majority_baseline": 0.9239084536778989,
+          "chance_balanced": 0.25
+        },
+        {
+          "ridge_acc": 0.4281728248921958,
+          "ridge_balanced_acc": 0.3421202109030564,
+          "centroid_cosine_acc": 0.6093683943519067,
+          "centroid_balanced_acc": 0.35627633641923917,
+          "per_class_ridge": {
+            "road": 0.4393309222423146,
+            "sidewalk_ground": 0.23559322033898306,
+            "building": 0.075,
+            "pole_sign": 0.6185567010309279
+          },
+          "n_train": 11841,
+          "n_test": 11827,
+          "classes": [
+            "road",
+            "sidewalk_ground",
+            "building",
+            "pole_sign"
+          ],
+          "test_class_cells": {
+            "road": 11060,
+            "sidewalk_ground": 590,
+            "building": 80,
+            "pole_sign": 97
+          },
+          "majority_baseline": 0.9351483892787689,
+          "chance_balanced": 0.25
+        }
+      ],
+      "ridge_balanced_acc_mean": 0.37112022719914695,
+      "ridge_acc_mean": 0.4527064614284474,
+      "centroid_balanced_acc_mean": 0.37023603863985266
+    },
+    "dino_rgb_da3_gauss": {
+      "directions": [
+        {
+          "ridge_acc": 0.25259690904484416,
+          "ridge_balanced_acc": 0.5713892691576412,
+          "centroid_cosine_acc": 0.6507051769276243,
+          "centroid_balanced_acc": 0.6377416254294725,
+          "per_class_ridge": {
+            "road": 0.21882998171846435,
+            "sidewalk_ground": 0.6571428571428571,
+            "building": 0.6548672566371682,
+            "pole_sign": 0.7547169811320755
+          },
+          "n_train": 11827,
+          "n_test": 11841,
+          "classes": [
+            "road",
+            "sidewalk_ground",
+            "building",
+            "pole_sign"
+          ],
+          "test_class_cells": {
+            "road": 10940,
+            "sidewalk_ground": 735,
+            "building": 113,
+            "pole_sign": 53
+          },
+          "majority_baseline": 0.9239084536778989,
+          "chance_balanced": 0.25
+        },
+        {
+          "ridge_acc": 0.22169611904963218,
+          "ridge_balanced_acc": 0.5280727379275086,
+          "centroid_cosine_acc": 0.595670922465545,
+          "centroid_balanced_acc": 0.6433621648268036,
+          "per_class_ridge": {
+            "road": 0.18887884267631103,
+            "sidewalk_ground": 0.7186440677966102,
+            "building": 0.4625,
+            "pole_sign": 0.7422680412371134
+          },
+          "n_train": 11841,
+          "n_test": 11827,
+          "classes": [
+            "road",
+            "sidewalk_ground",
+            "building",
+            "pole_sign"
+          ],
+          "test_class_cells": {
+            "road": 11060,
+            "sidewalk_ground": 590,
+            "building": 80,
+            "pole_sign": 97
+          },
+          "majority_baseline": 0.9351483892787689,
+          "chance_balanced": 0.25
+        }
+      ],
+      "ridge_balanced_acc_mean": 0.5497310035425749,
+      "ridge_acc_mean": 0.2371465140472382,
+      "centroid_balanced_acc_mean": 0.6405518951281381
+    },
+    "rgb_ipm": {
+      "directions": [
+        {
+          "ridge_acc": 0.037152669372463316,
+          "ridge_balanced_acc": 0.4104282809754552,
+          "centroid_cosine_acc": 0.11973150171714018,
+          "centroid_balanced_acc": 0.390274672068114,
+          "per_class_ridge": {
+            "road": 0.023043328353062865,
+            "sidewalk_ground": 0.00724112961622013,
+            "building": 0.8495145631067961,
+            "vehicle": 0.9528301886792453,
+            "pole_sign": 0.21951219512195122
+          },
+          "n_train": 19342,
+          "n_test": 19218,
+          "classes": [
+            "road",
+            "sidewalk_ground",
+            "building",
+            "vehicle",
+            "pole_sign"
+          ],
+          "test_class_cells": {
+            "road": 17402,
+            "sidewalk_ground": 1381,
+            "building": 206,
+            "vehicle": 106,
+            "pole_sign": 123
+          },
+          "majority_baseline": 0.9055052554896451,
+          "chance_balanced": 0.2
+        },
+        {
+          "ridge_acc": 0.04260159238961845,
+          "ridge_balanced_acc": 0.4288385527142614,
+          "centroid_cosine_acc": 0.19036294075069796,
+          "centroid_balanced_acc": 0.43994684285609004,
+          "per_class_ridge": {
+            "road": 0.031136044880785415,
+            "sidewalk_ground": 0.0,
+            "building": 0.7887323943661971,
+            "vehicle": 1.0,
+            "pole_sign": 0.32432432432432434
+          },
+          "n_train": 19218,
+          "n_test": 19342,
+          "classes": [
+            "road",
+            "sidewalk_ground",
+            "building",
+            "vehicle",
+            "pole_sign"
+          ],
+          "test_class_cells": {
+            "road": 17825,
+            "sidewalk_ground": 1093,
+            "building": 142,
+            "vehicle": 97,
+            "pole_sign": 185
+          },
+          "majority_baseline": 0.9215696411953263,
+          "chance_balanced": 0.2
+        }
+      ],
+      "ridge_balanced_acc_mean": 0.41963341684485833,
+      "ridge_acc_mean": 0.03987713088104088,
+      "centroid_balanced_acc_mean": 0.415110757462102
+    }
+  },
+  "common_mask_probe": {
+    "da3_gauss": {
+      "directions": [
+        {
+          "ridge_acc": 0.6049382716049383,
+          "ridge_balanced_acc": 0.7997304063161949,
+          "centroid_cosine_acc": 0.6085470085470085,
+          "centroid_balanced_acc": 0.8015597920277296,
+          "per_class_ridge": {
+            "road": 0.5994608126323897,
+            "sidewalk_ground": 1.0
+          },
+          "n_train": 5225,
+          "n_test": 5265,
+          "classes": [
+            "road",
+            "sidewalk_ground"
+          ],
+          "test_class_cells": {
+            "road": 5193,
+            "sidewalk_ground": 72
+          },
+          "majority_baseline": 0.9863247863247864,
+          "chance_balanced": 0.5
+        },
+        {
+          "ridge_acc": 0.6426794258373206,
+          "ridge_balanced_acc": 0.8192292796281953,
+          "centroid_cosine_acc": 0.5948325358851675,
+          "centroid_balanced_acc": 0.7950232378001549,
+          "per_class_ridge": {
+            "road": 0.6384585592563904,
+            "sidewalk_ground": 1.0
+          },
+          "n_train": 5265,
+          "n_test": 5225,
+          "classes": [
+            "road",
+            "sidewalk_ground"
+          ],
+          "test_class_cells": {
+            "road": 5164,
+            "sidewalk_ground": 61
+          },
+          "majority_baseline": 0.9883253588516746,
+          "chance_balanced": 0.5
+        }
+      ],
+      "ridge_balanced_acc_mean": 0.809479842972195
+    },
+    "da3_point": {
+      "directions": [
+        {
+          "ridge_acc": 0.6161443494776828,
+          "ridge_balanced_acc": 0.8054111303678029,
+          "centroid_cosine_acc": 0.6108262108262108,
+          "centroid_balanced_acc": 0.8027151935297516,
+          "per_class_ridge": {
+            "road": 0.6108222607356056,
+            "sidewalk_ground": 1.0
+          },
+          "n_train": 5225,
+          "n_test": 5265,
+          "classes": [
+            "road",
+            "sidewalk_ground"
+          ],
+          "test_class_cells": {
+            "road": 5193,
+            "sidewalk_ground": 72
+          },
+          "majority_baseline": 0.9863247863247864,
+          "chance_balanced": 0.5
+        },
+        {
+          "ridge_acc": 0.615311004784689,
+          "ridge_balanced_acc": 0.8053834237025561,
+          "centroid_cosine_acc": 0.5835406698564594,
+          "centroid_balanced_acc": 0.7893106119287374,
+          "per_class_ridge": {
+            "road": 0.6107668474051123,
+            "sidewalk_ground": 1.0
+          },
+          "n_train": 5265,
+          "n_test": 5225,
+          "classes": [
+            "road",
+            "sidewalk_ground"
+          ],
+          "test_class_cells": {
+            "road": 5164,
+            "sidewalk_ground": 61
+          },
+          "majority_baseline": 0.9883253588516746,
+          "chance_balanced": 0.5
+        }
+      ],
+      "ridge_balanced_acc_mean": 0.8053972770351795
+    },
+    "uniform": {
+      "directions": [
+        {
+          "ridge_acc": 0.5445394112060779,
+          "ridge_balanced_acc": 0.7691122665126131,
+          "centroid_cosine_acc": 0.561633428300095,
+          "centroid_balanced_acc": 0.7777777777777778,
+          "per_class_ridge": {
+            "road": 0.5382245330252262,
+            "sidewalk_ground": 1.0
+          },
+          "n_train": 5225,
+          "n_test": 5265,
+          "classes": [
+            "road",
+            "sidewalk_ground"
+          ],
+          "test_class_cells": {
+            "road": 5193,
+            "sidewalk_ground": 72
+          },
+          "majority_baseline": 0.9863247863247864,
+          "chance_balanced": 0.5
+        },
+        {
+          "ridge_acc": 0.6426794258373206,
+          "ridge_balanced_acc": 0.8192292796281953,
+          "centroid_cosine_acc": 0.6933971291866029,
+          "centroid_balanced_acc": 0.8448876839659178,
+          "per_class_ridge": {
+            "road": 0.6384585592563904,
+            "sidewalk_ground": 1.0
+          },
+          "n_train": 5265,
+          "n_test": 5225,
+          "classes": [
+            "road",
+            "sidewalk_ground"
+          ],
+          "test_class_cells": {
+            "road": 5164,
+            "sidewalk_ground": 61
+          },
+          "majority_baseline": 0.9883253588516746,
+          "chance_balanced": 0.5
+        }
+      ],
+      "ridge_balanced_acc_mean": 0.7941707730704042
+    },
+    "gt_point": {
+      "directions": [
+        {
+          "ridge_acc": 0.5992402659069326,
+          "ridge_balanced_acc": 0.79684190256114,
+          "centroid_cosine_acc": 0.6100664767331434,
+          "centroid_balanced_acc": 0.8023300596957443,
+          "per_class_ridge": {
+            "road": 0.59368380512228,
+            "sidewalk_ground": 1.0
+          },
+          "n_train": 5225,
+          "n_test": 5265,
+          "classes": [
+            "road",
+            "sidewalk_ground"
+          ],
+          "test_class_cells": {
+            "road": 5193,
+            "sidewalk_ground": 72
+          },
+          "majority_baseline": 0.9863247863247864,
+          "chance_balanced": 0.5
+        },
+        {
+          "ridge_acc": 0.5879425837320574,
+          "ridge_balanced_acc": 0.7915375677769172,
+          "centroid_cosine_acc": 0.5957894736842105,
+          "centroid_balanced_acc": 0.7955073586367157,
+          "per_class_ridge": {
+            "road": 0.5830751355538343,
+            "sidewalk_ground": 1.0
+          },
+          "n_train": 5265,
+          "n_test": 5225,
+          "classes": [
+            "road",
+            "sidewalk_ground"
+          ],
+          "test_class_cells": {
+            "road": 5164,
+            "sidewalk_ground": 61
+          },
+          "majority_baseline": 0.9883253588516746,
+          "chance_balanced": 0.5
+        }
+      ],
+      "ridge_balanced_acc_mean": 0.7941897351690286
+    },
+    "ipm_ground": {
+      "directions": [
+        {
+          "ridge_acc": 0.6136752136752137,
+          "ridge_balanced_acc": 0.804159445407279,
+          "centroid_cosine_acc": 0.6197530864197531,
+          "centroid_balanced_acc": 0.8072405160793376,
+          "per_class_ridge": {
+            "road": 0.608318890814558,
+            "sidewalk_ground": 1.0
+          },
+          "n_train": 5225,
+          "n_test": 5265,
+          "classes": [
+            "road",
+            "sidewalk_ground"
+          ],
+          "test_class_cells": {
+            "road": 5193,
+            "sidewalk_ground": 72
+          },
+          "majority_baseline": 0.9863247863247864,
+          "chance_balanced": 0.5
+        },
+        {
+          "ridge_acc": 0.5954066985645933,
+          "ridge_balanced_acc": 0.7953137103020914,
+          "centroid_cosine_acc": 0.6072727272727273,
+          "centroid_balanced_acc": 0.8013168086754454,
+          "per_class_ridge": {
+            "road": 0.5906274206041828,
+            "sidewalk_ground": 1.0
+          },
+          "n_train": 5265,
+          "n_test": 5225,
+          "classes": [
+            "road",
+            "sidewalk_ground"
+          ],
+          "test_class_cells": {
+            "road": 5164,
+            "sidewalk_ground": 61
+          },
+          "majority_baseline": 0.9883253588516746,
+          "chance_balanced": 0.5
+        }
+      ],
+      "ridge_balanced_acc_mean": 0.7997365778546852
+    },
+    "rgb_lss_da3_gauss": {
+      "directions": [
+        {
+          "ridge_acc": 0.5747388414055081,
+          "ridge_balanced_acc": 0.7638768534565762,
+          "centroid_cosine_acc": 0.6028490028490029,
+          "centroid_balanced_acc": 0.7781268053148469,
+          "per_class_ridge": {
+            "road": 0.569420373579819,
+            "sidewalk_ground": 0.9583333333333334
+          },
+          "n_train": 5225,
+          "n_test": 5265,
+          "classes": [
+            "road",
+            "sidewalk_ground"
+          ],
+          "test_class_cells": {
+            "road": 5193,
+            "sidewalk_ground": 72
+          },
+          "majority_baseline": 0.9863247863247864,
+          "chance_balanced": 0.5
+        },
+        {
+          "ridge_acc": 0.6158851674641148,
+          "ridge_balanced_acc": 0.7894741019161662,
+          "centroid_cosine_acc": 0.6126315789473684,
+          "centroid_balanced_acc": 0.7878280910718594,
+          "per_class_ridge": {
+            "road": 0.6117350890782339,
+            "sidewalk_ground": 0.9672131147540983
+          },
+          "n_train": 5265,
+          "n_test": 5225,
+          "classes": [
+            "road",
+            "sidewalk_ground"
+          ],
+          "test_class_cells": {
+            "road": 5164,
+            "sidewalk_ground": 61
+          },
+          "majority_baseline": 0.9883253588516746,
+          "chance_balanced": 0.5
+        }
+      ],
+      "ridge_balanced_acc_mean": 0.7766754776863711
+    },
+    "dino_rgb_da3_gauss": {
+      "directions": [
+        {
+          "ridge_acc": 0.6074074074074074,
+          "ridge_balanced_acc": 0.8009820912767187,
+          "centroid_cosine_acc": 0.6009496676163343,
+          "centroid_balanced_acc": 0.7977084536876564,
+          "per_class_ridge": {
+            "road": 0.6019641825534373,
+            "sidewalk_ground": 1.0
+          },
+          "n_train": 5225,
+          "n_test": 5265,
+          "classes": [
+            "road",
+            "sidewalk_ground"
+          ],
+          "test_class_cells": {
+            "road": 5193,
+            "sidewalk_ground": 72
+          },
+          "majority_baseline": 0.9863247863247864,
+          "chance_balanced": 0.5
+        },
+        {
+          "ridge_acc": 0.6480382775119617,
+          "ridge_balanced_acc": 0.8219403563129357,
+          "centroid_cosine_acc": 0.6214354066985646,
+          "centroid_balanced_acc": 0.8084817970565453,
+          "per_class_ridge": {
+            "road": 0.6438807126258714,
+            "sidewalk_ground": 1.0
+          },
+          "n_train": 5265,
+          "n_test": 5225,
+          "classes": [
+            "road",
+            "sidewalk_ground"
+          ],
+          "test_class_cells": {
+            "road": 5164,
+            "sidewalk_ground": 61
+          },
+          "majority_baseline": 0.9883253588516746,
+          "chance_balanced": 0.5
+        }
+      ],
+      "ridge_balanced_acc_mean": 0.8114612237948272
+    },
+    "rgb_ipm": {
+      "directions": [
+        {
+          "ridge_acc": 0.5952516619183286,
+          "ridge_balanced_acc": 0.6989456961294049,
+          "centroid_cosine_acc": 0.6406457739791073,
+          "centroid_balanced_acc": 0.7151092817253996,
+          "per_class_ridge": {
+            "road": 0.5923358367032544,
+            "sidewalk_ground": 0.8055555555555556
+          },
+          "n_train": 5225,
+          "n_test": 5265,
+          "classes": [
+            "road",
+            "sidewalk_ground"
+          ],
+          "test_class_cells": {
+            "road": 5193,
+            "sidewalk_ground": 72
+          },
+          "majority_baseline": 0.9863247863247864,
+          "chance_balanced": 0.5
+        },
+        {
+          "ridge_acc": 0.6285167464114833,
+          "ridge_balanced_acc": 0.7067656283729731,
+          "centroid_cosine_acc": 0.6451674641148325,
+          "centroid_balanced_acc": 0.7232892280732943,
+          "per_class_ridge": {
+            "road": 0.6266460108443067,
+            "sidewalk_ground": 0.7868852459016393
+          },
+          "n_train": 5265,
+          "n_test": 5225,
+          "classes": [
+            "road",
+            "sidewalk_ground"
+          ],
+          "test_class_cells": {
+            "road": 5164,
+            "sidewalk_ground": 61
+          },
+          "majority_baseline": 0.9883253588516746,
+          "chance_balanced": 0.5
+        }
+      ],
+      "ridge_balanced_acc_mean": 0.702855662251189
+    }
+  },
+  "view_level_probe": {
+    "dino": {
+      "directions": [
+        {
+          "ridge_acc": 0.7626417948071591,
+          "ridge_balanced_acc": 0.7891074090686722,
+          "centroid_cosine_acc": 0.8147718679102597,
+          "centroid_balanced_acc": 0.7841948642674014,
+          "per_class_ridge": {
+            "road": 0.7663449939686369,
+            "sidewalk_ground": 0.9466869763899467,
+            "building": 0.7265367849835423,
+            "vegetation": 0.6584734799482536,
+            "vehicle": 0.9354527938342967,
+            "pole_sign": 0.7011494252873564
+          },
+          "n_train": 39662,
+          "n_test": 39670,
+          "classes": [
+            "road",
+            "sidewalk_ground",
+            "building",
+            "vegetation",
+            "vehicle",
+            "pole_sign"
+          ],
+          "test_class_cells": {
+            "road": 24870,
+            "sidewalk_ground": 1313,
+            "building": 11241,
+            "vegetation": 773,
+            "vehicle": 1038,
+            "pole_sign": 435
+          },
+          "majority_baseline": 0.6269221073859339,
+          "chance_balanced": 0.16666666666666666
+        },
+        {
+          "ridge_acc": 0.7438606222580808,
+          "ridge_balanced_acc": 0.7878785195787903,
+          "centroid_cosine_acc": 0.8011446724824769,
+          "centroid_balanced_acc": 0.7872186580889086,
+          "per_class_ridge": {
+            "road": 0.7541748037144793,
+            "sidewalk_ground": 0.9290953545232273,
+            "building": 0.6919001436781609,
+            "vegetation": 0.6528258362168397,
+            "vehicle": 0.9308323563892146,
+            "pole_sign": 0.7684426229508197
+          },
+          "n_train": 39670,
+          "n_test": 39662,
+          "classes": [
+            "road",
+            "sidewalk_ground",
+            "building",
+            "vegetation",
+            "vehicle",
+            "pole_sign"
+          ],
+          "test_class_cells": {
+            "road": 25091,
+            "sidewalk_ground": 1227,
+            "building": 11136,
+            "vegetation": 867,
+            "vehicle": 853,
+            "pole_sign": 488
+          },
+          "majority_baseline": 0.632620644445565,
+          "chance_balanced": 0.16666666666666666
+        }
+      ],
+      "ridge_balanced_acc_mean": 0.7884929643237313
+    },
+    "rgb": {
+      "directions": [
+        {
+          "ridge_acc": 0.26682631711620874,
+          "ridge_balanced_acc": 0.3243993722869416,
+          "centroid_cosine_acc": 0.505596168389211,
+          "centroid_balanced_acc": 0.31284649034523465,
+          "per_class_ridge": {
+            "road": 0.30217129071170085,
+            "sidewalk_ground": 0.0,
+            "building": 0.16715594697980607,
+            "vegetation": 0.4282018111254851,
+            "vehicle": 0.6695568400770713,
+            "pole_sign": 0.3793103448275862
+          },
+          "n_train": 39662,
+          "n_test": 39670,
+          "classes": [
+            "road",
+            "sidewalk_ground",
+            "building",
+            "vegetation",
+            "vehicle",
+            "pole_sign"
+          ],
+          "test_class_cells": {
+            "road": 24870,
+            "sidewalk_ground": 1313,
+            "building": 11241,
+            "vegetation": 773,
+            "vehicle": 1038,
+            "pole_sign": 435
+          },
+          "majority_baseline": 0.6269221073859339,
+          "chance_balanced": 0.16666666666666666
+        },
+        {
+          "ridge_acc": 0.21721042811759367,
+          "ridge_balanced_acc": 0.3394320384963536,
+          "centroid_cosine_acc": 0.5040845141445212,
+          "centroid_balanced_acc": 0.3523609479341221,
+          "per_class_ridge": {
+            "road": 0.24941213981108765,
+            "sidewalk_ground": 0.0,
+            "building": 0.09572557471264367,
+            "vegetation": 0.4290657439446367,
+            "vehicle": 0.8300117233294255,
+            "pole_sign": 0.4323770491803279
+          },
+          "n_train": 39670,
+          "n_test": 39662,
+          "classes": [
+            "road",
+            "sidewalk_ground",
+            "building",
+            "vegetation",
+            "vehicle",
+            "pole_sign"
+          ],
+          "test_class_cells": {
+            "road": 25091,
+            "sidewalk_ground": 1227,
+            "building": 11136,
+            "vegetation": 867,
+            "vehicle": 853,
+            "pole_sign": 488
+          },
+          "majority_baseline": 0.632620644445565,
+          "chance_balanced": 0.16666666666666666
+        }
+      ],
+      "ridge_balanced_acc_mean": 0.3319157053916476
+    }
+  }
+}
