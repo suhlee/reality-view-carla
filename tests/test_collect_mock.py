@@ -42,6 +42,10 @@ class Location:
     def __init__(self, x=0.0, y=0.0, z=0.0):
         self.x, self.y, self.z = x, y, z
 
+    def distance(self, other):
+        return ((self.x - other.x) ** 2 + (self.y - other.y) ** 2
+                + (self.z - other.z) ** 2) ** 0.5
+
 
 class Rotation:
     def __init__(self, pitch=0.0, yaw=0.0, roll=0.0):
@@ -64,6 +68,15 @@ class Settings:
         self.fixed_delta_seconds = None
 
 
+class BlueprintAttribute:
+    def __init__(self, value, recommended=()):
+        self._value = value
+        self.recommended_values = list(recommended)
+
+    def as_int(self):
+        return int(self._value)
+
+
 class Blueprint:
     def __init__(self, bp_id):
         self.id = bp_id
@@ -71,6 +84,16 @@ class Blueprint:
 
     def set_attribute(self, key, value):
         self.attributes[key] = value
+
+    def has_attribute(self, key):
+        return key in ("color", "number_of_wheels", "role_name")
+
+    def get_attribute(self, key):
+        if key == "number_of_wheels":
+            return BlueprintAttribute(4)
+        if key == "color":
+            return BlueprintAttribute("255,0,0", ["255,0,0", "0,0,255"])
+        return BlueprintAttribute("")
 
 
 class Image:
@@ -100,8 +123,9 @@ class Actor:
     def listen(self, callback):
         self._callback = callback
 
-    def set_autopilot(self, flag):
+    def set_autopilot(self, flag, port=None):
         self.autopilot = flag
+        self.autopilot_port = port
 
     def get_location(self):
         return self.transform.location
@@ -118,12 +142,38 @@ class Actor:
 
 class Map:
     def get_spawn_points(self):
-        return [Transform(Location(x=10.0, y=20.0, z=0.5), Rotation(yaw=90))]
+        points = [Transform(Location(x=10.0, y=20.0, z=0.5), Rotation(yaw=90))]
+        for i in range(10):  # 교통 차량 후보 (ego에서 15m 이상)
+            points.append(Transform(Location(x=50.0 + i * 20, y=20.0, z=0.5),
+                                    Rotation(yaw=90)))
+        return points
 
 
 class BlueprintLibrary:
     def find(self, bp_id):
         return Blueprint(bp_id)
+
+    def filter(self, pattern):
+        if pattern.startswith("vehicle."):
+            return [Blueprint("vehicle.mock.car")]
+        if pattern.startswith("walker."):
+            return [Blueprint("walker.pedestrian.mock")]
+        return []
+
+
+class TrafficManager:
+    def __init__(self):
+        self.synchronous = None
+        self.seed = None
+
+    def set_synchronous_mode(self, flag):
+        self.synchronous = flag
+
+    def set_random_device_seed(self, seed):
+        self.seed = seed
+
+    def get_port(self):
+        return 8000
 
 
 class World:
@@ -153,6 +203,12 @@ class World:
         actor.attachment_type = attachment_type
         self.actors.append(actor)
         return actor
+
+    def try_spawn_actor(self, bp, transform, attach_to=None, attachment_type=None):
+        return self.spawn_actor(bp, transform, attach_to, attachment_type)
+
+    def get_random_location_from_navigation(self):
+        return Location(x=40.0, y=20.0, z=0.5)
 
     def tick(self):
         self.frame += 1
@@ -191,11 +247,15 @@ def make_mock_carla(world):
         def get_world(self):
             return world
 
+        def get_trafficmanager(self, port=8000):
+            world.traffic_manager = TrafficManager()
+            return world.traffic_manager
+
     carla.Client = Client
     return carla
 
 
-def run_collect(world, out_dir, frames):
+def run_collect(world, out_dir, frames, extra_argv=()):
     """mock carla를 주입하고 collect.main()을 실행한다.
 
     카메라 이름은 spawn 순서(collect.CAMERAS 순서)로 mock 액터에 붙인다.
@@ -207,7 +267,8 @@ def run_collect(world, out_dir, frames):
         collect = importlib.import_module("collect")
 
     orig_spawn = world.spawn_actor
-    names = iter(collect.CAMERAS.keys())
+    names = iter(list(collect.CAMERAS.keys())
+                 + [f"{n}_semantic" for n in ("front", "rear", "left", "right")])
 
     def spawn_with_name(bp, transform, attach_to=None, attachment_type=None):
         actor = orig_spawn(bp, transform, attach_to, attachment_type)
@@ -219,7 +280,8 @@ def run_collect(world, out_dir, frames):
 
     world.spawn_actor = spawn_with_name
     argv = sys.argv
-    sys.argv = ["collect.py", "--frames", str(frames), "--out", out_dir]
+    sys.argv = (["collect.py", "--frames", str(frames), "--out", out_dir]
+                + list(extra_argv))
     try:
         collect.main()
     finally:
@@ -335,7 +397,46 @@ def main():
           and all(a.destroyed for a in bad_world.actors),
           str(bad_world.applied_settings))
 
-    # --- 4. 프레임 0 샘플 컨택트시트
+    # --- 4. 시맨틱 + 교통 차량 수집
+    sem_world = World()
+    with tempfile.TemporaryDirectory() as tmp:
+        sem_out = os.path.join(tmp, "sem")
+        run_collect(sem_world, sem_out, frames=2,
+                    extra_argv=["--semantic", "--traffic", "3",
+                                "--pedestrians", "2"])
+        sem_files = sorted(os.listdir(os.path.join(sem_out, "frame_000000")))
+        with PILImage.open(os.path.join(
+                sem_out, "frame_000000", "front_semantic.png")) as im:
+            sem_size = im.size
+        with open(os.path.join(sem_out, "frame_000000", "meta.json")) as f:
+            sem_meta = json.load(f)
+    sem_sensors = [a for a in sem_world.actors
+                   if getattr(a, "mock_name", "") not in (None, "prewarm")
+                   and a.attach_to is not None]
+    sem_bp_ok = all(
+        a.bp.id == "sensor.camera.semantic_segmentation_fisheye"
+        and a.bp.attributes["camera_model"] == "equidistant"
+        and a.bp.attributes["fov"] == "190"
+        and a.bp.attributes["face_size"] == "256"
+        for a in sem_sensors if a.mock_name.endswith("_semantic"))
+    traffic_actors = [a for a in sem_world.actors
+                      if a.bp.id == "vehicle.mock.car"]
+    walker_actors = [a for a in sem_world.actors
+                     if a.bp.id == "walker.pedestrian.mock"]
+    check("시맨틱 수집 (640x360 semantic_segmentation_fisheye equidistant 190 face256)",
+          sem_size == (640, 360) and sem_bp_ok
+          and "front_semantic.png" in sem_files
+          and sem_meta["semantic"] is True
+          and "front_semantic" in sem_meta["cameras"],
+          f"files={sem_files} size={sem_size}")
+    check("교통 차량 3대 + 보행자 2명 스폰, TM 동기 모드 해제, 전부 destroy",
+          len(traffic_actors) == 3 and len(walker_actors) == 2
+          and all(a.autopilot for a in traffic_actors)
+          and sem_world.traffic_manager.synchronous is False
+          and all(a.destroyed for a in sem_world.actors),
+          f"traffic={len(traffic_actors)} walkers={len(walker_actors)}")
+
+    # --- 5. 프레임 0 샘플 컨택트시트
     sheet = PILImage.new("RGB", (1280, 360 * 3), (20, 20, 20))
     order = ["front", "left", "right", "rear", "gt"]
     for i, cam in enumerate(order):

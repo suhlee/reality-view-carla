@@ -311,8 +311,40 @@ def draw_ego_body(bev_img, extent=15.0, res=0.05):
     return np.asarray(big.resize(img.size, Image.LANCZOS))
 
 
-def make_bev(images, cams, extent=15.0, res=0.05, body_render=True):
-    """BEV 합성. 반환: bev RGB, 커버리지(카메라 수), 셀 중심 x/y 그리드."""
+def dilate_mask(mask, radius=2):
+    """bool 마스크를 radius px만큼 팽창 (경계 번짐 제거용, cv2 없이 shift 합집합)."""
+    if radius <= 0:
+        return mask
+    out = mask.copy()
+    for dy in range(-radius, radius + 1):
+        for dx in range(-radius, radius + 1):
+            if dx == 0 and dy == 0:
+                continue
+            shifted = np.zeros_like(mask)
+            ys = slice(max(dy, 0), mask.shape[0] + min(dy, 0))
+            xs = slice(max(dx, 0), mask.shape[1] + min(dx, 0))
+            yt = slice(max(-dy, 0), mask.shape[0] + min(-dy, 0))
+            xt = slice(max(-dx, 0), mask.shape[1] + min(-dx, 0))
+            shifted[yt, xt] = mask[ys, xs]
+            out |= shifted
+    return out
+
+
+def make_bev(images, cams, extent=15.0, res=0.05, body_render=True,
+             dynamic_masks=None, return_dynamic=False):
+    """BEV 합성. 반환: bev RGB, 커버리지(카메라 수), 셀 중심 x/y 그리드.
+
+    dynamic_masks: {카메라명: bool (H,W)} 동적 물체(차량/보행자) 픽셀.
+    주어지면 그 픽셀을 샘플한 카메라 기여를 셀 합성에서 제외한다
+    (다른 카메라가 같은 셀의 지면을 보면 그 값으로 채워진다).
+    return_dynamic=True면 6번째 반환값으로 dict를 추가한다:
+      dynamic_only: 유효 샘플이 전부 동적이라 지면 관측이 없는 셀
+      dynamic_any: 동적 샘플이 하나라도 있는 셀
+      clean_coverage: 동적이 아닌 샘플 수
+      dynamic_weight_frac: 전체 가중치 중 동적 샘플 가중치 비율.
+        어안 4대는 거의 전 영역을 겹쳐 보므로 dynamic_only는 드물다.
+        동적 우세 셀 판정은 이 비율(예: >0.5)로 한다.
+    """
     n = int(round(2 * extent / res))
     cols = (np.arange(n) + 0.5) * res - extent   # y (오른쪽 +)
     rows = extent - (np.arange(n) + 0.5) * res   # x (전방 +, 위쪽)
@@ -322,20 +354,47 @@ def make_bev(images, cams, extent=15.0, res=0.05, body_render=True):
     acc = np.zeros((n * n, 3))
     wsum = np.zeros(n * n)
     coverage = np.zeros(n * n, dtype=int)
+    clean_coverage = np.zeros(n * n, dtype=int)
+    dynamic_any = np.zeros(n * n, dtype=bool)
+    dyn_wsum = np.zeros(n * n)
+    total_wsum = np.zeros(n * n)
     for name in CAMERA_NAMES:
         cam = cams[name]
         uv, depth, valid = project(points, cam)
         coverage += valid
         if not valid.any():
             continue
+        keep = valid.copy()
+        dyn = np.zeros(n * n, dtype=bool)
+        if dynamic_masks is not None and name in dynamic_masks:
+            mask = dynamic_masks[name]
+            # 마스크 해상도가 RGB와 다르면(예: 640x360) uv를 비율로 스케일
+            sx = mask.shape[1] / cam["width"]
+            sy = mask.shape[0] / cam["height"]
+            mx = np.clip(np.round(uv[:, 0] * sx).astype(int), 0, mask.shape[1] - 1)
+            my = np.clip(np.round(uv[:, 1] * sy).astype(int), 0, mask.shape[0] - 1)
+            dyn = valid & mask[my, mx]
+            dynamic_any |= dyn
+            keep = valid & ~dyn
+        clean_coverage += keep
         f, _r, _u = camera_axes(cam["pitch"], cam["yaw"], cam["roll"])
-        d = points[valid] - cam["pos"]
+        if valid.any():
+            d_all = points[valid] - cam["pos"]
+            dist_all = np.linalg.norm(d_all, axis=1)
+            cosang_all = (d_all @ f) / dist_all
+            w_all = ((cosang_all + 1.0) / 2.0) ** 2 / (1.0 + (dist_all / 10.0) ** 2)
+            total_wsum[valid] += w_all
+            if dyn.any():
+                dyn_wsum[valid] += np.where(dyn[valid], w_all, 0.0)
+        if not keep.any():
+            continue
+        d = points[keep] - cam["pos"]
         dist = np.linalg.norm(d, axis=1)
         cosang = (d @ f) / dist
         # 광축에 가깝고 가까울수록 신뢰: 가장자리 왜곡·늘어짐이 덜하다.
         w = ((cosang + 1.0) / 2.0) ** 2 / (1.0 + (dist / 10.0) ** 2)
-        acc[valid] += sample_bilinear(images[name], uv[valid]) * w[:, None]
-        wsum[valid] += w
+        acc[keep] += sample_bilinear(images[name], uv[keep]) * w[:, None]
+        wsum[keep] += w
 
     bev = np.zeros((n * n, 3), dtype=np.uint8)
     seen = wsum > 0
@@ -349,6 +408,16 @@ def make_bev(images, cams, extent=15.0, res=0.05, body_render=True):
     bev_img[footprint] = (60, 60, 70)
     if body_render:
         bev_img = draw_ego_body(bev_img, extent, res)
+    if return_dynamic:
+        dynamic = {
+            "dynamic_only": ((coverage > 0) & (clean_coverage == 0)).reshape(n, n),
+            "dynamic_any": dynamic_any.reshape(n, n),
+            "clean_coverage": clean_coverage.reshape(n, n),
+            "dynamic_weight_frac": np.where(
+                total_wsum > 0, dyn_wsum / np.where(total_wsum > 0, total_wsum, 1.0),
+                0.0).reshape(n, n),
+        }
+        return bev_img, coverage.reshape(n, n), xx, yy, footprint, dynamic
     return bev_img, coverage.reshape(n, n), xx, yy, footprint
 
 
