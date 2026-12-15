@@ -24,7 +24,7 @@ pitch 음수 = 아래를 봄 (CARLA 관례: pitch=-90이면 수직 하방).
     # 합성 장면으로 자체 검증 (CARLA 불필요)
     python bev.py --synthetic --out results/2026-12-14_bev_baseline
 
-    # collect.py로 수집한 실제 프레임에 적용
+    # collect.py로 수집한 실제 프레임에 적용 (기본 surface rig + 차체 렌더링)
     python bev.py --frame-dir data/run1/frame_000000 --out bev.png
 
 주의: 합성 렌더링은 이 파일의 카메라 모델과 같은 수식을 쓰므로, 합성
@@ -43,8 +43,16 @@ import yaml
 from PIL import Image, ImageDraw
 
 CAMERA_NAMES = ["front", "rear", "left", "right"]
-# ego 차체 근사 footprint (x 전방, y 오른쪽). 실제 차량 모델 확정 시 조정.
-FOOTPRINT = {"x_min": -2.35, "x_max": 2.35, "y_min": -0.95, "y_max": 0.95}
+# ego 차체: CARLA vehicle.tesla.model3 실측 bbox extent x=2.347
+# (2026-12-15 collect_rig_compare 실측), 폭 1.85m(2-box 근사 모델).
+# CARLA Python API는 차량 메시 자체를 내보내지 않고 bounding_box만
+# 제공하므로, BEV 차체는 이 치수 기반 탑다운 렌더링으로 그린다.
+# (실제 메시 실루엣이 필요하면 CARLA에서 탑다운 카메라로 캡처하는
+#  방식이 대안 — 미구현.)
+EGO_BODY = {"half_length": 2.347, "half_width": 0.925,
+            "wheelbase_half": 1.44, "wheel_r": 0.34, "wheel_w": 0.24}
+FOOTPRINT = {"x_min": -EGO_BODY["half_length"], "x_max": EGO_BODY["half_length"],
+             "y_min": -EGO_BODY["half_width"], "y_max": EGO_BODY["half_width"]}
 
 # 합성 장면 마커: (이름, x, y, 반지름 m, RGB). 체커보드 회색과 구분되는 채도 높은 색.
 MARKERS = [
@@ -61,7 +69,7 @@ MARKERS = [
 POLE = {"x": 6.0, "y": -3.0, "r": 0.08, "h": 3.0, "color": (10, 10, 10)}
 
 
-def load_rig(path, section="cameras"):
+def load_rig(path, section="cameras_surface"):  # 기본 surface (2026-12-15 Lee 승인)
     with open(path) as f:
         rig = yaml.safe_load(f)
     cams = {}
@@ -249,7 +257,61 @@ def sample_bilinear(img, uv):
     )
 
 
-def make_bev(images, cams, extent=15.0, res=0.05):
+def draw_ego_body(bev_img, extent=15.0, res=0.05):
+    """BEV 중앙에 ego(Model3 치수) 탑다운 차체를 그린다.
+
+    차체 자체는 알려진 모델이라 렌더링으로 대체한다(테슬라 산타 교체와
+    같은 원리). 차 밑/바로 옆 지면 추정은 별도 문제로 남는다.
+    좌표: x 전방=위쪽, y 오른쪽. 반환: 새 RGB 배열.
+    """
+    img = Image.fromarray(bev_img).convert("RGB")
+    # 작은 BEV에서도 곡선이 부드럽게 보이도록 4배 슈퍼샘플링 후 축소
+    ss = 4
+    big = img.resize((img.width * ss, img.height * ss), Image.NEAREST)
+    d = ImageDraw.Draw(big)
+
+    def px(x, y):
+        return ((y + extent) / res * ss, (extent - x) / res * ss)
+
+    hl, hw = EGO_BODY["half_length"], EGO_BODY["half_width"]
+    # 그림자
+    d.rounded_rectangle([*px(hl, -hw - 0.04), *px(-hl - 0.05, hw + 0.04)],
+                        radius=0.42 / res * ss, fill=(25, 25, 28))
+    # 바퀴 (차체 아래, 모서리에서 살짝 보이게)
+    wr, ww = EGO_BODY["wheel_r"], EGO_BODY["wheel_w"]
+    for wx in (EGO_BODY["wheelbase_half"], -EGO_BODY["wheelbase_half"]):
+        for wy in (-hw + ww / 2 - 0.02, hw - ww / 2 + 0.02):
+            d.rounded_rectangle([*px(wx + wr, wy - ww / 2), *px(wx - wr, wy + ww / 2)],
+                                radius=0.08 / res * ss, fill=(18, 18, 20))
+    # 차체 (CARLA Model3 흰색)
+    d.rounded_rectangle([*px(hl, -hw), *px(-hl, hw)],
+                        radius=0.40 / res * ss, fill=(238, 240, 242),
+                        outline=(70, 74, 80), width=max(1, int(0.03 / res * ss)))
+    # 프렁크/후드 라인과 트렁크 라인
+    for lx in (1.55, -1.85):
+        d.line([px(lx, -hw + 0.12), px(lx, hw - 0.12)],
+               fill=(190, 195, 200), width=max(1, int(0.025 / res * ss)))
+    # 캐빈(유리+루프): 앞유리 x 0.95, 뒷유리 x -1.45, 폭은 차체보다 좁게
+    cw = hw - 0.22
+    d.rounded_rectangle([*px(0.85, -cw), *px(-1.35, cw)],
+                        radius=0.34 / res * ss, fill=(38, 48, 60))
+    d.rounded_rectangle([*px(0.35, -cw + 0.05), *px(-0.85, cw - 0.05)],
+                        radius=0.28 / res * ss, fill=(52, 64, 78))
+    # 사이드미러
+    for my in (-hw - 0.07, hw + 0.07):
+        d.rounded_rectangle([*px(0.92, my - 0.07), *px(0.72, my + 0.07)],
+                            radius=0.05 / res * ss, fill=(220, 224, 228),
+                            outline=(70, 74, 80))
+    # 헤드라이트(전방) / 테일라이트(후방)
+    for ly in (-0.58, 0.58):
+        d.rounded_rectangle([*px(hl - 0.03, ly - 0.20), *px(hl - 0.22, ly + 0.20)],
+                            radius=0.06 / res * ss, fill=(255, 244, 190))
+        d.rounded_rectangle([*px(-hl + 0.20, ly - 0.22), *px(-hl + 0.03, ly + 0.22)],
+                            radius=0.06 / res * ss, fill=(200, 40, 45))
+    return np.asarray(big.resize(img.size, Image.LANCZOS))
+
+
+def make_bev(images, cams, extent=15.0, res=0.05, body_render=True):
     """BEV 합성. 반환: bev RGB, 커버리지(카메라 수), 셀 중심 x/y 그리드."""
     n = int(round(2 * extent / res))
     cols = (np.arange(n) + 0.5) * res - extent   # y (오른쪽 +)
@@ -285,6 +347,8 @@ def make_bev(images, cams, extent=15.0, res=0.05):
     )
     bev_img = bev.reshape(n, n, 3)
     bev_img[footprint] = (60, 60, 70)
+    if body_render:
+        bev_img = draw_ego_body(bev_img, extent, res)
     return bev_img, coverage.reshape(n, n), xx, yy, footprint
 
 
@@ -313,12 +377,14 @@ def coverage_image(coverage, footprint):
     return img
 
 
-def marker_errors(bev_img, xx, yy):
+def marker_errors(bev_img, xx, yy, exclude=None):
     results = []
     bev_f = bev_img.astype(float)
     for name, mx, my, _mr, color in MARKERS:
         dist = np.linalg.norm(bev_f - np.array(color, dtype=float), axis=-1)
         mask = dist < 70
+        if exclude is not None:
+            mask &= ~exclude  # 차체 렌더링(테일라이트 등) 색 오염 방지
         if mask.sum() < 5:
             results.append({"name": name, "truth": [mx, my], "found": False})
             continue
@@ -400,7 +466,7 @@ def run_synthetic(rig_path, out_dir):
     Image.fromarray(coverage_image(coverage, footprint)).save(
         os.path.join(out_dir, "coverage.png"))
 
-    markers = marker_errors(bev_img, xx, yy)
+    markers = marker_errors(bev_img, xx, yy, exclude=footprint)
     stats = coverage_stats(coverage, xx, yy, footprint)
     found = [m for m in markers if m["found"]]
     max_err = max((m["error_m"] for m in found), default=None)
@@ -461,8 +527,13 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--rig", default=os.path.join(os.path.dirname(__file__), "rig.yaml"))
     parser.add_argument("--synthetic", action="store_true", help="합성 장면 자체 검증 모드")
-    parser.add_argument("--rig-section", default="cameras",
-                        help="rig.yaml 카메라 섹션 (cameras|cameras_surface)")
+    parser.add_argument("--rig-section", default="cameras_surface",
+                        help="rig.yaml 카메라 섹션 (기본 cameras_surface, "
+                             "기존 rig는 cameras)")
+    parser.add_argument("--extent", type=float, default=15.0, help="BEV 반경 m")
+    parser.add_argument("--res", type=float, default=0.05, help="BEV 해상도 m/px")
+    parser.add_argument("--no-body-render", action="store_true",
+                        help="ego 차체 렌더링 없이 footprint 마스킹만")
     parser.add_argument("--frame-dir", help="collect.py 프레임 폴더 (front.png 등)")
     parser.add_argument("--out", required=True)
     args = parser.parse_args()
@@ -473,12 +544,19 @@ def main():
     if not args.frame_dir:
         parser.error("--synthetic 또는 --frame-dir 중 하나가 필요합니다")
     cams = load_rig(args.rig, args.rig_section)
-    images = {
-        name: np.asarray(Image.open(os.path.join(args.frame_dir, f"{name}.png")).convert("RGB"))
-        for name in CAMERA_NAMES
-    }
-    bev_img, coverage, xx, yy, footprint = make_bev(images, cams)
-    annotate(bev_img, 15.0, 0.05).save(args.out)
+    images = {}
+    for name in CAMERA_NAMES:
+        for ext in ("png", "jpg", "jpeg"):
+            path = os.path.join(args.frame_dir, f"{name}.{ext}")
+            if os.path.exists(path):
+                images[name] = np.asarray(Image.open(path).convert("RGB"))
+                break
+        else:
+            parser.error(f"{args.frame_dir}/{name}.png|jpg 없음")
+    bev_img, coverage, xx, yy, footprint = make_bev(
+        images, cams, args.extent, args.res,
+        body_render=not args.no_body_render)
+    annotate(bev_img, args.extent, args.res).save(args.out)
     print(f"saved {args.out}")
 
 

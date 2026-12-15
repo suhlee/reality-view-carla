@@ -20,16 +20,26 @@ def check(name, ok, detail=""):
     print(f"{'PASS' if ok else 'FAIL'}  {name}  {detail}")
 
 
-cams = bev.load_rig(os.path.join(ROOT, "rig.yaml"))
+cams = bev.load_rig(os.path.join(ROOT, "rig.yaml"))  # 기본 surface
 
-# 1. rig.yaml ↔ collect.py CAMERAS 좌표 일치 (collect.py는 carla import라 텍스트 파싱)
+# 0. 기본 rig는 surface (2026-12-15 Lee 승인), 기존 rig는 옵션 보존
+check("기본 rig surface front", np.allclose(cams["front"]["pos"], [2.40, 0, 0.75]),
+      str(cams["front"]["pos"]))
+legacy = bev.load_rig(os.path.join(ROOT, "rig.yaml"), "cameras")
+check("기존 rig 옵션 보존", np.allclose(legacy["front"]["pos"], [2.0, 0, 1.5]),
+      str(legacy["front"]["pos"]))
+
+# 1. rig.yaml cameras_surface ↔ collect.py RIGS["surface"] 좌표 일치
+#    (collect.py는 carla import라 텍스트 파싱: surface 블록에서 찾는다)
 src = open(os.path.join(ROOT, "collect.py")).read()
+surface_src = src.split('"surface": {', 1)[1]
 for name in bev.CAMERA_NAMES:
-    m = re.search(rf'"{name}": \(([\d., -]+)\)', src)
+    m = re.search(rf'"{name}": \(([\d., -]+)\)', surface_src)
     vals = [float(v) for v in m.group(1).split(",")]
     cam = cams[name]
     mine = [*cam["pos"], cam["pitch"], cam["yaw"], cam["roll"]]
-    check(f"rig↔collect {name}", np.allclose(vals, mine), f"{vals} vs {mine}")
+    check(f"surface rig↔collect {name}", np.allclose(vals, mine), f"{vals} vs {mine}")
+check("collect 기본 rig surface", 'default="surface"' in src, "")
 
 # 2. 광축 위 점은 이미지 중심에 투영
 for name in bev.CAMERA_NAMES:
@@ -49,7 +59,7 @@ uv, depth, valid = bev.project(np.array([[-5.0, 0.0, 0.0]]), cams["front"])
 check("전방 카메라 뒤쪽 점 invalid", not valid[0], f"depth={depth[0]:.2f}")
 
 # 4b. 어안: 카메라 바로 아래 바닥(theta=80도)도 valid (핀홀이면 invalid)
-uv, depth, valid = bev.project(np.array([[2.0, 0.0, 0.0]]), cams["front"])
+uv, depth, valid = bev.project(np.array([[2.4, 0.0, 0.0]]), cams["front"])
 check("어안 근거리(전방 카메라 아래쪽 바닥) valid", valid[0], f"uv={uv[0]}")
 check("rig 모델 어안 190도", cams["front"].get("model") == "fisheye_equidistant"
       and cams["front"]["fov_deg"] == 190, str(cams["front"].get("model")))
@@ -76,6 +86,21 @@ check("circular fisheye_f 동일", bev.fisheye_f(_circ) == bev.fisheye_f(cams["f
       f"f={bev.fisheye_f(_circ):.2f}px")
 uv, _d, valid = bev.project((cams["front"]["pos"] + 10 * _dir120)[None, :], _circ)
 check("circular theta=120도 invalid", not valid[0], f"uv={uv[0]}")
+
+# 4d. ego 차체 렌더링 (Model3 치수): footprint가 회색 마스크가 아니라
+#     차체 색으로 덮이고, footprint 밖은 건드리지 않는다
+_blank = np.full((600, 600, 3), 100, dtype=np.uint8)
+_drawn = bev.draw_ego_body(_blank, extent=15.0, res=0.05)
+check("차체 렌더링 중심(루프) 색", tuple(_drawn[300, 300]) != (100, 100, 100)
+      and tuple(_drawn[300, 300]) != (60, 60, 70), str(_drawn[300, 300]))
+# 전방 끝(x=2.2) 픽셀은 차체, 차체 밖(x=3.5)은 원본 유지
+_row = lambda x: int((15.0 - x) / 0.05)
+check("차체 전방부 렌더링", tuple(_drawn[_row(2.2), 300]) != (100, 100, 100),
+      str(_drawn[_row(2.2), 300]))
+check("차체 밖 미변경", tuple(_drawn[_row(3.5), 300]) == (100, 100, 100),
+      str(_drawn[_row(3.5), 300]))
+check("footprint 치수 Model3 bbox", abs(bev.FOOTPRINT["x_max"] - 2.347) < 1e-9
+      and abs(bev.FOOTPRINT["y_max"] - 0.925) < 1e-9, str(bev.FOOTPRINT))
 
 # 5. 합성 검증 전체 실행: 마커 오차·커버리지
 with tempfile.TemporaryDirectory() as tmp:

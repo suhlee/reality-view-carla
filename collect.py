@@ -44,7 +44,7 @@ CAMERAS = {
     "gt": (-8.0, 0.0, 5.0, -25, 0, 0),  # 정답 화면 전용, 입력 아님
 }
 
-# rig 선택: current=기존(앞뒤 안쪽), surface=앞뒤 범퍼 끝 (rig.yaml cameras_surface와 동일)
+# rig 선택: surface=앞뒤 범퍼 끝(기본값, 2026-12-15 Lee 승인), current=기존(앞뒤 안쪽, 비교용)
 RIGS = {
     "current": CAMERAS,
     "surface": {
@@ -130,8 +130,8 @@ def main():
                         default="fisheye10",
                         help="fisheye10=CARLA 1.0 공식 어안(기본), "
                              "legacy0916=0.9.16 핀홀+렌즈왜곡 근사")
-    parser.add_argument("--rig", choices=sorted(RIGS), default="current",
-                        help="current=기존 rig, surface=앞뒤 범퍼 끝 rig")
+    parser.add_argument("--rig", choices=sorted(RIGS), default="surface",
+                        help="surface=앞뒤 범퍼 끝 rig(기본, 2026-12-15 Lee 승인), current=기존 rig")
     parser.add_argument("--stationary", action="store_true",
                         help="autopilot 없이 정지 상태로 수집 (같은 장면 비교용)")
     parser.add_argument("--face-size", type=int, default=512,

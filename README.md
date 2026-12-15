@@ -104,3 +104,10 @@
 - ego 차량 모델 (카메라 배치 좌표 확정용)
 - 목표 출력 시점: 기본값은 차량 뒤 8m, 높이 5m
 - 실제 차량 카메라 4개의 정확한 어안 FOV/왜곡 계수/해상도 (어안인 것은 2026-12-14 확정, 현재 가정 FOV 190·등거리·1280×720)
+
+- 2026-12-15: surface rig 기본값 전환(Lee 승인) + BEV 차체 렌더링.
+  collect.py --rig 기본 surface, bev.py 기본 cameras_surface(기존 rig
+  옵션 보존). CARLA API는 차량 메시를 내보내지 않아(bounding_box만
+  제공) BEV 차체는 Model3 실측 치수 기반 탑다운 렌더링으로 그림.
+  실제 surface 프레임으로 검증, bev 단위 34/34, mock 10/10.
+  결과: `results/2026-12-15_body_render/`.

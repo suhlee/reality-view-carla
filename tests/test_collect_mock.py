@@ -265,7 +265,8 @@ def main():
           and meta["ego_location"] == {"x": 10.0, "y": 20.0, "z": 0.5}
           and meta["ego_velocity"] == {"x": 3.0, "y": 0.0, "z": 0.0}
           and set(meta["cameras"]) == set(collect.CAMERAS)
-          and meta["cameras"]["front"]["location"] == {"x": 12.0, "y": 20.0, "z": 2.0}
+          and meta["rig"] == "surface"  # 기본 rig surface (2026-12-15 Lee 승인)
+          and meta["cameras"]["front"]["location"] == {"x": 12.4, "y": 20.0, "z": 1.25}
           and meta["cameras"]["rear"]["rotation"]["yaw"] == 180,
           json.dumps(meta["cameras"]["front"], ensure_ascii=False))
 
@@ -301,8 +302,12 @@ def main():
                  for name, c in rig["cameras"].items()}
     g = rig["gt_camera"]
     rig_poses["gt"] = (g["x"], g["y"], g["z"], g["pitch"], g["yaw"], g["roll"])
-    check("rig.yaml ↔ collect.CAMERAS 좌표 일치",
+    surface_poses = {name: (c["x"], c["y"], c["z"], c["pitch"], c["yaw"], c["roll"])
+                     for name, c in rig["cameras_surface"].items()}
+    surface_poses["gt"] = rig_poses["gt"]
+    check("rig.yaml ↔ collect 좌표 일치 (기존 cameras + 기본 surface)",
           rig_poses == {k: tuple(v) for k, v in collect.CAMERAS.items()}
+          and surface_poses == {k: tuple(v) for k, v in collect.RIGS["surface"].items()}
           and rig["image"]["width"] == 1280 and rig["image"]["fov_deg"] == 190
           and rig["image"]["model"] == "fisheye_equidistant"
           and rig["image"]["frame_type"] == "full_frame"

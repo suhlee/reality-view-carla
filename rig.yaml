@@ -46,6 +46,8 @@ cameras:
 # 표면 이동 시 0이 됐다. x=±2.40은 차체 끝(±2.36)보다 0.04m 바깥(메시 클리핑 회피),
 # z는 범퍼/그릴 실장 높이 가정(front 0.75, rear 0.85). pitch는 비교를 위해 기존과 동일.
 # 좌우는 가림이 없어 기존 위치 유지. 기존 cameras는 비교용으로 보존.
+# 2026-12-15 Lee 승인으로 surface가 기본 rig다 (collect.py --rig 기본값,
+# bev.py --rig-section 기본값). 기존 rig는 --rig current / --rig-section cameras.
 cameras_surface:
   front: {x: 2.40,  y: 0.0,  z: 0.75, pitch: -10, yaw: 0,    roll: 0}
   rear:  {x: -2.40, y: 0.0,  z: 0.85, pitch: -10, yaw: 180,  roll: 0}
