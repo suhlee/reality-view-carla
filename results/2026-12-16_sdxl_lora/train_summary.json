@@ -1,0 +1,21 @@
+{
+  "steps": 3608,
+  "batch": 1,
+  "rank": 16,
+  "alpha": 16,
+  "lr": 0.0002,
+  "warmup": 100,
+  "res": [
+    512,
+    288
+  ],
+  "cond_scale": 1.0,
+  "checkpointing": true,
+  "trainable_params": 29573760,
+  "loss_first20": 0.1481,
+  "loss_last20": 0.1266,
+  "elapsed_s": 4382.0,
+  "sec_per_step": 1.21,
+  "peak_vram_mib": 5573,
+  "checkpoint": "~/carla-work/lora-train-20261216/lora-final"
+}

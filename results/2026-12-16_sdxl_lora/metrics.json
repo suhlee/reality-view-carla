@@ -1,0 +1,164 @@
+{
+  "pairs": [
+    {
+      "id": "town15_clear_frame_000010",
+      "split": "eval",
+      "map": "Town15",
+      "weather": "ClearNoon",
+      "before": {
+        "ssim_gt": 0.2911,
+        "psnr_gt": 10.21,
+        "edge_f1_gt": 0.3332,
+        "hist_corr_gt": 0.2585,
+        "ssim_bev": 0.4439,
+        "infer_s": 42.3
+      },
+      "after": {
+        "ssim_gt": 0.31,
+        "psnr_gt": 12.91,
+        "edge_f1_gt": 0.3594,
+        "hist_corr_gt": 0.2781,
+        "ssim_bev": 0.4346,
+        "infer_s": 48.5
+      }
+    },
+    {
+      "id": "town15_clear_frame_000260",
+      "split": "eval",
+      "map": "Town15",
+      "weather": "ClearNoon",
+      "before": {
+        "ssim_gt": 0.3348,
+        "psnr_gt": 10.52,
+        "edge_f1_gt": 0.185,
+        "hist_corr_gt": 0.1673,
+        "ssim_bev": 0.492,
+        "infer_s": 40.2
+      },
+      "after": {
+        "ssim_gt": 0.3706,
+        "psnr_gt": 13.87,
+        "edge_f1_gt": 0.315,
+        "hist_corr_gt": 0.5243,
+        "ssim_bev": 0.4786,
+        "infer_s": 47.8
+      }
+    },
+    {
+      "id": "town15_clear_frame_000495",
+      "split": "eval",
+      "map": "Town15",
+      "weather": "ClearNoon",
+      "before": {
+        "ssim_gt": 0.3515,
+        "psnr_gt": 9.86,
+        "edge_f1_gt": 0.2587,
+        "hist_corr_gt": -0.0867,
+        "ssim_bev": 0.4235,
+        "infer_s": 40.6
+      },
+      "after": {
+        "ssim_gt": 0.4408,
+        "psnr_gt": 13.71,
+        "edge_f1_gt": 0.3608,
+        "hist_corr_gt": 0.2915,
+        "ssim_bev": 0.4964,
+        "infer_s": 47.8
+      }
+    },
+    {
+      "id": "town10_rain_frame_000010",
+      "split": "eval",
+      "map": "Town10HD_Opt",
+      "weather": "MidRainyNoon",
+      "before": {
+        "ssim_gt": 0.356,
+        "psnr_gt": 10.73,
+        "edge_f1_gt": 0.247,
+        "hist_corr_gt": 0.3359,
+        "ssim_bev": 0.4596,
+        "infer_s": 40.2
+      },
+      "after": {
+        "ssim_gt": 0.389,
+        "psnr_gt": 15.68,
+        "edge_f1_gt": 0.2389,
+        "hist_corr_gt": 0.7459,
+        "ssim_bev": 0.4495,
+        "infer_s": 47.9
+      }
+    },
+    {
+      "id": "town10_rain_frame_000320",
+      "split": "eval",
+      "map": "Town10HD_Opt",
+      "weather": "MidRainyNoon",
+      "before": {
+        "ssim_gt": 0.2988,
+        "psnr_gt": 10.89,
+        "edge_f1_gt": 0.3227,
+        "hist_corr_gt": 0.3127,
+        "ssim_bev": 0.3918,
+        "infer_s": 40.5
+      },
+      "after": {
+        "ssim_gt": 0.3963,
+        "psnr_gt": 16.45,
+        "edge_f1_gt": 0.2991,
+        "hist_corr_gt": 0.715,
+        "ssim_bev": 0.4492,
+        "infer_s": 46.8
+      }
+    },
+    {
+      "id": "town10_rain_frame_000495",
+      "split": "eval",
+      "map": "Town10HD_Opt",
+      "weather": "MidRainyNoon",
+      "before": {
+        "ssim_gt": 0.3787,
+        "psnr_gt": 11.54,
+        "edge_f1_gt": 0.1928,
+        "hist_corr_gt": 0.1534,
+        "ssim_bev": 0.4964,
+        "infer_s": 39.8
+      },
+      "after": {
+        "ssim_gt": 0.3934,
+        "psnr_gt": 16.24,
+        "edge_f1_gt": 0.2111,
+        "hist_corr_gt": 0.6732,
+        "ssim_bev": 0.4581,
+        "infer_s": 47.1
+      }
+    },
+    {
+      "id": "town12_clear_frame_000055",
+      "split": "train",
+      "map": "Town12",
+      "weather": "ClearNoon",
+      "before": {
+        "ssim_gt": 0.3555,
+        "psnr_gt": 10.35,
+        "edge_f1_gt": 0.2528,
+        "hist_corr_gt": -0.1165,
+        "ssim_bev": 0.5487,
+        "infer_s": 39.9
+      },
+      "after": {
+        "ssim_gt": 0.4249,
+        "psnr_gt": 14.39,
+        "edge_f1_gt": 0.362,
+        "hist_corr_gt": 0.082,
+        "ssim_bev": 0.5226,
+        "infer_s": 47.1
+      }
+    }
+  ],
+  "steps": 20,
+  "seed": 0,
+  "cond_scale": 1.0,
+  "lora": "~/carla-work/lora-train-20261216/lora-final",
+  "elapsed_s": 621.5,
+  "peak_vram_mib": 1257
+}

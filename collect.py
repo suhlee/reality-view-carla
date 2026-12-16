@@ -6,6 +6,11 @@
 
 사용법 (CARLA 1.0 클라이언트 venv에서):
     python collect.py --frames 200 --out data/run1
+    # 맵/날씨/시작 위치를 바꿔 수집 (2026-12-16 LoRA 데이터셋용 추가,
+    # 생략 시 기존 동작: 현재 월드/날씨, spawn_points[0])
+    python collect.py --frames 900 --out data/town12_clear \
+        --map Town12 --weather ClearNoon --spawn-index 40 \
+        --traffic 15 --traffic-radius 150
 
 카메라 모델:
 - 기본(--camera-mode fisheye10): CARLA 1.0 공식 어안
@@ -299,6 +304,20 @@ def main():
     parser.add_argument("--traffic", type=int, default=0,
                         help="autopilot 교통 차량 수 (동적 물체 장면 검증용)")
     parser.add_argument("--traffic-seed", type=int, default=42)
+    parser.add_argument("--map", dest="map_name", default=None,
+                        help="수집 전 로드할 맵 이름 (예: Town10HD_Opt, Town12, "
+                             "Town15). 생략하면 현재 월드를 그대로 쓴다 (기존 동작)")
+    parser.add_argument("--weather", default=None,
+                        help="날씨 프리셋 이름 (예: ClearNoon, CloudyNoon, "
+                             "ClearSunset, MidRainyNoon). carla.WeatherParameters의 "
+                             "속성명. 생략하면 현재 날씨 유지 (기존 동작)")
+    parser.add_argument("--spawn-index", type=int, default=0,
+                        help="ego 스폰 지점 인덱스 (spawn_points 기준, 범위를 "
+                             "넘으면 모듈로 순환). 기본 0 (기존 동작)")
+    parser.add_argument("--traffic-radius", type=float, default=0.0,
+                        help="교통 차량 스폰 후보를 ego에서 이 거리(m) 이내로 "
+                             "제한한다. 0=제한 없음 (기존 동작). Town12/15 같은 "
+                             "큰 맵에서 교통이 ego 근처에 있게 할 때 쓴다")
     parser.add_argument("--pedestrians", type=int, default=0,
                         help="정지 보행자 수 (내비게이션 위치에 스폰, 태그 확인용)")
     parser.add_argument("--save-mode",
@@ -320,6 +339,47 @@ def main():
     client = carla.Client(args.host, args.port)
     client.set_timeout(60.0)
     world = client.get_world()
+    if args.map_name:
+        # 맵 로드는 동기 모드 적용 전에 한다. load_world는 월드를 새로
+        # 만들므로 이후 설정/액터는 새 월드 기준으로 진행된다.
+        # 큰 맵(Town12)은 고부하에서 로드가 60초를 넘어 기본 클라이언트
+        # 타임아웃으로 실패했다(2026-12-16 probe). 로드 동안만 늘린다.
+        # 또 현재 맵 텍스처가 상주한 채 다른 맵을 로드하면 VRAM 8GiB에서
+        # Vulkan OOM으로 서버가 크래시했다(Town10 재로드/Town12 직접 로드,
+        # PoolSize 500~1000 모두 재현). EmptyMap을 거쳐 이전 맵을 비운 뒤
+        # 로드하면 성공한다(2026-12-16 probe5). 이미 목표 맵이면 로드 생략.
+        try:
+            current_map = world.get_map().name
+        except Exception:  # noqa: BLE001
+            current_map = None
+        if current_map and (current_map == args.map_name
+                            or current_map.endswith("/" + args.map_name)):
+            print(f"map already loaded: {current_map} (load 생략)",
+                  flush=True)
+        else:
+            client.set_timeout(300.0)
+            try:
+                if args.map_name != "EmptyMap":
+                    client.load_world("EmptyMap")
+                    time.sleep(5)
+                world = client.load_world(args.map_name)
+            finally:
+                client.set_timeout(60.0)
+            print(f"map loaded: {args.map_name} (via EmptyMap)",
+                  flush=True)
+    if args.weather:
+        preset = getattr(carla.WeatherParameters, args.weather, None)
+        if preset is None:
+            presets = sorted(n for n in dir(carla.WeatherParameters)
+                             if n[:1].isupper())
+            parser.error(f"unknown weather preset: {args.weather} "
+                         f"(available: {', '.join(presets)})")
+        world.set_weather(preset)
+        print(f"weather set: {args.weather}", flush=True)
+    try:
+        map_name_actual = world.get_map().name
+    except Exception:  # noqa: BLE001 - 메타 기록용, 실패해도 수집은 계속
+        map_name_actual = args.map_name
 
     settings = world.get_settings()
     original = world.get_settings()
@@ -333,7 +393,10 @@ def main():
         bp_lib = world.get_blueprint_library()
         ego_bp = bp_lib.find(args.vehicle)
         spawn_points = world.get_map().get_spawn_points()
-        spawn = spawn_points[0]
+        spawn_index_actual = args.spawn_index % len(spawn_points)
+        spawn = spawn_points[spawn_index_actual]
+        print(f"spawn_index={spawn_index_actual}/{len(spawn_points)} "
+              f"map={map_name_actual} weather={args.weather}", flush=True)
         ego = world.spawn_actor(ego_bp, spawn)
         actors.append(ego)
         ego.set_autopilot(not args.stationary)
@@ -408,8 +471,11 @@ def main():
             vehicle_bps = [bp for bp in bp_lib.filter("vehicle.*")
                            if bp.get_attribute("number_of_wheels").as_int() == 4][:6] \
                 if hasattr(bp_lib, "filter") else []
-            candidates = [p for p in spawn_points[1:]
-                          if p.location.distance(spawn.location) > 15.0]
+            candidates = [p for p in spawn_points
+                          if p.location.distance(spawn.location) > 15.0
+                          and (args.traffic_radius <= 0
+                               or p.location.distance(spawn.location)
+                               <= args.traffic_radius)]
             rng.shuffle(candidates)
             spawned = 0
             for point in candidates:
@@ -509,6 +575,9 @@ def main():
                     "semantic": bool(args.semantic),
                     "depth": bool(args.depth),
                     "traffic": args.traffic,
+                    "map": map_name_actual,
+                    "weather": args.weather,
+                    "spawn_index": spawn_index_actual,
                     "ego_location": location_dict(ego.get_location()),
                     "ego_rotation": rotation_dict(ego.get_transform().rotation),
                     "ego_velocity": location_dict(velocity),
@@ -547,6 +616,11 @@ def main():
             }
 
         profile = {
+            "map": map_name_actual,
+            "weather": args.weather,
+            "spawn_index": spawn_index_actual,
+            "traffic": args.traffic,
+            "traffic_seed": args.traffic_seed,
             "save_mode": args.save_mode,
             "save_workers": args.save_workers if saver else None,
             "png_level": args.png_level if args.save_mode == "async-zlib" else None,

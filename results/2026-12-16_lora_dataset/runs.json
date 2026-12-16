@@ -1,0 +1,8 @@
+[
+ {"name":"town10_clear","data_dir":"/home/suhyung/carla-work/lora-data/town10_clear","map":"Town10HD_Opt","weather":"ClearNoon","split":"train","spawn_index":0,"traffic":12},
+ {"name":"town10_sunset","data_dir":"/home/suhyung/carla-work/lora-data/town10_sunset","map":"Town10HD_Opt","weather":"CloudySunset","split":"train","spawn_index":77,"traffic":12},
+ {"name":"town12_clear","data_dir":"/home/suhyung/carla-work/lora-data/town12_clear","map":"Town12","weather":"ClearNoon","split":"train","spawn_index":100,"traffic":15},
+ {"name":"town12_cloudy","data_dir":"/home/suhyung/carla-work/lora-data/town12_cloudy","map":"Town12","weather":"CloudyNoon","split":"train","spawn_index":5000,"traffic":15},
+ {"name":"town15_clear","data_dir":"/home/suhyung/carla-work/lora-data/town15_clear","map":"Town15","weather":"ClearNoon","split":"eval","spawn_index":0,"traffic":15},
+ {"name":"town10_rain","data_dir":"/home/suhyung/carla-work/lora-data/town10_rain","map":"Town10HD_Opt","weather":"MidRainyNoon","split":"eval","spawn_index":120,"traffic":12}
+]

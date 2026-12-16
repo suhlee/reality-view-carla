@@ -148,6 +148,8 @@ class Actor:
 
 
 class Map:
+    name = "MockTown"
+
     def get_spawn_points(self):
         points = [Transform(Location(x=10.0, y=20.0, z=0.5), Rotation(yaw=90))]
         for i in range(10):  # 교통 차량 후보 (ego에서 15m 이상)
@@ -191,6 +193,10 @@ class World:
         self.actors = []
         self.applied_settings = []
         self.mismatch_camera = mismatch_camera
+        self.weather = None
+
+    def set_weather(self, preset):
+        self.weather = preset
 
     def get_settings(self):
         return Settings()
@@ -254,11 +260,26 @@ def make_mock_carla(world):
         def get_world(self):
             return world
 
+        def load_world(self, map_name):
+            world.loaded_maps = getattr(world, "loaded_maps", []) + [map_name]
+            world.loaded_map = map_name
+            return world
+
+        def get_available_maps(self):
+            return ["MockTown", "Town12"]
+
         def get_trafficmanager(self, port=8000):
             world.traffic_manager = TrafficManager()
             return world.traffic_manager
 
     carla.Client = Client
+
+    class WeatherParameters:
+        ClearNoon = "ClearNoon-preset"
+        CloudyNoon = "CloudyNoon-preset"
+        MidRainyNoon = "MidRainyNoon-preset"
+
+    carla.WeatherParameters = WeatherParameters
     return carla
 
 
@@ -338,6 +359,8 @@ def main():
           and meta["ego_location"] == {"x": 10.0, "y": 20.0, "z": 0.5}
           and meta["ego_velocity"] == {"x": 3.0, "y": 0.0, "z": 0.0}
           and set(meta["cameras"]) == set(collect.CAMERAS)
+          and meta["map"] == "MockTown" and meta["weather"] is None
+          and meta["spawn_index"] == 0  # 기본값은 기존 동작 (현재 월드/날씨, spawn 0)
           and meta["rig"] == "surface"  # 기본 rig surface (2026-12-15 Lee 승인)
           and meta["save_mode"] == "async"  # 기본 저장 async (2026-12-16 Lee 승인)
           and meta["cameras"]["front"]["location"] == {"x": 12.4, "y": 20.0, "z": 1.25}
@@ -503,7 +526,46 @@ def main():
           n_files == ["meta.json"] and n_profile["save_mode"] == "none",
           f"files={n_files}")
 
-    # --- 6. 프레임 0 샘플 컨택트시트
+    # --- 6. 맵/날씨/spawn-index/교통 반경 (2026-12-16 LoRA 데이터셋용)
+    map_world = World()
+    with tempfile.TemporaryDirectory() as tmp:
+        m_out = os.path.join(tmp, "maprun")
+        # spawn-index 13은 spawn_points 11개 기준 모듈로 2 (x=70)
+        # traffic-radius 45: ego(x=70)에서 15m 초과 45m 이내 후보는
+        # x=50,90,110 (20/20/40m) 3곳뿐이라 교통 5대 요청 중 3대만 스폰
+        run_collect(map_world, m_out, frames=2,
+                    extra_argv=["--map", "Town12", "--weather", "CloudyNoon",
+                                "--spawn-index", "13", "--traffic", "5",
+                                "--traffic-radius", "45"])
+        with open(os.path.join(m_out, "frame_000000", "meta.json")) as f:
+            m_meta = json.load(f)
+        with open(os.path.join(m_out, "profile.json")) as f:
+            m_profile = json.load(f)
+    m_traffic = [a for a in map_world.actors if a.bp.id == "vehicle.mock.car"]
+    check("맵/날씨/spawn-index/교통 반경 적용 + meta/profile 기록",
+          map_world.loaded_maps == ["EmptyMap", "Town12"]  # EmptyMap 경유 로드
+          and map_world.weather == "CloudyNoon-preset"
+          and m_meta["spawn_index"] == 2
+          and m_meta["ego_location"] == {"x": 70.0, "y": 20.0, "z": 0.5}
+          and m_meta["weather"] == "CloudyNoon"
+          and m_profile["weather"] == "CloudyNoon"
+          and m_profile["spawn_index"] == 2
+          and len(m_traffic) == 3
+          and all(a.destroyed for a in map_world.actors),
+          f"loaded={map_world.loaded_map} weather={map_world.weather} "
+          f"spawn={m_meta['spawn_index']} traffic={len(m_traffic)}")
+
+    bad_weather_world = World()
+    with tempfile.TemporaryDirectory() as tmp:
+        try:
+            run_collect(bad_weather_world, os.path.join(tmp, "bw"), frames=1,
+                        extra_argv=["--weather", "NoSuchWeather"])
+            bw_raised = False
+        except SystemExit:
+            bw_raised = True  # argparse parser.error
+    check("없는 날씨 프리셋은 오류로 중단", bw_raised, "")
+
+    # --- 7. 프레임 0 샘플 컨택트시트
     sheet = PILImage.new("RGB", (1280, 360 * 3), (20, 20, 20))
     order = ["front", "left", "right", "rear", "gt"]
     for i, cam in enumerate(order):
