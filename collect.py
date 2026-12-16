@@ -26,9 +26,10 @@
 (1.0 서버 ↔ carla-1.0 wheel, 0.9.16 서버 ↔ carla==0.9.16).
 mock 검증: tests/test_collect_mock.py.
 
-저장 방식 (--save-mode, 2026-12-16 병목 분리 실험으로 추가):
-- sync(기본): 메인 스레드에서 img.save_to_disk 순차 저장 (기존 방식).
-- async: 워커 스레드에서 img.save_to_disk 병렬 저장.
+저장 방식 (--save-mode, 2026-12-16 병목 분리 실험으로 추가,
+기본 async 전환은 2026-12-16 Lee 승인):
+- async(기본): 워커 스레드에서 img.save_to_disk 병렬 저장.
+- sync: 메인 스레드에서 img.save_to_disk 순차 저장 (기존 방식).
 - async-zlib: 메인 스레드는 raw_data만 복사하고, 워커가 stdlib zlib로
   PNG 인코딩 (venv10에 numpy/PIL이 없어 의존성 없이 구현).
 - raw: raw BGRA 바이트를 비동기 저장 ({name}.bgra, 변환은 오프라인).
@@ -302,9 +303,9 @@ def main():
                         help="정지 보행자 수 (내비게이션 위치에 스폰, 태그 확인용)")
     parser.add_argument("--save-mode",
                         choices=["sync", "async", "async-zlib", "raw", "none"],
-                        default="sync",
-                        help="sync=메인 스레드 순차 저장(기본), async=워커에서 "
-                             "save_to_disk, async-zlib=raw 복사 후 워커 zlib PNG, "
+                        default="async",
+                        help="async=워커에서 save_to_disk(기본, 2026-12-16 Lee 승인), "
+                             "sync=메인 스레드 순차 저장, async-zlib=raw 복사 후 워커 zlib PNG, "
                              "raw=BGRA 비동기 저장, none=저장 생략(병목 측정)")
     parser.add_argument("--save-workers", type=int, default=4,
                         help="비동기 저장 워커 스레드 수")

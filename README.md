@@ -125,6 +125,13 @@
   저장 약 722ms로 분리됐고, tick 호출은 2.8ms였다. 저장을 워커
   스레드로 겹치는 `--save-mode async`(워커 4)가 실효 2.40프레임/초로
   저장 생략(2.48)의 97%, 웜 동기 저장(0.88) 대비 약 2.7배였다.
-  collect.py에 단계별 profile.json 추가(mock 15/15). 기본값 async
-  전환은 Lee 결정 대기. 결과: `results/2026-12-16_bottleneck_async/`.
-  **미검증**: 장시간 콜드 경로 async, 13센서 구성 async.
+  collect.py에 단계별 profile.json 추가(mock 15/15).
+  결과: `results/2026-12-16_bottleneck_async/`.
+- 2026-12-16: async 기본 전환(Lee 승인) + 13센서 차량 밀집 검증.
+  collect.py `--save-mode` 기본값 async. 어안4+GT+시맨틱4+깊이4=13센서,
+  교통 30대, async 200프레임 실효 0.653프레임/초 vs sync 60프레임
+  0.592(약 +10%, async가 콜드 첫 실행 조건). 큐 최대 13/208건으로
+  포화 없음, drain 0.28초, 프레임 일치 전 구간 통과, PNG 2,600장 정확.
+  BEV 차량 우세 셀 중앙값 1,580(교통12 depth-data 중앙값 12)이나 ego
+  후반 정체로 다양성 낮음. 결과: `results/2026-12-16_busy13_async/`.
+  **미검증**: 수천 프레임 13센서 async, DINO 객체 BEV 재평가.

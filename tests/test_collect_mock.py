@@ -339,6 +339,7 @@ def main():
           and meta["ego_velocity"] == {"x": 3.0, "y": 0.0, "z": 0.0}
           and set(meta["cameras"]) == set(collect.CAMERAS)
           and meta["rig"] == "surface"  # 기본 rig surface (2026-12-15 Lee 승인)
+          and meta["save_mode"] == "async"  # 기본 저장 async (2026-12-16 Lee 승인)
           and meta["cameras"]["front"]["location"] == {"x": 12.4, "y": 20.0, "z": 1.25}
           and meta["cameras"]["rear"]["rotation"]["yaw"] == 180,
           json.dumps(meta["cameras"]["front"], ensure_ascii=False))

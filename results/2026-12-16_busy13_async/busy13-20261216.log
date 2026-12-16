@@ -1,0 +1,44 @@
+=== EXPERIMENT START 2026-12-16 11:40:53 KST ===
+ 11:40:53 up 4 days, 19:35,  5 users,  load average: 0.26, 0.35, 0.78
+0 %, 409 MiB
+/dev/sda2       468G  294G  151G  67% /
+carla pid 1534927
+port 2000 open after ~14s
+=== RUN async-default 11:41:32 ===
+ 11:41:32 up 4 days, 19:36,  5 users,  load average: 2.07, 0.81, 0.92
+exit=0
+traffic vehicles spawned: 30/30
+profile save_mode=async frames=200 wall_s=305.9 drain_s=0.3 fps_wall=0.654 fps_incl_drain=0.653
+phase tick_call median_ms=495.9 mean_ms=496.6 p90_ms=525.4
+phase wait_images median_ms=1034.1 mean_ms=1030.1 p90_ms=1097.2
+phase save median_ms=0.1 mean_ms=0.1 p90_ms=0.2
+phase meta median_ms=1.2 mean_ms=1.2 p90_ms=1.8
+phase loop median_ms=1533.2 mean_ms=1528.2 p90_ms=1589.0
+tick ms median=1532.2 mean=1526.7 p90=1587.5 p99=1633.4 max=1666.1 frames=200
+segment 0-100 median_ms=1565.1 mean_ms=1565.7 p90_ms=1602.7
+segment 100-200 median_ms=1490.8 mean_ms=1487.7 p90_ms=1532.9
+png count: 2600 meta count: 200
+1.8G	busy13-data/async-default
+=== RUN sync60 11:48:42 ===
+ 11:48:42 up 4 days, 19:43,  5 users,  load average: 7.65, 5.66, 3.16
+exit=0
+traffic vehicles spawned: 30/30
+profile save_mode=sync frames=60 wall_s=101.3 drain_s=0.0 fps_wall=0.592 fps_incl_drain=0.592
+phase tick_call median_ms=576.0 mean_ms=572.0 p90_ms=588.2
+phase wait_images median_ms=177.2 mean_ms=176.0 p90_ms=195.5
+phase save median_ms=938.1 mean_ms=939.2 p90_ms=965.2
+phase meta median_ms=0.5 mean_ms=0.5 p90_ms=0.5
+phase loop median_ms=1684.5 mean_ms=1687.9 p90_ms=1719.0
+tick ms median=749.4 mean=748.0 p90=760.8 p99=767.3 max=767.3 frames=60
+segment 0-60 median_ms=749.4 mean_ms=748.0 p90_ms=760.8
+png count: 780 meta count: 60
+532M	busy13-data/sync60
+=== GPU samples summary ===
+11:42:53 95 %, 7839 MiB load=3.77
+11:42:58 95 %, 7839 MiB load=3.71
+11:43:03 63 %, 7839 MiB load=3.73
+119 busy13-data/gpu-samples.log
+=== KILL CARLA ===
+no carla process
+0 %, 336 MiB
+=== EXPERIMENT DONE 2026-12-16 11:51:38 KST ===
