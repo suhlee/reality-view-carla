@@ -360,10 +360,43 @@ def main():
             print(f"saved frame {i} (sim frame {frame})", flush=True)
 
         if tick_times:
-            ms = sorted(t * 1000 for t in tick_times)
-            print(f"tick ms median={ms[len(ms)//2]:.1f} "
-                  f"mean={sum(ms)/len(ms):.1f} p90={ms[int(len(ms)*0.9)]:.1f} "
+            raw_ms = [t * 1000 for t in tick_times]
+            ms = sorted(raw_ms)
+
+            def pct(sorted_ms, q):
+                return sorted_ms[min(len(sorted_ms) - 1,
+                                     int(len(sorted_ms) * q))]
+
+            # 장시간 수집에서 속도가 구간별로 저하되는지 보기 위한 100프레임 구간 통계.
+            segments = []
+            for start in range(0, len(raw_ms), 100):
+                seg = sorted(raw_ms[start:start + 100])
+                segments.append({
+                    "start": start, "end": start + len(seg),
+                    "median_ms": seg[len(seg) // 2],
+                    "mean_ms": sum(seg) / len(seg),
+                    "p90_ms": pct(seg, 0.9), "max_ms": seg[-1],
+                })
+            stats = {
+                "frames": len(ms),
+                "median_ms": ms[len(ms) // 2],
+                "mean_ms": sum(ms) / len(ms),
+                "p90_ms": pct(ms, 0.9), "p99_ms": pct(ms, 0.99),
+                "max_ms": ms[-1], "min_ms": ms[0],
+                "segments_100": segments,
+                "tick_ms": raw_ms,
+            }
+            with open(os.path.join(args.out, "tick_stats.json"), "w") as f:
+                json.dump(stats, f, indent=2)
+            print(f"tick ms median={stats['median_ms']:.1f} "
+                  f"mean={stats['mean_ms']:.1f} p90={stats['p90_ms']:.1f} "
+                  f"p99={stats['p99_ms']:.1f} max={stats['max_ms']:.1f} "
                   f"frames={len(ms)}", flush=True)
+            for seg in segments:
+                print(f"segment {seg['start']}-{seg['end']} "
+                      f"median_ms={seg['median_ms']:.1f} "
+                      f"mean_ms={seg['mean_ms']:.1f} "
+                      f"p90_ms={seg['p90_ms']:.1f}", flush=True)
     finally:
         if traffic_manager is not None:
             traffic_manager.set_synchronous_mode(False)
