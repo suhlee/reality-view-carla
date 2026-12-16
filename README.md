@@ -157,3 +157,11 @@
   결과: `results/2026-12-16_sam2_busy13/`.
   **미검증**: 공식 저장소 실행 경로, 보행자 분리, temporal 잔상 제거
   연결, 실시간 최적화.
+- 2026-12-16: SAM 게이팅 임계값 0.05 고정(Lee 결정, 균형형) +
+  B안 SDXL 생성 준비. SDXL fp16 + ControlNet canny 추론이
+  sequential CPU offload로 8GiB에서 동작(20스텝 768×432 59초,
+  피크 VRAM 1,257MiB; model offload는 OOM). LoRA r=4 학습
+  스모크 피크 5,165MiB. 생성물은 BEV 시점을 따라가 GT 관전
+  시점과 달라, 시점 변환을 LoRA 학습으로 가르치는 것이 핵심.
+  결과: `results/2026-12-16_sdxl_prep/`.
+  **미검증**: LoRA 실제 학습 품질, 필요 데이터량, 환각 검사.
