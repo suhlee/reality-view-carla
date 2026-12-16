@@ -221,6 +221,18 @@ def ridge_probe(x_train, y_train, x_test, y_test, lam=10.0, min_cells=30):
     pred = np.array(classes)[np.argmax(x_te @ w, axis=1)]
     per_class = {CLASS_NAMES[c]: float(np.mean(pred[y_te == c] == c))
                  for c in classes}
+    # 재현율만으로는 오탐을 볼 수 없어 클래스별 precision/IoU/F1도 낸다.
+    per_class_precision, per_class_iou, per_class_f1 = {}, {}, {}
+    for c in classes:
+        tp = int(((pred == c) & (y_te == c)).sum())
+        fp = int(((pred == c) & (y_te != c)).sum())
+        fn = int(((pred != c) & (y_te == c)).sum())
+        precision = tp / max(tp + fp, 1)
+        recall = tp / max(tp + fn, 1)
+        per_class_precision[CLASS_NAMES[c]] = float(precision)
+        per_class_iou[CLASS_NAMES[c]] = float(tp / max(tp + fp + fn, 1))
+        per_class_f1[CLASS_NAMES[c]] = float(
+            2 * precision * recall / max(precision + recall, 1e-9))
     # 중심 코사인
     cents = np.stack([x_tr[y_tr == c].mean(0) for c in classes])
     cents /= np.linalg.norm(cents, axis=1, keepdims=True) + 1e-9
@@ -233,6 +245,10 @@ def ridge_probe(x_train, y_train, x_test, y_test, lam=10.0, min_cells=30):
         "centroid_cosine_acc": float(np.mean(pred_c == y_te)),
         "centroid_balanced_acc": float(np.mean(per_class_c)),
         "per_class_ridge": per_class,
+        "per_class_precision": per_class_precision,
+        "per_class_iou": per_class_iou,
+        "per_class_f1": per_class_f1,
+        "mean_iou": float(np.mean(list(per_class_iou.values()))),
         "n_train": int(len(y_tr)), "n_test": int(len(y_te)),
         "classes": [CLASS_NAMES[c] for c in classes],
         "test_class_cells": {CLASS_NAMES[c]: int((y_te == c).sum())

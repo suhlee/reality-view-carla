@@ -82,6 +82,11 @@ res = ridge_probe(x_tr, y_tr, x_te, y_te)
 check("프로브 분리 클래스 정확도 1.0",
       res["ridge_acc"] == 1.0 and res["centroid_cosine_acc"] == 1.0,
       f"ridge={res['ridge_acc']:.3f}")
+check("프로브 precision/IoU/F1 1.0",
+      res["per_class_precision"]["vehicle"] == 1.0
+      and res["per_class_iou"]["vehicle"] == 1.0
+      and res["per_class_f1"]["vehicle"] == 1.0
+      and res["mean_iou"] == 1.0)
 
 # sample_grid 중심 샘플
 arr = np.arange(480 * 640).reshape(480, 640)
