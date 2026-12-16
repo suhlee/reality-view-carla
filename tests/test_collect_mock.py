@@ -101,6 +101,13 @@ class Image:
         self.frame = frame
         self.transform = transform
         self._name, self._w, self._h = name, width, height
+        self.width, self.height = width, height
+
+    @property
+    def raw_data(self):
+        # CARLA와 같은 BGRA 바이트 (단색). async-zlib/raw 저장 검증용.
+        r, g, b = CAMERA_COLORS.get(self._name, (128, 128, 128))
+        return bytes((b, g, r, 255)) * (self._w * self._h)
 
     def save_to_disk(self, path):
         from PIL import Image as PILImage, ImageDraw
@@ -446,7 +453,56 @@ def main():
           and all(a.destroyed for a in sem_world.actors),
           f"traffic={len(traffic_actors)} walkers={len(walker_actors)}")
 
-    # --- 5. 프레임 0 샘플 컨택트시트
+    # --- 5. 저장 모드 (async-zlib / async / none) + profile.json
+    zlib_world = World()
+    with tempfile.TemporaryDirectory() as tmp:
+        z_out = os.path.join(tmp, "zlib")
+        run_collect(zlib_world, z_out, frames=3,
+                    extra_argv=["--save-mode", "async-zlib",
+                                "--save-workers", "2"])
+        with PILImage.open(os.path.join(
+                z_out, "frame_000000", "front.png")) as im:
+            z_size, z_pixel = im.size, im.convert("RGB").getpixel((10, 10))
+        with open(os.path.join(z_out, "profile.json")) as f:
+            z_profile = json.load(f)
+        with open(os.path.join(z_out, "tick_stats.json")) as f:
+            z_stats = json.load(f)
+        z_pngs = sum(len([fn for fn in os.listdir(os.path.join(z_out, d))
+                          if fn.endswith(".png")])
+                     for d in os.listdir(z_out) if d.startswith("frame_"))
+    check("async-zlib 저장 (PNG 15개, BGRA→RGB 채널 순서, profile/tick_stats)",
+          z_pngs == 15 and z_size == (1280, 720)
+          and z_pixel == CAMERA_COLORS["front"]
+          and z_profile["save_mode"] == "async-zlib"
+          and z_profile["phases"]["tick_call"] is not None
+          and z_profile["worker_encode"] is not None
+          and z_stats["save_mode"] == "async-zlib",
+          f"pngs={z_pngs} pixel={z_pixel} fps={z_profile['effective_fps_wall']}")
+
+    async_world = World()
+    with tempfile.TemporaryDirectory() as tmp:
+        a_out = os.path.join(tmp, "async")
+        run_collect(async_world, a_out, frames=2,
+                    extra_argv=["--save-mode", "async", "--save-workers", "2"])
+        a_pngs = sum(len([fn for fn in os.listdir(os.path.join(a_out, d))
+                          if fn.endswith(".png")])
+                     for d in os.listdir(a_out) if d.startswith("frame_"))
+    check("async 저장 (워커 save_to_disk, PNG 10개)", a_pngs == 10,
+          f"pngs={a_pngs}")
+
+    none_world = World()
+    with tempfile.TemporaryDirectory() as tmp:
+        n_out = os.path.join(tmp, "none")
+        run_collect(none_world, n_out, frames=2,
+                    extra_argv=["--save-mode", "none"])
+        n_files = sorted(os.listdir(os.path.join(n_out, "frame_000000")))
+        with open(os.path.join(n_out, "profile.json")) as f:
+            n_profile = json.load(f)
+    check("none 저장 (PNG 없이 meta만, profile 기록)",
+          n_files == ["meta.json"] and n_profile["save_mode"] == "none",
+          f"files={n_files}")
+
+    # --- 6. 프레임 0 샘플 컨택트시트
     sheet = PILImage.new("RGB", (1280, 360 * 3), (20, 20, 20))
     order = ["front", "left", "right", "rear", "gt"]
     for i, cam in enumerate(order):

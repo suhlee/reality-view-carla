@@ -1,0 +1,151 @@
+=== EXPERIMENT START 2026-12-16 10:57:01 KST ===
+ 10:57:01 up 4 days, 18:51,  5 users,  load average: 0.29, 0.23, 0.62
+0 %, 387 MiB
+carla pid 1527813
+port 2000 open after ~14s
+=== RUN sync 10:57:35 ===
+ 10:57:35 up 4 days, 18:52,  5 users,  load average: 1.53, 0.53, 0.71
+exit=0
+profile save_mode=sync frames=120 wall_s=194.3 drain_s=0.0 fps_wall=0.618 fps_incl_drain=0.618
+phase tick_call median_ms=2.8 mean_ms=2.9 p90_ms=3.6
+phase wait_images median_ms=897.6 mean_ms=892.8 p90_ms=922.8
+phase save median_ms=721.5 mean_ms=723.0 p90_ms=746.8
+phase meta median_ms=0.3 mean_ms=0.4 p90_ms=0.4
+phase loop median_ms=1620.6 mean_ms=1619.2 p90_ms=1652.8
+tick ms median=900.5 mean=895.6 p90=925.4 p99=932.8 max=952.7 frames=120
+=== RUN none 11:01:06 ===
+ 11:01:06 up 4 days, 18:55,  5 users,  load average: 3.43, 2.35, 1.43
+exit=0
+profile save_mode=none frames=120 wall_s=48.4 drain_s=0.0 fps_wall=2.478 fps_incl_drain=2.478
+phase tick_call median_ms=2.7 mean_ms=2.8 p90_ms=3.4
+phase wait_images median_ms=405.2 mean_ms=399.8 p90_ms=427.9
+phase save median_ms=0.0 mean_ms=0.0 p90_ms=0.0
+phase meta median_ms=0.6 mean_ms=0.7 p90_ms=0.8
+phase loop median_ms=408.9 mean_ms=403.5 p90_ms=432.6
+tick ms median=407.8 mean=402.6 p90=431.5 p99=453.1 max=539.8 frames=120
+=== RUN async 11:02:03 ===
+ 11:02:03 up 4 days, 18:56,  5 users,  load average: 6.27, 3.32, 1.82
+exit=0
+profile save_mode=async frames=120 wall_s=49.7 drain_s=0.3 fps_wall=2.414 fps_incl_drain=2.400
+phase tick_call median_ms=2.6 mean_ms=2.7 p90_ms=3.4
+phase wait_images median_ms=412.0 mean_ms=408.2 p90_ms=433.3
+phase save median_ms=0.1 mean_ms=0.1 p90_ms=0.1
+phase meta median_ms=0.8 mean_ms=0.8 p90_ms=1.1
+phase loop median_ms=415.5 mean_ms=412.0 p90_ms=437.0
+tick ms median=414.4 mean=410.9 p90=435.6 p99=446.1 max=462.8 frames=120
+=== RUN zlib6 11:03:02 ===
+ 11:03:02 up 4 days, 18:57,  5 users,  load average: 6.81, 3.94, 2.12
+exit=0
+profile save_mode=async-zlib frames=120 wall_s=54.0 drain_s=0.6 fps_wall=2.224 fps_incl_drain=2.201
+phase tick_call median_ms=7.4 mean_ms=12.4 p90_ms=28.3
+phase wait_images median_ms=399.9 mean_ms=398.4 p90_ms=426.1
+phase save median_ms=3.8 mean_ms=3.9 p90_ms=4.3
+phase meta median_ms=22.8 mean_ms=22.4 p90_ms=47.0
+phase loop median_ms=443.0 mean_ms=444.9 p90_ms=479.7
+tick ms median=414.4 mean=410.8 p90=436.1 p99=446.2 max=465.7 frames=120
+=== RUN zlib1 11:04:06 ===
+ 11:04:06 up 4 days, 18:58,  5 users,  load average: 9.44, 5.19, 2.67
+exit=0
+profile save_mode=async-zlib frames=120 wall_s=56.2 drain_s=0.1 fps_wall=2.134 fps_incl_drain=2.128
+phase tick_call median_ms=7.2 mean_ms=14.0 p90_ms=31.6
+phase wait_images median_ms=398.3 mean_ms=398.1 p90_ms=421.9
+phase save median_ms=4.0 mean_ms=4.4 p90_ms=4.7
+phase meta median_ms=41.9 mean_ms=42.2 p90_ms=80.0
+phase loop median_ms=468.1 mean_ms=467.6 p90_ms=502.3
+tick ms median=415.7 mean=412.1 p90=437.7 p99=445.0 max=459.8 frames=120
+=== RUN raw 11:05:11 ===
+ 11:05:11 up 4 days, 18:59,  5 users,  load average: 8.04, 5.48, 2.94
+exit=0
+profile save_mode=raw frames=120 wall_s=50.2 drain_s=0.0 fps_wall=2.389 fps_incl_drain=2.388
+phase tick_call median_ms=3.0 mean_ms=3.2 p90_ms=3.9
+phase wait_images median_ms=412.5 mean_ms=408.7 p90_ms=434.4
+phase save median_ms=4.1 mean_ms=5.7 p90_ms=11.1
+phase meta median_ms=0.7 mean_ms=0.8 p90_ms=0.9
+phase loop median_ms=421.1 mean_ms=418.6 p90_ms=444.9
+tick ms median=415.9 mean=411.9 p90=436.6 p99=445.2 max=462.1 frames=120
+=== RUN none-stationary 11:06:11 ===
+ 11:06:11 up 4 days, 19:00,  5 users,  load average: 7.20, 5.69, 3.17
+exit=0
+profile save_mode=none frames=100 wall_s=33.9 drain_s=0.0 fps_wall=2.948 fps_incl_drain=2.948
+phase tick_call median_ms=2.5 mean_ms=2.6 p90_ms=3.1
+phase wait_images median_ms=335.0 mean_ms=335.7 p90_ms=339.0
+phase save median_ms=0.0 mean_ms=0.0 p90_ms=0.0
+phase meta median_ms=0.6 mean_ms=0.6 p90_ms=0.7
+phase loop median_ms=338.1 mean_ms=339.2 p90_ms=343.0
+tick ms median=337.4 mean=338.3 p90=342.2 p99=456.5 max=456.5 frames=100
+=== RUN sync2 11:06:54 ===
+ 11:06:54 up 4 days, 19:01,  5 users,  load average: 6.48, 5.73, 3.29
+exit=0
+profile save_mode=sync frames=120 wall_s=136.6 drain_s=0.0 fps_wall=0.879 fps_incl_drain=0.879
+phase tick_call median_ms=2.9 mean_ms=2.9 p90_ms=3.5
+phase wait_images median_ms=411.7 mean_ms=408.0 p90_ms=432.7
+phase save median_ms=722.6 mean_ms=726.6 p90_ms=752.1
+phase meta median_ms=0.3 mean_ms=0.4 p90_ms=0.4
+phase loop median_ms=1136.5 mean_ms=1138.1 p90_ms=1177.5
+tick ms median=414.2 mean=410.9 p90=437.0 p99=445.0 max=464.3 frames=120
+=== CLEANUP bulk frames (keep frame_000060 sample) ===
+59M	bottleneck-data
+bottleneck-data/async/frame_000060/:
+total 7672
+drwxrwxr-x 2 user user    4096 Dec 16 11:02 .
+drwxrwxr-x 3 user user    4096 Dec 16 11:09 ..
+-rw-rw-r-- 1 user user 1496250 Dec 16 11:02 front.png
+-rw-rw-r-- 1 user user 1503967 Dec 16 11:02 gt.png
+-rw-rw-r-- 1 user user 1648912 Dec 16 11:02 left.png
+-rw-rw-r-- 1 user user    1940 Dec 16 11:02 meta.json
+-rw-rw-r-- 1 user user 1574603 Dec 16 11:02 rear.png
+-rw-rw-r-- 1 user user 1605783 Dec 16 11:02 right.png
+
+bottleneck-data/none-stationary/frame_000060/:
+total 12
+drwxrwxr-x 2 user user 4096 Dec 16 11:06 .
+drwxrwxr-x 3 user user 4096 Dec 16 11:09 ..
+-rw-rw-r-- 1 user user 1904 Dec 16 11:06 meta.json
+
+bottleneck-data/none/frame_000060/:
+total 12
+drwxrwxr-x 2 user user 4096 Dec 16 11:01 .
+drwxrwxr-x 3 user user 4096 Dec 16 11:09 ..
+-rw-rw-r-- 1 user user 1939 Dec 16 11:01 meta.json
+
+bottleneck-data/raw/frame_000060/:
+total 18012
+drwxrwxr-x 2 user user    4096 Dec 16 11:05 .
+drwxrwxr-x 3 user user    4096 Dec 16 11:09 ..
+-rw-rw-r-- 1 user user 3686400 Dec 16 11:05 front.bgra
+-rw-rw-r-- 1 user user 3686400 Dec 16 11:05 gt.bgra
+-rw-rw-r-- 1 user user 3686400 Dec 16 11:05 left.bgra
+-rw-rw-r-- 1 user user    1938 Dec 16 11:05 meta.json
+-rw-rw-r-- 1 user user 3686400 Dec 16 11:05 rear.bgra
+-rw-rw-r-- 1 user user 3686400 Dec 16 11:05 right.bgra
+
+bottleneck-data/sync/frame_000060/:
+total 7444
+drwxrwxr-x 2 user user    4096 Dec 16 10:59 .
+drwxrwxr-x 3 user user    4096 Dec 16 11:09 ..
+-rw-rw-r-- 1 user user 1456678 Dec 16 10:59 front.png
+-rw-rw-r-- 1 user user 1464479 Dec 16 10:59 gt.png
+-rw-rw-r-- 1 user user 1607196 Dec 16 10:59 left.png
+-rw-rw-r-- 1 user user    1939 Dec 16 10:59 meta.json
+-rw-rw-r-- 1 user user 1496475 Dec 16 10:59 rear.png
+-rw-rw-r-- 1 user user 1576324 Dec 16 10:59 right.png
+
+bottleneck-data/sync2/frame_000060/:
+total 7584
+drwxrwxr-x 2 user user    4096 Dec 16 11:08 .
+drwxrwxr-x 3 user user    4096 Dec 16 11:09 ..
+-rw-rw-r-- 1 user user 1479397 Dec 16 11:08 front.png
+-rw-rw-r-- 1 user user 1492834 Dec 16 11:08 gt.png
+-rw-rw-r-- 1 user user 1624171 Dec 16 11:08 left.png
+-rw-rw-r-- 1 user user    1939 Dec 16 11:08 meta.json
+-rw-rw-r-- 1 user user 1560203 Dec 16 11:08 rear.png
+-rw-rw-r-- 1 user user 1585994 Dec 16 11:08 right.png
+
+bottleneck-data/zlib1/frame_000060/:
+total 9760
+drwxrwxr-x 2 user user    4096 Dec 16 11:04 .
+drwxrwxr-x 3 user user    4096 Dec 16 11:09 ..
+=== KILL CARLA ===
+no carla process
+1 %, 359 MiB
+=== EXPERIMENT DONE 2026-12-16 11:09:27 KST ===

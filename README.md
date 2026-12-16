@@ -120,3 +120,11 @@
   collect.py에 구간 통계·tick_stats.json 추가(mock 12/12).
   결과: `results/2026-12-16_speed_stability/`.
   **미검증**: tick 병목 내부 구성 분리, 교통·시맨틱·깊이 동시 장시간.
+- 2026-12-16: 병목 분리 + PNG 저장 비동기화.
+  프레임당 병목은 센서 대기(웜 약 415ms/콜드 약 903ms)와 동기 PNG
+  저장 약 722ms로 분리됐고, tick 호출은 2.8ms였다. 저장을 워커
+  스레드로 겹치는 `--save-mode async`(워커 4)가 실효 2.40프레임/초로
+  저장 생략(2.48)의 97%, 웜 동기 저장(0.88) 대비 약 2.7배였다.
+  collect.py에 단계별 profile.json 추가(mock 15/15). 기본값 async
+  전환은 Lee 결정 대기. 결과: `results/2026-12-16_bottleneck_async/`.
+  **미검증**: 장시간 콜드 경로 async, 13센서 구성 async.

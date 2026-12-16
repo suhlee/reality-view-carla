@@ -25,6 +25,16 @@
 주의: carla 파이썬 패키지 버전이 서버 버전과 맞아야 한다
 (1.0 서버 ↔ carla-1.0 wheel, 0.9.16 서버 ↔ carla==0.9.16).
 mock 검증: tests/test_collect_mock.py.
+
+저장 방식 (--save-mode, 2026-12-16 병목 분리 실험으로 추가):
+- sync(기본): 메인 스레드에서 img.save_to_disk 순차 저장 (기존 방식).
+- async: 워커 스레드에서 img.save_to_disk 병렬 저장.
+- async-zlib: 메인 스레드는 raw_data만 복사하고, 워커가 stdlib zlib로
+  PNG 인코딩 (venv10에 numpy/PIL이 없어 의존성 없이 구현).
+- raw: raw BGRA 바이트를 비동기 저장 ({name}.bgra, 변환은 오프라인).
+- none: 저장 생략 (tick 병목 분리 측정용).
+모든 모드에서 프레임별 단계 시간(tick 호출/센서 대기/저장/meta/루프)을
+profile.json에 남긴다.
 """
 
 import argparse
@@ -32,7 +42,11 @@ import json
 import os
 import queue
 import random
+import struct
+import sys
+import threading
 import time
+import zlib
 
 import carla
 
@@ -96,6 +110,114 @@ def location_dict(loc):
 
 def rotation_dict(rot):
     return {"pitch": rot.pitch, "yaw": rot.yaw, "roll": rot.roll}
+
+
+def encode_png_bgra(raw_bgra, width, height, level=6):
+    """CARLA Image.raw_data(BGRA)를 PNG 바이트로 인코딩한다 (stdlib만 사용).
+
+    venv10에는 numpy/PIL이 없어 채널 스왑과 행 필터 바이트 삽입을
+    bytes 슬라이스 대입(C 속도)으로 처리한다. 필터는 None(0) 고정 —
+    libpng 적응 필터보다 파일이 커질 수 있어 level과 함께 실측한다.
+    시맨틱 태그(R 채널)·깊이 인코딩(RGB)은 채널 순서만 바로잡으므로 보존된다.
+    """
+    rgba = bytearray(len(raw_bgra))
+    rgba[0::4] = raw_bgra[2::4]
+    rgba[1::4] = raw_bgra[1::4]
+    rgba[2::4] = raw_bgra[0::4]
+    rgba[3::4] = raw_bgra[3::4]
+    stride = width * 4
+    filtered = bytearray(height * (stride + 1))
+    for y in range(height):
+        dst = y * (stride + 1)
+        filtered[dst + 1:dst + 1 + stride] = rgba[y * stride:(y + 1) * stride]
+    comp = zlib.compress(bytes(filtered), level)
+
+    def chunk(tag, data):
+        return (struct.pack(">I", len(data)) + tag + data
+                + struct.pack(">I", zlib.crc32(tag + data) & 0xFFFFFFFF))
+
+    ihdr = struct.pack(">IIBBBBB", width, height, 8, 6, 0, 0, 0)
+    return (b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", ihdr)
+            + chunk(b"IDAT", comp) + chunk(b"IEND", b""))
+
+
+class AsyncSaver:
+    """PNG 저장을 워커 스레드로 겹치는 저장기.
+
+    큐가 차면 submit이 블록된다(backpressure). 그 대기 시간도 submit
+    반환값(초)에 포함되므로 프로파일의 save 단계에 드러난다.
+    워커 오류는 모아 두었다가 close()에서 RuntimeError로 올린다 —
+    저장 실패를 조용히 넘기면 데이터 오염을 놓친다.
+    """
+
+    def __init__(self, mode, workers, max_jobs, png_level=6):
+        if mode not in ("async", "async-zlib", "raw"):
+            raise ValueError(f"unknown async save mode: {mode}")
+        self.mode = mode
+        self.png_level = png_level
+        self.q = queue.Queue(maxsize=max_jobs)
+        self.errors = []
+        self.encode_ms = []
+        self.max_depth = 0
+        self._lock = threading.Lock()
+        self.threads = [threading.Thread(target=self._worker, daemon=True)
+                        for _ in range(workers)]
+        for t in self.threads:
+            t.start()
+
+    def submit(self, path, img):
+        """이미지 1장 저장 작업을 큐에 넣고 소요 시간(초)을 반환한다."""
+        t0 = time.perf_counter()
+        if self.mode == "async":
+            job = (path, img, None, None, None)
+        else:
+            # raw_data 복사는 메인 스레드에서 — 워커가 인코딩하는 동안
+            # 다음 tick이 진행돼도 버퍼가 바뀌지 않게 분리한다.
+            job = (path, None, bytes(img.raw_data), img.width, img.height)
+        self.q.put(job)
+        depth = self.q.qsize()
+        with self._lock:
+            self.max_depth = max(self.max_depth, depth)
+        return time.perf_counter() - t0
+
+    def _worker(self):
+        while True:
+            job = self.q.get()
+            if job is None:
+                self.q.task_done()
+                return
+            path, img, raw, width, height = job
+            t0 = time.perf_counter()
+            try:
+                if self.mode == "async":
+                    img.save_to_disk(path)
+                elif self.mode == "async-zlib":
+                    with open(path, "wb") as f:
+                        f.write(encode_png_bgra(raw, width, height,
+                                                self.png_level))
+                else:  # raw
+                    with open(path, "wb") as f:
+                        f.write(raw)
+            except Exception as e:  # noqa: BLE001 - close에서 모아 올린다
+                with self._lock:
+                    self.errors.append(f"{path}: {type(e).__name__}: {e}")
+            finally:
+                with self._lock:
+                    self.encode_ms.append((time.perf_counter() - t0) * 1000)
+                self.q.task_done()
+
+    def close(self):
+        """남은 작업을 모두 마치고 워커를 종료한다. drain 시간(초) 반환."""
+        t0 = time.perf_counter()
+        for _ in self.threads:
+            self.q.put(None)
+        for t in self.threads:
+            t.join()
+        drain_s = time.perf_counter() - t0
+        if self.errors:
+            raise RuntimeError(
+                f"async save failed {len(self.errors)}건: {self.errors[:5]}")
+        return drain_s
 
 
 def make_camera(world, ego, name, pose, width, height, mode="fisheye10",
@@ -178,7 +300,21 @@ def main():
     parser.add_argument("--traffic-seed", type=int, default=42)
     parser.add_argument("--pedestrians", type=int, default=0,
                         help="정지 보행자 수 (내비게이션 위치에 스폰, 태그 확인용)")
+    parser.add_argument("--save-mode",
+                        choices=["sync", "async", "async-zlib", "raw", "none"],
+                        default="sync",
+                        help="sync=메인 스레드 순차 저장(기본), async=워커에서 "
+                             "save_to_disk, async-zlib=raw 복사 후 워커 zlib PNG, "
+                             "raw=BGRA 비동기 저장, none=저장 생략(병목 측정)")
+    parser.add_argument("--save-workers", type=int, default=4,
+                        help="비동기 저장 워커 스레드 수")
+    parser.add_argument("--save-queue-frames", type=int, default=16,
+                        help="비동기 저장 큐에 쌓을 수 있는 프레임 수 (backpressure)")
+    parser.add_argument("--png-level", type=int, default=6,
+                        help="async-zlib PNG zlib 압축 레벨 0~9")
     args = parser.parse_args()
+    if args.save_workers < 1 or args.save_queue_frames < 1:
+        parser.error("--save-workers/--save-queue-frames는 1 이상이어야 한다")
 
     client = carla.Client(args.host, args.port)
     client.set_timeout(60.0)
@@ -317,47 +453,128 @@ def main():
 
         os.makedirs(args.out, exist_ok=True)
         tick_times = []
-        for i in range(args.frames):
-            t0 = time.perf_counter()
-            frame = world.tick()
-            # timeout 없이 기다리면 센서 하나가 멈췄을 때 영원히 매달린다.
-            images = {name: q.get(timeout=args.sensor_timeout)
-                      for name, q in queues.items()}
-            tick_times.append(time.perf_counter() - t0)
-            # 모든 카메라가 같은 프레임인지 확인 — 어긋나면 데이터가 오염된다.
-            assert all(img.frame == frame for img in images.values()), (
-                f"frame mismatch at tick {frame}: "
-                f"{ {n: img.frame for n, img in images.items()} }"
-            )
+        # 단계별 프로파일: tick_call(world.tick 호출) / wait_images(센서 큐 수신)
+        # / save(동기 저장 또는 비동기 enqueue+복사) / meta / loop(프레임 전체)
+        phases = {k: [] for k in ("tick_call", "wait_images", "save",
+                                  "meta", "loop")}
+        saver = None
+        if args.save_mode in ("async", "async-zlib", "raw"):
+            saver = AsyncSaver(args.save_mode, args.save_workers,
+                               max_jobs=args.save_queue_frames * len(queues),
+                               png_level=args.png_level)
+        drain_s = 0.0
+        wall_start = time.perf_counter()
+        try:
+            for i in range(args.frames):
+                loop_t0 = time.perf_counter()
+                t0 = time.perf_counter()
+                frame = world.tick()
+                phases["tick_call"].append(time.perf_counter() - t0)
+                t0 = time.perf_counter()
+                # timeout 없이 기다리면 센서 하나가 멈췄을 때 영원히 매달린다.
+                images = {name: q.get(timeout=args.sensor_timeout)
+                          for name, q in queues.items()}
+                phases["wait_images"].append(time.perf_counter() - t0)
+                tick_times.append(phases["tick_call"][-1]
+                                  + phases["wait_images"][-1])
+                # 모든 카메라가 같은 프레임인지 확인 — 어긋나면 데이터가 오염된다.
+                assert all(img.frame == frame for img in images.values()), (
+                    f"frame mismatch at tick {frame}: "
+                    f"{ {n: img.frame for n, img in images.items()} }"
+                )
 
-            frame_dir = os.path.join(args.out, f"frame_{i:06d}")
-            os.makedirs(frame_dir, exist_ok=True)
-            for name, img in images.items():
-                img.save_to_disk(os.path.join(frame_dir, f"{name}.png"))
+                frame_dir = os.path.join(args.out, f"frame_{i:06d}")
+                os.makedirs(frame_dir, exist_ok=True)
+                t0 = time.perf_counter()
+                if args.save_mode == "sync":
+                    for name, img in images.items():
+                        img.save_to_disk(os.path.join(frame_dir, f"{name}.png"))
+                elif saver is not None:
+                    ext = "bgra" if args.save_mode == "raw" else "png"
+                    for name, img in images.items():
+                        saver.submit(os.path.join(frame_dir, f"{name}.{ext}"),
+                                     img)
+                # none: 저장 생략 (병목 분리 측정)
+                phases["save"].append(time.perf_counter() - t0)
 
-            velocity = ego.get_velocity()
-            meta = {
-                "frame": frame,
-                "index": i,
-                "camera_mode": args.camera_mode,
-                "rig": args.rig,
-                "semantic": bool(args.semantic),
-                "depth": bool(args.depth),
-                "traffic": args.traffic,
-                "ego_location": location_dict(ego.get_location()),
-                "ego_rotation": rotation_dict(ego.get_transform().rotation),
-                "ego_velocity": location_dict(velocity),
-                "cameras": {
-                    name: {
-                        "location": location_dict(img.transform.location),
-                        "rotation": rotation_dict(img.transform.rotation),
-                    }
-                    for name, img in images.items()
-                },
+                t0 = time.perf_counter()
+                velocity = ego.get_velocity()
+                meta = {
+                    "frame": frame,
+                    "index": i,
+                    "camera_mode": args.camera_mode,
+                    "rig": args.rig,
+                    "save_mode": args.save_mode,
+                    "semantic": bool(args.semantic),
+                    "depth": bool(args.depth),
+                    "traffic": args.traffic,
+                    "ego_location": location_dict(ego.get_location()),
+                    "ego_rotation": rotation_dict(ego.get_transform().rotation),
+                    "ego_velocity": location_dict(velocity),
+                    "cameras": {
+                        name: {
+                            "location": location_dict(img.transform.location),
+                            "rotation": rotation_dict(img.transform.rotation),
+                        }
+                        for name, img in images.items()
+                    },
+                }
+                with open(os.path.join(frame_dir, "meta.json"), "w") as f:
+                    json.dump(meta, f, indent=2, default=str)
+                phases["meta"].append(time.perf_counter() - t0)
+                print(f"saved frame {i} (sim frame {frame})", flush=True)
+                phases["loop"].append(time.perf_counter() - loop_t0)
+        finally:
+            if saver is not None:
+                try:
+                    drain_s = saver.close()
+                except Exception:
+                    if sys.exc_info()[0] is None:
+                        raise
+        wall_s = time.perf_counter() - wall_start
+
+        def phase_summary(values_s):
+            if not values_s:
+                return None
+            ms = sorted(v * 1000 for v in values_s)
+            return {
+                "median_ms": ms[len(ms) // 2],
+                "mean_ms": sum(ms) / len(ms),
+                "p90_ms": ms[min(len(ms) - 1, int(len(ms) * 0.9))],
+                "max_ms": ms[-1],
+                "values_ms": [v * 1000 for v in values_s],
             }
-            with open(os.path.join(frame_dir, "meta.json"), "w") as f:
-                json.dump(meta, f, indent=2, default=str)
-            print(f"saved frame {i} (sim frame {frame})", flush=True)
+
+        profile = {
+            "save_mode": args.save_mode,
+            "save_workers": args.save_workers if saver else None,
+            "png_level": args.png_level if args.save_mode == "async-zlib" else None,
+            "frames": len(tick_times),
+            "sensors_per_frame": len(queues),
+            "stationary": bool(args.stationary),
+            "wall_s": wall_s,
+            "drain_s": drain_s,
+            "effective_fps_wall": (len(tick_times) / wall_s) if wall_s else None,
+            "effective_fps_incl_drain": (
+                len(tick_times) / (wall_s + drain_s)) if wall_s else None,
+            "phases": {k: phase_summary(v) for k, v in phases.items()},
+            "worker_encode": phase_summary(
+                [ms / 1000 for ms in saver.encode_ms]) if saver else None,
+            "max_queue_depth": saver.max_depth if saver else None,
+        }
+        with open(os.path.join(args.out, "profile.json"), "w") as f:
+            json.dump(profile, f, indent=2)
+        print(f"profile save_mode={args.save_mode} frames={len(tick_times)} "
+              f"wall_s={wall_s:.1f} drain_s={drain_s:.1f} "
+              f"fps_wall={profile['effective_fps_wall']:.3f} "
+              f"fps_incl_drain={profile['effective_fps_incl_drain']:.3f}",
+              flush=True)
+        for name in ("tick_call", "wait_images", "save", "meta", "loop"):
+            summ = profile["phases"][name]
+            if summ:
+                print(f"phase {name} median_ms={summ['median_ms']:.1f} "
+                      f"mean_ms={summ['mean_ms']:.1f} "
+                      f"p90_ms={summ['p90_ms']:.1f}", flush=True)
 
         if tick_times:
             raw_ms = [t * 1000 for t in tick_times]
@@ -379,6 +596,7 @@ def main():
                 })
             stats = {
                 "frames": len(ms),
+                "save_mode": args.save_mode,
                 "median_ms": ms[len(ms) // 2],
                 "mean_ms": sum(ms) / len(ms),
                 "p90_ms": pct(ms, 0.9), "p99_ms": pct(ms, 0.99),
