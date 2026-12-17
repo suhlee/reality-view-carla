@@ -5,8 +5,10 @@ import numpy as np
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 from sdxl_lora_train import (COND_SCALE, LORA_TARGETS, TRAIN_RES,
-                             hist_corr, lr_factor, psnr,
-                             residual_shapes, select_eval_pairs, ssim_gray,
+                             hist_corr, lr_factor, main,
+                             make_color_condition, median_blur_rgb, psnr,
+                             quantize_levels, residual_shapes,
+                             select_eval_pairs, ssim_gray,
                              stratified_timesteps)
 
 
@@ -77,3 +79,56 @@ def test_config():
     assert TRAIN_RES[0] % 8 == 0 and TRAIN_RES[1] % 8 == 0
     assert "to_q" in LORA_TARGETS and "conv1" in LORA_TARGETS
     assert COND_SCALE == 1.0
+
+
+def test_quantize_levels():
+    a = np.array([0, 40, 43, 100, 128, 200, 255], np.uint8)
+    q = quantize_levels(a, levels=4)
+    assert set(q.tolist()) <= {0, 85, 170, 255}
+    assert q[0] == 0 and q[-1] == 255 and q[3] == 85 and q[5] == 170
+
+
+def test_make_color_condition():
+    bev = np.zeros((9, 9, 3), np.uint8)
+    bev[..., 0] = 200   # 빨강 우세 영역
+    bev[..., 1] = 30
+    bev[4, 4] = [0, 255, 0]  # median blur가 지울 고립 픽셀
+    canny = np.zeros((9, 9, 3), np.uint8)
+    canny[0, :] = 255   # 엣지 행
+    cond = make_color_condition(bev, canny, median_ksize=5, levels=4)
+    assert cond.shape == bev.shape and cond.dtype == np.uint8
+    # 엣지는 흰색 오버레이
+    assert (cond[0] == 255).all()
+    # 비엣지: 양자화된 색 정체성 보존 (200->170, 30->0)
+    assert cond[8, 4].tolist() == [170, 0, 0]
+    # 고립 픽셀은 median blur로 사라짐
+    assert cond[4, 4].tolist() == [170, 0, 0]
+    # 값 집합은 양자화 단계뿐
+    assert set(np.unique(cond).tolist()) <= {0, 85, 170, 255}
+
+
+def test_median_blur_rgb_odd_only():
+    try:
+        median_blur_rgb(np.zeros((3, 3, 3), np.uint8), ksize=4)
+        raise AssertionError("even ksize must fail")
+    except ValueError:
+        pass
+
+
+def test_eval_cond_scale_and_after_only_options(monkeypatch):
+    # argparse가 --cond-scale/--after-only를 받는지 (cmd_eval은 가로챔)
+    import sdxl_lora_train as m
+    seen = {}
+    monkeypatch.setattr(m, "cmd_eval", lambda args: seen.update(vars(args)))
+    monkeypatch.setattr("sys.argv", [
+        "sdxl_lora_train.py", "eval", "--dataset", "d", "--model", "m",
+        "--controlnet", "c", "--out", "o", "--cond-scale", "1.4",
+        "--after-only"])
+    main()
+    assert seen["cond_scale"] == 1.4 and seen["after_only"] is True
+    # 기본값은 기존과 동일 (1.0, before 포함)
+    monkeypatch.setattr("sys.argv", [
+        "sdxl_lora_train.py", "eval", "--dataset", "d", "--model", "m",
+        "--controlnet", "c", "--out", "o"])
+    main()
+    assert seen["cond_scale"] == COND_SCALE and seen["after_only"] is False

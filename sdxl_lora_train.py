@@ -160,6 +160,51 @@ def select_eval_pairs(pairs, n_town15=3, n_rain=3, n_train=1):
             + pick(train, n_train))
 
 
+def quantize_levels(arr, levels=4):
+    """uint8 배열을 채널별 levels 단계(0..255 균등)로 양자화한다."""
+    if levels < 2:
+        raise ValueError("levels must be >= 2")
+    step = 255.0 / (levels - 1)
+    q = np.round(arr.astype(np.float32) / step) * step
+    return np.clip(q, 0, 255).astype(np.uint8)
+
+
+def median_blur_rgb(rgb, ksize=5):
+    """RGB uint8 median blur. cv2가 있으면 쓰고 없으면 numpy 근사.
+
+    경계 처리만 다를 뿐(cv2 reflect101 vs numpy reflect) 내부 값은
+    동일하다. 단위 테스트는 cv2 없는 환경에서도 돈다.
+    """
+    if ksize % 2 == 0 or ksize < 1:
+        raise ValueError("ksize must be odd")
+    if ksize == 1:
+        return rgb.copy()
+    try:
+        import cv2
+        return cv2.medianBlur(rgb, ksize)
+    except ImportError:
+        pad = ksize // 2
+        xp = np.pad(rgb, ((pad, pad), (pad, pad), (0, 0)), mode="reflect")
+        win = np.lib.stride_tricks.sliding_window_view(
+            xp, (ksize, ksize), axis=(0, 1))
+        return np.median(win, axis=(-1, -2)).astype(np.uint8)
+
+
+def make_color_condition(bev_rgb, canny_rgb, median_ksize=5, levels=4):
+    """색 조건 이미지: BEV RGB median blur + 채널별 양자화 후
+    canny 엣지(어느 채널이든 >0)를 흰색으로 오버레이한다.
+
+    canny만으로는 차량/도로/건물 구분과 색 정체성이 없다는 가설의
+    조건 종류 비교용(2026-12-17). 입력/출력 모두 uint8 HxWx3.
+    """
+    if bev_rgb.shape != canny_rgb.shape or bev_rgb.ndim != 3:
+        raise ValueError("shape mismatch")
+    base = quantize_levels(median_blur_rgb(bev_rgb, median_ksize), levels)
+    edge = np.any(canny_rgb > 0, axis=-1)
+    base[edge] = 255
+    return base
+
+
 def residual_shapes(res=TRAIN_RES):
     """SDXL U-Net down/mid 잔차 shape 목록 (latent 해상도 기준).
 
@@ -494,6 +539,52 @@ def cmd_train(args):
     return summary
 
 
+# ---------- condcolor 데이터셋 ----------
+
+def cmd_condcolor(args):
+    """기존 데이터셋에서 색 조건 데이터셋을 만든다.
+
+    bev/gt는 원본 디렉터리 symlink, canny 경로는 condcolor/ 아래
+    새 조건 이미지로 교체한 manifest를 쓴다. 원본은 건드리지 않는다.
+    """
+    with open(os.path.join(args.dataset, "manifest.json")) as f:
+        manifest = json.load(f)
+    pairs = manifest["pairs"]
+    src_abs = os.path.abspath(args.dataset)
+    os.makedirs(args.out, exist_ok=True)
+    for split in sorted({p["split"] for p in pairs}):
+        os.makedirs(os.path.join(args.out, split, "condcolor"),
+                    exist_ok=True)
+        for kind in ("bev", "gt"):
+            link = os.path.join(args.out, split, kind)
+            target = os.path.join(src_abs, split, kind)
+            if os.path.islink(link):
+                os.unlink(link)
+            if not os.path.exists(link):
+                os.symlink(target, link)
+    for i, p in enumerate(pairs):
+        bev = np.asarray(Image.open(
+            os.path.join(args.dataset, p["bev"])).convert("RGB"))
+        canny = np.asarray(Image.open(
+            os.path.join(args.dataset, p["canny"])).convert("RGB"))
+        cond = make_color_condition(bev, canny, args.median_ksize,
+                                    args.levels)
+        rel = os.path.join(p["split"], "condcolor",
+                           os.path.basename(p["canny"]))
+        Image.fromarray(cond).save(os.path.join(args.out, rel))
+        p["canny"] = rel
+        if i % 100 == 0:
+            print(f"condcolor {i}/{len(pairs)}", flush=True)
+    manifest["condition"] = {
+        "kind": "bev_rgb_median_quantize_plus_canny_white_overlay",
+        "median_ksize": args.median_ksize, "levels": args.levels,
+        "source_dataset": os.path.basename(src_abs)}
+    with open(os.path.join(args.out, "manifest.json"), "w") as f:
+        json.dump(manifest, f, ensure_ascii=False, indent=2)
+    print(json.dumps({"pairs": len(pairs), "out": args.out}))
+    return manifest
+
+
 # ---------- eval ----------
 
 def cmd_eval(args):
@@ -540,7 +631,7 @@ def cmd_eval(args):
         kw = dict(prompt=pair["prompt"], negative_prompt=NEGATIVE,
                   image=canny, num_inference_steps=args.steps,
                   guidance_scale=7.0,
-                  controlnet_conditioning_scale=COND_SCALE,
+                  controlnet_conditioning_scale=args.cond_scale,
                   generator=gen, width=INFER_RES[0], height=INFER_RES[1])
         if args.lora and not use_lora:
             with pipe.unet.disable_adapter():
@@ -560,6 +651,8 @@ def cmd_eval(args):
         for tag, use_lora in (("before", False), ("after", True)):
             if tag == "after" and not args.lora:
                 continue
+            if tag == "before" and args.after_only:
+                continue
             t0 = time.time()
             img = generate(pair, use_lora)
             img.save(os.path.join(args.out, f"{pair['id']}_{tag}.png"))
@@ -569,7 +662,8 @@ def cmd_eval(args):
             print(pair["id"], tag, row[tag], flush=True)
         results.append(row)
     out = {"pairs": results, "steps": args.steps, "seed": args.seed,
-           "cond_scale": COND_SCALE, "lora": args.lora,
+           "cond_scale": args.cond_scale, "after_only": args.after_only,
+           "lora": args.lora,
            "elapsed_s": round(time.time() - t_start, 1),
            "peak_vram_mib": round(
                torch.cuda.max_memory_allocated() / 1024 ** 2)}
@@ -624,7 +718,17 @@ def main():
     e.add_argument("--alpha", type=int, default=LORA_ALPHA)
     e.add_argument("--steps", type=int, default=20)
     e.add_argument("--seed", type=int, default=0)
+    e.add_argument("--cond-scale", type=float, default=COND_SCALE,
+                   help="ControlNet conditioning scale (기본 1.0)")
+    e.add_argument("--after-only", action="store_true",
+                   help="before(adapter 비활성) 생성을 건너뛴다")
     e.set_defaults(fn=cmd_eval)
+    d = sub.add_parser("condcolor")
+    d.add_argument("--dataset", required=True)
+    d.add_argument("--out", required=True)
+    d.add_argument("--median-ksize", type=int, default=5)
+    d.add_argument("--levels", type=int, default=4)
+    d.set_defaults(fn=cmd_condcolor)
     args = p.parse_args()
     args.fn(args)
 
