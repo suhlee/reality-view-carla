@@ -125,14 +125,22 @@ def align_depth_z(pred, cos_axis, gt, mask):
     p, c, g = pred[mask], cos_axis[mask], gt[mask]
     ok = np.isfinite(p) & np.isfinite(g) & (p > 0) & (c > 0.2)
     p, c, g = p[ok], c[ok], g[ok]
+    if len(p) < 10:
+        # 정렬 앵커 부족: NaN 전파 대신 항등 정렬로 폴백
+        aligned = pred / np.maximum(cos_axis, 0.05)
+        return {"scale": 1.0, "shift": 0.0, "n_mask": int(mask.sum()),
+                "fallback": True}, aligned
     a0 = np.median(g * c) / max(np.median(p), 1e-9)
     resid = np.abs(a0 * p / c - g)
     keep = resid < max(3.0 * np.median(resid), 0.5)
     A = np.stack([p[keep] / c[keep], 1.0 / c[keep]], axis=1)
     (a, b), *_ = np.linalg.lstsq(A, g[keep], rcond=None)
     aligned = (a * pred + b) / np.maximum(cos_axis, 0.05)
-    metrics = eval_depth(aligned, gt, mask)
-    metrics.update({"scale": float(a), "shift": float(b)})
+    # 지면 마스크 픽셀이 50개 미만이면 eval_depth가 None (2026-12-17
+    # Town15 비 frame20 front/center에서 재현). 정렬 자체는 유지한다.
+    metrics = eval_depth(aligned, gt, mask) or {}
+    metrics.update({"scale": float(a), "shift": float(b),
+                    "n_mask": int(mask.sum())})
     return metrics, aligned
 
 

@@ -98,5 +98,18 @@ m_z, aligned_z = align_depth_z(pred_z, cos_a, gt_ray,
 check("align_depth_z 합성 복원", m_z["abs_rel"] < 1e-6
       and abs(m_z["scale"] - 2.0) < 1e-6, f"abs_rel={m_z['abs_rel']:.2e}")
 
+# 지면 마스크가 작으면 eval_depth=None이어도 크래시 없이 정렬 반환
+small_mask = np.zeros((50, 50), bool)
+small_mask[:3, :3] = True
+m_small, aligned_small = align_depth_z(pred_z, cos_a, gt_ray, small_mask)
+check("align_depth_z 작은 마스크", m_small["n_mask"] == 9
+      and aligned_small.shape == pred_z.shape)
+
+# 마스크가 비면 항등 정렬 폴백 (NaN 전파 금지)
+m_empty, aligned_empty = align_depth_z(
+    pred_z, cos_a, gt_ray, np.zeros((50, 50), bool))
+check("align_depth_z 빈 마스크 폴백", m_empty.get("fallback") is True
+      and np.isfinite(aligned_empty).all())
+
 print(f"\n{passed}/{passed + failed} 통과")
 sys.exit(1 if failed else 0)

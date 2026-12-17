@@ -1,0 +1,790 @@
+{
+  "gate_threshold": 0.05,
+  "sam": {
+    "checkpoint": "/home/suhyung/carla-work/sam2.1-weights/sam2.1_hiera_small.pt",
+    "converted_tensors": 521,
+    "model_tensors": 357,
+    "unexpected_video_tensors": 164
+  },
+  "frame_selection": "frame>=20, 누적 이동>=4m 또는 yaw>=15도, 조건당 최대 9프레임",
+  "conditions": {
+    "town12_clear": {
+      "frames": [
+        20,
+        40,
+        54,
+        66,
+        77,
+        87,
+        97,
+        107,
+        117
+      ],
+      "ego_movement_m_fisheye": 53.2,
+      "ego_movement_m_pin8": 53.2,
+      "trajectory_diff_m_max": 0.0,
+      "meta_fisheye": {
+        "pin_rig": "pin4",
+        "fisheye_rgb": true,
+        "traffic": 20,
+        "traffic_seed": 7,
+        "traffic_radius": 120.0,
+        "spawn_index": 100,
+        "weather": "ClearNoon",
+        "map": "Carla/Maps/Town12/Town12",
+        "frames": 160,
+        "sensors": [
+          "front",
+          "front_depth",
+          "front_semantic",
+          "gt",
+          "left",
+          "left_depth",
+          "left_semantic",
+          "pin_front",
+          "pin_left",
+          "pin_rear",
+          "pin_right",
+          "rear",
+          "rear_depth",
+          "rear_semantic",
+          "right",
+          "right_depth",
+          "right_semantic"
+        ]
+      },
+      "meta_pin8": {
+        "pin_rig": "pin8",
+        "fisheye_rgb": false,
+        "traffic": 20,
+        "traffic_seed": 7,
+        "traffic_radius": 120.0,
+        "spawn_index": 100,
+        "weather": "ClearNoon",
+        "map": "Carla/Maps/Town12/Town12",
+        "frames": 160,
+        "sensors": [
+          "front_depth",
+          "front_semantic",
+          "gt",
+          "left_depth",
+          "left_semantic",
+          "pin_0",
+          "pin_1",
+          "pin_2",
+          "pin_3",
+          "pin_4",
+          "pin_5",
+          "pin_6",
+          "pin_7",
+          "rear_depth",
+          "rear_semantic",
+          "right_depth",
+          "right_semantic"
+        ]
+      },
+      "fisheye4": {
+        "label_vehicle_cells_per_frame": [
+          115,
+          118,
+          122,
+          108,
+          106,
+          99,
+          108,
+          107,
+          97
+        ],
+        "label_vehicle_cells_total": 980,
+        "variants": {
+          "sigma010": {
+            "probe_vehicle_iou_mean": 0.10709544700248366,
+            "probe_balanced_mean": 0.6722859357766566,
+            "coverage_mean": {
+              "bev_coverage_pct": 57.44444444444444,
+              "vehicle_cell_coverage_pct": 50.17777777777778,
+              "empty_pct": 42.55555555555556
+            },
+            "near_mean": {
+              "near_0_3m_coverage_pct": 80.6,
+              "near_vehicle_cells_total": 0,
+              "near_vehicle_coverage_pct_mean": null
+            },
+            "counts": {
+              "all_baseline": {
+                "tp": 616,
+                "fp": 4823,
+                "fn": 364,
+                "recall": 0.6285714285714286,
+                "precision": 0.11325611325611326,
+                "iou": 0.10615199034981906
+              },
+              "all_gated@0.05": {
+                "tp": 409,
+                "fp": 1086,
+                "fn": 571,
+                "recall": 0.4173469387755102,
+                "precision": 0.27357859531772577,
+                "iou": 0.1979670861568248
+              },
+              "own_baseline": {
+                "tp": 483,
+                "fp": 4027,
+                "fn": 9,
+                "recall": 0.9817073170731707,
+                "precision": 0.10709534368070954,
+                "iou": 0.10688205355167073
+              },
+              "own_gated@0.05": {
+                "tp": 338,
+                "fp": 843,
+                "fn": 154,
+                "recall": 0.6869918699186992,
+                "precision": 0.28619813717188824,
+                "iou": 0.2531835205992509
+              }
+            }
+          },
+          "sigma010_fill": {
+            "probe_vehicle_iou_mean": 0.1470287613765643,
+            "probe_balanced_mean": 0.7074047870902145,
+            "coverage_mean": {
+              "bev_coverage_pct": 96.04444444444444,
+              "vehicle_cell_coverage_pct": 95.81111111111112,
+              "empty_pct": 3.955555555555563
+            },
+            "near_mean": {
+              "near_0_3m_coverage_pct": 92.34444444444445,
+              "near_vehicle_cells_total": 0,
+              "near_vehicle_coverage_pct_mean": null
+            },
+            "counts": {
+              "all_baseline": {
+                "tp": 935,
+                "fp": 5437,
+                "fn": 45,
+                "recall": 0.9540816326530612,
+                "precision": 0.14673571876961708,
+                "iou": 0.14570671653420603
+              },
+              "all_gated@0.05": {
+                "tp": 745,
+                "fp": 1834,
+                "fn": 235,
+                "recall": 0.7602040816326531,
+                "precision": 0.28887165568049633,
+                "iou": 0.26474769012082444
+              },
+              "own_baseline": {
+                "tp": 930,
+                "fp": 5393,
+                "fn": 9,
+                "recall": 0.9904153354632588,
+                "precision": 0.14708208129052666,
+                "iou": 0.14687302590018952
+              },
+              "own_gated@0.05": {
+                "tp": 742,
+                "fp": 1818,
+                "fn": 197,
+                "recall": 0.7902023429179978,
+                "precision": 0.28984375,
+                "iou": 0.269133115705477
+              }
+            }
+          }
+        },
+        "process_s": 285.8,
+        "cameras": 4,
+        "views_per_frame": 12
+      },
+      "pin8": {
+        "label_vehicle_cells_per_frame": [
+          115,
+          118,
+          122,
+          108,
+          106,
+          105,
+          108,
+          107,
+          97
+        ],
+        "label_vehicle_cells_total": 986,
+        "variants": {
+          "sigma010": {
+            "probe_vehicle_iou_mean": 0.13847732406987634,
+            "probe_balanced_mean": 0.6814081639800598,
+            "coverage_mean": {
+              "bev_coverage_pct": 42.52222222222222,
+              "vehicle_cell_coverage_pct": 42.077777777777776,
+              "empty_pct": 57.47777777777778
+            },
+            "near_mean": {
+              "near_0_3m_coverage_pct": 67.17777777777778,
+              "near_vehicle_cells_total": 0,
+              "near_vehicle_coverage_pct_mean": null
+            },
+            "counts": {
+              "all_baseline": {
+                "tp": 478,
+                "fp": 2958,
+                "fn": 508,
+                "recall": 0.4847870182555781,
+                "precision": 0.13911525029103608,
+                "iou": 0.12119675456389452
+              },
+              "all_gated@0.05": {
+                "tp": 413,
+                "fp": 762,
+                "fn": 573,
+                "recall": 0.41886409736308317,
+                "precision": 0.35148936170212763,
+                "iou": 0.23627002288329518
+              },
+              "own_baseline": {
+                "tp": 402,
+                "fp": 2479,
+                "fn": 12,
+                "recall": 0.9710144927536232,
+                "precision": 0.13953488372093023,
+                "iou": 0.13895610093328725
+              },
+              "own_gated@0.05": {
+                "tp": 346,
+                "fp": 528,
+                "fn": 68,
+                "recall": 0.8357487922705314,
+                "precision": 0.39588100686498856,
+                "iou": 0.3673036093418259
+              }
+            }
+          },
+          "sigma010_fill": {
+            "probe_vehicle_iou_mean": 0.17834259431579508,
+            "probe_balanced_mean": 0.7506955909050252,
+            "coverage_mean": {
+              "bev_coverage_pct": 92.56666666666666,
+              "vehicle_cell_coverage_pct": 89.05555555555556,
+              "empty_pct": 7.433333333333337
+            },
+            "near_mean": {
+              "near_0_3m_coverage_pct": 88.15555555555557,
+              "near_vehicle_cells_total": 0,
+              "near_vehicle_coverage_pct_mean": null
+            },
+            "counts": {
+              "all_baseline": {
+                "tp": 869,
+                "fp": 3963,
+                "fn": 117,
+                "recall": 0.8813387423935092,
+                "precision": 0.17984271523178808,
+                "iou": 0.17559102849060415
+              },
+              "all_gated@0.05": {
+                "tp": 804,
+                "fp": 1468,
+                "fn": 182,
+                "recall": 0.8154158215010142,
+                "precision": 0.3538732394366197,
+                "iou": 0.3276283618581907
+              },
+              "own_baseline": {
+                "tp": 853,
+                "fp": 3891,
+                "fn": 25,
+                "recall": 0.9715261958997722,
+                "precision": 0.17980607082630692,
+                "iou": 0.1788634933948417
+              },
+              "own_gated@0.05": {
+                "tp": 788,
+                "fp": 1407,
+                "fn": 90,
+                "recall": 0.89749430523918,
+                "precision": 0.358997722095672,
+                "iou": 0.3448577680525164
+              }
+            }
+          }
+        },
+        "process_s": 171.6,
+        "cameras": 8,
+        "views_per_frame": 8
+      },
+      "representative_frame": 77
+    },
+    "town15_rain": {
+      "frames": [
+        20,
+        37,
+        50,
+        61,
+        71,
+        81,
+        91,
+        101,
+        111
+      ],
+      "ego_movement_m_fisheye": 56.0,
+      "ego_movement_m_pin8": 56.0,
+      "trajectory_diff_m_max": 0.0,
+      "meta_fisheye": {
+        "pin_rig": "pin4",
+        "fisheye_rgb": true,
+        "traffic": 20,
+        "traffic_seed": 11,
+        "traffic_radius": 120.0,
+        "spawn_index": 0,
+        "weather": "MidRainyNoon",
+        "map": "Carla/Maps/Town15/Town15",
+        "frames": 160,
+        "sensors": [
+          "front",
+          "front_depth",
+          "front_semantic",
+          "gt",
+          "left",
+          "left_depth",
+          "left_semantic",
+          "pin_front",
+          "pin_left",
+          "pin_rear",
+          "pin_right",
+          "rear",
+          "rear_depth",
+          "rear_semantic",
+          "right",
+          "right_depth",
+          "right_semantic"
+        ]
+      },
+      "meta_pin8": {
+        "pin_rig": "pin8",
+        "fisheye_rgb": false,
+        "traffic": 20,
+        "traffic_seed": 11,
+        "traffic_radius": 120.0,
+        "spawn_index": 0,
+        "weather": "MidRainyNoon",
+        "map": "Carla/Maps/Town15/Town15",
+        "frames": 160,
+        "sensors": [
+          "front_depth",
+          "front_semantic",
+          "gt",
+          "left_depth",
+          "left_semantic",
+          "pin_0",
+          "pin_1",
+          "pin_2",
+          "pin_3",
+          "pin_4",
+          "pin_5",
+          "pin_6",
+          "pin_7",
+          "rear_depth",
+          "rear_semantic",
+          "right_depth",
+          "right_semantic"
+        ]
+      },
+      "fisheye4": {
+        "label_vehicle_cells_per_frame": [
+          94,
+          124,
+          82,
+          146,
+          224,
+          235,
+          268,
+          241,
+          311
+        ],
+        "label_vehicle_cells_total": 1725,
+        "variants": {
+          "sigma010": {
+            "probe_vehicle_iou_mean": 0.1382881098966709,
+            "probe_balanced_mean": 0.7119736406975725,
+            "coverage_mean": {
+              "bev_coverage_pct": 63.099999999999994,
+              "vehicle_cell_coverage_pct": 63.56666666666667,
+              "empty_pct": 36.900000000000006
+            },
+            "near_mean": {
+              "near_0_3m_coverage_pct": 80.83333333333333,
+              "near_vehicle_cells_total": 6,
+              "near_vehicle_coverage_pct_mean": 100.0
+            },
+            "counts": {
+              "all_baseline": {
+                "tp": 1408,
+                "fp": 11633,
+                "fn": 317,
+                "recall": 0.816231884057971,
+                "precision": 0.10796718043094855,
+                "iou": 0.10540500074861506
+              },
+              "all_gated@0.05": {
+                "tp": 1123,
+                "fp": 3771,
+                "fn": 602,
+                "recall": 0.6510144927536232,
+                "precision": 0.22946465059256232,
+                "iou": 0.20433042212518196
+              },
+              "own_baseline": {
+                "tp": 1045,
+                "fp": 6417,
+                "fn": 70,
+                "recall": 0.9372197309417041,
+                "precision": 0.14004288394532297,
+                "iou": 0.13874137015400956
+              },
+              "own_gated@0.05": {
+                "tp": 1014,
+                "fp": 3140,
+                "fn": 101,
+                "recall": 0.9094170403587444,
+                "precision": 0.24410207029369282,
+                "iou": 0.2383078730904818
+              }
+            }
+          },
+          "sigma010_fill": {
+            "probe_vehicle_iou_mean": 0.16263156774072413,
+            "probe_balanced_mean": 0.7181939422146719,
+            "coverage_mean": {
+              "bev_coverage_pct": 93.5,
+              "vehicle_cell_coverage_pct": 97.85555555555555,
+              "empty_pct": 6.5
+            },
+            "near_mean": {
+              "near_0_3m_coverage_pct": 92.27777777777777,
+              "near_vehicle_cells_total": 6,
+              "near_vehicle_coverage_pct_mean": 100.0
+            },
+            "counts": {
+              "all_baseline": {
+                "tp": 1576,
+                "fp": 8421,
+                "fn": 149,
+                "recall": 0.9136231884057971,
+                "precision": 0.1576472941882565,
+                "iou": 0.15533215060122216
+              },
+              "all_gated@0.05": {
+                "tp": 1547,
+                "fp": 4759,
+                "fn": 178,
+                "recall": 0.8968115942028986,
+                "precision": 0.2453219156359023,
+                "iou": 0.23858729179518814
+              },
+              "own_baseline": {
+                "tp": 1566,
+                "fp": 7932,
+                "fn": 129,
+                "recall": 0.9238938053097345,
+                "precision": 0.16487681617182565,
+                "iou": 0.16266749766282332
+              },
+              "own_gated@0.05": {
+                "tp": 1540,
+                "fp": 4721,
+                "fn": 155,
+                "recall": 0.9085545722713865,
+                "precision": 0.24596709790768248,
+                "iou": 0.24002493765586036
+              }
+            }
+          }
+        },
+        "process_s": 265.7,
+        "cameras": 4,
+        "views_per_frame": 12
+      },
+      "pin8": {
+        "label_vehicle_cells_per_frame": [
+          94,
+          124,
+          82,
+          146,
+          224,
+          235,
+          268,
+          241,
+          311
+        ],
+        "label_vehicle_cells_total": 1725,
+        "variants": {
+          "sigma010": {
+            "probe_vehicle_iou_mean": 0.13538036271268747,
+            "probe_balanced_mean": 0.7381963519816379,
+            "coverage_mean": {
+              "bev_coverage_pct": 50.32222222222222,
+              "vehicle_cell_coverage_pct": 50.96666666666667,
+              "empty_pct": 49.67777777777778
+            },
+            "near_mean": {
+              "near_0_3m_coverage_pct": 66.36666666666666,
+              "near_vehicle_cells_total": 6,
+              "near_vehicle_coverage_pct_mean": 100.0
+            },
+            "counts": {
+              "all_baseline": {
+                "tp": 1617,
+                "fp": 17583,
+                "fn": 108,
+                "recall": 0.9373913043478261,
+                "precision": 0.08421875,
+                "iou": 0.08374766935985084
+              },
+              "all_gated@0.05": {
+                "tp": 820,
+                "fp": 2536,
+                "fn": 905,
+                "recall": 0.4753623188405797,
+                "precision": 0.24433849821215733,
+                "iou": 0.19244308847688335
+              },
+              "own_baseline": {
+                "tp": 789,
+                "fp": 4860,
+                "fn": 86,
+                "recall": 0.9017142857142857,
+                "precision": 0.13967073818374934,
+                "iou": 0.13757628596338273
+              },
+              "own_gated@0.05": {
+                "tp": 697,
+                "fp": 1949,
+                "fn": 178,
+                "recall": 0.7965714285714286,
+                "precision": 0.263416477702192,
+                "iou": 0.2468130311614731
+              }
+            }
+          },
+          "sigma010_fill": {
+            "probe_vehicle_iou_mean": 0.16819141250328706,
+            "probe_balanced_mean": 0.74517056000676,
+            "coverage_mean": {
+              "bev_coverage_pct": 91.76666666666667,
+              "vehicle_cell_coverage_pct": 96.10000000000001,
+              "empty_pct": 8.233333333333334
+            },
+            "near_mean": {
+              "near_0_3m_coverage_pct": 87.94444444444446,
+              "near_vehicle_cells_total": 6,
+              "near_vehicle_coverage_pct_mean": 100.0
+            },
+            "counts": {
+              "all_baseline": {
+                "tp": 1575,
+                "fp": 8056,
+                "fn": 150,
+                "recall": 0.9130434782608695,
+                "precision": 0.16353442010175476,
+                "iou": 0.16102647991002966
+              },
+              "all_gated@0.05": {
+                "tp": 1439,
+                "fp": 4318,
+                "fn": 286,
+                "recall": 0.8342028985507246,
+                "precision": 0.2499565746048289,
+                "iou": 0.2381267582326659
+              },
+              "own_baseline": {
+                "tp": 1540,
+                "fp": 7450,
+                "fn": 128,
+                "recall": 0.9232613908872902,
+                "precision": 0.17130144605116795,
+                "iou": 0.16889668787014697
+              },
+              "own_gated@0.05": {
+                "tp": 1436,
+                "fp": 4267,
+                "fn": 232,
+                "recall": 0.8609112709832134,
+                "precision": 0.251797299666842,
+                "iou": 0.24195450716090985
+              }
+            }
+          }
+        },
+        "process_s": 164.9,
+        "cameras": 8,
+        "views_per_frame": 8
+      },
+      "representative_frame": 71
+    }
+  },
+  "aggregate": {
+    "fisheye4": {
+      "sigma010": {
+        "counts": {
+          "all_baseline": {
+            "tp": 2024,
+            "fp": 16456,
+            "fn": 681,
+            "recall": 0.7482439926062847,
+            "precision": 0.10952380952380952,
+            "iou": 0.105631230102813
+          },
+          "all_gated@0.05": {
+            "tp": 1532,
+            "fp": 4857,
+            "fn": 1173,
+            "recall": 0.566358595194085,
+            "precision": 0.23978713413679761,
+            "iou": 0.20259190690293574
+          },
+          "own_baseline": {
+            "tp": 1528,
+            "fp": 10444,
+            "fn": 79,
+            "recall": 0.9508400746733043,
+            "precision": 0.12763113932509187,
+            "iou": 0.12679445689154428
+          },
+          "own_gated@0.05": {
+            "tp": 1352,
+            "fp": 3983,
+            "fn": 255,
+            "recall": 0.8413192283758556,
+            "precision": 0.2534208059981256,
+            "iou": 0.24186046511627907
+          }
+        },
+        "bev_coverage_pct_mean": 60.27222222222222,
+        "near_0_3m_coverage_pct_mean": 80.71666666666667,
+        "label_vehicle_cells_total": 2705
+      },
+      "sigma010_fill": {
+        "counts": {
+          "all_baseline": {
+            "tp": 2511,
+            "fp": 13858,
+            "fn": 194,
+            "recall": 0.9282809611829944,
+            "precision": 0.15339971898100066,
+            "iou": 0.15160297047636298
+          },
+          "all_gated@0.05": {
+            "tp": 2292,
+            "fp": 6593,
+            "fn": 413,
+            "recall": 0.8473197781885398,
+            "precision": 0.2579628587507034,
+            "iou": 0.24650462465046247
+          },
+          "own_baseline": {
+            "tp": 2496,
+            "fp": 13325,
+            "fn": 138,
+            "recall": 0.9476082004555809,
+            "precision": 0.15776499589153656,
+            "iou": 0.15640077699103955
+          },
+          "own_gated@0.05": {
+            "tp": 2282,
+            "fp": 6539,
+            "fn": 352,
+            "recall": 0.8663629460895975,
+            "precision": 0.2587008275705702,
+            "iou": 0.24877357462117083
+          }
+        },
+        "bev_coverage_pct_mean": 94.77222222222221,
+        "near_0_3m_coverage_pct_mean": 92.3111111111111,
+        "label_vehicle_cells_total": 2705
+      }
+    },
+    "pin8": {
+      "sigma010": {
+        "counts": {
+          "all_baseline": {
+            "tp": 2095,
+            "fp": 20541,
+            "fn": 616,
+            "recall": 0.7727775728513464,
+            "precision": 0.09255168757731048,
+            "iou": 0.09009977636332359
+          },
+          "all_gated@0.05": {
+            "tp": 1233,
+            "fp": 3298,
+            "fn": 1478,
+            "recall": 0.4548137218738473,
+            "precision": 0.2721253586404767,
+            "iou": 0.20519221168247628
+          },
+          "own_baseline": {
+            "tp": 1191,
+            "fp": 7339,
+            "fn": 98,
+            "recall": 0.9239720713731575,
+            "precision": 0.1396248534583822,
+            "iou": 0.13803894297635605
+          },
+          "own_gated@0.05": {
+            "tp": 1043,
+            "fp": 2477,
+            "fn": 246,
+            "recall": 0.8091543832428238,
+            "precision": 0.2963068181818182,
+            "iou": 0.27695167286245354
+          }
+        },
+        "bev_coverage_pct_mean": 46.42222222222222,
+        "near_0_3m_coverage_pct_mean": 66.77222222222221,
+        "label_vehicle_cells_total": 2711
+      },
+      "sigma010_fill": {
+        "counts": {
+          "all_baseline": {
+            "tp": 2444,
+            "fp": 12019,
+            "fn": 267,
+            "recall": 0.901512357063814,
+            "precision": 0.16898292193874023,
+            "iou": 0.16591989137813984
+          },
+          "all_gated@0.05": {
+            "tp": 2243,
+            "fp": 5786,
+            "fn": 468,
+            "recall": 0.8273699741792696,
+            "precision": 0.2793623116203761,
+            "iou": 0.2639755207720372
+          },
+          "own_baseline": {
+            "tp": 2393,
+            "fp": 11341,
+            "fn": 153,
+            "recall": 0.9399057344854674,
+            "precision": 0.17423911460608707,
+            "iou": 0.1723194354432203
+          },
+          "own_gated@0.05": {
+            "tp": 2224,
+            "fp": 5674,
+            "fn": 322,
+            "recall": 0.8735271013354281,
+            "precision": 0.28159027601924536,
+            "iou": 0.2705596107055961
+          }
+        },
+        "bev_coverage_pct_mean": 92.16666666666666,
+        "near_0_3m_coverage_pct_mean": 88.05000000000001,
+        "label_vehicle_cells_total": 2711
+      }
+    }
+  },
+  "vram_peak_mib": 3804.513671875,
+  "elapsed_s": 903.7
+}

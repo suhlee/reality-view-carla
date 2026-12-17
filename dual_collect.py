@@ -58,6 +58,12 @@ def main():
     ap.add_argument("--spawn-index", type=int, default=0)
     ap.add_argument("--pin-rig", choices=sorted(PIN_RIGS), default="pin4")
     ap.add_argument("--no-fisheye-rgb", action="store_true")
+    ap.add_argument("--map", dest="map_name", default=None,
+                    help="수집 전 로드할 맵 (collect.py와 같은 EmptyMap 경유)")
+    ap.add_argument("--weather", default=None,
+                    help="날씨 프리셋 이름 (carla.WeatherParameters 속성명)")
+    ap.add_argument("--traffic-radius", type=float, default=0.0,
+                    help="교통 스폰 후보를 ego에서 이 거리(m) 이내로 제한")
     args = ap.parse_args()
     out = os.path.expanduser(args.out)
     os.makedirs(out, exist_ok=True)
@@ -65,6 +71,31 @@ def main():
     client = carla.Client(args.host, args.port)
     client.set_timeout(60.0)
     world = client.get_world()
+    if args.map_name:
+        # collect.py와 동일: 직접 전환은 Vulkan OOM 크래시, EmptyMap 경유
+        try:
+            current_map = world.get_map().name
+        except Exception:  # noqa: BLE001
+            current_map = None
+        if current_map and (current_map == args.map_name
+                            or current_map.endswith("/" + args.map_name)):
+            print(f"map already loaded: {current_map}", flush=True)
+        else:
+            client.set_timeout(300.0)
+            try:
+                if args.map_name != "EmptyMap":
+                    client.load_world("EmptyMap")
+                    time.sleep(5)
+                world = client.load_world(args.map_name)
+            finally:
+                client.set_timeout(60.0)
+            print(f"map loaded: {args.map_name} (via EmptyMap)", flush=True)
+    if args.weather:
+        preset = getattr(carla.WeatherParameters, args.weather, None)
+        if preset is None:
+            ap.error(f"unknown weather preset: {args.weather}")
+        world.set_weather(preset)
+        print(f"weather set: {args.weather}", flush=True)
     print("map:", world.get_map().name, flush=True)
     settings = world.get_settings()
     settings.synchronous_mode = True
@@ -132,7 +163,10 @@ def main():
         vehicle_bps = [bp for bp in bp_lib.filter("vehicle.*")
                        if bp.get_attribute("number_of_wheels").as_int() == 4][:6]
         candidates = [p for p in spawn_points
-                      if p.location.distance(spawn.location) > 15.0]
+                      if p.location.distance(spawn.location) > 15.0
+                      and (args.traffic_radius <= 0
+                           or p.location.distance(spawn.location)
+                           <= args.traffic_radius)]
         rng.shuffle(candidates)
         spawned = 0
         for point in candidates:
@@ -155,12 +189,15 @@ def main():
         meta = {"pin_rig": args.pin_rig,
                 "fisheye_rgb": not args.no_fisheye_rgb, "traffic": spawned,
                 "traffic_seed": args.traffic_seed,
+                "traffic_radius": args.traffic_radius,
                 "spawn_index": args.spawn_index,
+                "weather": args.weather,
                 "map": world.get_map().name, "frames": args.frames,
                 "sensors": sorted(queues)}
         with open(os.path.join(out, "meta.json"), "w") as f:
             json.dump(meta, f, indent=2)
         t0 = time.time()
+        ego_log = []
         for i in range(args.frames):
             frame = world.tick()
             images = {n: q.get(timeout=30.0) for n, q in queues.items()}
@@ -170,10 +207,15 @@ def main():
             os.makedirs(fdir, exist_ok=True)
             for n, img in images.items():
                 img.save_to_disk(os.path.join(fdir, f"{n}.png"))
+            loc = ego.get_location()
+            rot = ego.get_transform().rotation
+            ego_log.append({"frame": i, "x": loc.x, "y": loc.y,
+                            "z": loc.z, "yaw": rot.yaw})
             if i % 10 == 0:
-                loc = ego.get_location()
                 print(f"frame {i} ego=({loc.x:.1f},{loc.y:.1f}) "
                       f"{time.time() - t0:.0f}s", flush=True)
+        with open(os.path.join(out, "ego_log.json"), "w") as f:
+            json.dump(ego_log, f)
         print(f"done {args.frames} frames in {time.time() - t0:.0f}s",
               flush=True)
     finally:

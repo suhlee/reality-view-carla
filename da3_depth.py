@@ -40,7 +40,10 @@ RIG = {
     "right": {"pos": (0.0, 1.0, 1.5), "pitch": -15.0, "yaw": 90.0},
 }
 FOV_DEG = 190.0
-GROUND_TAGS = (1, 24)  # Roads, RoadLines (CARLA 1.0 태그)
+# Roads, RoadLines, Ground (CARLA 1.0 태그). Town15는 도로 표면이
+# 1(Roads)이 아니라 25(Ground)로 찍혀 25를 빼면 정렬 마스크가 빈다
+# (2026-12-17 재검증에서 재현). Town10/12에서 25는 무시할 수준이다.
+GROUND_TAGS = (1, 24, 25)
 
 
 def camera_axes(pitch_deg, yaw_deg):
