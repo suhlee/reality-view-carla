@@ -75,11 +75,12 @@ CLASS_NAMES = list(CLASS_TAGS)
 
 
 # ---------------------------------------------------------------- LSS 기하
-def depth_distribution(depth, mode):
+def depth_distribution(depth, mode, sigma_log=GAUSS_SIGMA_LOG):
     """깊이 배열 (N,) -> bin 확률 (N, len(DEPTH_BINS)).
 
     da3_gauss/uniform만 분포를 만들고, point 모드는 가장 가까운 bin
     one-hot이다. 무효 깊이(nan/범위 밖)는 전부 0 행.
+    sigma_log는 da3_gauss의 log 깊이 가우시안 폭 (기본 0.10).
     """
     depth = np.asarray(depth, dtype=float)
     n_bins = len(DEPTH_BINS)
@@ -94,7 +95,7 @@ def depth_distribution(depth, mode):
     log_d = np.log(np.clip(depth[valid], DEPTH_BINS[0], DEPTH_BINS[-1]))
     log_bins = np.log(DEPTH_BINS)
     if mode == "da3_gauss":
-        z = (log_bins[None, :] - log_d[:, None]) / GAUSS_SIGMA_LOG
+        z = (log_bins[None, :] - log_d[:, None]) / sigma_log
         p = np.exp(-0.5 * z ** 2)
         prob[valid] = p / p.sum(axis=1, keepdims=True)
     else:  # point 모드들

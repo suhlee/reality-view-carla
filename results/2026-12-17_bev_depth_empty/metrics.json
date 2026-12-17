@@ -1,0 +1,547 @@
+{
+  "frames": [
+    "frame_000030",
+    "frame_000040",
+    "frame_000050",
+    "frame_000060",
+    "frame_000070",
+    "frame_000080",
+    "frame_000090",
+    "frame_000100",
+    "frame_000110"
+  ],
+  "gate_threshold": 0.05,
+  "candidates": {
+    "point": {
+      "mode": "da3_point",
+      "sigma_log": null,
+      "fill": false
+    },
+    "sigma005": {
+      "mode": "da3_gauss",
+      "sigma_log": 0.05,
+      "fill": false
+    },
+    "sigma010": {
+      "mode": "da3_gauss",
+      "sigma_log": 0.1,
+      "fill": false
+    },
+    "sigma020": {
+      "mode": "da3_gauss",
+      "sigma_log": 0.2,
+      "fill": false
+    },
+    "sigma010_fill": {
+      "mode": "da3_gauss",
+      "sigma_log": 0.1,
+      "fill": true
+    }
+  },
+  "sam": {
+    "checkpoint": "/home/suhyung/carla-work/sam2.1-weights/sam2.1_hiera_small.pt",
+    "converted_tensors": 521,
+    "model_tensors": 357,
+    "unexpected_video_tensors": 164
+  },
+  "pca64_var_ratio": 0.8608434200286865,
+  "vram_peak_mib": 3804.50244140625,
+  "label_vehicle_cells_per_frame": [
+    94,
+    115,
+    180,
+    232,
+    244,
+    222,
+    210,
+    223,
+    229
+  ],
+  "label_vehicle_cells_total": 1749,
+  "common_vehicle_cells_total": 511,
+  "results": {
+    "point": {
+      "probe": {
+        "balanced_acc_mean": 0.7767900903380033,
+        "vehicle_recall_mean": 0.9806163328197226,
+        "vehicle_precision_mean": 0.1692440642378064,
+        "vehicle_iou_mean": 0.168683823428954
+      },
+      "coverage_mean": {
+        "bev_coverage_pct": 25.755555555555556,
+        "labeled_cell_coverage_pct": 39.144444444444446,
+        "vehicle_cell_coverage_pct": 27.844444444444445,
+        "empty_pct": 74.24444444444444
+      },
+      "counts": {
+        "all_baseline": {
+          "tp": 501,
+          "fp": 2470,
+          "fn": 1248,
+          "recall": 0.2864493996569468,
+          "precision": 0.1686300908784921,
+          "iou": 0.11874851860630481
+        },
+        "all_gated@0.05": {
+          "tp": 487,
+          "fp": 636,
+          "fn": 1262,
+          "recall": 0.27844482561463696,
+          "precision": 0.43365983971504896,
+          "iou": 0.20419287211740042
+        },
+        "all_gated_fillscore@0.05": {
+          "tp": 487,
+          "fp": 636,
+          "fn": 1262,
+          "recall": 0.27844482561463696,
+          "precision": 0.43365983971504896,
+          "iou": 0.20419287211740042
+        },
+        "common_gated@0.05": {
+          "tp": 487,
+          "fp": 636,
+          "fn": 24,
+          "recall": 0.9530332681017613,
+          "precision": 0.43365983971504896,
+          "iou": 0.4245858761987794
+        },
+        "own_baseline": {
+          "tp": 501,
+          "fp": 2470,
+          "fn": 10,
+          "recall": 0.9804305283757339,
+          "precision": 0.1686300908784921,
+          "iou": 0.16806440791680644
+        },
+        "own_gated@0.05": {
+          "tp": 487,
+          "fp": 636,
+          "fn": 24,
+          "recall": 0.9530332681017613,
+          "precision": 0.43365983971504896,
+          "iou": 0.4245858761987794
+        },
+        "own_gated_fillscore@0.05": {
+          "tp": 487,
+          "fp": 636,
+          "fn": 24,
+          "recall": 0.9530332681017613,
+          "precision": 0.43365983971504896,
+          "iou": 0.4245858761987794
+        }
+      }
+    },
+    "sigma005": {
+      "probe": {
+        "balanced_acc_mean": 0.7070167112784589,
+        "vehicle_recall_mean": 0.9810001000433521,
+        "vehicle_precision_mean": 0.22078149831929528,
+        "vehicle_iou_mean": 0.21980848929313568
+      },
+      "coverage_mean": {
+        "bev_coverage_pct": 37.733333333333334,
+        "labeled_cell_coverage_pct": 51.44444444444444,
+        "vehicle_cell_coverage_pct": 38.51111111111111,
+        "empty_pct": 62.266666666666666
+      },
+      "counts": {
+        "all_baseline": {
+          "tp": 789,
+          "fp": 2749,
+          "fn": 960,
+          "recall": 0.451114922813036,
+          "precision": 0.22300734878462408,
+          "iou": 0.17541129390840374
+        },
+        "all_gated@0.05": {
+          "tp": 749,
+          "fp": 944,
+          "fn": 1000,
+          "recall": 0.4282447112635792,
+          "precision": 0.44240992321323097,
+          "iou": 0.2781284812476792
+        },
+        "all_gated_fillscore@0.05": {
+          "tp": 749,
+          "fp": 944,
+          "fn": 1000,
+          "recall": 0.4282447112635792,
+          "precision": 0.44240992321323097,
+          "iou": 0.2781284812476792
+        },
+        "common_gated@0.05": {
+          "tp": 489,
+          "fp": 623,
+          "fn": 22,
+          "recall": 0.9569471624266145,
+          "precision": 0.4397482014388489,
+          "iou": 0.4312169312169312
+        },
+        "own_baseline": {
+          "tp": 683,
+          "fp": 2456,
+          "fn": 13,
+          "recall": 0.9813218390804598,
+          "precision": 0.21758521822236382,
+          "iou": 0.21668781725888325
+        },
+        "own_gated@0.05": {
+          "tp": 658,
+          "fp": 848,
+          "fn": 38,
+          "recall": 0.9454022988505747,
+          "precision": 0.43691899070385126,
+          "iou": 0.4261658031088083
+        },
+        "own_gated_fillscore@0.05": {
+          "tp": 658,
+          "fp": 848,
+          "fn": 38,
+          "recall": 0.9454022988505747,
+          "precision": 0.43691899070385126,
+          "iou": 0.4261658031088083
+        }
+      }
+    },
+    "sigma010": {
+      "probe": {
+        "balanced_acc_mean": 0.7114554710921805,
+        "vehicle_recall_mean": 0.9574546808798777,
+        "vehicle_precision_mean": 0.21568737932090906,
+        "vehicle_iou_mean": 0.21370578730025735
+      },
+      "coverage_mean": {
+        "bev_coverage_pct": 51.41111111111111,
+        "labeled_cell_coverage_pct": 63.888888888888886,
+        "vehicle_cell_coverage_pct": 51.288888888888884,
+        "empty_pct": 48.58888888888889
+      },
+      "counts": {
+        "all_baseline": {
+          "tp": 986,
+          "fp": 3562,
+          "fn": 763,
+          "recall": 0.5637507146941109,
+          "precision": 0.2167985927880387,
+          "iou": 0.18565241950668424
+        },
+        "all_gated@0.05": {
+          "tp": 896,
+          "fp": 1138,
+          "fn": 853,
+          "recall": 0.5122927387078331,
+          "precision": 0.44051130776794495,
+          "iou": 0.3103567717353654
+        },
+        "all_gated_fillscore@0.05": {
+          "tp": 935,
+          "fp": 1199,
+          "fn": 814,
+          "recall": 0.5345911949685535,
+          "precision": 0.4381443298969072,
+          "iou": 0.31716417910447764
+        },
+        "common_gated@0.05": {
+          "tp": 494,
+          "fp": 644,
+          "fn": 17,
+          "recall": 0.9667318982387475,
+          "precision": 0.43409490333919154,
+          "iou": 0.4277056277056277
+        },
+        "own_baseline": {
+          "tp": 875,
+          "fp": 3240,
+          "fn": 40,
+          "recall": 0.9562841530054644,
+          "precision": 0.212636695018226,
+          "iou": 0.21058965102286403
+        },
+        "own_gated@0.05": {
+          "tp": 825,
+          "fp": 1066,
+          "fn": 90,
+          "recall": 0.9016393442622951,
+          "precision": 0.43627710206240083,
+          "iou": 0.4164563351842504
+        },
+        "own_gated_fillscore@0.05": {
+          "tp": 825,
+          "fp": 1066,
+          "fn": 90,
+          "recall": 0.9016393442622951,
+          "precision": 0.43627710206240083,
+          "iou": 0.4164563351842504
+        }
+      }
+    },
+    "sigma020": {
+      "probe": {
+        "balanced_acc_mean": 0.6934605085163258,
+        "vehicle_recall_mean": 0.9310625835614694,
+        "vehicle_precision_mean": 0.1935045792850435,
+        "vehicle_iou_mean": 0.19079918024482168
+      },
+      "coverage_mean": {
+        "bev_coverage_pct": 69.61111111111113,
+        "labeled_cell_coverage_pct": 79.6111111111111,
+        "vehicle_cell_coverage_pct": 71.45555555555556,
+        "empty_pct": 30.38888888888887
+      },
+      "counts": {
+        "all_baseline": {
+          "tp": 1382,
+          "fp": 5650,
+          "fn": 367,
+          "recall": 0.7901658090337336,
+          "precision": 0.1965301478953356,
+          "iou": 0.18678199756723882
+        },
+        "all_gated@0.05": {
+          "tp": 941,
+          "fp": 1285,
+          "fn": 808,
+          "recall": 0.538021726700972,
+          "precision": 0.42273135669362083,
+          "iou": 0.3101516150296638
+        },
+        "all_gated_fillscore@0.05": {
+          "tp": 1269,
+          "fp": 1653,
+          "fn": 480,
+          "recall": 0.725557461406518,
+          "precision": 0.4342915811088296,
+          "iou": 0.373015873015873
+        },
+        "common_gated@0.05": {
+          "tp": 496,
+          "fp": 675,
+          "fn": 15,
+          "recall": 0.9706457925636007,
+          "precision": 0.42356959863364646,
+          "iou": 0.418212478920742
+        },
+        "own_baseline": {
+          "tp": 1172,
+          "fp": 4931,
+          "fn": 88,
+          "recall": 0.9301587301587302,
+          "precision": 0.19203670326069147,
+          "iou": 0.18930705863350025
+        },
+        "own_gated@0.05": {
+          "tp": 941,
+          "fp": 1285,
+          "fn": 319,
+          "recall": 0.7468253968253968,
+          "precision": 0.42273135669362083,
+          "iou": 0.36974459724950887
+        },
+        "own_gated_fillscore@0.05": {
+          "tp": 1093,
+          "fp": 1449,
+          "fn": 167,
+          "recall": 0.8674603174603175,
+          "precision": 0.42997639653815894,
+          "iou": 0.4034699150978221
+        }
+      }
+    },
+    "sigma010_fill": {
+      "probe": {
+        "balanced_acc_mean": 0.7365941322672287,
+        "vehicle_recall_mean": 0.9609914791772494,
+        "vehicle_precision_mean": 0.25764136734786003,
+        "vehicle_iou_mean": 0.25506941836805125
+      },
+      "coverage_mean": {
+        "bev_coverage_pct": 92.71111111111112,
+        "labeled_cell_coverage_pct": 97.0,
+        "vehicle_cell_coverage_pct": 91.02222222222223,
+        "empty_pct": 7.288888888888877
+      },
+      "counts": {
+        "all_baseline": {
+          "tp": 1549,
+          "fp": 4473,
+          "fn": 200,
+          "recall": 0.8856489422527158,
+          "precision": 0.2572235137827964,
+          "iou": 0.24895531983285119
+        },
+        "all_gated@0.05": {
+          "tp": 928,
+          "fp": 1161,
+          "fn": 821,
+          "recall": 0.5305889079473985,
+          "precision": 0.44423168980373384,
+          "iou": 0.31890034364261166
+        },
+        "all_gated_fillscore@0.05": {
+          "tp": 1497,
+          "fp": 1871,
+          "fn": 252,
+          "recall": 0.855917667238422,
+          "precision": 0.4444774346793349,
+          "iou": 0.4135359116022099
+        },
+        "common_gated@0.05": {
+          "tp": 493,
+          "fp": 647,
+          "fn": 18,
+          "recall": 0.9647749510763209,
+          "precision": 0.4324561403508772,
+          "iou": 0.42573402417962003
+        },
+        "own_baseline": {
+          "tp": 1528,
+          "fp": 4459,
+          "fn": 64,
+          "recall": 0.9597989949748744,
+          "precision": 0.2552196425588776,
+          "iou": 0.25252024458767147
+        },
+        "own_gated@0.05": {
+          "tp": 911,
+          "fp": 1158,
+          "fn": 681,
+          "recall": 0.5722361809045227,
+          "precision": 0.4403093281778637,
+          "iou": 0.3312727272727273
+        },
+        "own_gated_fillscore@0.05": {
+          "tp": 1477,
+          "fp": 1860,
+          "fn": 115,
+          "recall": 0.9277638190954773,
+          "precision": 0.4426131255618819,
+          "iou": 0.42786790266512165
+        }
+      }
+    }
+  },
+  "baseline_reproduction": {
+    "own_baseline": {
+      "expected": {
+        "tp": 875,
+        "fp": 3240,
+        "fn": 40
+      },
+      "got": {
+        "tp": 875,
+        "fp": 3240,
+        "fn": 40
+      },
+      "match": true
+    },
+    "own_gated@0.05": {
+      "expected": {
+        "tp": 825,
+        "fp": 1066,
+        "fn": 90
+      },
+      "got": {
+        "tp": 825,
+        "fp": 1066,
+        "fn": 90
+      },
+      "match": true
+    }
+  },
+  "best_by_all_gated_iou": "sigma010_fill",
+  "elapsed_s": 222.5,
+  "frame_000070": {
+    "gt_vehicle_cells": 244,
+    "point": {
+      "own_gated@0.05": {
+        "tp": 100,
+        "fp": 110,
+        "fn": 3,
+        "recall": 0.970873786407767,
+        "precision": 0.47619047619047616,
+        "iou": 0.4694835680751174
+      },
+      "all_gated@0.05": {
+        "tp": 100,
+        "fp": 110,
+        "fn": 144,
+        "recall": 0.4098360655737705,
+        "precision": 0.47619047619047616,
+        "iou": 0.2824858757062147
+      }
+    },
+    "sigma005": {
+      "own_gated@0.05": {
+        "tp": 132,
+        "fp": 147,
+        "fn": 5,
+        "recall": 0.9635036496350365,
+        "precision": 0.4731182795698925,
+        "iou": 0.4647887323943662
+      },
+      "all_gated@0.05": {
+        "tp": 143,
+        "fp": 159,
+        "fn": 101,
+        "recall": 0.5860655737704918,
+        "precision": 0.4735099337748344,
+        "iou": 0.3548387096774194
+      }
+    },
+    "sigma010": {
+      "own_gated@0.05": {
+        "tp": 159,
+        "fp": 175,
+        "fn": 10,
+        "recall": 0.9408284023668639,
+        "precision": 0.47604790419161674,
+        "iou": 0.4622093023255814
+      },
+      "all_gated@0.05": {
+        "tp": 164,
+        "fp": 182,
+        "fn": 80,
+        "recall": 0.6721311475409836,
+        "precision": 0.47398843930635837,
+        "iou": 0.38497652582159625
+      }
+    },
+    "sigma020": {
+      "own_gated@0.05": {
+        "tp": 164,
+        "fp": 186,
+        "fn": 35,
+        "recall": 0.8241206030150754,
+        "precision": 0.4685714285714286,
+        "iou": 0.42597402597402595
+      },
+      "all_gated@0.05": {
+        "tp": 164,
+        "fp": 186,
+        "fn": 80,
+        "recall": 0.6721311475409836,
+        "precision": 0.4685714285714286,
+        "iou": 0.3813953488372093
+      }
+    },
+    "sigma010_fill": {
+      "own_gated@0.05": {
+        "tp": 165,
+        "fp": 179,
+        "fn": 73,
+        "recall": 0.6932773109243697,
+        "precision": 0.4796511627906977,
+        "iou": 0.39568345323741005
+      },
+      "all_gated@0.05": {
+        "tp": 165,
+        "fp": 179,
+        "fn": 79,
+        "recall": 0.6762295081967213,
+        "precision": 0.4796511627906977,
+        "iou": 0.3900709219858156
+      }
+    }
+  }
+}
