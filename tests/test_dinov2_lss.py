@@ -6,7 +6,8 @@ import sys
 import numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from dinov2_lss import (BEV_N, DEPTH_BINS, bev_label_map, depth_distribution,
+from dinov2_lss import (BEV_N, DEPTH_BINS, ENCODERS, bev_label_map,
+                        depth_distribution,
                         merge_bev, pca_project, ridge_probe, sample_grid,
                         splat_bev)
 
@@ -101,6 +102,16 @@ label, purity, votes = bev_label_map(sems, gts)
 check("라벨 맵 도로 셀 존재", (label == 0).sum() > 100,
       f"road={(label == 0).sum()}")
 check("footprint 라벨 무효", label[BEV_N // 2, BEV_N // 2] == -1)
+
+# 인코더 설정: ViT-S 384/6, ViT-B 768/12 (head_dim 둘 다 64)
+check("인코더 설정 ViT-S/B",
+      ENCODERS["vits14"] == {"embed_dim": 384, "heads": 6}
+      and ENCODERS["vitb14"] == {"embed_dim": 768, "heads": 12}
+      and all(v["embed_dim"] // v["heads"] == 64
+              for v in ENCODERS.values()))
+# PCA는 ViT-B 차원(768)에서도 64로 줄인다
+proj_b, _m, _c, _e = pca_project(rng.normal(size=(300, 768)), dim=64)
+check("PCA 768->64 shape", proj_b.shape == (300, 64))
 
 print(f"\n{passed}/{passed + failed} 통과")
 sys.exit(1 if failed else 0)

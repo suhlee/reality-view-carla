@@ -48,7 +48,10 @@ LSS_VIEWS = ["center", "left", "right"]
 INPUT_W, INPUT_H = 504, 378        # 패치 14의 배수 (36x27 그리드)
 PATCH = 14
 GRID_W, GRID_H = INPUT_W // PATCH, INPUT_H // PATCH
-EMBED_DIM = 384                    # ViT-S
+EMBED_DIM = 384                    # ViT-S (기본값, 하위 호환)
+# 인코더별 (임베딩 차원, attention head 수). 둘 다 depth 12, patch 14.
+ENCODERS = {"vits14": {"embed_dim": 384, "heads": 6},
+            "vitb14": {"embed_dim": 768, "heads": 12}}
 PCA_DIM = 64
 BEV_EXTENT = 15.0
 BEV_RES = 0.25
@@ -273,8 +276,12 @@ def pca_rgb(bev_feat, weight):
 
 
 # ---------------------------------------------------------------- DINOv2 ViT
-def build_dinov2_vits14(weights_path, device="cuda"):
-    """DINOv2 ViT-S/14 최소 구현으로 공식 가중치를 로드한다 (동결)."""
+def build_dinov2(weights_path, encoder="vits14", device="cuda"):
+    """DINOv2 ViT-S/B/14 최소 구현으로 공식 가중치를 로드한다 (동결)."""
+    if encoder not in ENCODERS:
+        raise ValueError(f"알 수 없는 인코더: {encoder}")
+    embed_dim = ENCODERS[encoder]["embed_dim"]
+    heads = ENCODERS[encoder]["heads"]
     import torch
     import torch.nn as nn
     import torch.nn.functional as F
@@ -316,12 +323,12 @@ def build_dinov2_vits14(weights_path, device="cuda"):
     class ViT(nn.Module):
         def __init__(self):
             super().__init__()
-            self.patch_embed = nn.Conv2d(3, EMBED_DIM, PATCH, PATCH)
-            self.cls_token = nn.Parameter(torch.zeros(1, 1, EMBED_DIM))
-            self.pos_embed = nn.Parameter(torch.zeros(1, 1370, EMBED_DIM))
+            self.patch_embed = nn.Conv2d(3, embed_dim, PATCH, PATCH)
+            self.cls_token = nn.Parameter(torch.zeros(1, 1, embed_dim))
+            self.pos_embed = nn.Parameter(torch.zeros(1, 1370, embed_dim))
             self.blocks = nn.ModuleList(
-                [Block(EMBED_DIM, 6) for _ in range(12)])
-            self.norm = nn.LayerNorm(EMBED_DIM)
+                [Block(embed_dim, heads) for _ in range(12)])
+            self.norm = nn.LayerNorm(embed_dim)
 
         def forward(self, x):
             b = x.shape[0]
@@ -357,8 +364,13 @@ def build_dinov2_vits14(weights_path, device="cuda"):
     return model, {"missing": list(missing), "unexpected": list(unexpected)}
 
 
+def build_dinov2_vits14(weights_path, device="cuda"):
+    """하위 호환 래퍼 (기존 스크립트들이 사용)."""
+    return build_dinov2(weights_path, "vits14", device)
+
+
 def dino_features(model, images_rgb, device="cuda"):
-    """RGB 이미지 목록 -> 패치 특징 목록 (GRID_H,GRID_W,384) float32."""
+    """RGB 이미지 목록 -> 패치 특징 목록 (GRID_H,GRID_W,C) float32."""
     import torch
 
     mean = torch.tensor([0.485, 0.456, 0.406], device=device).view(1, 3, 1, 1)
@@ -371,7 +383,7 @@ def dino_features(model, images_rgb, device="cuda"):
             x = torch.from_numpy(resized).to(device).permute(2, 0, 1)[None]
             x = (x.float() / 255.0 - mean) / std
             tok = model(x)[0]                          # (N,384)
-            outs.append(tok.reshape(GRID_H, GRID_W, EMBED_DIM)
+            outs.append(tok.reshape(GRID_H, GRID_W, tok.shape[1])
                         .float().cpu().numpy())
     return outs
 
@@ -452,7 +464,7 @@ def process_frame(frame_dir, dino, da3, device="cuda"):
                 patch_cls[sem_grid == tag] = ci
             view_records.append({
                 "cam": name, "view": view_name,
-                "feat": feat.reshape(-1, EMBED_DIM),
+                "feat": feat.reshape(-1, feat.shape[2]),
                 "rgb": sample_grid(view["image"]).reshape(-1, 3)
                        .astype(np.float32) / 255.0,
                 "patch_cls": patch_cls,
@@ -572,8 +584,10 @@ def main():
     ap.add_argument("--frame-dirs", required=True,
                     help="쉼표 구분 프레임 디렉터리 (프로브 교차 평가용 2개)")
     ap.add_argument("--out", required=True)
-    ap.add_argument("--dino-weights", default=os.path.expanduser(
-        "~/carla-work/dinov2-weights/dinov2_vits14_pretrain.pth"))
+    ap.add_argument("--encoder", choices=sorted(ENCODERS),
+                    default="vits14")
+    ap.add_argument("--dino-weights", default=None,
+                    help="미지정 시 인코더별 기본 경로")
     ap.add_argument("--da3-model", default=os.path.expanduser(
         "~/carla-work/da3-weights/DA3-BASE"))
     args = ap.parse_args()
@@ -588,7 +602,9 @@ def main():
     torch.cuda.reset_peak_memory_stats()
 
     t0 = time.time()
-    dino, load_info = build_dinov2_vits14(args.dino_weights)
+    weights = args.dino_weights or os.path.expanduser(
+        f"~/carla-work/dinov2-weights/dinov2_{args.encoder}_pretrain.pth")
+    dino, load_info = build_dinov2(weights, args.encoder)
     dino_load_s = time.time() - t0
     print("DINOv2 로드:", load_info, flush=True)
     t0 = time.time()
@@ -613,6 +629,7 @@ def main():
         res["bev_by_mode"] = build_bev_modes(res["view_records"])
 
     report = {
+        "encoder": args.encoder, "dino_weights": weights,
         "frame_dirs": frame_dirs,
         "views_per_camera": LSS_VIEWS,
         "input": [INPUT_W, INPUT_H], "feature_grid": [GRID_W, GRID_H],
