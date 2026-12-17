@@ -23,6 +23,14 @@ ViT 구현은 DINOv2 공식 가중치(state dict)를 직접 로드하는 최소
   https://dl.fbaipublicfiles.com/dinov2/dinov2_vits14/dinov2_vits14_pretrain.pth
   sha256 b938bf1bc15cd2ec0feacfe3a1bb553fe8ea9ca46a7e1d8d00217f29aef60cd9
 
+A안 기본 설정 (2026-12-17 Lee 승인으로 확정, A_PATH_DEFAULTS):
+어안4 본선(카메라당 가상 핀홀 3뷰) + DINOv2 ViT-S/14 동결 +
+DA3 가우시안 깊이 분포 sigma_log=0.10 + 빈 셀 1칸(0.25m) 이웃
+평균 채움(특징 BEV와 SAM 게이트 점수 맵 둘 다) + SAM2.1 게이팅
+임계값 0.05. 근거: results/2026-12-17_bev_depth_empty/report.md
+(커버리지 51.4%->92.7%, 전체 분모 IoU 0.310->0.414). 비교 실험은
+build_bev_modes(..., fill_empty_cells=False)처럼 명시적으로 끈다.
+
 CARLA와 동시 실행 금지 (순차 실행 원칙).
 
 사용법 (서버 venv-da3):
@@ -59,6 +67,23 @@ BEV_N = int(round(2 * BEV_EXTENT / BEV_RES))
 DEPTH_BINS = np.geomspace(1.0, 30.0, 24)   # LSS 깊이 bin 중심 (m)
 GAUSS_SIGMA_LOG = 0.10
 MODES = ["da3_gauss", "da3_point", "uniform", "gt_point", "ipm_ground"]
+# A안 기본 설정 (2026-12-17 Lee 승인). 실험 스크립트는 이 값을
+# import해 쓰고, 각자 숫자를 다시 적지 않는다.
+DEFAULT_ENCODER = "vits14"         # DINOv2 ViT-S/14 (ViT-B와 동급, 2배 빠름)
+DEFAULT_DEPTH_MODE = "da3_gauss"
+DEFAULT_FILL_EMPTY_CELLS = True    # 빈 셀 1칸 이웃 평균 채움
+FILL_RADIUS_CELLS = 1              # 1칸 = BEV_RES 0.25m
+DEFAULT_SAM_GATE_THRESHOLD = 0.05  # Lee 고정 (2026-12-16 균형형)
+DEFAULT_CAMERA_RIG = "fisheye4"    # 어안4 본선 (핀홀8은 백로그)
+A_PATH_DEFAULTS = {
+    "camera_rig": DEFAULT_CAMERA_RIG,
+    "encoder": DEFAULT_ENCODER,
+    "depth_mode": DEFAULT_DEPTH_MODE,
+    "sigma_log": GAUSS_SIGMA_LOG,
+    "fill_empty_cells": DEFAULT_FILL_EMPTY_CELLS,
+    "fill_radius_cells": FILL_RADIUS_CELLS,
+    "sam_gate_threshold": DEFAULT_SAM_GATE_THRESHOLD,
+}
 
 # BEV 시맨틱 클래스 (CARLA 1.0 태그, temporal.py 실측 표 기준)
 CLASS_TAGS = {
@@ -140,6 +165,64 @@ def merge_bev(parts):
     bev = acc / np.maximum(wsum, 1e-9)[..., None]
     bev[wsum <= 0] = 0
     return bev.astype(np.float32), wsum.astype(np.float32)
+
+
+def fill_empty(feat, weight, thresh=0.01):
+    """빈 셀(weight<=thresh)을 3x3 이웃 가중평균 특징으로 1칸 채운다.
+
+    A안 기본 설정의 일부 (2026-12-17 확정). 학습 없는 최근접 확산
+    1회라 채움 반경은 1칸(0.25m)이다. 채워진 셀의 weight는 이웃
+    평균 weight의 절반으로 둬 원래 관측 셀보다 신뢰도를 낮게
+    표시한다. 이웃에 관측 셀이 없는 빈 셀은 그대로 둔다.
+    특징 BEV뿐 아니라 SAM 게이트 점수 맵에도 같은 채움을 적용해야
+    한다(점수 맵 빈 셀이 게이트에서 예측을 전부 지우기 때문).
+    """
+    feat = feat.copy()
+    weight = weight.copy()
+    empty = weight <= thresh
+    if not empty.any():
+        return feat, weight
+    h, w = weight.shape
+    pad_f = np.pad(feat * weight[..., None], ((1, 1), (1, 1), (0, 0)))
+    pad_w = np.pad(weight, 1)
+    acc = np.zeros_like(feat)
+    wacc = np.zeros_like(weight)
+    cnt = np.zeros_like(weight)
+    for dy in range(3):
+        for dx in range(3):
+            if dy == 1 and dx == 1:
+                continue
+            acc += pad_f[dy:dy + h, dx:dx + w]
+            nb_w = pad_w[dy:dy + h, dx:dx + w]
+            wacc += nb_w
+            cnt += (nb_w > thresh)
+    fillable = empty & (wacc > thresh) & (cnt > 0)
+    feat[fillable] = (acc[fillable]
+                      / np.maximum(wacc[fillable], 1e-9)[:, None])
+    weight[fillable] = 0.5 * wacc[fillable] / np.maximum(cnt[fillable], 1)
+    return feat, weight
+
+
+def build_gate_score_map(view_records, fill_empty_cells=DEFAULT_FILL_EMPTY_CELLS):
+    """SAM 격자 객체 비율(sam_frac)을 BEV 게이트 점수 맵으로 splat한다.
+
+    기본 설정(sigma_log=0.10 + 빈 셀 1칸 채움)을 그대로 따른다.
+    비교 실험에서 채움 전 점수 맵이 필요하면 fill_empty_cells=False.
+    반환: (점수 맵 (BEV_N,BEV_N), 가중치 맵).
+    """
+    parts = []
+    for r in view_records:
+        prob = depth_distribution(r["da3_depth"], DEFAULT_DEPTH_MODE)
+        vw = ((r["cos_axis"] + 1.0) / 2.0) ** 2
+        prob = prob * vw[:, None]
+        pos = r.get("pos") or RIG[r["cam"]]["pos"]
+        parts.append(splat_bev(
+            r["sam_frac"][:, None].astype(np.float32), r["dirs"],
+            np.array(pos), prob))
+    score, score_w = merge_bev(parts)
+    if fill_empty_cells:
+        score, score_w = fill_empty(score, score_w)
+    return score[:, :, 0], score_w
 
 
 def pca_project(features, dim=PCA_DIM):
@@ -277,7 +360,7 @@ def pca_rgb(bev_feat, weight):
 
 
 # ---------------------------------------------------------------- DINOv2 ViT
-def build_dinov2(weights_path, encoder="vits14", device="cuda"):
+def build_dinov2(weights_path, encoder=DEFAULT_ENCODER, device="cuda"):
     """DINOv2 ViT-S/B/14 최소 구현으로 공식 가중치를 로드한다 (동결)."""
     if encoder not in ENCODERS:
         raise ValueError(f"알 수 없는 인코더: {encoder}")
@@ -493,32 +576,50 @@ def process_frame(frame_dir, dino, da3, device="cuda"):
     }
 
 
-def build_bev_modes(view_records):
-    """feat64가 채워진 뷰 기록 -> 모드별 BEV 특징 (+RGB LSS 대조군)."""
+def build_bev_modes(view_records,
+                    fill_empty_cells=DEFAULT_FILL_EMPTY_CELLS):
+    """feat64가 채워진 뷰 기록 -> 모드별 BEV 특징 (+RGB LSS 대조군).
+
+    기본 설정에서는 본선 모드 da3_gauss(sigma_log=0.10)와 그 RGB
+    대조군에 빈 셀 1칸 채움을 적용한다. 나머지 모드는 깊이 소스
+    비교용 대조군이라 채우지 않는다. 채움 전 기준선이 필요하면
+    fill_empty_cells=False를 명시한다.
+    """
     bev_by_mode = {}
     for mode in MODES:
+        depth_key = {"da3_gauss": "da3_depth", "da3_point": "da3_depth",
+                     "uniform": "da3_depth", "gt_point": "gt_depth",
+                     "ipm_ground": "ground_depth"}[mode]
+        # 기록에 해당 깊이가 없으면 그 모드는 생략 (예: bev_depth_empty
+        # 기록은 da3_depth만 있어 본선 da3_gauss만 만들어진다)
+        if any(depth_key not in r for r in view_records):
+            continue
         parts, rgb_parts = [], []
         for r in view_records:
-            depth_key = {"da3_gauss": "da3_depth", "da3_point": "da3_depth",
-                         "uniform": "da3_depth", "gt_point": "gt_depth",
-                         "ipm_ground": "ground_depth"}[mode]
             prob = depth_distribution(r[depth_key], mode)
             # 뷰 광축에 가까울수록 신뢰 (기존 BEV 가중과 같은 취지)
             vw = ((r["cos_axis"] + 1.0) / 2.0) ** 2
             prob = prob * vw[:, None]
             parts.append(splat_bev(r["feat64"], r["dirs"],
                                    np.array(RIG[r["cam"]]["pos"]), prob))
-            if mode == "da3_gauss":
+            if mode == "da3_gauss" and "rgb" in r:
                 rgb_parts.append(splat_bev(
                     r["rgb"], r["dirs"], np.array(RIG[r["cam"]]["pos"]), prob))
         bev_by_mode[mode] = merge_bev(parts)
         if mode == "da3_gauss":
-            bev_by_mode["rgb_lss_da3_gauss"] = merge_bev(rgb_parts)
-    # DINO+RGB 결합 (같은 가중치)
-    feat, weight = bev_by_mode["da3_gauss"]
-    rgb_feat, _ = bev_by_mode["rgb_lss_da3_gauss"]
-    bev_by_mode["dino_rgb_da3_gauss"] = (
-        np.concatenate([feat, rgb_feat], axis=2), weight)
+            if rgb_parts:
+                bev_by_mode["rgb_lss_da3_gauss"] = merge_bev(rgb_parts)
+            if fill_empty_cells:
+                bev_by_mode[mode] = fill_empty(*bev_by_mode[mode])
+                if rgb_parts:
+                    bev_by_mode["rgb_lss_da3_gauss"] = fill_empty(
+                        *bev_by_mode["rgb_lss_da3_gauss"])
+    # DINO+RGB 결합 (같은 가중치). rgb 없는 기록(bev_depth_empty 등)은 생략.
+    if "rgb_lss_da3_gauss" in bev_by_mode:
+        feat, weight = bev_by_mode["da3_gauss"]
+        rgb_feat, _ = bev_by_mode["rgb_lss_da3_gauss"]
+        bev_by_mode["dino_rgb_da3_gauss"] = (
+            np.concatenate([feat, rgb_feat], axis=2), weight)
     return bev_by_mode
 
 
@@ -586,7 +687,7 @@ def main():
                     help="쉼표 구분 프레임 디렉터리 (프로브 교차 평가용 2개)")
     ap.add_argument("--out", required=True)
     ap.add_argument("--encoder", choices=sorted(ENCODERS),
-                    default="vits14")
+                    default=DEFAULT_ENCODER)
     ap.add_argument("--dino-weights", default=None,
                     help="미지정 시 인코더별 기본 경로")
     ap.add_argument("--da3-model", default=os.path.expanduser(

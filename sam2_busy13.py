@@ -31,11 +31,12 @@ from PIL import Image, ImageDraw
 
 from da3_depth import CAMERAS, RIG
 from da3_multiview import VIEWS, unfold_view
-from dinov2_lss import (BEV_EXTENT, BEV_N, BEV_RES, CLASS_NAMES, GRID_H,
-                        GRID_W, LSS_VIEWS, build_bev_modes, build_dinov2_vits14,
-                        depth_distribution, label_rgb, load_frame,
-                        pca_project, process_frame, sample_grid, splat_bev,
-                        merge_bev)
+from dinov2_lss import (BEV_EXTENT, BEV_N, BEV_RES, CLASS_NAMES,
+                        DEFAULT_SAM_GATE_THRESHOLD, GRID_H, GRID_W,
+                        LSS_VIEWS, build_bev_modes, build_dinov2_vits14,
+                        depth_distribution, fill_empty, label_rgb,
+                        load_frame, pca_project, process_frame,
+                        sample_grid, splat_bev, merge_bev)
 
 VEHICLE_TAGS = (14, 15, 16, 18, 19)
 DYNAMIC_TAGS = (12, 13, 14, 15, 16, 18, 19)
@@ -45,7 +46,7 @@ THRESHOLDS = (0.05, 0.1, 0.2, 0.3, 0.5)
 # (오탐 3,240->1,066 -67%, 재현율 0.902, IoU 0.416).
 # 0.3은 오탐 최소(-77%, IoU 0.457)지만 재현율 0.824로 내려간다.
 # 실차 화면을 보고 나중에 재조정할 수 있다.
-DEFAULT_GATE_THRESHOLD = 0.05
+DEFAULT_GATE_THRESHOLD = DEFAULT_SAM_GATE_THRESHOLD
 
 
 # ---------------------------------------------------------------- SAM2 로드
@@ -501,6 +502,8 @@ def main():
                     frac[:, None].astype(np.float32), r["dirs"],
                     np.array(RIG[r["cam"]]["pos"]), prob))
             score_map, _w = merge_bev(parts)
+            # A안 기본 설정: 게이트 점수 맵도 빈 셀 1칸 채움
+            score_map, _w = fill_empty(score_map, _w)
             score_map = score_map[:, :, 0]
             res.setdefault("sam_bev_score", {})[mode] = score_map
             for thr in THRESHOLDS:

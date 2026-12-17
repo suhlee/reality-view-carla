@@ -16,7 +16,8 @@
 - 기본(--camera-mode fisheye10): CARLA 1.0 공식 어안
   sensor.camera.rgb_fisheye, camera_model=equidistant, fov=190,
   face_size=512, 1280x720 풀프레임. GT는 sensor.camera.rgb 핀홀 fov 90.
-- 레거시(--camera-mode legacy0916): CARLA 0.9.16 방식. sensor.camera.rgb
+- 레거시(--camera-mode legacy0916): CARLA 0.9.16 방식. 코드는 보존하되
+  0.9.16 설치본은 2026-12-17 Lee 승인으로 메인 서버에서 삭제됐다(필요 시 재설치). sensor.camera.rgb
   핀홀 fov 190 + 렌즈 왜곡 속성(lens_k 등)으로 어안 근사. 왜곡이 심해
   지평선이 뒤집히는 것이 확인돼(2026-12-14) 기본값이 아니다. 비교/재현용.
 

@@ -83,7 +83,8 @@
 - 2026-12-15: Lee 결정으로 **CARLA 1.0 공식 어안으로 전환**.
   `collect.py` 기본 모드 fisheye10(sensor.camera.rgb_fisheye equidistant
   190° face_size 512 풀프레임 + GT rgb 90), 0.9.16 방식은
-  --camera-mode legacy0916으로 보존. `rig.yaml` 풀프레임 기준 갱신.
+  --camera-mode legacy0916 코드만 보존(설치본은 2026-12-17 삭제).
+  `rig.yaml` 풀프레임 기준 갱신.
   전환 직후 OOM 크래시 재현 → 더미 센서 prewarm 후 본 센서 일괄 스폰
   방식으로 해결. 실제 서버에서 autopilot 300프레임 수집 성공(프레임 일치
   통과), VRAM 안정 구간 약 5.9~6.2GiB, tick 중앙값 894ms(서버 고부하
@@ -100,7 +101,7 @@
 
 ## 아직 정해야 할 것 (Lee 결정 필요)
 
-- ~~CARLA 버전과 실행 환경~~ → 2026-12-15 Lee 결정으로 CARLA 1.0 공식 어안 기준 전환 완료 (results/2026-12-15_carla10_switch/report.md). 0.9.16은 레거시로 보존
+- ~~CARLA 버전과 실행 환경~~ → 2026-12-15 Lee 결정으로 CARLA 1.0 공식 어안 기준 전환 완료 (results/2026-12-15_carla10_switch/report.md). 0.9.16 설치본은 2026-12-17 Lee 승인으로 삭제(19GB 확보), legacy0916 코드는 보존
 - ego 차량 모델 (카메라 배치 좌표 확정용)
 - 목표 출력 시점: 기본값은 차량 뒤 8m, 높이 5m
 - 실제 차량 카메라 4개의 정확한 어안 FOV/왜곡 계수/해상도 (어안인 것은 2026-12-14 확정, 현재 가정 FOV 190·등거리·1280×720)
@@ -185,3 +186,22 @@
   `pinhole8-later` 미완료 항목으로 기록.
   결과: `results/2026-12-17_pinhole_vs_fisheye/`,
   `results/2026-12-17_pinhole8_revalidate/`.
+
+- 2026-12-17: A안 기본 설정 확정(Lee 승인, 추천 순서 1번).
+  어안4 본선 + DINOv2 ViT-S/14 동결 + DA3 가우시안 깊이 분포
+  σ=0.10 + 빈 셀 1칸(0.25m) 이웃 평균 채움(특징 BEV와 SAM 게이트
+  점수 맵 둘 다) + SAM2.1 게이팅 임계값 0.05를
+  `dinov2_lss.A_PATH_DEFAULTS` 한곳에 박고, `build_bev_modes`와
+  `build_gate_score_map`이 기본으로 채움을 적용하게 했다(비교
+  실험은 `fill_empty_cells=False` 명시). 근거는 빈 셀 실험
+  커버리지 51.4%→92.7%, 전체 분모 IoU 0.310→0.414
+  (`results/2026-12-17_bev_depth_empty/`). 단위 테스트
+  `tests/test_a_path_defaults.py` 12/12, busy13 frame 30/70/110
+  재현 커버리지 51.0%→92.9%·IoU 0.306→0.408
+  (`results/2026-12-17_a_path_defaults/`). 다음 순서는 2번 시간
+  누적 결합, 그다음 3번 B안 내용 정합.
+- 2026-12-17: CARLA 0.9.16 설치본 삭제(Lee 승인, 메인 서버
+  약 19GB 확보, 디스크 여유 57G→76G). 공식 어안이 없어 본선
+  작업은 전부 1.0에서 돌고, Reins는 0.9.15가 필요해 0.9.16으로
+  대체되지 않는다. `collect.py --camera-mode legacy0916` 코드는
+  남기되 설치본은 없으며, 필요하면 다시 설치한다.

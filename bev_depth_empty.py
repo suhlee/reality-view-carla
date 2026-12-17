@@ -38,24 +38,28 @@ from PIL import Image, ImageDraw
 
 from da3_depth import CAMERAS, GROUND_TAGS, RIG
 from da3_multiview import VIEWS, align_depth_z, unfold_view
-from dinov2_lss import (BEV_N, CLASS_NAMES, GRID_H, GRID_W, LSS_VIEWS,
+from dinov2_lss import (BEV_N, CLASS_NAMES, DEFAULT_SAM_GATE_THRESHOLD,
+                        GAUSS_SIGMA_LOG, GRID_H, GRID_W, LSS_VIEWS,
                         TAG_TO_CLASS, bev_label_map, build_dinov2,
-                        coverage_stats, depth_distribution, dino_features,
+                        build_gate_score_map, coverage_stats,
+                        depth_distribution, dino_features, fill_empty,
                         load_frame, merge_bev, pca_project, pca_rgb,
                         ridge_probe, sample_grid, splat_bev)
 
 FRAMES = [30, 40, 50, 60, 70, 80, 90, 100, 110]
 TARGET_IDX = 4                     # frame_000070
-GATE_THRESHOLD = 0.05              # Lee 고정값
+GATE_THRESHOLD = DEFAULT_SAM_GATE_THRESHOLD  # Lee 고정값
 # 후보: 이름 -> (깊이 모드, sigma_log, 빈 셀 채움 여부)
 CANDIDATES = {
     "point": ("da3_point", None, False),
     "sigma005": ("da3_gauss", 0.05, False),
     "sigma010": ("da3_gauss", 0.10, False),
     "sigma020": ("da3_gauss", 0.20, False),
-    "sigma010_fill": ("da3_gauss", 0.10, True),
+    "sigma010_fill": ("da3_gauss", GAUSS_SIGMA_LOG, True),
 }
 BASELINE = "sigma010"
+# 2026-12-17 Lee 승인: sigma010_fill(+게이트 점수 채움)이 A안 기본 설정
+DEFAULT_CANDIDATE = "sigma010_fill"
 # 기존 기준선 수치 (2026-12-16/17, own 분모, 9프레임 합산)
 EXPECTED_BASELINE = {
     "baseline": {"tp": 875, "fp": 3240, "fn": 40},
@@ -63,36 +67,6 @@ EXPECTED_BASELINE = {
 }
 
 
-def fill_empty(feat, weight, thresh=0.01):
-    """빈 셀(weight<=thresh)을 3x3 이웃 가중평균 특징으로 1칸 채운다.
-
-    학습 없는 최근접 확산 1회. 채워진 셀의 weight는 이웃 평균
-    weight의 절반으로 둬 원래 관측 셀보다 신뢰도를 낮게 표시한다.
-    이웃에 관측 셀이 없는 빈 셀은 그대로 둔다.
-    """
-    feat = feat.copy()
-    weight = weight.copy()
-    empty = weight <= thresh
-    if not empty.any():
-        return feat, weight
-    pad_f = np.pad(feat * weight[..., None], ((1, 1), (1, 1), (0, 0)))
-    pad_w = np.pad(weight, 1)
-    acc = np.zeros_like(feat)
-    wacc = np.zeros_like(weight)
-    cnt = np.zeros_like(weight)
-    for dy in range(3):
-        for dx in range(3):
-            if dy == 1 and dx == 1:
-                continue
-            acc += pad_f[dy:dy + BEV_N, dx:dx + BEV_N]
-            w = pad_w[dy:dy + BEV_N, dx:dx + BEV_N]
-            wacc += w
-            cnt += (w > thresh)
-    fillable = empty & (wacc > thresh) & (cnt > 0)
-    feat[fillable] = (acc[fillable]
-                      / np.maximum(wacc[fillable], 1e-9)[:, None])
-    weight[fillable] = 0.5 * wacc[fillable] / np.maximum(cnt[fillable], 1)
-    return feat, weight
 
 
 def build_candidate_bev(records, mode, sigma, do_fill):
@@ -235,20 +209,11 @@ def main():
     for res in results:
         res["bev"] = {name: build_candidate_bev(res["view_records"], *cfg)
                       for name, cfg in CANDIDATES.items()}
-        parts = []
-        for r in res["view_records"]:
-            prob = depth_distribution(r["da3_depth"], "da3_gauss",
-                                      sigma_log=0.10)
-            vw = ((r["cos_axis"] + 1.0) / 2.0) ** 2
-            prob = prob * vw[:, None]
-            parts.append(splat_bev(
-                r["sam_frac"][:, None].astype(np.float32), r["dirs"],
-                np.array(RIG[r["cam"]]["pos"]), prob))
-        score, score_w = merge_bev(parts)
-        res["sam_score"] = score[:, :, 0]
-        # 게이트 점수 맵도 같은 splat 희소성을 가지므로 빈 셀 채움 변형
-        filled, _fw = fill_empty(score, score_w)
-        res["sam_score_fill"] = filled[:, :, 0]
+        # 게이트 점수 맵: 채움 전(비교용)과 기본 설정(채움) 두 변형
+        res["sam_score"], _ = build_gate_score_map(
+            res["view_records"], fill_empty_cells=False)
+        res["sam_score_fill"], _ = build_gate_score_map(
+            res["view_records"], fill_empty_cells=True)
 
     groups = [[i for i in range(len(results)) if i % 2 == 0],
               [i for i in range(len(results)) if i % 2 == 1]]

@@ -43,6 +43,7 @@ from bev_depth_empty import (build_candidate_bev, fill_empty,
 from da3_depth import CAMERAS, RIG, camera_axes
 from da3_multiview import align_depth_z
 from dinov2_lss import (BEV_EXTENT, BEV_N, BEV_RES, CLASS_NAMES,
+                        DEFAULT_SAM_GATE_THRESHOLD, GAUSS_SIGMA_LOG,
                         bev_label_map, build_dinov2, coverage_stats,
                         depth_distribution, load_frame, merge_bev,
                         pca_project, pca_rgb, ridge_probe, sample_grid,
@@ -51,7 +52,7 @@ from pin_rigs import PIN_RIGS
 
 FRAMES = [30, 40, 50, 60, 70, 80, 90, 100, 110]
 TARGET_IDX = 4
-GATE_THRESHOLD = 0.05
+GATE_THRESHOLD = DEFAULT_SAM_GATE_THRESHOLD
 PIN_W, PIN_H = 640, 360
 PIN_GRID_W, PIN_GRID_H = 36, 20
 
@@ -141,7 +142,8 @@ def process_pinhole_frame(frame_dir, rig_name, dino, da3, sam):
     return records
 
 
-def build_bev_records(records, mode, sigma, do_fill):
+def build_bev_records(records, mode="da3_gauss", sigma=GAUSS_SIGMA_LOG,
+                      do_fill=True):
     """기록 목록 -> BEV. cam 위치는 기록의 pos 또는 어안 RIG."""
     parts = []
     for r in records:
@@ -156,10 +158,10 @@ def build_bev_records(records, mode, sigma, do_fill):
     return feat, weight
 
 
-def sam_score_map(records, do_fill):
+def sam_score_map(records, do_fill=True):
     parts = []
     for r in records:
-        prob = depth_distribution(r["da3_depth"], "da3_gauss", sigma_log=0.10)
+        prob = depth_distribution(r["da3_depth"], "da3_gauss")
         vw = ((r["cos_axis"] + 1.0) / 2.0) ** 2
         prob = prob * vw[:, None]
         pos = r.get("pos") or RIG[r["cam"]]["pos"]

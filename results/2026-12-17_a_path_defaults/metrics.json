@@ -1,0 +1,23 @@
+{
+  "frames": [30, 70, 110],
+  "defaults": {
+    "camera_rig": "fisheye4",
+    "encoder": "vits14",
+    "depth_mode": "da3_gauss",
+    "sigma_log": 0.1,
+    "fill_empty_cells": true,
+    "fill_radius_cells": 1,
+    "sam_gate_threshold": 0.05
+  },
+  "default": {
+    "coverage_pct": 92.9,
+    "all_gated@0.05": {"tp": 471, "fp": 588, "fn": 96, "recall": 0.8307, "precision": 0.4448, "iou": 0.4078}
+  },
+  "nofill": {
+    "coverage_pct": 51.0,
+    "all_gated@0.05": {"tp": 286, "fp": 369, "fn": 281, "recall": 0.5044, "precision": 0.4366, "iou": 0.3056}
+  },
+  "elapsed_s": 107.1,
+  "vram_peak_mib": 3805,
+  "note": "busy13 frame 30/70/110 부분 재현, 교차 평가(한 프레임 제외 학습), 전체 분모. 서버 CPU 고부하(load 약 22-25)라 시간은 상한. CARLA 미실행."
+}

@@ -35,7 +35,7 @@ from da3_multiview import VIEWS, align_depth_z, unfold_view
 from dinov2_lss import (BEV_N, CLASS_NAMES, GRID_H, GRID_W, LSS_VIEWS,
                         MODES, TAG_TO_CLASS, bev_label_map, build_bev_modes,
                         build_dinov2, coverage_stats, depth_distribution,
-                        dino_features, load_frame, merge_bev, pca_project,
+                        dino_features, fill_empty, load_frame, merge_bev, pca_project,
                         pca_rgb, ridge_probe, sample_grid, splat_bev)
 from sam2_busy13 import (add_counts, load_sam2, mask_fraction_grid, metric,
                          ridge_fit_predict, sam_masks, select_grid_masks)
@@ -236,6 +236,7 @@ def main():
                 r["sam_frac"][:, None].astype(np.float32), r["dirs"],
                 np.array(RIG[r["cam"]]["pos"]), prob))
         score, _w = merge_bev(parts)
+        score, _w = fill_empty(score, _w)  # A안 기본: 점수 맵도 채움
         res["sam_score"] = score[:, :, 0]
 
     groups = [[i for i in range(len(results)) if i % 2 == 0],

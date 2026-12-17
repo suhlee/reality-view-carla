@@ -1,7 +1,8 @@
 # 카메라 리그 — CARLA 좌표계: x=전방, y=오른쪽, z=위 (단위 m, 각도 deg)
 # ego 차량 모델이 정해지면 차체 치수에 맞게 조정할 것.
 # 2026-12-15 Lee 결정: CARLA 1.0 공식 어안(sensor.camera.rgb_fisheye)으로 전환.
-# 0.9.16(공식 어안 없음, 큐브맵 재투영/핀홀+렌즈왜곡 근사)은 레거시로만 남긴다.
+# 0.9.16 설치본은 2026-12-17 Lee 승인으로 메인 서버에서 삭제됨(19GB 확보).
+# collect.py --camera-mode legacy0916 코드는 남지만 설치본은 없다(필요 시 재설치).
 carla:
   version: "1.0"            # UE5.8. 클라이언트 wheel도 1.0으로 맞출 것
   server_dir: "~/carla-1.0/Carla-1.0-Linux-Shipping"
@@ -12,7 +13,7 @@ carla:
     DISPLAY=:0 ./CarlaUnreal.sh -RenderOffScreen -quality-level=Low
     -carla-rpc-port=2000 -nosound
     '-ini:Engine:[/Script/Engine.RendererSettings]:r.Streaming.PoolSize=1000'
-  legacy_0916: "~/carla-0.9.16 (삭제하지 않음, collect.py --camera-mode legacy0916)"
+  legacy_0916: "설치본 삭제됨 2026-12-17 (collect.py --camera-mode legacy0916 코드는 보존, 필요 시 재설치)"
 
 image:
   width: 1280
