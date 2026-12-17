@@ -177,3 +177,11 @@
   버전 포함). dinov2_lss.py에 --encoder 옵션 추가(단위 17/17),
   vitb_bev.py 신규. 결과: `results/2026-12-17_vitb_bev/`.
   **미검증**: PCA 차원을 키운 ViT-B, 장면 일반화, 보행자 객체.
+- 2026-12-17: Lee 결정으로 **어안4 본선 유지**, 핀홀8은 나중에
+  해야 될 아이템(백로그)으로 남김. 근거: Town10 IoU 어안4 0.419
+  vs 핀홀8 0.451, Town12 맑음 0.265 vs 0.328로 핀홀8 우세,
+  Town15 비 0.239 vs 0.238 동급. 어안은 커버리지·근거리 0-3m
+  우세 유지(92.3% vs 88.1%). 핀홀8 후속 검토는 Space 체크리스트
+  `pinhole8-later` 미완료 항목으로 기록.
+  결과: `results/2026-12-17_pinhole_vs_fisheye/`,
+  `results/2026-12-17_pinhole8_revalidate/`.
