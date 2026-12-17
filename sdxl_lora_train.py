@@ -37,7 +37,14 @@ LORA_ALPHA = 16
 LORA_TARGETS = ["to_q", "to_k", "to_v", "to_out.0", "proj_in", "proj_out",
                 "conv1", "conv2", "conv_shortcut", "conv_in", "conv_out"]
 NEGATIVE = "blurry, distorted, deformed car, extra wheels, text, watermark"
-COND_SCALE = 1.0          # 학습/평가 공통 ControlNet conditioning scale
+COND_SCALE = 1.0          # 학습 캐시(ControlNet 잔차 사전 계산)용 scale.
+# 기존 canny LoRA는 이 값으로 학습됐다. 바꾸면 재학습이 필요하다.
+# B안 기본값(2026-12-17 확정): canny 조건 + 평가/추론 cond-scale 0.6.
+# 같은 7쌍·seed 0·20스텝 스윕에서 전체 SSIM 0.3:0.411/0.45:0.414/
+# 0.6:0.416/1.0:0.389/1.4:0.363으로 0.6이 내부 최적점이었다
+# (results/2026-12-17_b_cond_low_sweep/). 색 조건 LoRA는 미채택.
+EVAL_COND_SCALE = 0.6
+B_PATH_DEFAULTS = {"condition": "canny", "eval_cond_scale": EVAL_COND_SCALE}
 
 
 # ---------- 순수 함수 (단위 테스트 대상) ----------
@@ -718,8 +725,9 @@ def main():
     e.add_argument("--alpha", type=int, default=LORA_ALPHA)
     e.add_argument("--steps", type=int, default=20)
     e.add_argument("--seed", type=int, default=0)
-    e.add_argument("--cond-scale", type=float, default=COND_SCALE,
-                   help="ControlNet conditioning scale (기본 1.0)")
+    e.add_argument("--cond-scale", type=float, default=EVAL_COND_SCALE,
+                   help="ControlNet conditioning scale "
+                        "(기본 0.6, B안 확정 기본값)")
     e.add_argument("--after-only", action="store_true",
                    help="before(adapter 비활성) 생성을 건너뛴다")
     e.set_defaults(fn=cmd_eval)

@@ -4,7 +4,8 @@ import sys
 import numpy as np
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
-from sdxl_lora_train import (COND_SCALE, LORA_TARGETS, TRAIN_RES,
+from sdxl_lora_train import (B_PATH_DEFAULTS, COND_SCALE, EVAL_COND_SCALE,
+                             LORA_TARGETS, TRAIN_RES,
                              hist_corr, lr_factor, main,
                              make_color_condition, median_blur_rgb, psnr,
                              quantize_levels, residual_shapes,
@@ -78,7 +79,10 @@ def test_select_eval_pairs():
 def test_config():
     assert TRAIN_RES[0] % 8 == 0 and TRAIN_RES[1] % 8 == 0
     assert "to_q" in LORA_TARGETS and "conv1" in LORA_TARGETS
-    assert COND_SCALE == 1.0
+    assert COND_SCALE == 1.0        # 학습 캐시용 (기존 LoRA 학습 조건)
+    assert EVAL_COND_SCALE == 0.6   # B안 평가/추론 기본값 (2026-12-17 확정)
+    assert B_PATH_DEFAULTS == {"condition": "canny",
+                               "eval_cond_scale": 0.6}
 
 
 def test_quantize_levels():
@@ -126,9 +130,10 @@ def test_eval_cond_scale_and_after_only_options(monkeypatch):
         "--after-only"])
     main()
     assert seen["cond_scale"] == 1.4 and seen["after_only"] is True
-    # 기본값은 기존과 동일 (1.0, before 포함)
+    # 기본값은 B안 확정값 (cond 0.6, before 포함)
     monkeypatch.setattr("sys.argv", [
         "sdxl_lora_train.py", "eval", "--dataset", "d", "--model", "m",
         "--controlnet", "c", "--out", "o"])
     main()
-    assert seen["cond_scale"] == COND_SCALE and seen["after_only"] is False
+    assert seen["cond_scale"] == EVAL_COND_SCALE == 0.6
+    assert seen["after_only"] is False
