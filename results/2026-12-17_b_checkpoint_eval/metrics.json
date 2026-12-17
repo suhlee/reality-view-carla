@@ -1,0 +1,5 @@
+{"eval":"15 pairs Town15x6+rainx6+trainx3 cond0.6 seed0 20steps",
+ "old451":{"ssim":0.4231,"psnr":15.1847,"edge_f1":0.3138,"hist":0.5914},
+ "expand_ckpt1800":{"ssim":0.3841,"psnr":14.882,"edge_f1":0.3531,"hist":0.4874},
+ "expand_ckpt3600":{"ssim":0.3846,"psnr":14.6013,"edge_f1":0.3359,"hist":0.4777},
+ "expand_final5454":{"ssim":0.385,"psnr":14.276,"edge_f1":0.3241,"hist":0.4746}}
