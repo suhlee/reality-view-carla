@@ -1,0 +1,946 @@
+[
+  {
+    "id": "town12_clear_frame_000055",
+    "run": "town12_clear",
+    "index": 55,
+    "gt": {
+      "points": 1550100,
+      "frames_used": [
+        55,
+        50,
+        45,
+        40,
+        35
+      ],
+      "coverage": 0.7973,
+      "hole_frac": 0.2027,
+      "filled": {
+        "ssim_gt": 0.4923,
+        "psnr_gt": 17.42
+      },
+      "median5": {
+        "ssim_gt": 0.6119,
+        "psnr_gt": 17.74
+      },
+      "median7": {
+        "ssim_gt": 0.6179,
+        "psnr_gt": 17.78
+      }
+    },
+    "da3": {
+      "points": 1087259,
+      "frames_used": [
+        55,
+        50,
+        45,
+        40,
+        35
+      ],
+      "coverage": 0.9929,
+      "hole_frac": 0.0071,
+      "filled": {
+        "ssim_gt": 0.3245,
+        "psnr_gt": 14.51
+      },
+      "median5": {
+        "ssim_gt": 0.5026,
+        "psnr_gt": 15.29
+      },
+      "median7": {
+        "ssim_gt": 0.5298,
+        "psnr_gt": 15.4
+      }
+    },
+    "da3_depth_current": {
+      "front": {
+        "joint_diag": {
+          "lambda_overlap": 0.3,
+          "n_ground_samples": 18000,
+          "n_overlap_pairs": 10783
+        },
+        "coverage": 0.25203993055555557,
+        "gt_all": {
+          "n": 42475,
+          "abs_rel": 0.1436537029324236,
+          "rmse_m": 2.605851012802502,
+          "delta_1_25": 0.7169158328428488
+        },
+        "gt_nonground": {
+          "n": 13563,
+          "abs_rel": 0.27794381953837005,
+          "rmse_m": 4.479831156786066,
+          "delta_1_25": 0.2594558725945587
+        }
+      },
+      "rear": {
+        "joint_diag": {
+          "lambda_overlap": 0.3,
+          "n_ground_samples": 18000,
+          "n_overlap_pairs": 10779
+        },
+        "coverage": 0.25203993055555557,
+        "gt_all": {
+          "n": 41059,
+          "abs_rel": 0.11983134291324578,
+          "rmse_m": 2.3287170224794096,
+          "delta_1_25": 0.7847244209552108
+        },
+        "gt_nonground": {
+          "n": 12725,
+          "abs_rel": 0.25915680565903276,
+          "rmse_m": 4.110499753035593,
+          "delta_1_25": 0.3367387033398821
+        }
+      },
+      "left": {
+        "joint_diag": {
+          "lambda_overlap": 0.3,
+          "n_ground_samples": 18000,
+          "n_overlap_pairs": 10785
+        },
+        "coverage": 0.25203993055555557,
+        "gt_all": {
+          "n": 33160,
+          "abs_rel": 0.10804929928217277,
+          "rmse_m": 1.356298867952912,
+          "delta_1_25": 0.8968636911942099
+        },
+        "gt_nonground": {
+          "n": 4379,
+          "abs_rel": 0.43976815659116203,
+          "rmse_m": 2.1818279819308297,
+          "delta_1_25": 0.5597168303265586
+        }
+      },
+      "right": {
+        "joint_diag": {
+          "lambda_overlap": 0.3,
+          "n_ground_samples": 18000,
+          "n_overlap_pairs": 10768
+        },
+        "coverage": 0.25203993055555557,
+        "gt_all": {
+          "n": 45516,
+          "abs_rel": 0.09162071076790979,
+          "rmse_m": 1.9413289300445753,
+          "delta_1_25": 0.8677607874154144
+        },
+        "gt_nonground": {
+          "n": 21068,
+          "abs_rel": 0.1616056125763224,
+          "rmse_m": 2.7411284436656023,
+          "delta_1_25": 0.7326276817922917
+        }
+      }
+    },
+    "elapsed_s": 30.2
+  },
+  {
+    "id": "town15_clear_frame_000010",
+    "run": "town15_clear",
+    "index": 10,
+    "gt": {
+      "points": 1333951,
+      "frames_used": [
+        10,
+        5,
+        0
+      ],
+      "coverage": 0.7165,
+      "hole_frac": 0.2835,
+      "filled": {
+        "ssim_gt": 0.5023,
+        "psnr_gt": 18.61
+      },
+      "median5": {
+        "ssim_gt": 0.5715,
+        "psnr_gt": 18.97
+      },
+      "median7": {
+        "ssim_gt": 0.5815,
+        "psnr_gt": 19.05
+      }
+    },
+    "da3": {
+      "points": 676900,
+      "frames_used": [
+        10,
+        5,
+        0
+      ],
+      "coverage": 0.9357,
+      "hole_frac": 0.0643,
+      "filled": {
+        "ssim_gt": 0.3482,
+        "psnr_gt": 14.82
+      },
+      "median5": {
+        "ssim_gt": 0.4508,
+        "psnr_gt": 15.04
+      },
+      "median7": {
+        "ssim_gt": 0.4723,
+        "psnr_gt": 15.09
+      }
+    },
+    "da3_depth_current": {
+      "front": {
+        "joint_diag": {
+          "lambda_overlap": 0.3,
+          "n_ground_samples": 18000,
+          "n_overlap_pairs": 10776
+        },
+        "coverage": 0.25203993055555557,
+        "gt_all": {
+          "n": 36306,
+          "abs_rel": 0.13936312581234583,
+          "rmse_m": 3.389955240171344,
+          "delta_1_25": 0.7649148901008098
+        },
+        "gt_nonground": {
+          "n": 9738,
+          "abs_rel": 0.27884953603361684,
+          "rmse_m": 6.2882361255302195,
+          "delta_1_25": 0.44927089751489013
+        }
+      },
+      "rear": {
+        "joint_diag": {
+          "lambda_overlap": 0.3,
+          "n_ground_samples": 18000,
+          "n_overlap_pairs": 10724
+        },
+        "coverage": 0.25203993055555557,
+        "gt_all": {
+          "n": 40585,
+          "abs_rel": 0.18685979073559106,
+          "rmse_m": 4.181559365185569,
+          "delta_1_25": 0.6792903782185536
+        },
+        "gt_nonground": {
+          "n": 17179,
+          "abs_rel": 0.3683827768928442,
+          "rmse_m": 6.278895785756469,
+          "delta_1_25": 0.2941381919785785
+        }
+      },
+      "left": {
+        "joint_diag": {
+          "lambda_overlap": 0.3,
+          "n_ground_samples": 18000,
+          "n_overlap_pairs": 10782
+        },
+        "coverage": 0.25203993055555557,
+        "gt_all": {
+          "n": 35738,
+          "abs_rel": 0.15967501517862884,
+          "rmse_m": 2.3506663658408624,
+          "delta_1_25": 0.8139795176003134
+        },
+        "gt_nonground": {
+          "n": 20558,
+          "abs_rel": 0.23287884800329922,
+          "rmse_m": 2.5622704906079847,
+          "delta_1_25": 0.7207413172487596
+        }
+      },
+      "right": {
+        "joint_diag": {
+          "lambda_overlap": 0.3,
+          "n_ground_samples": 18000,
+          "n_overlap_pairs": 10624
+        },
+        "coverage": 0.25203993055555557,
+        "gt_all": {
+          "n": 37184,
+          "abs_rel": 0.14068457193574677,
+          "rmse_m": 2.7243347205386756,
+          "delta_1_25": 0.7804969879518072
+        },
+        "gt_nonground": {
+          "n": 15294,
+          "abs_rel": 0.28684684298667606,
+          "rmse_m": 4.085662900991419,
+          "delta_1_25": 0.5106577742905715
+        }
+      }
+    },
+    "elapsed_s": 20.5
+  },
+  {
+    "id": "town15_clear_frame_000260",
+    "run": "town15_clear",
+    "index": 260,
+    "gt": {
+      "points": 2371425,
+      "frames_used": [
+        260,
+        255,
+        250,
+        245,
+        240
+      ],
+      "coverage": 0.8624,
+      "hole_frac": 0.1376,
+      "filled": {
+        "ssim_gt": 0.6031,
+        "psnr_gt": 18.26
+      },
+      "median5": {
+        "ssim_gt": 0.7098,
+        "psnr_gt": 18.57
+      },
+      "median7": {
+        "ssim_gt": 0.7141,
+        "psnr_gt": 18.59
+      }
+    },
+    "da3": {
+      "points": 1095742,
+      "frames_used": [
+        260,
+        255,
+        250,
+        245,
+        240
+      ],
+      "coverage": 0.9945,
+      "hole_frac": 0.0055,
+      "filled": {
+        "ssim_gt": 0.3698,
+        "psnr_gt": 16.45
+      },
+      "median5": {
+        "ssim_gt": 0.5718,
+        "psnr_gt": 16.85
+      },
+      "median7": {
+        "ssim_gt": 0.6027,
+        "psnr_gt": 16.89
+      }
+    },
+    "da3_depth_current": {
+      "front": {
+        "joint_diag": {
+          "lambda_overlap": 0.3,
+          "n_ground_samples": 18000,
+          "n_overlap_pairs": 10782
+        },
+        "coverage": 0.25203993055555557,
+        "gt_all": {
+          "n": 41926,
+          "abs_rel": 0.2815995094855213,
+          "rmse_m": 5.081917851692807,
+          "delta_1_25": 0.5635643753279588
+        },
+        "gt_nonground": {
+          "n": 20109,
+          "abs_rel": 0.4627781746207896,
+          "rmse_m": 7.18736233778577,
+          "delta_1_25": 0.21925505992341737
+        }
+      },
+      "rear": {
+        "joint_diag": {
+          "lambda_overlap": 0.3,
+          "n_ground_samples": 18000,
+          "n_overlap_pairs": 10778
+        },
+        "coverage": 0.25203993055555557,
+        "gt_all": {
+          "n": 43848,
+          "abs_rel": 0.20573561768776838,
+          "rmse_m": 3.164587967676956,
+          "delta_1_25": 0.5565818281335523
+        },
+        "gt_nonground": {
+          "n": 21062,
+          "abs_rel": 0.2821570505208115,
+          "rmse_m": 4.36780563528291,
+          "delta_1_25": 0.34289241287627004
+        }
+      },
+      "left": {
+        "joint_diag": {
+          "lambda_overlap": 0.3,
+          "n_ground_samples": 18000,
+          "n_overlap_pairs": 10784
+        },
+        "coverage": 0.25203993055555557,
+        "gt_all": {
+          "n": 34131,
+          "abs_rel": 0.15918789405185155,
+          "rmse_m": 2.364567656096431,
+          "delta_1_25": 0.7848876388034338
+        },
+        "gt_nonground": {
+          "n": 8923,
+          "abs_rel": 0.41609546770021233,
+          "rmse_m": 3.7882382057515462,
+          "delta_1_25": 0.4192536142552953
+        }
+      },
+      "right": {
+        "joint_diag": {
+          "lambda_overlap": 0.3,
+          "n_ground_samples": 18000,
+          "n_overlap_pairs": 9455
+        },
+        "coverage": 0.2506684027777778,
+        "gt_all": {
+          "n": 45867,
+          "abs_rel": 0.2198802069907159,
+          "rmse_m": 2.971936241233962,
+          "delta_1_25": 0.6261364379619334
+        },
+        "gt_nonground": {
+          "n": 35614,
+          "abs_rel": 0.2526751967855514,
+          "rmse_m": 3.1547005877641245,
+          "delta_1_25": 0.5612399618127702
+        }
+      }
+    },
+    "elapsed_s": 29.2
+  },
+  {
+    "id": "town15_clear_frame_000495",
+    "run": "town15_clear",
+    "index": 495,
+    "gt": {
+      "points": 2263875,
+      "frames_used": [
+        495,
+        490,
+        485,
+        480,
+        475
+      ],
+      "coverage": 0.8961,
+      "hole_frac": 0.1039,
+      "filled": {
+        "ssim_gt": 0.5383,
+        "psnr_gt": 16.96
+      },
+      "median5": {
+        "ssim_gt": 0.6534,
+        "psnr_gt": 17.1
+      },
+      "median7": {
+        "ssim_gt": 0.661,
+        "psnr_gt": 17.12
+      }
+    },
+    "da3": {
+      "points": 1008289,
+      "frames_used": [
+        495,
+        490,
+        485,
+        480,
+        475
+      ],
+      "coverage": 0.9864,
+      "hole_frac": 0.0136,
+      "filled": {
+        "ssim_gt": 0.4135,
+        "psnr_gt": 16.07
+      },
+      "median5": {
+        "ssim_gt": 0.5647,
+        "psnr_gt": 16.65
+      },
+      "median7": {
+        "ssim_gt": 0.592,
+        "psnr_gt": 16.71
+      }
+    },
+    "da3_depth_current": {
+      "front": {
+        "joint_diag": {
+          "lambda_overlap": 0.3,
+          "n_ground_samples": 18000,
+          "n_overlap_pairs": 10769
+        },
+        "coverage": 0.25203993055555557,
+        "gt_all": {
+          "n": 44485,
+          "abs_rel": 0.16545939954666572,
+          "rmse_m": 1.9729227645924887,
+          "delta_1_25": 0.643205574912892
+        },
+        "gt_nonground": {
+          "n": 21096,
+          "abs_rel": 0.19505823190837604,
+          "rmse_m": 2.641236056869433,
+          "delta_1_25": 0.5838547591960561
+        }
+      },
+      "rear": {
+        "joint_diag": {
+          "lambda_overlap": 0.3,
+          "n_ground_samples": 18000,
+          "n_overlap_pairs": 10784
+        },
+        "coverage": 0.25203993055555557,
+        "gt_all": {
+          "n": 45365,
+          "abs_rel": 0.10933878635465541,
+          "rmse_m": 1.9889852051151586,
+          "delta_1_25": 0.8865645321282928
+        },
+        "gt_nonground": {
+          "n": 23902,
+          "abs_rel": 0.12247009785786139,
+          "rmse_m": 2.478318433197856,
+          "delta_1_25": 0.8810559785791984
+        }
+      },
+      "left": {
+        "joint_diag": {
+          "lambda_overlap": 0.3,
+          "n_ground_samples": 18000,
+          "n_overlap_pairs": 10777
+        },
+        "coverage": 0.25203993055555557,
+        "gt_all": {
+          "n": 36259,
+          "abs_rel": 0.1821386953869559,
+          "rmse_m": 2.7587580372113534,
+          "delta_1_25": 0.8225544002868254
+        },
+        "gt_nonground": {
+          "n": 9957,
+          "abs_rel": 0.5473935254229615,
+          "rmse_m": 4.780512254632551,
+          "delta_1_25": 0.4961333735060761
+        }
+      },
+      "right": {
+        "joint_diag": {
+          "lambda_overlap": 0.3,
+          "n_ground_samples": 18000,
+          "n_overlap_pairs": 10046
+        },
+        "coverage": 0.25203993055555557,
+        "gt_all": {
+          "n": 50279,
+          "abs_rel": 0.14008321264824133,
+          "rmse_m": 1.8206760920723406,
+          "delta_1_25": 0.8837884603910181
+        },
+        "gt_nonground": {
+          "n": 42479,
+          "abs_rel": 0.14680509423969898,
+          "rmse_m": 1.7800925158579597,
+          "delta_1_25": 0.8853551166458721
+        }
+      }
+    },
+    "elapsed_s": 29.3
+  },
+  {
+    "id": "town10_rain_frame_000010",
+    "run": "town10_rain",
+    "index": 10,
+    "gt": {
+      "points": 1133152,
+      "frames_used": [
+        10,
+        5,
+        0
+      ],
+      "coverage": 0.8381,
+      "hole_frac": 0.1619,
+      "filled": {
+        "ssim_gt": 0.2854,
+        "psnr_gt": 16.26
+      },
+      "median5": {
+        "ssim_gt": 0.4708,
+        "psnr_gt": 17.3
+      },
+      "median7": {
+        "ssim_gt": 0.5181,
+        "psnr_gt": 17.49
+      }
+    },
+    "da3": {
+      "points": 654806,
+      "frames_used": [
+        10,
+        5,
+        0
+      ],
+      "coverage": 0.9924,
+      "hole_frac": 0.0076,
+      "filled": {
+        "ssim_gt": 0.1537,
+        "psnr_gt": 14.48
+      },
+      "median5": {
+        "ssim_gt": 0.3708,
+        "psnr_gt": 15.66
+      },
+      "median7": {
+        "ssim_gt": 0.4265,
+        "psnr_gt": 15.82
+      }
+    },
+    "da3_depth_current": {
+      "front": {
+        "joint_diag": {
+          "lambda_overlap": 0.3,
+          "n_ground_samples": 18000,
+          "n_overlap_pairs": 10713
+        },
+        "coverage": 0.25203993055555557,
+        "gt_all": {
+          "n": 34232,
+          "abs_rel": 0.12331731396195221,
+          "rmse_m": 3.307151771136394,
+          "delta_1_25": 0.8502862818415517
+        },
+        "gt_nonground": {
+          "n": 4650,
+          "abs_rel": 0.3649933864778855,
+          "rmse_m": 8.332772700539147,
+          "delta_1_25": 0.33225806451612905
+        }
+      },
+      "rear": {
+        "joint_diag": {
+          "lambda_overlap": 0.3,
+          "n_ground_samples": 18000,
+          "n_overlap_pairs": 10719
+        },
+        "coverage": 0.25203993055555557,
+        "gt_all": {
+          "n": 35859,
+          "abs_rel": 0.13785664891922553,
+          "rmse_m": 3.6390535382221394,
+          "delta_1_25": 0.7869990797289383
+        },
+        "gt_nonground": {
+          "n": 7776,
+          "abs_rel": 0.35112787024925074,
+          "rmse_m": 7.410361857617138,
+          "delta_1_25": 0.27301954732510286
+        }
+      },
+      "left": {
+        "joint_diag": {
+          "lambda_overlap": 0.3,
+          "n_ground_samples": 18000,
+          "n_overlap_pairs": 8704
+        },
+        "coverage": 0.25203993055555557,
+        "gt_all": {
+          "n": 34893,
+          "abs_rel": 0.1471303910161474,
+          "rmse_m": 1.9272960795713534,
+          "delta_1_25": 0.8564181927607256
+        },
+        "gt_nonground": {
+          "n": 4259,
+          "abs_rel": 0.6751931879580648,
+          "rmse_m": 4.417779451430388,
+          "delta_1_25": 0.2808170932143696
+        }
+      },
+      "right": {
+        "joint_diag": {
+          "lambda_overlap": 0.3,
+          "n_ground_samples": 18000,
+          "n_overlap_pairs": 8976
+        },
+        "coverage": 0.25203993055555557,
+        "gt_all": {
+          "n": 35800,
+          "abs_rel": 0.1757955546990894,
+          "rmse_m": 3.2667246904868272,
+          "delta_1_25": 0.7782402234636872
+        },
+        "gt_nonground": {
+          "n": 15054,
+          "abs_rel": 0.3178998046931051,
+          "rmse_m": 4.682678564438741,
+          "delta_1_25": 0.5731367078517338
+        }
+      }
+    },
+    "elapsed_s": 20.2
+  },
+  {
+    "id": "town10_rain_frame_000320",
+    "run": "town10_rain",
+    "index": 320,
+    "gt": {
+      "points": 2048963,
+      "frames_used": [
+        320,
+        315,
+        310,
+        305,
+        300
+      ],
+      "coverage": 0.8817,
+      "hole_frac": 0.1183,
+      "filled": {
+        "ssim_gt": 0.2505,
+        "psnr_gt": 16.56
+      },
+      "median5": {
+        "ssim_gt": 0.4774,
+        "psnr_gt": 17.43
+      },
+      "median7": {
+        "ssim_gt": 0.521,
+        "psnr_gt": 17.53
+      }
+    },
+    "da3": {
+      "points": 1083322,
+      "frames_used": [
+        320,
+        315,
+        310,
+        305,
+        300
+      ],
+      "coverage": 0.9958,
+      "hole_frac": 0.0042,
+      "filled": {
+        "ssim_gt": 0.1624,
+        "psnr_gt": 15.39
+      },
+      "median5": {
+        "ssim_gt": 0.4053,
+        "psnr_gt": 16.62
+      },
+      "median7": {
+        "ssim_gt": 0.4576,
+        "psnr_gt": 16.75
+      }
+    },
+    "da3_depth_current": {
+      "front": {
+        "joint_diag": {
+          "lambda_overlap": 0.3,
+          "n_ground_samples": 18000,
+          "n_overlap_pairs": 10785
+        },
+        "coverage": 0.25203993055555557,
+        "gt_all": {
+          "n": 33710,
+          "abs_rel": 0.11349858077650425,
+          "rmse_m": 2.1662594540798388,
+          "delta_1_25": 0.8603085137941263
+        },
+        "gt_nonground": {
+          "n": 4203,
+          "abs_rel": 0.24115688632219479,
+          "rmse_m": 4.9856600061608525,
+          "delta_1_25": 0.5429455151082561
+        }
+      },
+      "rear": {
+        "joint_diag": {
+          "lambda_overlap": 0.3,
+          "n_ground_samples": 18000,
+          "n_overlap_pairs": 10713
+        },
+        "coverage": 0.25203993055555557,
+        "gt_all": {
+          "n": 33414,
+          "abs_rel": 0.1039052246950622,
+          "rmse_m": 3.0072305240046773,
+          "delta_1_25": 0.8658646076494882
+        },
+        "gt_nonground": {
+          "n": 5137,
+          "abs_rel": 0.3414611280075479,
+          "rmse_m": 7.42648584594167,
+          "delta_1_25": 0.2824605801051197
+        }
+      },
+      "left": {
+        "joint_diag": {
+          "lambda_overlap": 0.3,
+          "n_ground_samples": 18000,
+          "n_overlap_pairs": 9846
+        },
+        "coverage": 0.25203993055555557,
+        "gt_all": {
+          "n": 34459,
+          "abs_rel": 0.12461328085484182,
+          "rmse_m": 1.825827906921709,
+          "delta_1_25": 0.882817261092893
+        },
+        "gt_nonground": {
+          "n": 4147,
+          "abs_rel": 0.5924706162755328,
+          "rmse_m": 4.240141077141768,
+          "delta_1_25": 0.40270074752833374
+        }
+      },
+      "right": {
+        "joint_diag": {
+          "lambda_overlap": 0.3,
+          "n_ground_samples": 18000,
+          "n_overlap_pairs": 9875
+        },
+        "coverage": 0.25203993055555557,
+        "gt_all": {
+          "n": 33538,
+          "abs_rel": 0.16345233327396844,
+          "rmse_m": 3.1606507967134068,
+          "delta_1_25": 0.8094996720138351
+        },
+        "gt_nonground": {
+          "n": 11421,
+          "abs_rel": 0.3444659514917394,
+          "rmse_m": 4.935851891091405,
+          "delta_1_25": 0.5867262061115489
+        }
+      }
+    },
+    "elapsed_s": 29.5
+  },
+  {
+    "id": "town10_rain_frame_000495",
+    "run": "town10_rain",
+    "index": 495,
+    "gt": {
+      "points": 1939444,
+      "frames_used": [
+        495,
+        490,
+        485,
+        480,
+        475
+      ],
+      "coverage": 0.8626,
+      "hole_frac": 0.1374,
+      "filled": {
+        "ssim_gt": 0.2505,
+        "psnr_gt": 16.38
+      },
+      "median5": {
+        "ssim_gt": 0.4683,
+        "psnr_gt": 17.09
+      },
+      "median7": {
+        "ssim_gt": 0.5193,
+        "psnr_gt": 17.19
+      }
+    },
+    "da3": {
+      "points": 1101765,
+      "frames_used": [
+        495,
+        490,
+        485,
+        480,
+        475
+      ],
+      "coverage": 0.9959,
+      "hole_frac": 0.0041,
+      "filled": {
+        "ssim_gt": 0.1538,
+        "psnr_gt": 14.74
+      },
+      "median5": {
+        "ssim_gt": 0.3956,
+        "psnr_gt": 15.54
+      },
+      "median7": {
+        "ssim_gt": 0.4451,
+        "psnr_gt": 15.64
+      }
+    },
+    "da3_depth_current": {
+      "front": {
+        "joint_diag": {
+          "lambda_overlap": 0.3,
+          "n_ground_samples": 18000,
+          "n_overlap_pairs": 10785
+        },
+        "coverage": 0.25203993055555557,
+        "gt_all": {
+          "n": 35693,
+          "abs_rel": 0.12009750069789793,
+          "rmse_m": 3.1339055660059674,
+          "delta_1_25": 0.805676183005071
+        },
+        "gt_nonground": {
+          "n": 7117,
+          "abs_rel": 0.32634446795532746,
+          "rmse_m": 6.827612720791614,
+          "delta_1_25": 0.24279893213432627
+        }
+      },
+      "rear": {
+        "joint_diag": {
+          "lambda_overlap": 0.3,
+          "n_ground_samples": 18000,
+          "n_overlap_pairs": 9401
+        },
+        "coverage": 0.25203993055555557,
+        "gt_all": {
+          "n": 37070,
+          "abs_rel": 0.20389510510541556,
+          "rmse_m": 5.7778795094980495,
+          "delta_1_25": 0.7083625573239817
+        },
+        "gt_nonground": {
+          "n": 10111,
+          "abs_rel": 0.5295517848537528,
+          "rmse_m": 10.910969908126804,
+          "delta_1_25": 0.10988032835525666
+        }
+      },
+      "left": {
+        "joint_diag": {
+          "lambda_overlap": 0.3,
+          "n_ground_samples": 18000,
+          "n_overlap_pairs": 9892
+        },
+        "coverage": 0.25203993055555557,
+        "gt_all": {
+          "n": 35916,
+          "abs_rel": 0.15183727431536306,
+          "rmse_m": 3.1518147937304337,
+          "delta_1_25": 0.808386234547277
+        },
+        "gt_nonground": {
+          "n": 6033,
+          "abs_rel": 0.5817578329599952,
+          "rmse_m": 7.147258712700516,
+          "delta_1_25": 0.13276976628543014
+        }
+      },
+      "right": {
+        "joint_diag": {
+          "lambda_overlap": 0.3,
+          "n_ground_samples": 18000,
+          "n_overlap_pairs": 10785
+        },
+        "coverage": 0.25203993055555557,
+        "gt_all": {
+          "n": 35496,
+          "abs_rel": 0.19613966810012248,
+          "rmse_m": 4.074352865163122,
+          "delta_1_25": 0.7117421681316205
+        },
+        "gt_nonground": {
+          "n": 15098,
+          "abs_rel": 0.3817197624840112,
+          "rmse_m": 5.8984567681337605,
+          "delta_1_25": 0.41647900384156844
+        }
+      }
+    },
+    "elapsed_s": 29.6
+  }
+]
