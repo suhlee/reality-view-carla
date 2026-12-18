@@ -1,0 +1,824 @@
+[
+  {
+    "id": "town12_clear_frame_000055",
+    "run": "town12_clear",
+    "index": 55,
+    "points": 1087228,
+    "frames_used": [
+      55,
+      50,
+      45,
+      40,
+      35
+    ],
+    "variants": {
+      "base_filled": {
+        "ssim_gt": 0.3249,
+        "psnr_gt": 14.51,
+        "edge_f1": 0.5028,
+        "coverage": 0.9929
+      },
+      "base_median5": {
+        "ssim_gt": 0.5022,
+        "psnr_gt": 15.29,
+        "edge_f1": 0.3638,
+        "coverage": 0.9929
+      },
+      "base_median7": {
+        "ssim_gt": 0.5291,
+        "psnr_gt": 15.41,
+        "edge_f1": 0.2626,
+        "coverage": 0.9929
+      },
+      "r1.5": {
+        "ssim_gt": 0.3248,
+        "psnr_gt": 14.29,
+        "edge_f1": 0.495,
+        "coverage": 0.9965
+      },
+      "r2": {
+        "ssim_gt": 0.334,
+        "psnr_gt": 14.24,
+        "edge_f1": 0.4837,
+        "coverage": 0.9984
+      },
+      "r3": {
+        "ssim_gt": 0.3315,
+        "psnr_gt": 14.29,
+        "edge_f1": 0.4579,
+        "coverage": 0.9995
+      },
+      "r2_median3": {
+        "ssim_gt": 0.441,
+        "psnr_gt": 14.58,
+        "edge_f1": 0.4302,
+        "coverage": 0.9984
+      },
+      "ss2": {
+        "ssim_gt": 0.3859,
+        "psnr_gt": 15.01,
+        "edge_f1": 0.4883,
+        "coverage": 0.991
+      },
+      "ss2_r1.5": {
+        "ssim_gt": 0.3801,
+        "psnr_gt": 14.76,
+        "edge_f1": 0.4687,
+        "coverage": 0.9968
+      },
+      "ss2_r2": {
+        "ssim_gt": 0.3801,
+        "psnr_gt": 14.63,
+        "edge_f1": 0.4492,
+        "coverage": 0.9984
+      },
+      "soft_r2": {
+        "ssim_gt": 0.5073,
+        "psnr_gt": 15.58,
+        "edge_f1": 0.2064,
+        "coverage": 0.9984
+      },
+      "soft_r3": {
+        "ssim_gt": 0.5196,
+        "psnr_gt": 15.61,
+        "edge_f1": 0.1244,
+        "coverage": 0.9995
+      },
+      "soft_r4": {
+        "ssim_gt": 0.5242,
+        "psnr_gt": 15.65,
+        "edge_f1": 0.1198,
+        "coverage": 0.9996
+      },
+      "soft_r2_tol03": {
+        "ssim_gt": 0.484,
+        "psnr_gt": 15.48,
+        "edge_f1": 0.24,
+        "coverage": 0.9984
+      },
+      "soft_r2_sig1": {
+        "ssim_gt": 0.5114,
+        "psnr_gt": 15.59,
+        "edge_f1": 0.1842,
+        "coverage": 0.9984
+      },
+      "soft_r2_median3": {
+        "ssim_gt": 0.5405,
+        "psnr_gt": 15.67,
+        "edge_f1": 0.1075,
+        "coverage": 0.9984
+      },
+      "soft_r3_median3": {
+        "ssim_gt": 0.5488,
+        "psnr_gt": 15.69,
+        "edge_f1": 0.0468,
+        "coverage": 0.9995
+      }
+    },
+    "elapsed_s": 119.7
+  },
+  {
+    "id": "town15_clear_frame_000010",
+    "run": "town15_clear",
+    "index": 10,
+    "points": 676762,
+    "frames_used": [
+      10,
+      5,
+      0
+    ],
+    "variants": {
+      "base_filled": {
+        "ssim_gt": 0.3392,
+        "psnr_gt": 14.8,
+        "edge_f1": 0.5026,
+        "coverage": 0.9372
+      },
+      "base_median5": {
+        "ssim_gt": 0.4399,
+        "psnr_gt": 14.99,
+        "edge_f1": 0.3357,
+        "coverage": 0.9372
+      },
+      "base_median7": {
+        "ssim_gt": 0.4624,
+        "psnr_gt": 15.05,
+        "edge_f1": 0.2511,
+        "coverage": 0.9372
+      },
+      "r1.5": {
+        "ssim_gt": 0.3346,
+        "psnr_gt": 14.83,
+        "edge_f1": 0.4804,
+        "coverage": 0.9653
+      },
+      "r2": {
+        "ssim_gt": 0.3288,
+        "psnr_gt": 14.79,
+        "edge_f1": 0.4605,
+        "coverage": 0.975
+      },
+      "r3": {
+        "ssim_gt": 0.3209,
+        "psnr_gt": 14.71,
+        "edge_f1": 0.4543,
+        "coverage": 0.9865
+      },
+      "r2_median3": {
+        "ssim_gt": 0.3885,
+        "psnr_gt": 14.9,
+        "edge_f1": 0.4164,
+        "coverage": 0.975
+      },
+      "ss2": {
+        "ssim_gt": 0.369,
+        "psnr_gt": 15.12,
+        "edge_f1": 0.4802,
+        "coverage": 0.9245
+      },
+      "ss2_r1.5": {
+        "ssim_gt": 0.3672,
+        "psnr_gt": 15.0,
+        "edge_f1": 0.4638,
+        "coverage": 0.9658
+      },
+      "ss2_r2": {
+        "ssim_gt": 0.3607,
+        "psnr_gt": 15.0,
+        "edge_f1": 0.4392,
+        "coverage": 0.976
+      },
+      "soft_r2": {
+        "ssim_gt": 0.4555,
+        "psnr_gt": 15.54,
+        "edge_f1": 0.3363,
+        "coverage": 0.9749
+      },
+      "soft_r3": {
+        "ssim_gt": 0.4714,
+        "psnr_gt": 15.61,
+        "edge_f1": 0.1731,
+        "coverage": 0.9864
+      },
+      "soft_r4": {
+        "ssim_gt": 0.4757,
+        "psnr_gt": 15.72,
+        "edge_f1": 0.1174,
+        "coverage": 0.9883
+      },
+      "soft_r2_tol03": {
+        "ssim_gt": 0.4485,
+        "psnr_gt": 15.5,
+        "edge_f1": 0.3429,
+        "coverage": 0.9749
+      },
+      "soft_r2_sig1": {
+        "ssim_gt": 0.4599,
+        "psnr_gt": 15.56,
+        "edge_f1": 0.316,
+        "coverage": 0.9749
+      },
+      "soft_r2_median3": {
+        "ssim_gt": 0.4786,
+        "psnr_gt": 15.62,
+        "edge_f1": 0.2437,
+        "coverage": 0.9749
+      },
+      "soft_r3_median3": {
+        "ssim_gt": 0.4919,
+        "psnr_gt": 15.66,
+        "edge_f1": 0.0937,
+        "coverage": 0.9864
+      }
+    },
+    "elapsed_s": 100.5
+  },
+  {
+    "id": "town15_clear_frame_000260",
+    "run": "town15_clear",
+    "index": 260,
+    "points": 1095612,
+    "frames_used": [
+      260,
+      255,
+      250,
+      245,
+      240
+    ],
+    "variants": {
+      "base_filled": {
+        "ssim_gt": 0.3703,
+        "psnr_gt": 16.43,
+        "edge_f1": 0.4766,
+        "coverage": 0.9945
+      },
+      "base_median5": {
+        "ssim_gt": 0.5722,
+        "psnr_gt": 16.84,
+        "edge_f1": 0.1817,
+        "coverage": 0.9945
+      },
+      "base_median7": {
+        "ssim_gt": 0.6038,
+        "psnr_gt": 16.88,
+        "edge_f1": 0.0944,
+        "coverage": 0.9945
+      },
+      "r1.5": {
+        "ssim_gt": 0.3839,
+        "psnr_gt": 16.36,
+        "edge_f1": 0.4585,
+        "coverage": 0.9981
+      },
+      "r2": {
+        "ssim_gt": 0.3889,
+        "psnr_gt": 16.26,
+        "edge_f1": 0.4332,
+        "coverage": 0.9988
+      },
+      "r3": {
+        "ssim_gt": 0.3789,
+        "psnr_gt": 16.14,
+        "edge_f1": 0.402,
+        "coverage": 0.9996
+      },
+      "r2_median3": {
+        "ssim_gt": 0.5046,
+        "psnr_gt": 16.46,
+        "edge_f1": 0.3267,
+        "coverage": 0.9988
+      },
+      "ss2": {
+        "ssim_gt": 0.4488,
+        "psnr_gt": 16.77,
+        "edge_f1": 0.4396,
+        "coverage": 0.9953
+      },
+      "ss2_r1.5": {
+        "ssim_gt": 0.451,
+        "psnr_gt": 16.72,
+        "edge_f1": 0.4119,
+        "coverage": 0.9982
+      },
+      "ss2_r2": {
+        "ssim_gt": 0.4555,
+        "psnr_gt": 16.59,
+        "edge_f1": 0.3828,
+        "coverage": 0.9989
+      },
+      "soft_r2": {
+        "ssim_gt": 0.5861,
+        "psnr_gt": 17.07,
+        "edge_f1": 0.1984,
+        "coverage": 0.9988
+      },
+      "soft_r3": {
+        "ssim_gt": 0.594,
+        "psnr_gt": 17.14,
+        "edge_f1": 0.1325,
+        "coverage": 0.9996
+      },
+      "soft_r4": {
+        "ssim_gt": 0.5964,
+        "psnr_gt": 17.15,
+        "edge_f1": 0.1184,
+        "coverage": 0.9997
+      },
+      "soft_r2_tol03": {
+        "ssim_gt": 0.5639,
+        "psnr_gt": 17.02,
+        "edge_f1": 0.2136,
+        "coverage": 0.9988
+      },
+      "soft_r2_sig1": {
+        "ssim_gt": 0.5892,
+        "psnr_gt": 17.09,
+        "edge_f1": 0.157,
+        "coverage": 0.9988
+      },
+      "soft_r2_median3": {
+        "ssim_gt": 0.6305,
+        "psnr_gt": 17.2,
+        "edge_f1": 0.0453,
+        "coverage": 0.9988
+      },
+      "soft_r3_median3": {
+        "ssim_gt": 0.6381,
+        "psnr_gt": 17.26,
+        "edge_f1": 0.0205,
+        "coverage": 0.9996
+      }
+    },
+    "elapsed_s": 119.0
+  },
+  {
+    "id": "town15_clear_frame_000495",
+    "run": "town15_clear",
+    "index": 495,
+    "points": 1007338,
+    "frames_used": [
+      495,
+      490,
+      485,
+      480,
+      475
+    ],
+    "variants": {
+      "base_filled": {
+        "ssim_gt": 0.4151,
+        "psnr_gt": 16.07,
+        "edge_f1": 0.4812,
+        "coverage": 0.9873
+      },
+      "base_median5": {
+        "ssim_gt": 0.567,
+        "psnr_gt": 16.65,
+        "edge_f1": 0.2673,
+        "coverage": 0.9873
+      },
+      "base_median7": {
+        "ssim_gt": 0.593,
+        "psnr_gt": 16.72,
+        "edge_f1": 0.1513,
+        "coverage": 0.9873
+      },
+      "r1.5": {
+        "ssim_gt": 0.4075,
+        "psnr_gt": 16.2,
+        "edge_f1": 0.4788,
+        "coverage": 0.9977
+      },
+      "r2": {
+        "ssim_gt": 0.4081,
+        "psnr_gt": 16.23,
+        "edge_f1": 0.4854,
+        "coverage": 0.9989
+      },
+      "r3": {
+        "ssim_gt": 0.4117,
+        "psnr_gt": 16.06,
+        "edge_f1": 0.4829,
+        "coverage": 0.9997
+      },
+      "r2_median3": {
+        "ssim_gt": 0.4963,
+        "psnr_gt": 16.57,
+        "edge_f1": 0.3904,
+        "coverage": 0.9989
+      },
+      "ss2": {
+        "ssim_gt": 0.4619,
+        "psnr_gt": 16.6,
+        "edge_f1": 0.4569,
+        "coverage": 0.9899
+      },
+      "ss2_r1.5": {
+        "ssim_gt": 0.4575,
+        "psnr_gt": 16.6,
+        "edge_f1": 0.4612,
+        "coverage": 0.9978
+      },
+      "ss2_r2": {
+        "ssim_gt": 0.4552,
+        "psnr_gt": 16.57,
+        "edge_f1": 0.4569,
+        "coverage": 0.999
+      },
+      "soft_r2": {
+        "ssim_gt": 0.574,
+        "psnr_gt": 16.96,
+        "edge_f1": 0.3582,
+        "coverage": 0.9988
+      },
+      "soft_r3": {
+        "ssim_gt": 0.5864,
+        "psnr_gt": 17.0,
+        "edge_f1": 0.1855,
+        "coverage": 0.9997
+      },
+      "soft_r4": {
+        "ssim_gt": 0.5925,
+        "psnr_gt": 17.02,
+        "edge_f1": 0.1447,
+        "coverage": 0.9997
+      },
+      "soft_r2_tol03": {
+        "ssim_gt": 0.5583,
+        "psnr_gt": 16.93,
+        "edge_f1": 0.3772,
+        "coverage": 0.9988
+      },
+      "soft_r2_sig1": {
+        "ssim_gt": 0.5782,
+        "psnr_gt": 16.98,
+        "edge_f1": 0.3082,
+        "coverage": 0.9988
+      },
+      "soft_r2_median3": {
+        "ssim_gt": 0.6102,
+        "psnr_gt": 17.07,
+        "edge_f1": 0.0388,
+        "coverage": 0.9988
+      },
+      "soft_r3_median3": {
+        "ssim_gt": 0.6189,
+        "psnr_gt": 17.07,
+        "edge_f1": 0.0128,
+        "coverage": 0.9997
+      }
+    },
+    "elapsed_s": 115.0
+  },
+  {
+    "id": "town10_rain_frame_000010",
+    "run": "town10_rain",
+    "index": 10,
+    "points": 654922,
+    "frames_used": [
+      10,
+      5,
+      0
+    ],
+    "variants": {
+      "base_filled": {
+        "ssim_gt": 0.1553,
+        "psnr_gt": 14.49,
+        "edge_f1": 0.3613,
+        "coverage": 0.9905
+      },
+      "base_median5": {
+        "ssim_gt": 0.3717,
+        "psnr_gt": 15.78,
+        "edge_f1": 0.2286,
+        "coverage": 0.9905
+      },
+      "base_median7": {
+        "ssim_gt": 0.4277,
+        "psnr_gt": 15.96,
+        "edge_f1": 0.1572,
+        "coverage": 0.9905
+      },
+      "r1.5": {
+        "ssim_gt": 0.1617,
+        "psnr_gt": 14.4,
+        "edge_f1": 0.36,
+        "coverage": 0.9963
+      },
+      "r2": {
+        "ssim_gt": 0.1643,
+        "psnr_gt": 14.3,
+        "edge_f1": 0.3504,
+        "coverage": 0.9977
+      },
+      "r3": {
+        "ssim_gt": 0.1683,
+        "psnr_gt": 14.33,
+        "edge_f1": 0.3512,
+        "coverage": 0.999
+      },
+      "r2_median3": {
+        "ssim_gt": 0.2827,
+        "psnr_gt": 15.0,
+        "edge_f1": 0.2924,
+        "coverage": 0.9977
+      },
+      "ss2": {
+        "ssim_gt": 0.2147,
+        "psnr_gt": 15.22,
+        "edge_f1": 0.3366,
+        "coverage": 0.99
+      },
+      "ss2_r1.5": {
+        "ssim_gt": 0.2203,
+        "psnr_gt": 15.01,
+        "edge_f1": 0.3291,
+        "coverage": 0.9966
+      },
+      "ss2_r2": {
+        "ssim_gt": 0.2255,
+        "psnr_gt": 14.93,
+        "edge_f1": 0.3219,
+        "coverage": 0.9979
+      },
+      "soft_r2": {
+        "ssim_gt": 0.4508,
+        "psnr_gt": 16.26,
+        "edge_f1": 0.0948,
+        "coverage": 0.9977
+      },
+      "soft_r3": {
+        "ssim_gt": 0.4824,
+        "psnr_gt": 16.38,
+        "edge_f1": 0.0264,
+        "coverage": 0.999
+      },
+      "soft_r4": {
+        "ssim_gt": 0.4928,
+        "psnr_gt": 16.42,
+        "edge_f1": 0.0248,
+        "coverage": 0.9991
+      },
+      "soft_r2_tol03": {
+        "ssim_gt": 0.4045,
+        "psnr_gt": 16.11,
+        "edge_f1": 0.1174,
+        "coverage": 0.9977
+      },
+      "soft_r2_sig1": {
+        "ssim_gt": 0.4596,
+        "psnr_gt": 16.29,
+        "edge_f1": 0.059,
+        "coverage": 0.9977
+      },
+      "soft_r2_median3": {
+        "ssim_gt": 0.4902,
+        "psnr_gt": 16.33,
+        "edge_f1": 0.0243,
+        "coverage": 0.9977
+      },
+      "soft_r3_median3": {
+        "ssim_gt": 0.5163,
+        "psnr_gt": 16.43,
+        "edge_f1": 0.0096,
+        "coverage": 0.999
+      }
+    },
+    "elapsed_s": 94.0
+  },
+  {
+    "id": "town10_rain_frame_000320",
+    "run": "town10_rain",
+    "index": 320,
+    "points": 1082935,
+    "frames_used": [
+      320,
+      315,
+      310,
+      305,
+      300
+    ],
+    "variants": {
+      "base_filled": {
+        "ssim_gt": 0.1599,
+        "psnr_gt": 15.41,
+        "edge_f1": 0.425,
+        "coverage": 0.9957
+      },
+      "base_median5": {
+        "ssim_gt": 0.4103,
+        "psnr_gt": 16.65,
+        "edge_f1": 0.2271,
+        "coverage": 0.9957
+      },
+      "base_median7": {
+        "ssim_gt": 0.463,
+        "psnr_gt": 16.76,
+        "edge_f1": 0.1464,
+        "coverage": 0.9957
+      },
+      "r1.5": {
+        "ssim_gt": 0.1601,
+        "psnr_gt": 15.23,
+        "edge_f1": 0.411,
+        "coverage": 0.9973
+      },
+      "r2": {
+        "ssim_gt": 0.1648,
+        "psnr_gt": 15.24,
+        "edge_f1": 0.3853,
+        "coverage": 0.9983
+      },
+      "r3": {
+        "ssim_gt": 0.1654,
+        "psnr_gt": 15.26,
+        "edge_f1": 0.3885,
+        "coverage": 0.9992
+      },
+      "r2_median3": {
+        "ssim_gt": 0.3095,
+        "psnr_gt": 16.0,
+        "edge_f1": 0.3118,
+        "coverage": 0.9983
+      },
+      "ss2": {
+        "ssim_gt": 0.2246,
+        "psnr_gt": 16.14,
+        "edge_f1": 0.4137,
+        "coverage": 0.9938
+      },
+      "ss2_r1.5": {
+        "ssim_gt": 0.2265,
+        "psnr_gt": 16.04,
+        "edge_f1": 0.3885,
+        "coverage": 0.9975
+      },
+      "ss2_r2": {
+        "ssim_gt": 0.2257,
+        "psnr_gt": 15.92,
+        "edge_f1": 0.3645,
+        "coverage": 0.9983
+      },
+      "soft_r2": {
+        "ssim_gt": 0.4691,
+        "psnr_gt": 16.92,
+        "edge_f1": 0.1332,
+        "coverage": 0.9983
+      },
+      "soft_r3": {
+        "ssim_gt": 0.4902,
+        "psnr_gt": 17.02,
+        "edge_f1": 0.0658,
+        "coverage": 0.9992
+      },
+      "soft_r4": {
+        "ssim_gt": 0.5002,
+        "psnr_gt": 17.04,
+        "edge_f1": 0.0485,
+        "coverage": 0.9992
+      },
+      "soft_r2_tol03": {
+        "ssim_gt": 0.4396,
+        "psnr_gt": 16.84,
+        "edge_f1": 0.152,
+        "coverage": 0.9983
+      },
+      "soft_r2_sig1": {
+        "ssim_gt": 0.4766,
+        "psnr_gt": 16.94,
+        "edge_f1": 0.0886,
+        "coverage": 0.9983
+      },
+      "soft_r2_median3": {
+        "ssim_gt": 0.5095,
+        "psnr_gt": 17.03,
+        "edge_f1": 0.0333,
+        "coverage": 0.9983
+      },
+      "soft_r3_median3": {
+        "ssim_gt": 0.5269,
+        "psnr_gt": 17.11,
+        "edge_f1": 0.0148,
+        "coverage": 0.9992
+      }
+    },
+    "elapsed_s": 119.5
+  },
+  {
+    "id": "town10_rain_frame_000495",
+    "run": "town10_rain",
+    "index": 495,
+    "points": 1101437,
+    "frames_used": [
+      495,
+      490,
+      485,
+      480,
+      475
+    ],
+    "variants": {
+      "base_filled": {
+        "ssim_gt": 0.1527,
+        "psnr_gt": 14.72,
+        "edge_f1": 0.3035,
+        "coverage": 0.9958
+      },
+      "base_median5": {
+        "ssim_gt": 0.391,
+        "psnr_gt": 15.51,
+        "edge_f1": 0.1396,
+        "coverage": 0.9958
+      },
+      "base_median7": {
+        "ssim_gt": 0.4417,
+        "psnr_gt": 15.62,
+        "edge_f1": 0.0953,
+        "coverage": 0.9958
+      },
+      "r1.5": {
+        "ssim_gt": 0.194,
+        "psnr_gt": 14.71,
+        "edge_f1": 0.2991,
+        "coverage": 0.997
+      },
+      "r2": {
+        "ssim_gt": 0.1951,
+        "psnr_gt": 14.73,
+        "edge_f1": 0.3027,
+        "coverage": 0.9976
+      },
+      "r3": {
+        "ssim_gt": 0.1773,
+        "psnr_gt": 14.69,
+        "edge_f1": 0.2882,
+        "coverage": 0.9988
+      },
+      "r2_median3": {
+        "ssim_gt": 0.3162,
+        "psnr_gt": 15.16,
+        "edge_f1": 0.2206,
+        "coverage": 0.9976
+      },
+      "ss2": {
+        "ssim_gt": 0.2427,
+        "psnr_gt": 15.61,
+        "edge_f1": 0.2668,
+        "coverage": 0.9952
+      },
+      "ss2_r1.5": {
+        "ssim_gt": 0.2543,
+        "psnr_gt": 15.52,
+        "edge_f1": 0.2635,
+        "coverage": 0.9971
+      },
+      "ss2_r2": {
+        "ssim_gt": 0.2561,
+        "psnr_gt": 15.49,
+        "edge_f1": 0.2526,
+        "coverage": 0.9978
+      },
+      "soft_r2": {
+        "ssim_gt": 0.4615,
+        "psnr_gt": 16.38,
+        "edge_f1": 0.0576,
+        "coverage": 0.9976
+      },
+      "soft_r3": {
+        "ssim_gt": 0.4836,
+        "psnr_gt": 16.45,
+        "edge_f1": 0.0432,
+        "coverage": 0.9988
+      },
+      "soft_r4": {
+        "ssim_gt": 0.4911,
+        "psnr_gt": 16.47,
+        "edge_f1": 0.0367,
+        "coverage": 0.9989
+      },
+      "soft_r2_tol03": {
+        "ssim_gt": 0.4166,
+        "psnr_gt": 16.19,
+        "edge_f1": 0.0809,
+        "coverage": 0.9976
+      },
+      "soft_r2_sig1": {
+        "ssim_gt": 0.4705,
+        "psnr_gt": 16.4,
+        "edge_f1": 0.049,
+        "coverage": 0.9976
+      },
+      "soft_r2_median3": {
+        "ssim_gt": 0.508,
+        "psnr_gt": 16.44,
+        "edge_f1": 0.0149,
+        "coverage": 0.9976
+      },
+      "soft_r3_median3": {
+        "ssim_gt": 0.5252,
+        "psnr_gt": 16.51,
+        "edge_f1": 0.0147,
+        "coverage": 0.9988
+      }
+    },
+    "elapsed_s": 141.2
+  }
+]
