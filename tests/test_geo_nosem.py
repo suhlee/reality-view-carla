@@ -5,7 +5,19 @@ import numpy as np
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 
-from geo_nosem import geometric_anchor_mask, geometric_dynamic_keep
+from geo_nosem import (DEFAULT_ACCUMULATION,
+                       DEFAULT_TEMPORAL_OFFSETS, collect_variant,
+                       geometric_anchor_mask, geometric_dynamic_keep)
+
+
+def test_default_accumulation_is_short():
+    # 2026-12-20 Lee 결정: short(0.4초) 기본값 확정
+    import inspect
+    assert DEFAULT_ACCUMULATION == "short"
+    assert DEFAULT_TEMPORAL_OFFSETS == (0, -2, -4, -6, -8)
+    default = inspect.signature(
+        collect_variant).parameters["temporal_offsets"].default
+    assert default == DEFAULT_TEMPORAL_OFFSETS
 
 
 def test_anchor_picks_ground_cluster():

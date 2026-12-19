@@ -5,8 +5,9 @@
 추출 Model3 기본 ego 파이프라인을 연속 프레임에 적용해 GT(정답
 화면)와 나란히 영상으로 만들고, 시간 일관성(깜빡임)을 잰다.
 
-구성: 어안 4대, 프레임마다 현재 + 과거 4장(0/-5/-10/-15/-20,
-시뮬레이션 0.05초 간격이라 과거 1.0초까지) 시간 누적.
+구성: 어안 4대, 프레임마다 현재 + 과거 4장(0/-2/-4/-6/-8,
+시뮬레이션 0.05초 간격이라 과거 0.4초까지, short 기본값
+2026-12-20 Lee 결정) 시간 누적.
 출력 프레임 간격 stride 2 = 시뮬레이션 0.1초.
 
 시간 평활 기본값은 ema05(현재 50% + 이전 출력 50%,
@@ -37,7 +38,9 @@ from geo_flicker import (DEFAULT_TEMPORAL_SMOOTHING,
                          STREAMING_SMOOTHING_CHOICES,
                          TemporalSmoother, smoothing_choice)
 from geo_ego import ego_renderer_status
-from geo_nosem import Da3DepthMode, collect_variant, render
+from geo_nosem import (DEFAULT_ACCUMULATION,
+                       DEFAULT_TEMPORAL_OFFSETS, Da3DepthMode,
+                       collect_variant, render)
 
 W, H = 768, 432
 
@@ -101,7 +104,9 @@ def main():
         segments.append((run, int(start), int(end), int(stride)))
 
     summary = {"segments": {}, "fps": args.fps,
-               "temporal_smoothing": smoothing}
+               "temporal_smoothing": smoothing,
+               "temporal_accumulation": DEFAULT_ACCUMULATION,
+               "temporal_offsets": list(DEFAULT_TEMPORAL_OFFSETS)}
     for run, start, end, stride in segments:
         seg_dir = os.path.join(args.out, run)
         os.makedirs(seg_dir, exist_ok=True)

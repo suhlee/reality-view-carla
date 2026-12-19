@@ -45,6 +45,16 @@ W, H = 768, 432
 GROUND_Z_MAX = 0.35
 VOXEL = 0.4
 
+# 시간 누적 기본값 (2026-12-20 Lee 결정: short 확정).
+# 현재 + 과거 4장, 간격 2프레임(0.1초), 총 0.4초 구간.
+# 1프레임 = 시뮬레이션 0.05초. 근거: 고속 시간 누적 간격 조정
+# 실험에서 short가 고속·급회전 전 구간 승리(고속 ema05 SSIM
+# 0.5033 vs 기존 1.0초 기본 0.4902). 기존 1.0초 구간
+# (0,-5,-10,-15,-20)은 collect_variant(temporal_offsets=...)로
+# 명시하면 비교용으로 쓸 수 있다.
+DEFAULT_ACCUMULATION = "short"
+DEFAULT_TEMPORAL_OFFSETS = (0, -2, -4, -6, -8)
+
 
 def geometric_anchor_mask(pred, cos_axis, ground_t):
     """시맨틱 없이 지면 앵커 픽셀을 고른다.
@@ -237,7 +247,7 @@ VARIANTS = {
 
 
 def collect_variant(data_root, run, index, da3_by_anchor, variant,
-                    temporal_offsets=(0, -5, -10, -15, -20)):
+                    temporal_offsets=DEFAULT_TEMPORAL_OFFSETS):
     anchor_mode, dynamic_mode = VARIANTS[variant]
     da3 = da3_by_anchor[anchor_mode]
     run_dir = os.path.join(data_root, run)
