@@ -1,0 +1,68 @@
+{
+  "elapsed_s": 798.7,
+  "peak_vram_mib": 2114,
+  "da3_views": 4092,
+  "ego_renderer": {
+    "choice": "auto",
+    "last_used": "extracted",
+    "extracted_assets": true,
+    "will_use": "extracted"
+  },
+  "variants": {
+    "base": {
+      "pitch_deg": 0.0,
+      "yaw_deg": 0.0,
+      "z_m": 0.0
+    },
+    "pitch05": {
+      "pitch_deg": 0.5,
+      "yaw_deg": 0.0,
+      "z_m": 0.0
+    },
+    "pitch1": {
+      "pitch_deg": 1.0,
+      "yaw_deg": 0.0,
+      "z_m": 0.0
+    },
+    "pitch2": {
+      "pitch_deg": 2.0,
+      "yaw_deg": 0.0,
+      "z_m": 0.0
+    },
+    "yaw05": {
+      "pitch_deg": 0.0,
+      "yaw_deg": 0.5,
+      "z_m": 0.0
+    },
+    "yaw1": {
+      "pitch_deg": 0.0,
+      "yaw_deg": 1.0,
+      "z_m": 0.0
+    },
+    "yaw2": {
+      "pitch_deg": 0.0,
+      "yaw_deg": 2.0,
+      "z_m": 0.0
+    },
+    "z05": {
+      "pitch_deg": 0.0,
+      "yaw_deg": 0.0,
+      "z_m": 0.05
+    },
+    "z10": {
+      "pitch_deg": 0.0,
+      "yaw_deg": 0.0,
+      "z_m": 0.1
+    },
+    "combo_good": {
+      "pitch_deg": 0.5,
+      "yaw_deg": 0.5,
+      "z_m": 0.05
+    },
+    "combo_bad": {
+      "pitch_deg": 2.0,
+      "yaw_deg": 2.0,
+      "z_m": 0.1
+    }
+  }
+}
