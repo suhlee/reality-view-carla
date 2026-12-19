@@ -34,7 +34,8 @@ from da3_depth import CAMERAS, GROUND_TAGS, RIG, ground_range
 from da3_joint import PRIMARY_LAMBDA, aligned_depth, joint_align
 from da3_multiview import (VIEWS, align_depth_z, decode_carla_depth,
                            eval_depth, fuse_depths, unfold_view)
-from geo_da3 import LSS_VIEWS, Da3Depth, image_metrics, median_filter
+from geo_da3 import (DEFAULT_PROCESS_RES, LSS_VIEWS, Da3Depth,
+                     image_metrics, median_filter)
 from geo_ego import draw_ego_default
 from geo_reproject import (DYNAMIC_TAGS, EGO_HALF,
                            fill_holes_nearest, load_meta, splat,
@@ -190,9 +191,11 @@ class Da3DepthMode(Da3Depth):
     """anchor_mode: 'sem' | 'geo'."""
 
     def __init__(self, model_path, anchor_mode, eval_gt=False,
-                 unfold_w=640, unfold_h=480, process_res=504, views=None):
-        super().__init__(model_path)
-        # 품질 교환 변형 옵션 (기본값은 기존과 동일, 변경은 Lee 결정).
+                 unfold_w=640, unfold_h=480,
+                 process_res=DEFAULT_PROCESS_RES, views=None):
+        super().__init__(model_path, process_res=process_res)
+        # 품질 교환 변형 옵션. process_res 기본값 336은
+        # 2026-12-20 Lee 결정, 기존 504는 명시하면 비교용.
         self.unfold_w, self.unfold_h = unfold_w, unfold_h
         self.process_res = process_res
         self.views = views or LSS_VIEWS

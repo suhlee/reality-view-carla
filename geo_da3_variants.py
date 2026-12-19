@@ -2,8 +2,10 @@
 """DA3 수집 변형 측정 (2026-12-20): 전개 해상도/process_res/뷰 수/
 half precision의 속도와 기준선 대비 합성 깊이 차이.
 
-기준선: 전개 640x480, process_res 504(기본), 뷰 center/left/right.
-변형은 품질 교환 후보라 기본값 변경은 Lee 결정 대기다.
+기준선: 전개 640x480, process_res 504(당시 기본, 명시), 뷰
+center/left/right. 이후 2026-12-20 Lee 결정으로 기본값은
+336으로 확정됐고, 이 스크립트는 당시 비교 재현을 위해
+504를 명시한다.
 """
 import argparse
 import json
@@ -83,7 +85,7 @@ def main():
     frames = [("town15_clear", 260), ("town10_rain", 320),
               ("town12_clear", 55)]
     variants = [
-        ("base_640x480_p504_v3", {}),
+        ("base_640x480_p504_v3", {"process_res": 504}),
         ("unfold504x378", {"unfold_w": 504, "unfold_h": 378}),
         ("unfold448x336", {"unfold_w": 448, "unfold_h": 336}),
         ("process392", {"process_res": 392}),

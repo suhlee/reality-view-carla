@@ -33,7 +33,7 @@ import time
 import numpy as np
 from PIL import Image, ImageDraw
 
-from geo_da3 import image_metrics
+from geo_da3 import DEFAULT_PROCESS_RES, image_metrics
 from geo_flicker import (DEFAULT_TEMPORAL_SMOOTHING,
                          STREAMING_SMOOTHING_CHOICES,
                          TemporalSmoother, smoothing_choice)
@@ -106,7 +106,8 @@ def main():
     summary = {"segments": {}, "fps": args.fps,
                "temporal_smoothing": smoothing,
                "temporal_accumulation": DEFAULT_ACCUMULATION,
-               "temporal_offsets": list(DEFAULT_TEMPORAL_OFFSETS)}
+               "temporal_offsets": list(DEFAULT_TEMPORAL_OFFSETS),
+               "da3_process_res": DEFAULT_PROCESS_RES}
     for run, start, end, stride in segments:
         seg_dir = os.path.join(args.out, run)
         os.makedirs(seg_dir, exist_ok=True)

@@ -87,6 +87,13 @@ from geo_reproject import (DYNAMIC_TAGS, EGO_HALF, draw_ego,  # noqa: E402
 
 LSS_VIEWS = ["center", "left", "right"]  # A안 기본값 (yaw3)
 
+# DA3 내부 처리 해상도 상한 기본값 (2026-12-20 Lee 결정: 336 확정).
+# 같은 7쌍 short 누적에서 기존 504 대비 SSIM(이미지 유사도)
+# 0.5023 vs 0.5020 동급, 커버리지(관측 픽셀 비율) 0.9843 vs
+# 0.9879 소폭 하락, 7쌍 소요 42.6초 vs 52.6초(약 20% 빠름).
+# 기존 504는 process_res=504 명시로 비교용으로 쓸 수 있다.
+DEFAULT_PROCESS_RES = 336
+
 
 def median_filter(img, k=5):
     """cv2 없이 median 평활 (geo-post의 cv2.medianBlur와 같은 커널)."""
@@ -105,7 +112,7 @@ def median_filter(img, k=5):
 class Da3Depth:
     """프레임 1개 -> 카메라별 합성 추정 깊이(640x360 광선 거리)."""
 
-    def __init__(self, model_path):
+    def __init__(self, model_path, process_res=DEFAULT_PROCESS_RES):
         import torch
         from depth_anything_3.api import DepthAnything3
         self.torch = torch
@@ -115,7 +122,7 @@ class Da3Depth:
         self.model = DepthAnything3.from_pretrained(model_path) \
             .to("cuda").eval()
         self.infer_ms = []
-        self.process_res = 504  # DA3 내부 처리 해상도 상한 (기본값)
+        self.process_res = process_res
 
     def _run(self, arr):
         # 배열 직접 입력 (임시 PNG 인코딩/디코딩 왕복 제거,

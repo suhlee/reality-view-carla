@@ -5,9 +5,11 @@ import numpy as np
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 
+from geo_da3 import DEFAULT_PROCESS_RES, Da3Depth
 from geo_nosem import (DEFAULT_ACCUMULATION,
-                       DEFAULT_TEMPORAL_OFFSETS, collect_variant,
-                       geometric_anchor_mask, geometric_dynamic_keep)
+                       DEFAULT_TEMPORAL_OFFSETS, Da3DepthMode,
+                       collect_variant, geometric_anchor_mask,
+                       geometric_dynamic_keep)
 
 
 def test_default_accumulation_is_short():
@@ -76,3 +78,13 @@ def test_dynamic_keep_reference_far_points_dropped():
     keep = geometric_dynamic_keep(
         past, reference=prepare_dynamic_reference(current))
     assert keep.tolist() == [False, True, True]
+
+
+def test_default_process_res_is_336():
+    # 2026-12-20 Lee 결정: process_res 336 기본값 확정
+    import inspect
+    assert DEFAULT_PROCESS_RES == 336
+    for cls in (Da3Depth, Da3DepthMode):
+        default = inspect.signature(
+            cls.__init__).parameters["process_res"].default
+        assert default == DEFAULT_PROCESS_RES

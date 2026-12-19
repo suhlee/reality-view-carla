@@ -3,9 +3,11 @@
 
 같은 7쌍, 무시맨틱(geo_both)+soft r2+추출 ego, short 0.4초 누적
 기본값으로 변형별 SSIM과 수집 시간을 잰다.
-- base: 전개 640x480, process_res 504, 뷰 3개 (품질 동일 최적화 적용)
+- base: 전개 640x480, process_res 504(당시 기본, 명시), 뷰 3개
 - unfold504 / process392 / process336 / views_left_right:
-  품질 교환 후보 (기본값 변경은 Lee 결정 대기)
+  품질 교환 후보. 이후 2026-12-20 Lee 결정으로 process_res
+  기본값은 336으로 확정됐고, 이 스크립트는 당시 비교 재현을
+  위해 base에 504를 명시한다.
 """
 import argparse
 import json
@@ -26,7 +28,7 @@ PAIRS = [("town12_clear", 55), ("town15_clear", 10),
          ("town10_rain", 10), ("town10_rain", 320),
          ("town10_rain", 495)]
 VARIANTS = [
-    ("base", {}),
+    ("base", {"process_res": 504}),
     ("unfold504x378", {"unfold_w": 504, "unfold_h": 378}),
     ("process392", {"process_res": 392}),
     ("process336", {"process_res": 336}),
