@@ -82,7 +82,10 @@ def build_equations(view_data, max_ground_per_view=6000, overlap_step=4,
                        vd["cos_axis"].ravel()[idx],
                        vd["ground_t"].ravel()[idx]))
 
-    # 뷰별 src 픽셀 -> (pred, cos) 대표값 (겹침 대응)
+    # 뷰별 src 픽셀 -> (pred, cos) 대표값 (겹침 대응).
+    # 2026-12-19 속도 최적화: dict 파이썬 루프를 numpy로 교체.
+    # 첫 관측만 쓰는 규칙은 unique(return_index)로 동일하게 유지하고,
+    # 쌍 순서만 src 정렬 순으로 바뀐다(합산 순서 차이 수준).
     per_view = []
     for vd in view_data:
         step = overlap_step
@@ -92,35 +95,39 @@ def build_equations(view_data, max_ground_per_view=6000, overlap_step=4,
         depth = vd["indep_depth"][::step, ::step].ravel()
         ok = ((pred > 0) & (cos_a > 0.5) & np.isfinite(depth)
               & (depth > 0.5) & (depth < 40))
-        table = {}
-        for s, p, c, d in zip(src[ok].tolist(), pred[ok].tolist(),
-                              cos_a[ok].tolist(), depth[ok].tolist()):
-            if s not in table:  # 첫 관측만 (중복 src는 양자화 중복)
-                table[s] = (p, c, d)
-        per_view.append(table)
+        src_ok = src[ok]
+        uniq, first = np.unique(src_ok, return_index=True)
+        per_view.append((uniq, pred[ok][first], cos_a[ok][first],
+                         depth[ok][first]))
 
-    pairs = []
+    pair_blocks = []
     for i in range(len(view_data)):
         for j in range(i + 1, len(view_data)):
-            small, big = ((per_view[i], per_view[j])
-                          if len(per_view[i]) < len(per_view[j])
-                          else (per_view[j], per_view[i]))
-            flip = small is per_view[j]
-            for s, (p_s, c_s, d_s) in small.items():
-                hit = big.get(s)
-                if hit is None:
-                    continue
-                p_b, c_b, d_b = hit
-                if flip:
-                    p_i, c_i, d_i, p_j, c_j, d_j = p_b, c_b, d_b, p_s, c_s, d_s
-                else:
-                    p_i, c_i, d_i, p_j, c_j, d_j = p_s, c_s, d_s, p_b, c_b, d_b
-                ratio = d_i / d_j
-                if ratio < 0.5 or ratio > 2.0:
-                    continue  # 가림 경계/심한 불일치는 대응으로 안 씀
-                pairs.append((i, j, p_i, c_i, p_j, c_j,
-                              math.sqrt(d_i * d_j), (c_i * c_j) ** 2))
-    overlap = (np.array(pairs, dtype=float) if pairs
+            src_i, p_i, c_i, d_i = per_view[i]
+            src_j, p_j, c_j, d_j = per_view[j]
+            _common, idx_i, idx_j = np.intersect1d(
+                src_i, src_j, assume_unique=True, return_indices=True)
+            if len(idx_i) == 0:
+                continue
+            di, dj = d_i[idx_i], d_j[idx_j]
+            ratio = di / dj
+            keep = (ratio >= 0.5) & (ratio <= 2.0)
+            if not keep.any():
+                continue
+            idx_i, idx_j = idx_i[keep], idx_j[keep]
+            di, dj = di[keep], dj[keep]
+            ci, cj = c_i[idx_i], c_j[idx_j]
+            block = np.empty((len(idx_i), 8))
+            block[:, 0] = i
+            block[:, 1] = j
+            block[:, 2] = p_i[idx_i]
+            block[:, 3] = ci
+            block[:, 4] = p_j[idx_j]
+            block[:, 5] = cj
+            block[:, 6] = np.sqrt(di * dj)
+            block[:, 7] = (ci * cj) ** 2
+            pair_blocks.append(block)
+    overlap = (np.concatenate(pair_blocks) if pair_blocks
                else np.zeros((0, 8)))
     return {"ground": ground, "overlap": overlap}
 
@@ -140,62 +147,54 @@ def _solve(equations, indep_params, lambda_overlap, prior_weight=50.0,
         overlap_scale = 0.0
 
     theta = np.array([v for pair in indep_params for v in pair], dtype=float)
+    # 2026-12-19 속도 최적화: 설계 행렬 A(행 수 x 2*n_view, 파라미터가
+    # 뷰 3개면 6열)를 한 번만 만들고 IRLS에서는 가중치만 바꾼다.
+    # 기존 bincount 누적과 같은 정규방정식이며 합산 순서만 다르다.
+    blocks, rhs_blocks, base_w_blocks = [], [], []
+    # 지면 앵커: (a*p + b)/(cos*t) = 1
+    for i, (p, c, t) in enumerate(ground):
+        if len(p) == 0:
+            continue
+        block = np.zeros((len(p), 2 * n_view))
+        block[:, 2 * i] = p / (c * t)
+        block[:, 2 * i + 1] = 1.0 / (c * t)
+        blocks.append(block)
+        rhs_blocks.append(np.ones(len(p)))
+        base_w_blocks.append(np.ones(len(p)))
+    # 겹침 일치: d_i/d_ref - d_j/d_ref = 0
+    if overlap_scale > 0:
+        i_idx = overlap[:, 0].astype(int)
+        j_idx = overlap[:, 1].astype(int)
+        block = np.zeros((len(overlap), 2 * n_view))
+        rows = np.arange(len(overlap))
+        block[rows, 2 * i_idx] = overlap[:, 2] / (overlap[:, 3]
+                                                  * overlap[:, 6])
+        block[rows, 2 * i_idx + 1] = 1.0 / (overlap[:, 3] * overlap[:, 6])
+        block[rows, 2 * j_idx] = -overlap[:, 4] / (overlap[:, 5]
+                                                   * overlap[:, 6])
+        block[rows, 2 * j_idx + 1] = -1.0 / (overlap[:, 5] * overlap[:, 6])
+        blocks.append(block)
+        rhs_blocks.append(np.zeros(len(overlap)))
+        base_w_blocks.append((overlap_scale ** 2) * overlap[:, 7])
+    design = (np.concatenate(blocks) if blocks
+              else np.zeros((0, 2 * n_view)))
+    rhs = np.concatenate(rhs_blocks) if rhs_blocks else np.zeros(0)
+    base_w = (np.concatenate(base_w_blocks) if base_w_blocks
+              else np.zeros(0))
+    # 약한 사전: 독립 정렬에서 크게 벗어나지 않게
+    theta0 = theta.copy()
+    scale = np.array([max(abs(a), 0.1) if k % 2 == 0 else 1.0
+                      for k, a in enumerate(theta0)])
+    prior_diag = prior_weight / scale ** 2
     for _ in range(iters):
-        ata = np.zeros((2 * n_view, 2 * n_view))
-        aty = np.zeros(2 * n_view)
-
-        def add(rows_idx, coefs, rhs, weights):
-            # rows_idx: (n, k) 파라미터 인덱스, coefs: (n, k)
-            for a in range(coefs.shape[1]):
-                aty_delta = np.bincount(
-                    rows_idx[:, a],
-                    weights=weights * coefs[:, a] * rhs,
-                    minlength=2 * n_view)
-                aty[:] += aty_delta
-                for b in range(coefs.shape[1]):
-                    flat = rows_idx[:, a] * (2 * n_view) + rows_idx[:, b]
-                    ata[:] += np.bincount(
-                        flat,
-                        weights=weights * coefs[:, a] * coefs[:, b],
-                        minlength=(2 * n_view) ** 2).reshape(ata.shape)
-
-        # 지면 앵커: (a*p + b)/(cos*t) = 1
-        for i, (p, c, t) in enumerate(ground):
-            if len(p) == 0:
-                continue
-            coefs = np.stack([p / (c * t), 1.0 / (c * t)], axis=1)
-            resid = coefs @ theta[2 * i:2 * i + 2] - 1.0
-            w = np.where(np.abs(resid) <= huber_k, 1.0,
+        resid = design @ theta - rhs
+        huber = np.where(np.abs(resid) <= huber_k, 1.0,
                          huber_k / np.maximum(np.abs(resid), 1e-9))
-            idx = np.tile([2 * i, 2 * i + 1], (len(p), 1))
-            add(idx, coefs, np.ones(len(p)), w)
-
-        # 겹침 일치: d_i/d_ref - d_j/d_ref = 0
-        if overlap_scale > 0:
-            i_idx = overlap[:, 0].astype(int)
-            j_idx = overlap[:, 1].astype(int)
-            coefs = np.stack([
-                overlap[:, 2] / (overlap[:, 3] * overlap[:, 6]),
-                1.0 / (overlap[:, 3] * overlap[:, 6]),
-                -overlap[:, 4] / (overlap[:, 5] * overlap[:, 6]),
-                -1.0 / (overlap[:, 5] * overlap[:, 6]),
-            ], axis=1)
-            idx = np.stack([2 * i_idx, 2 * i_idx + 1,
-                            2 * j_idx, 2 * j_idx + 1], axis=1)
-            resid = np.sum(coefs * theta[idx], axis=1)
-            w = (overlap_scale ** 2) * overlap[:, 7] * np.where(
-                np.abs(resid) <= huber_k, 1.0,
-                huber_k / np.maximum(np.abs(resid), 1e-9))
-            add(idx, coefs, np.zeros(len(overlap)), w)
-
-        # 약한 사전: 독립 정렬에서 크게 벗어나지 않게
-        theta0 = np.array([v for pair in indep_params for v in pair],
-                          dtype=float)
-        scale = np.array([max(abs(a), 0.1) if k % 2 == 0 else 1.0
-                          for k, a in enumerate(theta0)])
-        ata += np.diag(prior_weight / scale ** 2)
+        w = base_w * huber
+        ata = design.T @ (design * w[:, None])
+        aty = design.T @ (w * rhs)
+        ata[np.diag_indices_from(ata)] += prior_diag
         aty += prior_weight * theta0 / scale ** 2
-
         theta_new = np.linalg.solve(ata, aty)
         if np.max(np.abs(theta_new - theta)) < 1e-10:
             theta = theta_new

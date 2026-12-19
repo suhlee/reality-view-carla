@@ -60,19 +60,24 @@ def geometric_anchor_mask(pred, cos_axis, ground_t):
     mask = np.zeros(pred.shape, dtype=bool)
     if valid.sum() < 50:
         return mask
+    # 클러스터 중심 추정은 결정적 부분표본(4픽셀 간격)으로 충분하다
+    # (2026-12-19 속도 최적화; 최종 keep 판정은 전체 픽셀 기준).
+    sub = np.zeros_like(valid)
+    sub[::2, ::2] = valid[::2, ::2]
+    log_sub = np.log(ground_t[sub] * cos_axis[sub] / pred[sub])
     log_ratio = np.log(ground_t[valid] * cos_axis[valid] / pred[valid])
     # 지면 클러스터는 비율이 가장 작은 쪽에 있다(물체는 지면 교차보다
     # 가까워 비율이 큼). 가장 밀집한 구간이 물체일 수 있으므로,
     # 낮은 쪽에서 처음 나타나는 밀집 구간을 지면으로 본다.
-    lo, hi = np.percentile(log_ratio, [1, 99])
+    lo, hi = np.percentile(log_sub, [1, 99])
     bins = np.arange(lo, hi + 0.05, 0.05)
     if len(bins) < 2:
         return mask
-    hist, edges = np.histogram(log_ratio, bins=bins)
-    threshold = max(0.3 * hist.max(), 20)
+    hist, edges = np.histogram(log_sub, bins=bins)
+    threshold = max(0.3 * hist.max(), 5)
     first = int(np.argmax(hist >= threshold))
-    in_peak = (log_ratio >= edges[first]) & (log_ratio < edges[first] + 0.2)
-    center = float(np.median(log_ratio[in_peak]))
+    in_peak = (log_sub >= edges[first]) & (log_sub < edges[first] + 0.2)
+    center = float(np.median(log_sub[in_peak]))
     keep = np.abs(log_ratio - center) < 0.35
     idx = np.flatnonzero(valid)
     mask.flat[idx[keep]] = True
@@ -115,10 +120,14 @@ def geometric_dynamic_keep(past_points, current_points):
 class Da3DepthMode(Da3Depth):
     """anchor_mode: 'sem' | 'geo'."""
 
-    def __init__(self, model_path, anchor_mode):
+    def __init__(self, model_path, anchor_mode, eval_gt=False):
         super().__init__(model_path)
         self.anchor_mode = anchor_mode
+        # 정답 깊이 대조 통계는 실험용이다. 실차 경로에는 정답이
+        # 없으므로 기본 끔 (2026-12-19 속도 최적화).
+        self.eval_gt = eval_gt
         self._cache = {}
+        self._rgb_small_cache = {}
 
     def fused_depth(self, frame_dir, name):
         key = (self.anchor_mode, frame_dir, name)
@@ -131,6 +140,10 @@ class Da3DepthMode(Da3Depth):
     def _fused_depth_uncached(self, frame_dir, name):
         img = np.asarray(Image.open(
             os.path.join(frame_dir, f"{name}.png")).convert("RGB"))
+        # 점구름 색상용 축소본을 캐시해 frame_points_mode의 재열람·
+        # 재축소를 없앤다 (640x360, 깊이 합성 해상도와 동일).
+        self._rgb_small_cache[(frame_dir, name)] = np.asarray(
+            Image.fromarray(img).resize((640, 360), Image.BILINEAR))
         if self.anchor_mode == "sem":
             sem = np.asarray(Image.open(
                 os.path.join(frame_dir, f"{name}_semantic.png")))
@@ -139,13 +152,15 @@ class Da3DepthMode(Da3Depth):
                 (img.shape[1], img.shape[0]), Image.NEAREST))
         else:
             sem = None
-            sem_full = np.zeros(img.shape[:2], dtype=np.uint8)
+            sem_full = None
         view_data, indep_params, views = [], [], []
         anchor_frac = []
         for view_name in LSS_VIEWS:
             view = unfold_view(img, sem_full, name, *VIEWS[view_name])
             pred = self._run(view["image"])
-            cos_axis = np.cos(view["axis_angle"])
+            cos_axis = view.get("cos_axis")
+            if cos_axis is None:
+                cos_axis = np.cos(view["axis_angle"])
             if self.anchor_mode == "sem":
                 mask = (np.isin(view["sem"], GROUND_TAGS)
                         & np.isfinite(view["ground_t"])
@@ -156,7 +171,8 @@ class Da3DepthMode(Da3Depth):
                     pred, cos_axis, view["ground_t"])
             anchor_frac.append(float(mask.mean()))
             m, aligned = align_depth_z(pred, cos_axis,
-                                       view["ground_t"], mask)
+                                       view["ground_t"], mask,
+                                       eval_metrics=False)
             indep_params.append((m["scale"], m["shift"]))
             view_data.append({
                 "pred": pred, "cos_axis": cos_axis,
@@ -168,11 +184,11 @@ class Da3DepthMode(Da3Depth):
                                    PRIMARY_LAMBDA)
         entries = [(view, aligned_depth(vd["pred"], vd["cos_axis"], p))
                    for view, vd, p in zip(views, view_data, params)]
-        fused, _count = fuse_depths(entries)
+        fused, _count = fuse_depths(entries, need_count=False)
         stats = {"anchor_frac_mean": float(np.mean(anchor_frac)),
                  "coverage": float(np.mean(np.isfinite(fused)))}
         depth_path = os.path.join(frame_dir, f"{name}_depth.png")
-        if os.path.exists(depth_path):
+        if self.eval_gt and os.path.exists(depth_path):
             gt = decode_carla_depth(np.asarray(
                 Image.open(depth_path).convert("RGB")))
             valid = np.isfinite(gt) & (gt > 0.5) & (gt < 25)
@@ -185,11 +201,14 @@ def frame_points_mode(da3, frame_dir, dynamic_mode, is_past):
     필터를 호출자가 적용하므로 여기서는 제외하지 않는다."""
     all_pts, all_cols, stats = [], [], {}
     for name in CAMERAS:
-        rgb = Image.open(os.path.join(frame_dir, f"{name}.png")) \
-            .convert("RGB")
         depth, stats[name] = da3.fused_depth(frame_dir, name)
         h, w = depth.shape
-        rgb_small = np.asarray(rgb.resize((w, h), Image.BILINEAR))
+        rgb_small = getattr(da3, "_rgb_small_cache", {}).get(
+            (frame_dir, name))
+        if rgb_small is None or rgb_small.shape[:2] != (h, w):
+            rgb = Image.open(os.path.join(frame_dir, f"{name}.png")) \
+                .convert("RGB")
+            rgb_small = np.asarray(rgb.resize((w, h), Image.BILINEAR))
         _t, _theta, dirs = ground_range(name, w, h)
         valid = np.isfinite(depth) & (depth > 0.3) & (depth < 80.0)
         if is_past and dynamic_mode == "sem":
@@ -197,8 +216,9 @@ def frame_points_mode(da3, frame_dir, dynamic_mode, is_past):
                 os.path.join(frame_dir, f"{name}_semantic.png")))
             sem = sem[:, :, 0] if sem.ndim == 3 else sem
             valid &= ~np.isin(sem, DYNAMIC_TAGS)
-        pts = (np.array(RIG[name]["pos"])[None, None, :]
-               + dirs * depth[..., None])
+        pts = (np.array(RIG[name]["pos"], dtype=np.float32)[None, None, :]
+               + dirs.astype(np.float32) * depth[..., None].astype(
+                   np.float32))
         valid &= ~((np.abs(pts[..., 0]) < EGO_HALF[0] + 0.25)
                    & (np.abs(pts[..., 1]) < EGO_HALF[1] + 0.25)
                    & (pts[..., 2] < EGO_HALF[2]))
@@ -258,26 +278,30 @@ def collect_variant(data_root, run, index, da3_by_anchor, variant,
                  [s["anchor_frac_mean"] for s in stats.values()])),
              "depth_abs_rel": float(np.mean(
                  [s["gt_all"]["abs_rel"] for s in stats.values()
-                  if s.get("gt_all")]))})
+                  if s.get("gt_all")] or [np.nan]))})
 
 
-def render(points, colors):
+def render(points, colors, modes=("soft_r2", "soft_r3", "median5")):
     """최종 렌더. ego는 기본 렌더러(로컬 추출 Model3 v2,
     없으면 절차적 메시 폴백)를 쓴다. EGO_RENDERER로 강제 가능.
     주의: 2026-12-19 시맨틱 제거 실험 수치는 박스 ego 기준이라,
     이 함수 재실행 수치는 그때와 직접 비교하면 안 된다."""
     out = {}
     for name, scale in (("soft_r2", 2.0), ("soft_r3", 3.0)):
+        if name not in modes:
+            continue
         img, hole, zbuf = splat_soft(points, colors, scale)
         img, zbuf = draw_ego_default(img, zbuf)
         hole = ~np.isfinite(zbuf)
         out[name] = (fill_holes_nearest(img, hole),
                      float((~hole).mean()))
-    img, hole, zbuf = splat(points, colors)
-    img, zbuf = draw_ego_default(img, zbuf)
-    hole = ~np.isfinite(zbuf)
-    filled = fill_holes_nearest(img, hole)
-    out["median5"] = (median_filter(filled, 5), float((~hole).mean()))
+    if "median5" in modes:
+        img, hole, zbuf = splat(points, colors)
+        img, zbuf = draw_ego_default(img, zbuf)
+        hole = ~np.isfinite(zbuf)
+        filled = fill_holes_nearest(img, hole)
+        out["median5"] = (median_filter(filled, 5),
+                          float((~hole).mean()))
     return out
 
 
@@ -296,7 +320,7 @@ def main():
     torch.cuda.reset_peak_memory_stats()
     t_start = time.time()
     # 모델은 1개만 올리고 anchor_mode만 바꿔 쓴다.
-    da3 = Da3DepthMode(args.model, "sem")
+    da3 = Da3DepthMode(args.model, "sem", eval_gt=True)
     da3_by_anchor = {"sem": da3, "geo": da3}
     print("DA3 loaded", round(time.time() - t_start, 1), "s", flush=True)
 

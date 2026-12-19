@@ -113,7 +113,8 @@ def main():
             t0 = time.time()
             points, colors, gt_img, used, extra = collect_variant(
                 args.data_root, run, index, da3_by_anchor, "geo_both")
-            raw_img, cov = render(points, colors)["soft_r2"]
+            raw_img, cov = render(points, colors,
+                                  modes=("soft_r2",))["soft_r2"]
             img = smoother(raw_img)
             m = image_metrics(img, gt_img, img)
             row = {"index": index, "ssim": m["ssim_gt"],

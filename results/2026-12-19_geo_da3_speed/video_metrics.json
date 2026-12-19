@@ -1,0 +1,133 @@
+{
+  "segments": {
+    "town15_clear": {
+      "frames": 11,
+      "indices": [
+        250,
+        270
+      ],
+      "stride": 2,
+      "sim_seconds": 1.0,
+      "ssim_mean": 0.5569,
+      "ssim_min": 0.5034,
+      "coverage_mean": 0.9903,
+      "render_mad_mean": 4.853,
+      "gt_mad_mean": 10.251,
+      "excess_flicker_mean": 11.08,
+      "excess_flicker_max": 12.598,
+      "elapsed_s": 75.6,
+      "temporal_smoothing": "ema05",
+      "video": "town15_clear_gt_vs_geo.mp4",
+      "rows": [
+        {
+          "index": 250,
+          "ssim": 0.5034,
+          "coverage": 0.9917,
+          "elapsed_s": 14.27
+        },
+        {
+          "index": 252,
+          "ssim": 0.5288,
+          "coverage": 0.9924,
+          "elapsed_s": 8.2,
+          "render_mad": 5.693,
+          "gt_mad": 11.5,
+          "excess_flicker": 12.598
+        },
+        {
+          "index": 254,
+          "ssim": 0.5554,
+          "coverage": 0.9932,
+          "elapsed_s": 8.19,
+          "render_mad": 5.185,
+          "gt_mad": 10.823,
+          "excess_flicker": 11.761
+        },
+        {
+          "index": 256,
+          "ssim": 0.5605,
+          "coverage": 0.9936,
+          "elapsed_s": 8.19,
+          "render_mad": 4.611,
+          "gt_mad": 9.266,
+          "excess_flicker": 10.274
+        },
+        {
+          "index": 258,
+          "ssim": 0.5673,
+          "coverage": 0.9916,
+          "elapsed_s": 8.23,
+          "render_mad": 4.45,
+          "gt_mad": 9.447,
+          "excess_flicker": 10.234
+        },
+        {
+          "index": 260,
+          "ssim": 0.5694,
+          "coverage": 0.9903,
+          "elapsed_s": 4.19,
+          "render_mad": 4.515,
+          "gt_mad": 9.695,
+          "excess_flicker": 10.404
+        },
+        {
+          "index": 262,
+          "ssim": 0.5706,
+          "coverage": 0.9907,
+          "elapsed_s": 4.18,
+          "render_mad": 4.422,
+          "gt_mad": 9.759,
+          "excess_flicker": 10.494
+        },
+        {
+          "index": 264,
+          "ssim": 0.5645,
+          "coverage": 0.9888,
+          "elapsed_s": 4.19,
+          "render_mad": 4.994,
+          "gt_mad": 10.01,
+          "excess_flicker": 10.797
+        },
+        {
+          "index": 266,
+          "ssim": 0.567,
+          "coverage": 0.9895,
+          "elapsed_s": 4.22,
+          "render_mad": 4.941,
+          "gt_mad": 10.473,
+          "excess_flicker": 11.15
+        },
+        {
+          "index": 268,
+          "ssim": 0.5694,
+          "coverage": 0.9856,
+          "elapsed_s": 4.23,
+          "render_mad": 4.912,
+          "gt_mad": 10.618,
+          "excess_flicker": 11.553
+        },
+        {
+          "index": 270,
+          "ssim": 0.5701,
+          "coverage": 0.9855,
+          "elapsed_s": 4.25,
+          "render_mad": 4.803,
+          "gt_mad": 10.924,
+          "excess_flicker": 11.534
+        }
+      ],
+      "mad_ratio": 0.473
+    }
+  },
+  "fps": 10,
+  "temporal_smoothing": "ema05",
+  "elapsed_s": 79.5,
+  "peak_vram_mib": 1891,
+  "ego_renderer": {
+    "choice": "auto",
+    "last_used": "extracted",
+    "extracted_assets": true,
+    "extracted_asset_dir": "<local-only>",
+    "will_use": "extracted"
+  }
+}

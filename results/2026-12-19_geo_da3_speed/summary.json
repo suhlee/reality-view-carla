@@ -1,0 +1,19 @@
+{
+  "elapsed_s": 91.4,
+  "peak_vram_mib": 2113,
+  "da3_views": 372,
+  "ego_renderer": {
+    "choice": "auto",
+    "last_used": "extracted",
+    "extracted_assets": true,
+    "extracted_asset_dir": "<local-only>",
+    "will_use": "extracted"
+  },
+  "mean_ssim": 0.5008,
+  "mean_collect_s": 6.456,
+  "mean_build_s": 0.61,
+  "mean_splat_s": 0.165,
+  "mean_numpy_splat_s": 3.896,
+  "mean_ego_s": 0.788,
+  "mean_fill_s": 0.053
+}
