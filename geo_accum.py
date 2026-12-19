@@ -61,7 +61,8 @@ def adaptive_pick(speeds, short_renders, base_renders,
 def collect_offsets(data_root, run, index, da3, offsets, cur_repeat=1):
     """collect_variant(geo_nosem)와 같은 무시맨틱 누적, 오프셋만
     바꾼다. cur_repeat>1이면 현재 점을 복제해 가중을 높인다."""
-    from geo_nosem import frame_points_mode, geometric_dynamic_keep
+    from geo_nosem import (frame_points_mode, geometric_dynamic_keep,
+                         prepare_dynamic_reference)
     from geo_reproject import EGO_HALF, load_meta as load_meta_dir
     from geo_reproject import transform_points
 
@@ -70,6 +71,7 @@ def collect_offsets(data_root, run, index, da3, offsets, cur_repeat=1):
     cur_meta = load_meta_dir(cur_dir)
     cur_pts, cur_cols, _ = frame_points_mode(
         da3, cur_dir, "geo", is_past=False)
+    dyn_ref = prepare_dynamic_reference(cur_pts)
     pts_list = [cur_pts] * cur_repeat
     col_list = [cur_cols] * cur_repeat
     past_kept = past_total = 0
@@ -86,7 +88,7 @@ def collect_offsets(data_root, run, index, da3, offsets, cur_repeat=1):
                  & (pts[:, 2] < EGO_HALF[2]))
         pts, cols = pts[keep], cols[keep]
         past_total += len(pts)
-        keep = geometric_dynamic_keep(pts, cur_pts)
+        keep = geometric_dynamic_keep(pts, reference=dyn_ref)
         pts, cols = pts[keep], cols[keep]
         past_kept += len(pts)
         pts_list.append(pts)

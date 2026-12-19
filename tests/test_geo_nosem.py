@@ -54,3 +54,25 @@ def test_dynamic_keep_no_current():
     past = np.array([[0.0, 0.0, 1.0], [0.0, 0.0, 0.1]])
     keep = geometric_dynamic_keep(past, np.zeros((0, 3)))
     assert keep.tolist() == [False, True]
+
+
+def test_dynamic_keep_reference_matches_direct():
+    from geo_nosem import prepare_dynamic_reference
+    rng = np.random.default_rng(1)
+    current = rng.uniform(-30, 30, (5000, 3)).astype(np.float32)
+    current[:, 2] = rng.uniform(0, 5, 5000)
+    past = current + rng.normal(0, 0.3, current.shape).astype(np.float32)
+    direct = geometric_dynamic_keep(past, current)
+    ref = prepare_dynamic_reference(current)
+    reused = geometric_dynamic_keep(past, reference=ref)
+    assert np.array_equal(direct, reused)
+
+
+def test_dynamic_keep_reference_far_points_dropped():
+    from geo_nosem import prepare_dynamic_reference
+    current = np.array([[5.0, 0.0, 1.0]], dtype=np.float32)
+    past = np.array([[500.0, 500.0, 2.0], [5.1, 0.0, 1.0],
+                     [500.0, 500.0, 0.1]], dtype=np.float32)
+    keep = geometric_dynamic_keep(
+        past, reference=prepare_dynamic_reference(current))
+    assert keep.tolist() == [False, True, True]
