@@ -1,0 +1,14 @@
+{
+  "profile_before_s_per_frame": 1.372,
+  "profile_after_s_per_frame": [1.127, 1.13, 1.169],
+  "profile_stages_before": {"da3_infer": 0.6543, "fuse": 0.1452, "anchor": 0.0943, "joint": 0.0684, "unfold": 0.0588, "indep_align": 0.0324, "unaccounted": 0.3186},
+  "profile_stages_after": {"da3_infer": 0.7008, "fuse": 0.0962, "anchor": 0.0732, "joint": 0.0635, "unfold": 0.0175, "indep_align": 0.0195, "unaccounted": 0.1983},
+  "variants_7pairs_short": {
+    "base": {"ssim_mean": 0.502, "coverage_mean": 0.9879, "elapsed_s": 52.6},
+    "unfold504x378": {"ssim_mean": 0.4925, "coverage_mean": 0.9828, "elapsed_s": 42.3},
+    "process392": {"ssim_mean": 0.5014, "coverage_mean": 0.988, "elapsed_s": 43.4},
+    "process336": {"ssim_mean": 0.5023, "coverage_mean": 0.9843, "elapsed_s": 42.6},
+    "views_left_right": {"ssim_mean": 0.4969, "coverage_mean": 0.9844, "elapsed_s": 36.0}
+  },
+  "note": "elapsed includes collect+construct+render for 7 pairs with depth cache; server load rose to 11 during variant run, use relative comparison only"
+}

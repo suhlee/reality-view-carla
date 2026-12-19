@@ -109,9 +109,13 @@ class Da3Depth:
         import torch
         from depth_anything_3.api import DepthAnything3
         self.torch = torch
+        # cudnn benchmark는 같은 입력 반복에서는 빨랐지만 실제 뷰
+        # 수집에서는 추론이 0.65->0.72초/프레임으로 느려져 미채택
+        # (2026-12-20 실측).
         self.model = DepthAnything3.from_pretrained(model_path) \
             .to("cuda").eval()
         self.infer_ms = []
+        self.process_res = 504  # DA3 내부 처리 해상도 상한 (기본값)
 
     def _run(self, arr):
         # 배열 직접 입력 (임시 PNG 인코딩/디코딩 왕복 제거,
@@ -119,7 +123,8 @@ class Da3Depth:
         self.torch.cuda.synchronize()
         t0 = time.time()
         with self.torch.no_grad():
-            pred = self.model.inference([arr])
+            pred = self.model.inference([arr],
+                                        process_res=self.process_res)
         self.torch.cuda.synchronize()
         self.infer_ms.append((time.time() - t0) * 1000)
         d = np.asarray(pred.depth[0], dtype=np.float32)
@@ -141,18 +146,19 @@ class Da3Depth:
         for view_name in LSS_VIEWS:
             view = unfold_view(img, sem_full, name, *VIEWS[view_name])
             pred = self._run(view["image"])
-            cos_axis = np.cos(view["axis_angle"])
+            cos_axis = view["cos_axis"]
             mask = (np.isin(view["sem"], GROUND_TAGS)
                     & np.isfinite(view["ground_t"])
                     & (view["ground_t"] > 2) & (view["ground_t"] < 25))
             m, aligned = align_depth_z(pred, cos_axis,
-                                       view["ground_t"], mask)
+                                       view["ground_t"], mask,
+                                       aligned_step=4)
             indep_params.append((m["scale"], m["shift"]))
             view_data.append({
                 "pred": pred, "cos_axis": cos_axis,
                 "ground_t": view["ground_t"], "ground_mask": mask,
                 "src_index": view["src_v"] * TARGET_W + view["src_u"],
-                "indep_depth": aligned})
+                "indep_depth_sub": aligned})
             views.append(view)
         params, diag = joint_align(view_data, indep_params,
                                    PRIMARY_LAMBDA)

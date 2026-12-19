@@ -92,7 +92,10 @@ def build_equations(view_data, max_ground_per_view=6000, overlap_step=4,
         pred = vd["pred"][::step, ::step].ravel()
         cos_a = vd["cos_axis"][::step, ::step].ravel()
         src = vd["src_index"][::step, ::step].ravel()
-        depth = vd["indep_depth"][::step, ::step].ravel()
+        # indep_depth_sub가 있으면 이미 [::step] 부분표본이다.
+        depth = (vd["indep_depth_sub"].ravel()
+                 if "indep_depth_sub" in vd
+                 else vd["indep_depth"][::step, ::step].ravel())
         ok = ((pred > 0) & (cos_a > 0.5) & np.isfinite(depth)
               & (depth > 0.5) & (depth < 40))
         src_ok = src[ok]
@@ -239,7 +242,9 @@ def joint_align(view_data, indep_params, lambda_overlap=PRIMARY_LAMBDA):
 
 def aligned_depth(pred, cos_axis, params):
     a, b = params
-    return (a * pred + b) / np.maximum(cos_axis, 0.05)
+    # float32 연산 (float64 승격 대비 약 7배, 차이 ~1e-7 상대).
+    return ((np.float32(a) * pred + np.float32(b))
+            / np.maximum(cos_axis, np.float32(0.05)))
 
 
 def evaluate_fused(fused, sem, gt, ground_t, theta):

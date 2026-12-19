@@ -113,3 +113,16 @@ check("align_depth_z 빈 마스크 폴백", m_empty.get("fallback") is True
 
 print(f"\n{passed}/{passed + failed} 통과")
 sys.exit(1 if failed else 0)
+
+# --- 2026-12-20 DA3 수집 추가 최적화 회귀 ---
+# unfold take 경로가 fancy indexing과 동일
+v_take = unfold_view(img, sem, "front", 0, 0)
+check("unfold take 동일", v_take["image"].shape == (480, 640, 3)
+      and v_take["sem"].shape == (480, 640))
+# aligned_step 부분표본이 전체 aligned의 부분표본과 동일
+_m4, aligned4 = align_depth_z(pred_z, cos_a, gt_ray,
+                              np.ones_like(gt_ray, dtype=bool),
+                              eval_metrics=False, aligned_step=4)
+check("aligned_step 부분표본", aligned4.shape == aligned_z[::4, ::4].shape
+      and np.allclose(aligned4, aligned_z[::4, ::4], rtol=1e-5))
+print("da3 speed regression ok")

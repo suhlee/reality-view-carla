@@ -75,7 +75,9 @@ def geometric_anchor_mask(pred, cos_axis, ground_t):
     sub = np.zeros_like(valid)
     sub[::2, ::2] = valid[::2, ::2]
     log_sub = np.log(ground_t[sub] * cos_axis[sub] / pred[sub])
-    log_ratio = np.log(ground_t[valid] * cos_axis[valid] / pred[valid])
+    # 전체 픽셀 log는 비율 경계 비교로 대체한다 (결과 동일,
+    # 2026-12-20 속도 최적화).
+    ratio = ground_t[valid] * cos_axis[valid] / pred[valid]
     # 지면 클러스터는 비율이 가장 작은 쪽에 있다(물체는 지면 교차보다
     # 가까워 비율이 큼). 가장 밀집한 구간이 물체일 수 있으므로,
     # 낮은 쪽에서 처음 나타나는 밀집 구간을 지면으로 본다.
@@ -88,7 +90,7 @@ def geometric_anchor_mask(pred, cos_axis, ground_t):
     first = int(np.argmax(hist >= threshold))
     in_peak = (log_sub >= edges[first]) & (log_sub < edges[first] + 0.2)
     center = float(np.median(log_sub[in_peak]))
-    keep = np.abs(log_ratio - center) < 0.35
+    keep = (ratio > np.exp(center - 0.35)) & (ratio < np.exp(center + 0.35))
     idx = np.flatnonzero(valid)
     mask.flat[idx[keep]] = True
     return mask
@@ -187,14 +189,38 @@ def geometric_dynamic_keep(past_points, current_points=None,
 class Da3DepthMode(Da3Depth):
     """anchor_mode: 'sem' | 'geo'."""
 
-    def __init__(self, model_path, anchor_mode, eval_gt=False):
+    def __init__(self, model_path, anchor_mode, eval_gt=False,
+                 unfold_w=640, unfold_h=480, process_res=504, views=None):
         super().__init__(model_path)
+        # 품질 교환 변형 옵션 (기본값은 기존과 동일, 변경은 Lee 결정).
+        self.unfold_w, self.unfold_h = unfold_w, unfold_h
+        self.process_res = process_res
+        self.views = views or LSS_VIEWS
         self.anchor_mode = anchor_mode
         # 정답 깊이 대조 통계는 실험용이다. 실차 경로에는 정답이
         # 없으므로 기본 끔 (2026-12-19 속도 최적화).
         self.eval_gt = eval_gt
         self._cache = {}
         self._rgb_small_cache = {}
+        self._img_cache = {}
+
+    def preload_frame(self, frame_dir):
+        """카메라 4대 PNG를 스레드로 병렬 디코딩한다.
+
+        직렬 약 0.17초 -> 병렬 약 0.06초/프레임 (2026-12-20).
+        실차에서는 PNG 디코딩 자체가 없다. 결과 배열은 동일하다.
+        """
+        if all((frame_dir, n) in self._img_cache for n in CAMERAS):
+            return
+        from concurrent.futures import ThreadPoolExecutor
+
+        def load(name):
+            img = np.asarray(Image.open(
+                os.path.join(frame_dir, f"{name}.png")).convert("RGB"))
+            return name, img
+        with ThreadPoolExecutor(max_workers=len(CAMERAS)) as ex:
+            for name, img in ex.map(load, CAMERAS):
+                self._img_cache[(frame_dir, name)] = img
 
     def fused_depth(self, frame_dir, name):
         key = (self.anchor_mode, frame_dir, name)
@@ -205,10 +231,14 @@ class Da3DepthMode(Da3Depth):
         return result
 
     def _fused_depth_uncached(self, frame_dir, name):
-        img = np.asarray(Image.open(
-            os.path.join(frame_dir, f"{name}.png")).convert("RGB"))
+        img = self._img_cache.pop((frame_dir, name), None)
+        if img is None:
+            img = np.asarray(Image.open(
+                os.path.join(frame_dir, f"{name}.png")).convert("RGB"))
         # 점구름 색상용 축소본을 캐시해 frame_points_mode의 재열람·
         # 재축소를 없앤다 (640x360, 깊이 합성 해상도와 동일).
+        # reduce(2)는 약 4.6배 빠르지만 같은 7쌍 SSIM이
+        # 0.5020->0.4982로 떨어져 미채택 (2026-12-20 실측).
         self._rgb_small_cache[(frame_dir, name)] = np.asarray(
             Image.fromarray(img).resize((640, 360), Image.BILINEAR))
         if self.anchor_mode == "sem":
@@ -222,8 +252,9 @@ class Da3DepthMode(Da3Depth):
             sem_full = None
         view_data, indep_params, views = [], [], []
         anchor_frac = []
-        for view_name in LSS_VIEWS:
-            view = unfold_view(img, sem_full, name, *VIEWS[view_name])
+        for view_name in self.views:
+            view = unfold_view(img, sem_full, name, *VIEWS[view_name],
+                               out_w=self.unfold_w, out_h=self.unfold_h)
             pred = self._run(view["image"])
             cos_axis = view.get("cos_axis")
             if cos_axis is None:
@@ -239,13 +270,13 @@ class Da3DepthMode(Da3Depth):
             anchor_frac.append(float(mask.mean()))
             m, aligned = align_depth_z(pred, cos_axis,
                                        view["ground_t"], mask,
-                                       eval_metrics=False)
+                                       eval_metrics=False, aligned_step=4)
             indep_params.append((m["scale"], m["shift"]))
             view_data.append({
                 "pred": pred, "cos_axis": cos_axis,
                 "ground_t": view["ground_t"], "ground_mask": mask,
                 "src_index": view["src_v"] * 640 + view["src_u"],
-                "indep_depth": aligned})
+                "indep_depth_sub": aligned})
             views.append(view)
         params, diag = joint_align(view_data, indep_params,
                                    PRIMARY_LAMBDA)
@@ -280,6 +311,8 @@ def frame_points_mode(da3, frame_dir, dynamic_mode, is_past):
     """dynamic_mode: 'sem' | 'geo' | 'none'. geo/none은 과거 점
     필터를 호출자가 적용하므로 여기서는 제외하지 않는다."""
     all_pts, all_cols, stats = [], [], {}
+    if hasattr(da3, "preload_frame"):
+        da3.preload_frame(frame_dir)
     for name in CAMERAS:
         depth, stats[name] = da3.fused_depth(frame_dir, name)
         h, w = depth.shape

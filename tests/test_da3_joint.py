@@ -68,7 +68,8 @@ check("lambda=0 유한", all(np.isfinite(p).all() for p in params0))
 # 정렬 깊이 복원: 진짜 파라미터면 d_true 그대로
 rec = aligned_depth(view_data[0]["pred"], view_data[0]["cos_axis"],
                     true_params[0])
-check("aligned_depth 복원", np.max(np.abs(rec - d_true)) < 1e-9)
+# float32 연산이라 허용 오차 1e-5 (2026-12-20 속도 최적화)
+check("aligned_depth 복원", np.max(np.abs(rec - d_true)) < 1e-5)
 
 print(f"\n{passed}/{passed + failed} 통과")
 sys.exit(1 if failed else 0)
