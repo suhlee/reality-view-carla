@@ -1,0 +1,1 @@
+{"pairs":7,"box":{"ssim":0.4869,"crop_ssim":0.4802,"edge_f1":0.1702},"procedural_mesh":{"ssim":0.4900,"crop_ssim":0.5116,"edge_f1":0.2039},"extracted_v1":{"ssim":0.4906,"crop_ssim":0.5184,"edge_f1":0.2382},"extracted_v2":{"ssim":0.5008,"crop_ssim":0.6207,"edge_f1":0.2367}}
