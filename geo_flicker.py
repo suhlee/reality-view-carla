@@ -20,6 +20,12 @@ SSIM(이미지 유사도, 높을수록 좋음)과 깜빡임 지표를 재비교�
 지표는 geo_video와 동일: 프레임별 SSIM 평균/최저, 연속 프레임 간
 평균 절대 픽셀 차이(렌더/GT 비율), 초과 깜빡임
 |(렌더 변화)-(GT 변화)| 픽셀 평균.
+
+기본값 (2026-12-19 Lee 결정): 영상 파이프라인 기본 시간 평활은
+ema05(현재 프레임 50% + 이전 출력 50%)다. gated96은 선명도를
+조금 더 지키지만 같은 구간 SSIM이 소폭 낮아 비교용으로 남긴다.
+geo_video.py가 TemporalSmoother로 프레임마다 이 기본값을 적용하고,
+--smooth 인자나 VIDEO_SMOOTHING 환경변수로만 바꾼다.
 """
 
 import argparse
@@ -33,6 +39,57 @@ import numpy as np
 from PIL import Image, ImageDraw
 
 W, H, LABEL_H = 768, 432, 28
+
+# 영상 기본 시간 평활 (2026-12-19 Lee 결정: ema05)
+DEFAULT_TEMPORAL_SMOOTHING = "ema05"
+DEFAULT_EMA_ALPHA = 0.5
+# 스트리밍(인과) 평활만 영상 파이프라인에서 쓸 수 있다.
+# median3는 앞뒤 프레임을 봐야 하는 비인과 변형이라 제외한다.
+STREAMING_SMOOTHING_CHOICES = ("base", "ema07", "ema05", "ema03",
+                               "gated", "gated05", "gated96")
+_EMA_ALPHAS = {"ema07": 0.7, "ema05": DEFAULT_EMA_ALPHA, "ema03": 0.3}
+_GATED_PARAMS = {"gated": (0.3, 24.0), "gated05": (0.5, 24.0),
+                 "gated96": (0.3, 96.0)}
+
+
+def smoothing_choice(choice=None):
+    """평활 선택 확정: 인자 > VIDEO_SMOOTHING 환경변수 > ema05 기본값."""
+    mode = (choice or os.environ.get("VIDEO_SMOOTHING")
+            or DEFAULT_TEMPORAL_SMOOTHING).lower()
+    if mode not in STREAMING_SMOOTHING_CHOICES:
+        raise ValueError(
+            f"알 수 없는 시간 평활 {mode!r}: "
+            f"{STREAMING_SMOOTHING_CHOICES} 중 하나여야 한다")
+    return mode
+
+
+class TemporalSmoother:
+    """프레임을 하나씩 받는 인과 시간 평활기 (기본 ema05).
+
+    구간이 바뀌면 reset()으로 이전 출력 기억을 지워야 한다.
+    첫 프레임은 평활 없이 그대로 나간다.
+    """
+
+    def __init__(self, mode=None):
+        self.mode = smoothing_choice(mode)
+        self._prev = None
+
+    def reset(self):
+        self._prev = None
+
+    def __call__(self, frame):
+        cur = frame.astype(np.float64)
+        if self.mode == "base" or self._prev is None:
+            self._prev = cur
+        elif self.mode in _EMA_ALPHAS:
+            alpha = _EMA_ALPHAS[self.mode]
+            self._prev = alpha * cur + (1 - alpha) * self._prev
+        else:
+            alpha_min, thresh = _GATED_PARAMS[self.mode]
+            diff = np.abs(cur - self._prev).mean(axis=-1, keepdims=True)
+            w = alpha_min + (1 - alpha_min) * np.clip(diff / thresh, 0, 1)
+            self._prev = w * cur + (1 - w) * self._prev
+        return np.clip(np.round(self._prev), 0, 255).astype(np.uint8)
 
 
 def _box_blur(x, win=7):
@@ -103,7 +160,7 @@ def median3_sequence(frames):
 VARIANTS = {
     "base": lambda fr: list(fr),
     "ema07": lambda fr: ema_sequence(fr, 0.7),
-    "ema05": lambda fr: ema_sequence(fr, 0.5),
+    "ema05": lambda fr: ema_sequence(fr, DEFAULT_EMA_ALPHA),
     "ema03": lambda fr: ema_sequence(fr, 0.3),
     "gated": lambda fr: gated_ema_sequence(fr, 0.3, 24.0),
     "gated05": lambda fr: gated_ema_sequence(fr, 0.5, 24.0),
@@ -152,7 +209,8 @@ def main():
                     help="geo_video 출력 폴더 (라벨 프레임 포함)")
     ap.add_argument("--out", required=True)
     ap.add_argument("--segments", default="town15_clear,town10_rain")
-    ap.add_argument("--video-variants", default="ema05,gated96")
+    ap.add_argument("--video-variants",
+                    default=DEFAULT_TEMPORAL_SMOOTHING)
     ap.add_argument("--fps", type=int, default=10)
     args = ap.parse_args()
     os.makedirs(args.out, exist_ok=True)

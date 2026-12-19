@@ -9,6 +9,12 @@
 시뮬레이션 0.05초 간격이라 과거 1.0초까지) 시간 누적.
 출력 프레임 간격 stride 2 = 시뮬레이션 0.1초.
 
+시간 평활 기본값은 ema05(현재 50% + 이전 출력 50%,
+2026-12-19 Lee 결정)다. 렌더 직후 프레임마다 적용하고 구간마다
+기억을 초기화한다. --smooth base로 끄거나 gated96 등으로 바꿀 수
+있고, VIDEO_SMOOTHING 환경변수도 같은 역할을 한다. 지표와 영상은
+평활 적용 후 화면 기준이다.
+
 깜빡임 지표 (연속 출력 프레임 쌍마다):
 - temporal_mad: 프레임 간 평균 절대 픽셀 차이 (0~255). GT와 렌더
   각각 계산. 렌더가 GT보다 크면 장면 변화 이상으로 흔들린다는 뜻.
@@ -27,6 +33,9 @@ import numpy as np
 from PIL import Image, ImageDraw
 
 from geo_da3 import image_metrics
+from geo_flicker import (DEFAULT_TEMPORAL_SMOOTHING,
+                         STREAMING_SMOOTHING_CHOICES,
+                         TemporalSmoother, smoothing_choice)
 from geo_ego import ego_renderer_status
 from geo_nosem import Da3DepthMode, collect_variant, render
 
@@ -45,7 +54,8 @@ def temporal_metrics(prev_render, render_img, prev_gt, gt_img):
     }
 
 
-def label_frame(gt_img, render_img, text):
+def label_frame(gt_img, render_img, text,
+                smoothing=DEFAULT_TEMPORAL_SMOOTHING):
     """GT | 렌더 나란히 + 상단 라벨 띠."""
     canvas = Image.new("RGB", (W * 2, H + 28), (20, 20, 20))
     canvas.paste(Image.fromarray(gt_img), (0, 28))
@@ -53,7 +63,8 @@ def label_frame(gt_img, render_img, text):
     draw = ImageDraw.Draw(canvas)
     draw.text((8, 7), f"GT (ground truth)   {text}",
               fill=(255, 255, 255))
-    draw.text((W + 8, 7), "geometry reprojection (no semantic)",
+    draw.text((W + 8, 7),
+              f"geometry reprojection (no semantic, {smoothing})",
               fill=(255, 255, 255))
     return np.asarray(canvas)
 
@@ -68,7 +79,11 @@ def main():
                     "town10_rain:380:438:2",
                     help="run:start:end:stride ; 구분")
     ap.add_argument("--fps", type=int, default=10)
+    ap.add_argument("--smooth", default=None,
+                    choices=STREAMING_SMOOTHING_CHOICES,
+                    help="시간 평활 (기본 ema05, VIDEO_SMOOTHING으로도 지정)")
     args = ap.parse_args()
+    smoothing = smoothing_choice(args.smooth)
     os.makedirs(args.out, exist_ok=True)
 
     import torch
@@ -85,18 +100,21 @@ def main():
         run, start, end, stride = part.split(":")
         segments.append((run, int(start), int(end), int(stride)))
 
-    summary = {"segments": {}, "fps": args.fps}
+    summary = {"segments": {}, "fps": args.fps,
+               "temporal_smoothing": smoothing}
     for run, start, end, stride in segments:
         seg_dir = os.path.join(args.out, run)
         os.makedirs(seg_dir, exist_ok=True)
         indices = list(range(start, end + 1, stride))
         rows, prev = [], None
+        smoother = TemporalSmoother(smoothing)
         t_seg = time.time()
         for n, index in enumerate(indices):
             t0 = time.time()
             points, colors, gt_img, used, extra = collect_variant(
                 args.data_root, run, index, da3_by_anchor, "geo_both")
-            img, cov = render(points, colors)["soft_r2"]
+            raw_img, cov = render(points, colors)["soft_r2"]
+            img = smoother(raw_img)
             m = image_metrics(img, gt_img, img)
             row = {"index": index, "ssim": m["ssim_gt"],
                    "coverage": round(cov, 4),
@@ -108,7 +126,8 @@ def main():
             prev = (img, gt_img)
             rows.append(row)
             frame = label_frame(gt_img, img,
-                                f"{run} frame {index}")
+                                f"{run} frame {index}",
+                                smoothing=smoothing)
             Image.fromarray(frame).save(
                 os.path.join(seg_dir, f"frame_{n:04d}.png"))
             print(run, index, "ssim", m["ssim_gt"],
@@ -141,6 +160,7 @@ def main():
             "excess_flicker_max": round(float(np.max(
                 [r["excess_flicker"] for r in temp])), 3),
             "elapsed_s": round(time.time() - t_seg, 1),
+            "temporal_smoothing": smoothing,
             "video": os.path.basename(video),
             "rows": rows,
         }
