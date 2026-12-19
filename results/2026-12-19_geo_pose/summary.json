@@ -1,0 +1,54 @@
+{
+  "elapsed_s": 918.2,
+  "peak_vram_mib": 739,
+  "da3_views": 372,
+  "ego_renderer": {
+    "choice": "auto",
+    "last_used": "extracted",
+    "extracted_assets": true,
+    "extracted_asset_dir": "~/carla-work/model3-extract",
+    "will_use": "extracted"
+  },
+  "variants": {
+    "base": {
+      "yaw_deg_max": 0.0,
+      "lat_m_max": 0.0
+    },
+    "yaw05": {
+      "yaw_deg_max": 0.5,
+      "lat_m_max": 0.0
+    },
+    "yaw1": {
+      "yaw_deg_max": 1.0,
+      "lat_m_max": 0.0
+    },
+    "yaw2": {
+      "yaw_deg_max": 2.0,
+      "lat_m_max": 0.0
+    },
+    "lat01": {
+      "yaw_deg_max": 0.0,
+      "lat_m_max": 0.1
+    },
+    "lat03": {
+      "yaw_deg_max": 0.0,
+      "lat_m_max": 0.3
+    },
+    "lat10": {
+      "yaw_deg_max": 0.0,
+      "lat_m_max": 1.0
+    },
+    "combo_good": {
+      "yaw_deg_max": 0.5,
+      "lat_m_max": 0.1
+    },
+    "combo_mid": {
+      "yaw_deg_max": 1.0,
+      "lat_m_max": 0.3
+    },
+    "combo_bad": {
+      "yaw_deg_max": 2.0,
+      "lat_m_max": 1.0
+    }
+  }
+}
