@@ -302,6 +302,20 @@ def main():
                         help="카메라별 깊이 GT 어안 동시 수집 "
                              "({name}_depth.png, 640x360, 깊이 평가 기준 강화용)")
     parser.add_argument("--depth-face-size", type=int, default=256)
+    parser.add_argument("--ego-desired-speed", type=float, default=None,
+                        help="ego 목표 속도 km/h (TrafficManager "
+                             "set_desired_speed, 없으면 속도 차이 %%로 대체). "
+                             "고속 구간 수집용 (2026-12-19). 생략하면 기존 동작")
+    parser.add_argument("--ego-speed-pct", type=float, default=None,
+                        help="ego 제한속도 대비 차이 %% (음수=더 빠르게, "
+                             "vehicle_percentage_speed_difference)")
+    parser.add_argument("--ego-ignore-lights", type=float, default=None,
+                        help="ego 신호 무시 확률 0~100 (고속·급회전 수집용)")
+    parser.add_argument("--ego-ignore-signs", type=float, default=None,
+                        help="ego 표지 무시 확률 0~100")
+    parser.add_argument("--ego-auto-lane-change", choices=["on", "off"],
+                        default=None,
+                        help="ego 자동 차선 변경 on/off (고속도로 직진 유지용)")
     parser.add_argument("--traffic", type=int, default=0,
                         help="autopilot 교통 차량 수 (동적 물체 장면 검증용)")
     parser.add_argument("--traffic-seed", type=int, default=42)
@@ -400,7 +414,49 @@ def main():
               f"map={map_name_actual} weather={args.weather}", flush=True)
         ego = world.spawn_actor(ego_bp, spawn)
         actors.append(ego)
-        ego.set_autopilot(not args.stationary)
+        ego_tm = any(v is not None for v in (
+            args.ego_desired_speed, args.ego_speed_pct,
+            args.ego_ignore_lights, args.ego_ignore_signs,
+            args.ego_auto_lane_change))
+        if ego_tm and not args.stationary:
+            # 고속 수집: ego를 TrafficManager(교통 관리자)에 붙이고
+            # 목표 속도/신호 무시/차선 변경을 건다. 기본 autopilot은
+            # 제한속도(약 30km/h)에서 멈춰 고속 구간이 안 나온다.
+            traffic_manager = client.get_trafficmanager(8000)
+            traffic_manager.set_synchronous_mode(True)
+            ego.set_autopilot(True, traffic_manager.get_port())
+            applied = []
+            if args.ego_desired_speed is not None:
+                setter = getattr(traffic_manager, "set_desired_speed",
+                                 None)
+                if setter is not None:
+                    setter(ego, args.ego_desired_speed)
+                    applied.append(
+                        f"desired_speed={args.ego_desired_speed}km/h")
+                else:
+                    traffic_manager.vehicle_percentage_speed_difference(
+                        ego, -60.0)
+                    applied.append("desired_speed API 없음 -> pct=-60")
+            if args.ego_speed_pct is not None:
+                traffic_manager.vehicle_percentage_speed_difference(
+                    ego, args.ego_speed_pct)
+                applied.append(f"speed_pct={args.ego_speed_pct}")
+            if args.ego_ignore_lights is not None:
+                traffic_manager.ignore_lights_percentage(
+                    ego, args.ego_ignore_lights)
+                applied.append(f"ignore_lights={args.ego_ignore_lights}")
+            if args.ego_ignore_signs is not None:
+                traffic_manager.ignore_signs_percentage(
+                    ego, args.ego_ignore_signs)
+                applied.append(f"ignore_signs={args.ego_ignore_signs}")
+            if args.ego_auto_lane_change is not None:
+                traffic_manager.auto_lane_change(
+                    ego, args.ego_auto_lane_change == "on")
+                applied.append(
+                    f"auto_lane_change={args.ego_auto_lane_change}")
+            print("ego TM: " + ", ".join(applied), flush=True)
+        else:
+            ego.set_autopilot(not args.stationary)
 
         if args.camera_mode == "fisheye10":
             # VRAM 8GiB에서는 첫 어안 tick에서 VRAM이 상한(약 7.8GiB)까지
@@ -576,6 +632,9 @@ def main():
                     "semantic": bool(args.semantic),
                     "depth": bool(args.depth),
                     "traffic": args.traffic,
+                    "ego_desired_speed": args.ego_desired_speed,
+                    "ego_speed_pct": args.ego_speed_pct,
+                    "ego_ignore_lights": args.ego_ignore_lights,
                     "map": map_name_actual,
                     "weather": args.weather,
                     "spawn_index": spawn_index_actual,
