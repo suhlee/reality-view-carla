@@ -26,6 +26,7 @@ Model3 관례 비율로 둔 근사이며, 보고서에 명시한다.
 """
 
 import math
+import os
 
 import numpy as np
 
@@ -357,3 +358,74 @@ def ego_mask(width=768, height=432):
     """GT 시점에서 ego 실루엣 마스크 (지표 크롭용)."""
     _color, depth = _rasterize(ego_mesh(), width, height)
     return np.isfinite(depth)
+
+
+# --- 기본 ego 렌더러 (2026-12-19 Lee 결정) ---
+# 로컬 기본은 추출 Model3 v2(geo_ego_extracted, ego 크롭 SSIM
+# 0.6207)다. 단 Tesla 형상이라 로컬 개인 연구용으로만 쓰고,
+# 에셋은 GitHub에 올리지 않는다. 에셋/CUDA가 없으면 절차적
+# 메시(그림자 없음, 크롭 SSIM 0.5116)로 폴백한다. 박스는
+# 명시 선택으로만 남긴다.
+# 선택: 인자 renderer 또는 환경변수 EGO_RENDERER
+#   auto(기본) / extracted / procedural / box
+EGO_RENDERER_DEFAULT = "auto"
+_ego_default_last_used = None
+
+
+def ego_renderer_status(renderer=None):
+    """기본 ego 렌더러가 실제로 무엇을 쓸지 보고한다."""
+    choice = (renderer or os.environ.get("EGO_RENDERER")
+              or EGO_RENDERER_DEFAULT).lower()
+    status = {"choice": choice, "last_used": _ego_default_last_used}
+    if choice in ("auto", "extracted"):
+        try:
+            from geo_ego_extracted import (DEFAULT_ASSET_DIR,
+                                           assets_available)
+            status["extracted_assets"] = assets_available()
+            status["extracted_asset_dir"] = DEFAULT_ASSET_DIR
+        except Exception as exc:  # 모듈/의존성 문제도 폴백 사유로 기록
+            status["extracted_assets"] = False
+            status["extracted_error"] = repr(exc)
+    if choice == "auto":
+        status["will_use"] = ("extracted" if status.get("extracted_assets")
+                              else "procedural")
+    else:
+        status["will_use"] = choice
+    return status
+
+
+def draw_ego_default(img, zbuf, renderer=None):
+    """기본 ego 렌더러로 그린다. (img, zbuf) -> (img, zbuf).
+
+    auto: 추출 Model3 v2를 시도하고, 에셋/CUDA가 없으면 절차적
+    메시(그림자 없음)로 폴백한다. extracted/procedural/box를
+    명시하면 그 렌더러만 쓰며 실패 시 예외를 던진다(조용한
+    교체 방지). 마지막으로 실제 사용한 렌더러는
+    ego_renderer_status()["last_used"]로 확인할 수 있다.
+    """
+    global _ego_default_last_used
+    choice = (renderer or os.environ.get("EGO_RENDERER")
+              or EGO_RENDERER_DEFAULT).lower()
+    if choice == "procedural":
+        _ego_default_last_used = "procedural"
+        return draw_ego_v2(img, zbuf, shadow=False)
+    if choice == "box":
+        from geo_reproject import draw_ego
+        _ego_default_last_used = "box"
+        return draw_ego(img, zbuf)
+    if choice == "extracted":
+        from geo_ego_extracted import draw_ego_extracted
+        out = draw_ego_extracted(img, zbuf)
+        _ego_default_last_used = "extracted"
+        return out
+    if choice != "auto":
+        raise ValueError(f"알 수 없는 ego 렌더러: {choice!r} "
+                         "(auto/extracted/procedural/box)")
+    try:
+        from geo_ego_extracted import draw_ego_extracted
+        out = draw_ego_extracted(img, zbuf)
+        _ego_default_last_used = "extracted"
+        return out
+    except Exception:
+        _ego_default_last_used = "procedural"
+        return draw_ego_v2(img, zbuf, shadow=False)
