@@ -1,0 +1,160 @@
+{
+  "segments": {
+    "town15_clear": {
+      "frames": 50,
+      "variants": {
+        "base": {
+          "ssim_mean": 0.5122,
+          "ssim_min": 0.4784,
+          "render_mad_mean": 11.493,
+          "gt_mad_mean": 12.453,
+          "mad_ratio": 0.923,
+          "excess_flicker_mean": 15.44,
+          "excess_flicker_max": 19.311
+        },
+        "ema07": {
+          "ssim_mean": 0.5306,
+          "ssim_min": 0.4986,
+          "render_mad_mean": 7.7,
+          "gt_mad_mean": 12.453,
+          "mad_ratio": 0.618,
+          "excess_flicker_mean": 13.721,
+          "excess_flicker_max": 17.293
+        },
+        "ema05": {
+          "ssim_mean": 0.541,
+          "ssim_min": 0.5034,
+          "render_mad_mean": 5.575,
+          "gt_mad_mean": 12.453,
+          "mad_ratio": 0.448,
+          "excess_flicker_mean": 13.118,
+          "excess_flicker_max": 16.595
+        },
+        "ema03": {
+          "ssim_mean": 0.5513,
+          "ssim_min": 0.5034,
+          "render_mad_mean": 3.592,
+          "gt_mad_mean": 12.453,
+          "mad_ratio": 0.288,
+          "excess_flicker_mean": 12.735,
+          "excess_flicker_max": 16.294
+        },
+        "gated": {
+          "ssim_mean": 0.5163,
+          "ssim_min": 0.4823,
+          "render_mad_mean": 9.528,
+          "gt_mad_mean": 12.453,
+          "mad_ratio": 0.765,
+          "excess_flicker_mean": 14.811,
+          "excess_flicker_max": 18.697
+        },
+        "gated05": {
+          "ssim_mean": 0.5165,
+          "ssim_min": 0.4822,
+          "render_mad_mean": 10.056,
+          "gt_mad_mean": 12.453,
+          "mad_ratio": 0.808,
+          "excess_flicker_mean": 14.931,
+          "excess_flicker_max": 18.817
+        },
+        "gated96": {
+          "ssim_mean": 0.5347,
+          "ssim_min": 0.5034,
+          "render_mad_mean": 5.854,
+          "gt_mad_mean": 12.453,
+          "mad_ratio": 0.47,
+          "excess_flicker_mean": 13.373,
+          "excess_flicker_max": 16.937
+        },
+        "median3": {
+          "ssim_mean": 0.5274,
+          "ssim_min": 0.5014,
+          "render_mad_mean": 4.934,
+          "gt_mad_mean": 12.453,
+          "mad_ratio": 0.396,
+          "excess_flicker_mean": 13.32,
+          "excess_flicker_max": 16.285
+        }
+      }
+    },
+    "town10_rain": {
+      "frames": 30,
+      "variants": {
+        "base": {
+          "ssim_mean": 0.4853,
+          "ssim_min": 0.4634,
+          "render_mad_mean": 10.951,
+          "gt_mad_mean": 9.76,
+          "mad_ratio": 1.122,
+          "excess_flicker_mean": 14.866,
+          "excess_flicker_max": 17.212
+        },
+        "ema07": {
+          "ssim_mean": 0.5137,
+          "ssim_min": 0.4971,
+          "render_mad_mean": 7.187,
+          "gt_mad_mean": 9.76,
+          "mad_ratio": 0.736,
+          "excess_flicker_mean": 12.382,
+          "excess_flicker_max": 16.196
+        },
+        "ema05": {
+          "ssim_mean": 0.5311,
+          "ssim_min": 0.5146,
+          "render_mad_mean": 5.084,
+          "gt_mad_mean": 9.76,
+          "mad_ratio": 0.521,
+          "excess_flicker_mean": 11.256,
+          "excess_flicker_max": 16.015
+        },
+        "ema03": {
+          "ssim_mean": 0.5486,
+          "ssim_min": 0.5146,
+          "render_mad_mean": 3.158,
+          "gt_mad_mean": 9.76,
+          "mad_ratio": 0.324,
+          "excess_flicker_mean": 10.42,
+          "excess_flicker_max": 15.958
+        },
+        "gated": {
+          "ssim_mean": 0.4936,
+          "ssim_min": 0.4717,
+          "render_mad_mean": 8.694,
+          "gt_mad_mean": 9.76,
+          "mad_ratio": 0.891,
+          "excess_flicker_mean": 13.633,
+          "excess_flicker_max": 16.361
+        },
+        "gated05": {
+          "ssim_mean": 0.4926,
+          "ssim_min": 0.4706,
+          "render_mad_mean": 9.296,
+          "gt_mad_mean": 9.76,
+          "mad_ratio": 0.952,
+          "excess_flicker_mean": 13.915,
+          "excess_flicker_max": 16.543
+        },
+        "gated96": {
+          "ssim_mean": 0.5288,
+          "ssim_min": 0.5146,
+          "render_mad_mean": 4.79,
+          "gt_mad_mean": 9.76,
+          "mad_ratio": 0.491,
+          "excess_flicker_mean": 11.191,
+          "excess_flicker_max": 15.549
+        },
+        "median3": {
+          "ssim_mean": 0.5143,
+          "ssim_min": 0.4943,
+          "render_mad_mean": 4.473,
+          "gt_mad_mean": 9.76,
+          "mad_ratio": 0.458,
+          "excess_flicker_mean": 11.187,
+          "excess_flicker_max": 15.755
+        }
+      }
+    }
+  },
+  "fps": 10,
+  "elapsed_s": 108.5
+}
