@@ -1,0 +1,345 @@
+#!/usr/bin/env python3
+"""시맨틱 의존 제거 실험 (2026-12-19, Lee 결정).
+
+기하 DA3+soft r2(SSIM 0.501)는 두 곳에서 CARLA 시맨틱 정답을 쓴다.
+1. 지면 앵커: DA3 깊이 스케일 정렬에 쓸 지면 픽셀 선택.
+2. 동적 제외: 시간 누적에서 과거 프레임의 차량 등 동적 점 제거.
+
+여기서는 둘 다 기하 규칙으로 교체하고 같은 7쌍으로 하락폭을 잰다.
+- 지면 앵커(기하): 아래로 향한 광선의 지면 교차 거리 ground_t가
+  2~25m인 픽셀 중, 비율 ground_t*cos/pred의 로그가 가장 밀집한
+  구간(지면 클러스터)에 속한 픽셀만 앵커로 쓴다. 지면보다 위에
+  있는 물체는 pred가 짧아 비율이 커지므로 클러스터에서 빠진다.
+- 동적 제외(기하): 과거 점 중 높이 z>=0.35m인 점은 현재 프레임
+  점구름 근처(0.4m 복셀 이웃)에 있을 때만 유지한다. 움직인
+  물체의 과거 위치는 현재 점구름과 어긋나 제거되고, 정지 구조물은
+  현재 관측과 일치해 남는다. 지면 높이 점은 그대로 유지한다.
+
+변형: sem(기준선) / geo_anchor / geo_dynamic / geo_both(완전
+무시맨틱) / geo_anchor_nodyn(동적 제외 없음 대조).
+렌더는 soft r2 기본, soft r3·median5 병행.
+무시맨틱 변형은 시맨틱 파일을 열지 않는다(수집에는 기준선 비교를
+위해 시맨틱 센서가 포함되지만 알고리즘 입력에서는 제외).
+"""
+
+import argparse
+import json
+import os
+import time
+
+import numpy as np
+from PIL import Image
+
+from da3_depth import CAMERAS, GROUND_TAGS, RIG, ground_range
+from da3_joint import PRIMARY_LAMBDA, aligned_depth, joint_align
+from da3_multiview import (VIEWS, align_depth_z, decode_carla_depth,
+                           eval_depth, fuse_depths, unfold_view)
+from geo_da3 import LSS_VIEWS, Da3Depth, image_metrics, median_filter
+from geo_reproject import (DYNAMIC_TAGS, EGO_HALF, draw_ego,
+                           fill_holes_nearest, load_meta, splat,
+                           transform_points)
+from geo_splat import edge_f1, splat_soft
+
+W, H = 768, 432
+GROUND_Z_MAX = 0.35
+VOXEL = 0.4
+
+
+def geometric_anchor_mask(pred, cos_axis, ground_t):
+    """시맨틱 없이 지면 앵커 픽셀을 고른다.
+
+    ground_t: 광선이 z=0 평면과 만나는 거리(아래 방향 광선만 유한).
+    지면 픽셀은 pred*cos_axis ~= ground_t라 로그 비율이 0 근처에
+    몰리고, 물체 픽셀은 pred가 짧아 비율이 양으로 흩어진다.
+    가장 밀집한 0.1 폭 구간을 찾아 그 중심 +-0.35 안을 앵커로 한다.
+    """
+    valid = (np.isfinite(pred) & np.isfinite(ground_t)
+             & (pred > 0) & (cos_axis > 0.2)
+             & (ground_t > 2) & (ground_t < 25))
+    mask = np.zeros(pred.shape, dtype=bool)
+    if valid.sum() < 50:
+        return mask
+    log_ratio = np.log(ground_t[valid] * cos_axis[valid] / pred[valid])
+    # 지면 클러스터는 비율이 가장 작은 쪽에 있다(물체는 지면 교차보다
+    # 가까워 비율이 큼). 가장 밀집한 구간이 물체일 수 있으므로,
+    # 낮은 쪽에서 처음 나타나는 밀집 구간을 지면으로 본다.
+    lo, hi = np.percentile(log_ratio, [1, 99])
+    bins = np.arange(lo, hi + 0.05, 0.05)
+    if len(bins) < 2:
+        return mask
+    hist, edges = np.histogram(log_ratio, bins=bins)
+    threshold = max(0.3 * hist.max(), 20)
+    first = int(np.argmax(hist >= threshold))
+    in_peak = (log_ratio >= edges[first]) & (log_ratio < edges[first] + 0.2)
+    center = float(np.median(log_ratio[in_peak]))
+    keep = np.abs(log_ratio - center) < 0.35
+    idx = np.flatnonzero(valid)
+    mask.flat[idx[keep]] = True
+    return mask
+
+
+def _voxel_keys(points, voxel=VOXEL):
+    cell = np.floor(points / voxel).astype(np.int64) + 256
+    cell = np.clip(cell, 0, 511)
+    return (cell[:, 0] * 512 + cell[:, 1]) * 512 + cell[:, 2]
+
+
+def geometric_dynamic_keep(past_points, current_points):
+    """과거 점 유지 마스크. 지면 높이 점은 유지, 높은 점은 현재
+    점구름 복셀 이웃(27칸)에 있을 때만 유지한다."""
+    keep = past_points[:, 2] < GROUND_Z_MAX
+    if len(current_points) == 0:
+        return keep
+    cur_keys = np.unique(_voxel_keys(current_points))
+    # 현재 복셀의 27 이웃 키 확장
+    cell = np.stack([cur_keys // (512 * 512),
+                     (cur_keys // 512) % 512,
+                     cur_keys % 512], axis=1)
+    neigh = []
+    for dx in (-1, 0, 1):
+        for dy in (-1, 0, 1):
+            for dz in (-1, 0, 1):
+                c = cell + np.array([dx, dy, dz])
+                ok = np.all((c >= 0) & (c < 512), axis=1)
+                c = c[ok]
+                neigh.append((c[:, 0] * 512 + c[:, 1]) * 512 + c[:, 2])
+    near_keys = np.unique(np.concatenate(neigh))
+    past_keys = _voxel_keys(past_points)
+    pos = np.searchsorted(near_keys, past_keys)
+    pos_clip = np.minimum(pos, len(near_keys) - 1)
+    near = near_keys[pos_clip] == past_keys
+    return keep | near
+
+
+class Da3DepthMode(Da3Depth):
+    """anchor_mode: 'sem' | 'geo'."""
+
+    def __init__(self, model_path, anchor_mode):
+        super().__init__(model_path)
+        self.anchor_mode = anchor_mode
+        self._cache = {}
+
+    def fused_depth(self, frame_dir, name):
+        key = (self.anchor_mode, frame_dir, name)
+        if key in self._cache:
+            return self._cache[key]
+        result = self._fused_depth_uncached(frame_dir, name)
+        self._cache[key] = result
+        return result
+
+    def _fused_depth_uncached(self, frame_dir, name):
+        img = np.asarray(Image.open(
+            os.path.join(frame_dir, f"{name}.png")).convert("RGB"))
+        if self.anchor_mode == "sem":
+            sem = np.asarray(Image.open(
+                os.path.join(frame_dir, f"{name}_semantic.png")))
+            sem = sem[:, :, 0] if sem.ndim == 3 else sem
+            sem_full = np.asarray(Image.fromarray(sem).resize(
+                (img.shape[1], img.shape[0]), Image.NEAREST))
+        else:
+            sem = None
+            sem_full = np.zeros(img.shape[:2], dtype=np.uint8)
+        view_data, indep_params, views = [], [], []
+        anchor_frac = []
+        for view_name in LSS_VIEWS:
+            view = unfold_view(img, sem_full, name, *VIEWS[view_name])
+            pred = self._run(view["image"])
+            cos_axis = np.cos(view["axis_angle"])
+            if self.anchor_mode == "sem":
+                mask = (np.isin(view["sem"], GROUND_TAGS)
+                        & np.isfinite(view["ground_t"])
+                        & (view["ground_t"] > 2)
+                        & (view["ground_t"] < 25))
+            else:
+                mask = geometric_anchor_mask(
+                    pred, cos_axis, view["ground_t"])
+            anchor_frac.append(float(mask.mean()))
+            m, aligned = align_depth_z(pred, cos_axis,
+                                       view["ground_t"], mask)
+            indep_params.append((m["scale"], m["shift"]))
+            view_data.append({
+                "pred": pred, "cos_axis": cos_axis,
+                "ground_t": view["ground_t"], "ground_mask": mask,
+                "src_index": view["src_v"] * 640 + view["src_u"],
+                "indep_depth": aligned})
+            views.append(view)
+        params, diag = joint_align(view_data, indep_params,
+                                   PRIMARY_LAMBDA)
+        entries = [(view, aligned_depth(vd["pred"], vd["cos_axis"], p))
+                   for view, vd, p in zip(views, view_data, params)]
+        fused, _count = fuse_depths(entries)
+        stats = {"anchor_frac_mean": float(np.mean(anchor_frac)),
+                 "coverage": float(np.mean(np.isfinite(fused)))}
+        depth_path = os.path.join(frame_dir, f"{name}_depth.png")
+        if os.path.exists(depth_path):
+            gt = decode_carla_depth(np.asarray(
+                Image.open(depth_path).convert("RGB")))
+            valid = np.isfinite(gt) & (gt > 0.5) & (gt < 25)
+            stats["gt_all"] = eval_depth(fused, gt, valid)
+        return fused, stats
+
+
+def frame_points_mode(da3, frame_dir, dynamic_mode, is_past):
+    """dynamic_mode: 'sem' | 'geo' | 'none'. geo/none은 과거 점
+    필터를 호출자가 적용하므로 여기서는 제외하지 않는다."""
+    all_pts, all_cols, stats = [], [], {}
+    for name in CAMERAS:
+        rgb = Image.open(os.path.join(frame_dir, f"{name}.png")) \
+            .convert("RGB")
+        depth, stats[name] = da3.fused_depth(frame_dir, name)
+        h, w = depth.shape
+        rgb_small = np.asarray(rgb.resize((w, h), Image.BILINEAR))
+        _t, _theta, dirs = ground_range(name, w, h)
+        valid = np.isfinite(depth) & (depth > 0.3) & (depth < 80.0)
+        if is_past and dynamic_mode == "sem":
+            sem = np.asarray(Image.open(
+                os.path.join(frame_dir, f"{name}_semantic.png")))
+            sem = sem[:, :, 0] if sem.ndim == 3 else sem
+            valid &= ~np.isin(sem, DYNAMIC_TAGS)
+        pts = (np.array(RIG[name]["pos"])[None, None, :]
+               + dirs * depth[..., None])
+        valid &= ~((np.abs(pts[..., 0]) < EGO_HALF[0] + 0.25)
+                   & (np.abs(pts[..., 1]) < EGO_HALF[1] + 0.25)
+                   & (pts[..., 2] < EGO_HALF[2]))
+        all_pts.append(pts[valid])
+        all_cols.append(rgb_small[valid])
+    return np.concatenate(all_pts), np.concatenate(all_cols), stats
+
+
+VARIANTS = {
+    "sem": ("sem", "sem"),
+    "geo_anchor": ("geo", "sem"),
+    "geo_dynamic": ("sem", "geo"),
+    "geo_both": ("geo", "geo"),
+    "geo_anchor_nodyn": ("geo", "none"),
+}
+
+
+def collect_variant(data_root, run, index, da3_by_anchor, variant,
+                    temporal_offsets=(0, -5, -10, -15, -20)):
+    anchor_mode, dynamic_mode = VARIANTS[variant]
+    da3 = da3_by_anchor[anchor_mode]
+    run_dir = os.path.join(data_root, run)
+    cur_dir = os.path.join(run_dir, f"frame_{index:06d}")
+    cur_meta = load_meta(cur_dir)
+    cur_pts, cur_cols, stats = frame_points_mode(
+        da3, cur_dir, dynamic_mode, is_past=False)
+    pts_list, col_list, used = [cur_pts], [cur_cols], [index]
+    past_kept = past_total = 0
+    for off in temporal_offsets[1:]:
+        idx = index + off
+        if idx < 0:
+            continue
+        frame_dir = os.path.join(run_dir, f"frame_{idx:06d}")
+        if not os.path.isdir(frame_dir):
+            continue
+        pts, cols, _ = frame_points_mode(
+            da3, frame_dir, dynamic_mode, is_past=True)
+        pts = transform_points(pts, load_meta(frame_dir), cur_meta)
+        keep = ~((np.abs(pts[:, 0]) < EGO_HALF[0] + 0.25)
+                 & (np.abs(pts[:, 1]) < EGO_HALF[1] + 0.25)
+                 & (pts[:, 2] < EGO_HALF[2]))
+        pts, cols = pts[keep], cols[keep]
+        past_total += len(pts)
+        if dynamic_mode == "geo":
+            keep = geometric_dynamic_keep(pts, cur_pts)
+            pts, cols = pts[keep], cols[keep]
+        past_kept += len(pts)
+        pts_list.append(pts)
+        col_list.append(cols)
+        used.append(idx)
+    gt_img = np.asarray(Image.open(os.path.join(cur_dir, "gt.png"))
+                        .convert("RGB").resize((W, H), Image.LANCZOS))
+    return (np.concatenate(pts_list), np.concatenate(col_list),
+            gt_img, used,
+            {"past_kept_frac": past_kept / max(past_total, 1),
+             "anchor_frac_mean": float(np.mean(
+                 [s["anchor_frac_mean"] for s in stats.values()])),
+             "depth_abs_rel": float(np.mean(
+                 [s["gt_all"]["abs_rel"] for s in stats.values()
+                  if s.get("gt_all")]))})
+
+
+def render(points, colors):
+    out = {}
+    for name, scale in (("soft_r2", 2.0), ("soft_r3", 3.0)):
+        img, hole, zbuf = splat_soft(points, colors, scale)
+        img, zbuf = draw_ego(img, zbuf)
+        hole = ~np.isfinite(zbuf)
+        out[name] = (fill_holes_nearest(img, hole),
+                     float((~hole).mean()))
+    img, hole, zbuf = splat(points, colors)
+    img, zbuf = draw_ego(img, zbuf)
+    hole = ~np.isfinite(zbuf)
+    filled = fill_holes_nearest(img, hole)
+    out["median5"] = (median_filter(filled, 5), float((~hole).mean()))
+    return out
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--data-root", required=True)
+    ap.add_argument("--pairs", required=True)
+    ap.add_argument("--out", required=True)
+    ap.add_argument("--model", default=os.path.expanduser(
+        "~/carla-work/da3-weights/DA3-BASE"))
+    args = ap.parse_args()
+    os.makedirs(args.out, exist_ok=True)
+
+    import torch
+    assert torch.cuda.is_available(), "CUDA 필요"
+    torch.cuda.reset_peak_memory_stats()
+    t_start = time.time()
+    # 모델은 1개만 올리고 anchor_mode만 바꿔 쓴다.
+    da3 = Da3DepthMode(args.model, "sem")
+    da3_by_anchor = {"sem": da3, "geo": da3}
+    print("DA3 loaded", round(time.time() - t_start, 1), "s", flush=True)
+
+    specs = []
+    for part in args.pairs.split(";"):
+        run, idxs = part.split(":")
+        specs += [(run, int(i)) for i in idxs.split(",")]
+
+    rows = []
+    for run, index in specs:
+        pid = f"{run}_frame_{index:06d}"
+        row = {"id": pid, "run": run, "index": index, "variants": {}}
+        for variant in VARIANTS:
+            da3.anchor_mode = VARIANTS[variant][0]
+            t0 = time.time()
+            points, colors, gt_img, used, extra = collect_variant(
+                args.data_root, run, index, da3_by_anchor, variant)
+            if variant == "sem":
+                Image.fromarray(gt_img).save(
+                    os.path.join(args.out, f"{pid}_target.png"))
+            entry = {"points": int(len(points)), "frames_used": used,
+                     **{k: round(v, 4) for k, v in extra.items()},
+                     "renders": {}}
+            for name, (img, cov) in render(points, colors).items():
+                Image.fromarray(img).save(os.path.join(
+                    args.out, f"{pid}_{variant}_{name}.png"))
+                m = image_metrics(img, gt_img, img)
+                m["edge_f1"] = round(edge_f1(img, gt_img), 4)
+                m["coverage"] = round(cov, 4)
+                entry["renders"][name] = m
+            entry["elapsed_s"] = round(time.time() - t0, 1)
+            row["variants"][variant] = entry
+            print(pid, variant,
+                  {k: v["ssim_gt"]
+                   for k, v in entry["renders"].items()}, flush=True)
+        rows.append(row)
+        with open(os.path.join(args.out, "metrics.json"), "w") as f:
+            json.dump(rows, f, ensure_ascii=False, indent=2)
+
+    summary = {
+        "elapsed_s": round(time.time() - t_start, 1),
+        "peak_vram_mib": round(torch.cuda.max_memory_allocated() / 1024 ** 2),
+        "da3_views": len(da3.infer_ms),
+    }
+    with open(os.path.join(args.out, "summary.json"), "w") as f:
+        json.dump(summary, f, ensure_ascii=False, indent=2)
+    print(json.dumps(summary, ensure_ascii=False))
+
+
+if __name__ == "__main__":
+    main()

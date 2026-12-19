@@ -1,0 +1,44 @@
+import os
+import sys
+
+import numpy as np
+
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
+
+from geo_nosem import geometric_anchor_mask, geometric_dynamic_keep
+
+
+def test_anchor_picks_ground_cluster():
+    rng = np.random.default_rng(0)
+    ground_t = np.full((40, 40), 10.0)
+    cos_axis = np.ones((40, 40))
+    pred = ground_t * rng.normal(1.0, 0.03, ground_t.shape)
+    # 위쪽 절반은 물체: 깊이가 절반이라 비율이 2배
+    pred[:20] *= 0.5
+    mask = geometric_anchor_mask(pred, cos_axis, ground_t)
+    assert mask[20:].mean() > 0.9
+    assert mask[:20].mean() < 0.1
+
+
+def test_anchor_empty_when_no_downward_rays():
+    pred = np.ones((10, 10))
+    mask = geometric_anchor_mask(
+        pred, np.ones((10, 10)), np.full((10, 10), np.inf))
+    assert not mask.any()
+
+
+def test_dynamic_keep_ground_and_static_drop_moved():
+    current = np.array([[5.0, 0.0, 1.0], [5.2, 0.1, 0.0]])
+    past = np.array([
+        [5.1, 0.0, 1.0],    # 정지 구조물: 현재와 일치 -> 유지
+        [-5.0, 3.0, 1.2],   # 움직인 물체 과거 위치 -> 제거
+        [-5.0, 3.0, 0.1],   # 지면 -> 유지
+    ])
+    keep = geometric_dynamic_keep(past, current)
+    assert keep.tolist() == [True, False, True]
+
+
+def test_dynamic_keep_no_current():
+    past = np.array([[0.0, 0.0, 1.0], [0.0, 0.0, 0.1]])
+    keep = geometric_dynamic_keep(past, np.zeros((0, 3)))
+    assert keep.tolist() == [False, True]
