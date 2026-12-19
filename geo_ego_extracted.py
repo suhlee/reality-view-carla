@@ -335,10 +335,19 @@ def rasterize_torch(parts, width, height):
                     alpha_img.view(-1)[lin] = torch.maximum(alpha_img.view(-1)[lin], al)
     return (img.cpu().numpy(), zbuf.cpu().numpy(), alpha_img.cpu().numpy())
 
+_raster_cache = {}
+
+
 def draw_extracted(parts, img, zbuf, supersample=2):
     height, width = img.shape[:2]
     ss = supersample
-    color, depth, alpha = rasterize_torch(parts, width*ss, height*ss)
+    # ego와 GT 카메라는 고정이라 래스터 결과(색/깊이/알파)는
+    # 프레임마다 같다. parts 객체 동일성+해상도로 캐시한다.
+    key = (id(parts), width * ss, height * ss)
+    if key not in _raster_cache:
+        _raster_cache[key] = rasterize_torch(parts, width * ss,
+                                             height * ss)
+    color, depth, alpha = _raster_cache[key]
     bg_depth = np.repeat(np.repeat(zbuf, ss, axis=0), ss, axis=1)
     visible = (depth < bg_depth) & (alpha > 0)
     bg = np.repeat(np.repeat(img.astype(np.float64), ss, axis=0), ss, axis=1)

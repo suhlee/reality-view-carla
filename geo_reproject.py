@@ -192,11 +192,25 @@ def draw_ego(img, zbuf):
 
 
 def fill_holes_nearest(img, hole):
-    """구멍을 가장 가까운 관측 색으로 채운다 (확산 입력용)."""
+    """구멍을 가장 가까운 관측 색으로 채운다 (확산 입력용).
+
+    BFS(너비 우선 탐색) 프론티어만 큐에 넣는다. 구멍에 닿지 않는
+    관측 픽셀은 원래 구현에서도 아무것도 발견하지 못하므로,
+    경계 관측 픽셀부터 시작해도 발견 순서와 결과가 정확히 같다.
+    전체 픽셀 BFS 대비 구멍+경계만큼만 순회한다.
+    """
     from collections import deque
     out = img.copy()
+    if not hole.any() or hole.all():
+        return out
     dist = np.where(hole, -1, 0).astype(np.int32)
-    q = deque(zip(*np.where(~hole)))
+    # 구멍과 맞닿은 관측 픽셀(행 우선 순서 유지)
+    adj = np.zeros_like(hole)
+    adj[1:, :] |= hole[:-1, :]
+    adj[:-1, :] |= hole[1:, :]
+    adj[:, 1:] |= hole[:, :-1]
+    adj[:, :-1] |= hole[:, 1:]
+    q = deque(zip(*np.where(adj & ~hole)))
     h, w = hole.shape
     while q:
         y, x = q.popleft()

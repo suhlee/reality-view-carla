@@ -68,6 +68,9 @@ def view_axes(cam_name, yaw_deg, pitch_deg):
     return f2, r1, u2, f  # 마지막은 원래 광축 (theta 계산용)
 
 
+_unfold_geom_cache = {}
+
+
 def unfold_view(img, sem, cam_name, yaw_deg, pitch_deg,
                 out_w=640, out_h=480, fov_deg=90.0):
     """어안 이미지를 임의 방향 가상 핀홀 뷰로 전개한다.
@@ -75,8 +78,16 @@ def unfold_view(img, sem, cam_name, yaw_deg, pitch_deg,
     반환 dict: image, sem, ground_t(지면 광선 거리), theta(원 광축 각),
     dirs(ego 좌표 광선), src_u/src_v(합성 해상도 기준 어안 픽셀),
     axis_angle(뷰 광축과의 각).
+    기하(광선/각도/원본 픽셀)는 리그 고정이라 캐시하고,
+    이미지/시맨틱 샘플링만 매번 한다. 캐시 배열은 읽기 전용으로
+    취급해야 한다(호출자가 수정하지 않음).
     """
     h, w = img.shape[:2]
+    key = (cam_name, yaw_deg, pitch_deg, out_w, out_h, fov_deg, h, w)
+    geom = _unfold_geom_cache.get(key)
+    if geom is not None:
+        iu, iv, rest = geom
+        return {"image": img[iv, iu], "sem": sem[iv, iu], **rest}
     cam = RIG[cam_name]
     vf, vr, vu, f0 = view_axes(cam_name, yaw_deg, pitch_deg)
     fx = (out_w / 2.0) / math.tan(math.radians(fov_deg) / 2.0)
@@ -106,12 +117,14 @@ def unfold_view(img, sem, cam_name, yaw_deg, pitch_deg,
     with np.errstate(divide="ignore", invalid="ignore"):
         t = np.where(dz < -1e-6,
                      -cam["pos"][2] / np.where(dz < -1e-6, dz, -1), np.inf)
-    return {
-        "image": img[iv, iu], "sem": sem[iv, iu], "ground_t": t,
-        "theta": theta, "dirs": dirs, "axis_angle": axis_angle,
+    rest = {
+        "ground_t": t, "theta": theta, "dirs": dirs,
+        "axis_angle": axis_angle,
         "src_u": np.clip((su * TARGET_W / w).astype(int), 0, TARGET_W - 1),
         "src_v": np.clip((sv * TARGET_H / h).astype(int), 0, TARGET_H - 1),
     }
+    _unfold_geom_cache[key] = (iu, iv, rest)
+    return {"image": img[iv, iu], "sem": sem[iv, iu], **rest}
 
 
 def align_depth_z(pred, cos_axis, gt, mask):
@@ -158,21 +171,25 @@ def fuse_depths(view_entries):
     view_entries: [(unfold dict, aligned_depth)] — log 가중평균,
     가중치 cos(axis_angle)^2. 반환: fused(H,W, 무효 nan), count.
     """
-    acc = np.zeros((TARGET_H, TARGET_W))
-    wsum = np.zeros((TARGET_H, TARGET_W))
-    count = np.zeros((TARGET_H, TARGET_W), dtype=int)
+    acc = np.zeros(TARGET_H * TARGET_W)
+    wsum = np.zeros(TARGET_H * TARGET_W)
+    count = np.zeros(TARGET_H * TARGET_W, dtype=int)
     for view, depth in view_entries:
         valid = np.isfinite(depth) & (depth > 0.1) & (depth < 60)
         weight = np.cos(view["axis_angle"]) ** 2
-        idx_v, idx_u = view["src_v"][valid], view["src_u"][valid]
-        np.add.at(acc, (idx_v, idx_u),
-                  weight[valid] * np.log(depth[valid]))
-        np.add.at(wsum, (idx_v, idx_u), weight[valid])
-        np.add.at(count, (idx_v, idx_u), 1)
-    fused = np.full((TARGET_H, TARGET_W), np.nan)
+        lin = (view["src_v"][valid].astype(np.int64) * TARGET_W
+               + view["src_u"][valid])
+        acc += np.bincount(lin, weights=weight[valid]
+                           * np.log(depth[valid]),
+                           minlength=TARGET_H * TARGET_W)
+        wsum += np.bincount(lin, weights=weight[valid],
+                            minlength=TARGET_H * TARGET_W)
+        count += np.bincount(lin, minlength=TARGET_H * TARGET_W)
+    fused = np.full(TARGET_H * TARGET_W, np.nan)
     ok = wsum > 0
     fused[ok] = np.exp(acc[ok] / wsum[ok])
-    return fused, count
+    return (fused.reshape(TARGET_H, TARGET_W),
+            count.reshape(TARGET_H, TARGET_W))
 
 
 def eval_depth(pred, gt, mask):

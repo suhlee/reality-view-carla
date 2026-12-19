@@ -70,8 +70,24 @@ def fisheye_rays(width, height):
     return local, theta
 
 
+_ground_range_cache = {}
+
+
 def ground_range(cam_name, width, height):
-    """지면(z=0)까지의 광선 거리와 theta. 지면과 안 만나면 inf."""
+    """지면(z=0)까지의 광선 거리와 theta. 지면과 안 만나면 inf.
+
+    리그 고정 기하라 (카메라, 해상도)로 캐시한다. 반환 배열은
+    읽기 전용으로 취급해야 한다.
+    """
+    key = (cam_name, width, height)
+    if key in _ground_range_cache:
+        return _ground_range_cache[key]
+    result = _ground_range_uncached(cam_name, width, height)
+    _ground_range_cache[key] = result
+    return result
+
+
+def _ground_range_uncached(cam_name, width, height):
     cam = RIG[cam_name]
     f, r, u = camera_axes(cam["pitch"], cam["yaw"])
     local, theta = fisheye_rays(width, height)

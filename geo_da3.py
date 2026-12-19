@@ -114,17 +114,14 @@ class Da3Depth:
         self.infer_ms = []
 
     def _run(self, arr):
-        import tempfile
-        fd, path = tempfile.mkstemp(suffix=".png")
-        os.close(fd)
-        Image.fromarray(arr).save(path)
+        # 배열 직접 입력 (임시 PNG 인코딩/디코딩 왕복 제거,
+        # 뷰당 약 0.1초 절약). API가 list[np.ndarray]를 받는다.
         self.torch.cuda.synchronize()
         t0 = time.time()
         with self.torch.no_grad():
-            pred = self.model.inference([path])
+            pred = self.model.inference([arr])
         self.torch.cuda.synchronize()
         self.infer_ms.append((time.time() - t0) * 1000)
-        os.unlink(path)
         d = np.asarray(pred.depth[0], dtype=np.float32)
         if d.shape != arr.shape[:2]:
             d = np.asarray(Image.fromarray(d).resize(

@@ -61,54 +61,156 @@ def splat_param(points, colors, radius_scale=1.0, ss=1, cap=6):
     return img, ~np.isfinite(zbuf), zbuf
 
 
-def splat_soft(points, colors, radius_scale=2.0, cap=6, depth_tol=0.75,
-               sigma_div=1.5):
-    """가우시안 가중 누적 스플랫.
+def _splat_soft_prepare(points, colors, radius_scale, cap):
+    uv, depth, valid = project_gt(points, W, H)
+    uv, depth, colors = uv[valid], depth[valid], colors[valid]
+    base_u = np.round(uv[:, 0]).astype(np.int32)
+    base_v = np.round(uv[:, 1]).astype(np.int32)
+    inb = (base_u >= 0) & (base_u < W) & (base_v >= 0) & (base_v < H)
+    depth, colors = depth[inb], colors[inb]
+    base_u, base_v = base_u[inb], base_v[inb]
+    radius = np.clip(
+        np.round(14.0 / np.maximum(depth, 1.0) * radius_scale),
+        1, cap).astype(np.int32)
+    return base_u, base_v, depth, colors, radius
+
+
+def _splat_soft_finish(acc, wsum, zbuf):
+    hole = (wsum <= 0).reshape(H, W)
+    img = np.zeros((H, W, 3), dtype=np.uint8)
+    nz = ~hole
+    img[nz] = np.clip(acc.reshape(H, W, 3)[nz]
+                      / wsum.reshape(H, W)[nz][:, None],
+                      0, 255).astype(np.uint8)
+    return img, hole, zbuf.reshape(H, W)
+
+
+def splat_soft_numpy(points, colors, radius_scale=2.0, cap=6,
+                     depth_tol=0.75, sigma_div=1.5):
+    """가우시안 가중 누적 스플랫 (numpy 기준 구현).
 
     1차 하드 스플랫으로 픽셀별 최근접 깊이를 구하고, 그 깊이에서
     depth_tol(m) 이내인 점만 가중 평균해 경계 번짐을 제한한다.
+    반경 내림차순 정렬 + bincount 누적으로 기존 add.at 구현과
+    같은 결과를 낸다(합산 순서 차이로 최대 1단계 픽셀 차이 가능).
     """
-    uv, depth, valid = project_gt(points, W, H)
-    uv, depth, colors = uv[valid], depth[valid], colors[valid]
-    base_u = np.round(uv[:, 0]).astype(int)
-    base_v = np.round(uv[:, 1]).astype(int)
-    inb = (base_u >= 0) & (base_u < W) & (base_v >= 0) & (base_v < H)
-    uv, depth, colors = uv[inb], depth[inb], colors[inb]
-    base_u, base_v = base_u[inb], base_v[inb]
-    znear = np.full((H, W), np.inf, dtype=np.float32)
-    np.minimum.at(znear, (base_v, base_u), depth)
-    radius = np.clip(
-        np.round(14.0 / np.maximum(depth, 1.0) * radius_scale),
-        1, cap).astype(int)
-    acc = np.zeros((H, W, 3), dtype=np.float64)
-    wsum = np.zeros((H, W), dtype=np.float64)
-    zbuf = np.full((H, W), np.inf, dtype=np.float32)
-    rmax = int(radius.max()) if len(radius) else 0
-    for dv in range(-rmax, rmax + 1):
-        for du in range(-rmax, rmax + 1):
-            sel = radius >= max(abs(du), abs(dv))
-            if not sel.any():
+    base_u, base_v, depth, colors, radius = _splat_soft_prepare(
+        points, colors, radius_scale, cap)
+    znear = np.full(H * W, np.inf, dtype=np.float32)
+    np.minimum.at(znear, base_v.astype(np.int64) * W + base_u, depth)
+    order = np.argsort(-radius)
+    base_u, base_v = base_u[order], base_v[order]
+    depth, colors, radius = depth[order], colors[order], radius[order]
+    cols64 = colors.astype(np.float64)
+    # 반경 내림차순이라 radius>=k 인 점은 앞부분 prefix다.
+    prefix = {k: int((radius >= k).sum()) for k in range(1, cap + 1)}
+    acc = np.zeros((H * W, 3))
+    wsum = np.zeros(H * W)
+    zbuf = np.full(H * W, np.inf, dtype=np.float32)
+    for dv in range(-cap, cap + 1):
+        for du in range(-cap, cap + 1):
+            n = prefix.get(max(abs(du), abs(dv), 1), 0)
+            if n == 0:
                 continue
-            uu, vv = base_u[sel] + du, base_v[sel] + dv
-            ok = (uu >= 0) & (uu < W) & (vv >= 0) & (vv < H)
-            uu, vv = uu[ok], vv[ok]
-            dep = depth[sel][ok]
-            near = znear[vv, uu]
-            keep = dep <= near + depth_tol
-            uu, vv, dep = uu[keep], vv[keep], dep[keep]
-            if len(uu) == 0:
+            uu, vv = base_u[:n] + du, base_v[:n] + dv
+            idx = np.flatnonzero((uu >= 0) & (uu < W)
+                                 & (vv >= 0) & (vv < H))
+            lin = vv[idx].astype(np.int64) * W + uu[idx]
+            dep = depth[idx]
+            keep = dep <= znear[lin] + depth_tol
+            idx, lin, dep = idx[keep], lin[keep], dep[keep]
+            if len(idx) == 0:
                 continue
-            sigma = np.maximum(radius[sel][ok][keep] / sigma_div, 0.6)
+            sigma = np.maximum(radius[idx] / sigma_div, 0.6)
             w = np.exp(-(du * du + dv * dv) / (2.0 * sigma ** 2))
-            cols = colors[sel][ok][keep].astype(np.float64)
-            np.add.at(acc, (vv, uu), cols * w[:, None])
-            np.add.at(wsum, (vv, uu), w)
-            np.minimum.at(zbuf, (vv, uu), dep)
-    hole = wsum <= 0
-    img = np.zeros((H, W, 3), dtype=np.uint8)
-    nz = ~hole
-    img[nz] = np.clip(acc[nz] / wsum[nz][:, None], 0, 255).astype(np.uint8)
-    return img, hole, zbuf
+            wc = cols64[idx] * w[:, None]
+            for ch in range(3):
+                acc[:, ch] += np.bincount(lin, weights=wc[:, ch],
+                                           minlength=H * W)
+            wsum += np.bincount(lin, weights=w, minlength=H * W)
+            np.minimum.at(zbuf, lin, dep)
+    return _splat_soft_finish(acc, wsum, zbuf)
+
+
+def splat_soft_torch(points, colors, radius_scale=2.0, cap=6,
+                     depth_tol=0.75, sigma_div=1.5, device="cuda"):
+    """torch 누적 스플랫. 기여(점x오프셋)를 한 번에 펼쳐
+    index_add_/scatter amin으로 누적한다. float32 누적이라
+    numpy 기준 구현과 최대 1단계 픽셀 차이가 날 수 있다."""
+    import torch
+    base_u, base_v, depth, colors, radius = _splat_soft_prepare(
+        points, colors, radius_scale, cap)
+    if len(depth) == 0:
+        return _splat_soft_finish(np.zeros((H * W, 3)), np.zeros(H * W),
+                                  np.full(H * W, np.inf, np.float32))
+    bu = torch.tensor(base_u, device=device)
+    bv = torch.tensor(base_v, device=device)
+    dep = torch.tensor(depth, device=device)  # float64: 허용오차 경계 판정 유지
+    rad = torch.tensor(radius, device=device)
+    col = torch.tensor(colors.astype(np.float32), device=device)
+    znear = torch.full((H * W,), float("inf"), dtype=torch.float64,
+                       device=device)
+    znear.scatter_reduce_(0, bv.long() * W + bu.long(), dep,
+                          reduce="amin", include_self=True)
+    acc = torch.zeros((H * W, 4), device=device)
+    zbuf = torch.full((H * W,), float("inf"), dtype=torch.float64,
+                      device=device)
+    # 기여 배열 메모리 상한을 위해 점 단위로 청크 처리한다.
+    for s in range(0, len(dep), 200_000):
+        e = min(s + 200_000, len(dep))
+        side = 2 * rad[s:e] + 1
+        cnt = side * side
+        pid = torch.repeat_interleave(
+            torch.arange(s, e, device=device), cnt)
+        starts = torch.zeros(e - s, dtype=torch.long, device=device)
+        starts[1:] = torch.cumsum(cnt, 0)[:-1]
+        local = (torch.arange(int(cnt.sum()), device=device)
+                 - starts[pid - s])
+        sd = side[pid - s]
+        du = (local % sd) - rad[pid]
+        dv = (local // sd) - rad[pid]
+        uu, vv = bu[pid] + du, bv[pid] + dv
+        ok = (uu >= 0) & (uu < W) & (vv >= 0) & (vv < H)
+        pid, uu, vv, du, dv = pid[ok], uu[ok], vv[ok], du[ok], dv[ok]
+        lin = vv.long() * W + uu.long()
+        cdep = dep[pid]
+        keep = cdep <= znear[lin] + depth_tol
+        pid, lin, cdep, du, dv = (pid[keep], lin[keep], cdep[keep],
+                                  du[keep], dv[keep])
+        sigma = torch.clamp(rad[pid].float() / sigma_div, min=0.6)
+        w = torch.exp(-(du.float() ** 2 + dv.float() ** 2)
+                      / (2.0 * sigma ** 2))
+        vals = torch.cat([col[pid] * w[:, None], w[:, None]], dim=1)
+        acc.index_add_(0, lin, vals)
+        zbuf.scatter_reduce_(0, lin, cdep, reduce="amin",
+                             include_self=True)
+    acc = acc.cpu().numpy().astype(np.float64)
+    return _splat_soft_finish(acc[:, :3], acc[:, 3],
+                              zbuf.cpu().numpy().astype(np.float32))
+
+
+def splat_soft(points, colors, radius_scale=2.0, cap=6, depth_tol=0.75,
+               sigma_div=1.5):
+    """가우시안 가중 누적 스플랫 (기본 진입점).
+
+    SPLAT_BACKEND 환경변수: auto(기본, torch CUDA -> torch CPU ->
+    numpy) / torch-cuda / torch-cpu / numpy.
+    """
+    backend = os.environ.get("SPLAT_BACKEND", "auto")
+    if backend != "numpy":
+        try:
+            import torch
+            if backend == "torch-cpu" or not torch.cuda.is_available():
+                device = "cpu"
+            else:
+                device = "cuda"
+            return splat_soft_torch(points, colors, radius_scale, cap,
+                                    depth_tol, sigma_div, device)
+        except ImportError:
+            if backend != "auto":
+                raise
+    return splat_soft_numpy(points, colors, radius_scale, cap,
+                            depth_tol, sigma_div)
 
 
 def downsample(img, hole, ss):
