@@ -223,7 +223,7 @@ def build_parts(asset_dir=None, grid=0.004, verbose=False):
               len(parts), "texture-sampled prims", tex_prims, flush=True)
     return parts
 
-def shade(verts, normals, base_arr, ss, sp):
+def shade(verts, normals, base_arr, ss, sp, brightness=1.0):
     view = GT_POS[None, :] - verts
     view = view / np.linalg.norm(view, axis=1, keepdims=True)
     diff = np.clip(normals @ SUN, 0.0, 1.0)
@@ -233,15 +233,16 @@ def shade(verts, normals, base_arr, ss, sp):
     sky = 0.10 * np.clip(normals[:, 2], 0.0, 1.0)
     light = 0.46 + 0.62 * diff + sky
     col = base_arr * light[:, None] + 255.0 * ss * spec[:, None]
-    return np.clip(col, 0, 255)
+    # brightness: 야간 ego 밝기 배율 (1.0=주간 기본).
+    return np.clip(col * brightness, 0, 255)
 
-def rasterize_torch(parts, width, height):
+def rasterize_torch(parts, width, height, brightness=1.0):
     import torch
     dev = "cuda"
     all_v, all_f, all_c, all_a, all_b = [], [], [], [], []
     voff = 0
     for verts, faces, vcol, alpha, ss, sp, normals, mat in parts:
-        all_v.append(verts); all_c.append(shade(verts, normals, vcol, ss, sp))
+        all_v.append(verts); all_c.append(shade(verts, normals, vcol, ss, sp, brightness))
         all_f.append(faces + voff)
         all_a.append(np.full(len(faces), alpha))
         ml = mat.lower()
@@ -338,15 +339,16 @@ def rasterize_torch(parts, width, height):
 _raster_cache = {}
 
 
-def draw_extracted(parts, img, zbuf, supersample=2):
+def draw_extracted(parts, img, zbuf, supersample=2, brightness=1.0):
     height, width = img.shape[:2]
     ss = supersample
     # ego와 GT 카메라는 고정이라 래스터 결과(색/깊이/알파)는
     # 프레임마다 같다. parts 객체 동일성+해상도로 캐시한다.
-    key = (id(parts), width * ss, height * ss)
+    key = (id(parts), width * ss, height * ss, brightness)
     if key not in _raster_cache:
         _raster_cache[key] = rasterize_torch(parts, width * ss,
-                                             height * ss)
+                                             height * ss,
+                                             brightness=brightness)
     color, depth, alpha = _raster_cache[key]
     bg_depth = np.repeat(np.repeat(zbuf, ss, axis=0), ss, axis=1)
     visible = (depth < bg_depth) & (alpha > 0)
@@ -387,11 +389,13 @@ def get_parts(asset_dir=None):
     return _parts_cache[base_dir]
 
 
-def draw_ego_extracted(img, zbuf, asset_dir=None, supersample=2):
+def draw_ego_extracted(img, zbuf, asset_dir=None, supersample=2,
+                       brightness=1.0):
     """추출 Model3 v2를 배경 이미지+z버퍼에 합성한다.
 
     (img, zbuf) -> (img, zbuf). CUDA(torch) 필요. 에셋/CUDA가
     없으면 예외를 던지며, 폴백 판단은 draw_ego_default가 한다.
     """
     parts = get_parts(asset_dir)
-    return draw_extracted(parts, img, zbuf, supersample=supersample)
+    return draw_extracted(parts, img, zbuf, supersample=supersample,
+                          brightness=brightness)

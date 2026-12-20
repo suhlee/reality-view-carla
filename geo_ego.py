@@ -219,7 +219,8 @@ SUN = np.array([-0.65, -0.30, 1.0])
 SUN = SUN / np.linalg.norm(SUN)
 
 
-def _shade(verts, normals, base, spec_strength, spec_power):
+def _shade(verts, normals, base, spec_strength, spec_power,
+           brightness=1.0):
     """정점 색: ambient + diffuse + Blinn 스펙큘러."""
     view = GT_POS[None, :] - verts
     view = view / np.linalg.norm(view, axis=1, keepdims=True)
@@ -232,10 +233,12 @@ def _shade(verts, normals, base, spec_strength, spec_power):
     light = 0.46 + 0.62 * diff + sky
     col = base[None, :] * light[:, None] \
         + 255.0 * spec_strength * spec[:, None]
-    return np.clip(col, 0, 255)
+    # brightness: 야간처럼 장면 조명이 약할 때 ego 전체 밝기를
+    # 낮추는 배율 (1.0=주간 기본, 색 비율은 유지).
+    return np.clip(col * brightness, 0, 255)
 
 
-def _rasterize(parts, width, height):
+def _rasterize(parts, width, height, brightness=1.0):
     """ego 레이어를 (width,height)로 래스터화.
 
     반환: color float (H,W,3), depth (H,W) inf=없음.
@@ -245,7 +248,7 @@ def _rasterize(parts, width, height):
     depth_buf = np.full((height, width), np.inf, dtype=np.float64)
     for verts, faces, base, ss, sp in parts:
         normals = _vertex_normals(verts, faces)
-        vcol = _shade(verts, normals, base, ss, sp)
+        vcol = _shade(verts, normals, base, ss, sp, brightness)
         uv, depth, valid = project_gt(verts, width, height)
         for face in faces:
             idx = list(face)
@@ -323,7 +326,7 @@ def _contact_shadow(img, zbuf, alpha=0.38):
     return np.clip(out, 0, 255).astype(np.uint8)
 
 
-def draw_ego_v2(img, zbuf, supersample=2, shadow=True):
+def draw_ego_v2(img, zbuf, supersample=2, shadow=True, brightness=1.0):
     """절차적 ego 메시를 배경 이미지+z버퍼에 합성한다.
 
     기존 draw_ego와 같은 인터페이스: (img, zbuf) -> (img, zbuf).
@@ -332,7 +335,8 @@ def draw_ego_v2(img, zbuf, supersample=2, shadow=True):
     height, width = img.shape[:2]
     out = _contact_shadow(img, zbuf) if shadow else img.copy()
     ss = supersample
-    color, depth = _rasterize(ego_mesh(), width * ss, height * ss)
+    color, depth = _rasterize(ego_mesh(), width * ss, height * ss,
+                              brightness=brightness)
     # 배경 깊이를 슈퍼샘플 격자로 복제해 서브픽셀 단위 가림 판정
     bg_depth = np.repeat(np.repeat(zbuf, ss, axis=0), ss, axis=1)
     visible = depth < bg_depth
@@ -369,6 +373,15 @@ def ego_mask(width=768, height=432):
 # 선택: 인자 renderer 또는 환경변수 EGO_RENDERER
 #   auto(기본) / extracted / procedural / box
 EGO_RENDERER_DEFAULT = "auto"
+
+# 야간 ego 밝기 기본 배율 (2026-12-20 Lee 결정: ego 야간 밝기
+# 조정). 주간 텍스처·조명 그대로인 ego는 야간 화면에서 혼자
+# 밝았다(ego 영역 평균 밝기 129.8 vs GT 76.7). 같은 야간
+# 6프레임(야간 톤 매핑 감마0.45+0.60배 적용)에서 배율을 쓸어
+# 0.5가 전체 SSIM(0.3683->0.3750)과 ego 영역 MAE(61.7->20.5)
+# 양쪽 최적이었다. 야간 전용이며 주간은 1.0 그대로다.
+# 근거: results/2026-12-20_geo_ego_night/
+DEFAULT_NIGHT_EGO_BRIGHTNESS = 0.5
 _ego_default_last_used = None
 
 
@@ -394,7 +407,7 @@ def ego_renderer_status(renderer=None):
     return status
 
 
-def draw_ego_default(img, zbuf, renderer=None):
+def draw_ego_default(img, zbuf, renderer=None, brightness=1.0):
     """기본 ego 렌더러로 그린다. (img, zbuf) -> (img, zbuf).
 
     auto: 추출 Model3 v2를 시도하고, 에셋/CUDA가 없으면 절차적
@@ -404,18 +417,21 @@ def draw_ego_default(img, zbuf, renderer=None):
     ego_renderer_status()["last_used"]로 확인할 수 있다.
     """
     global _ego_default_last_used
+    if brightness <= 0:
+        raise ValueError(f"ego brightness는 양수여야 한다: {brightness}")
     choice = (renderer or os.environ.get("EGO_RENDERER")
               or EGO_RENDERER_DEFAULT).lower()
     if choice == "procedural":
         _ego_default_last_used = "procedural"
-        return draw_ego_v2(img, zbuf, shadow=False)
+        return draw_ego_v2(img, zbuf, shadow=False,
+                           brightness=brightness)
     if choice == "box":
         from geo_reproject import draw_ego
         _ego_default_last_used = "box"
-        return draw_ego(img, zbuf)
+        return draw_ego(img, zbuf, brightness=brightness)
     if choice == "extracted":
         from geo_ego_extracted import draw_ego_extracted
-        out = draw_ego_extracted(img, zbuf)
+        out = draw_ego_extracted(img, zbuf, brightness=brightness)
         _ego_default_last_used = "extracted"
         return out
     if choice != "auto":
@@ -423,9 +439,10 @@ def draw_ego_default(img, zbuf, renderer=None):
                          "(auto/extracted/procedural/box)")
     try:
         from geo_ego_extracted import draw_ego_extracted
-        out = draw_ego_extracted(img, zbuf)
+        out = draw_ego_extracted(img, zbuf, brightness=brightness)
         _ego_default_last_used = "extracted"
         return out
     except Exception:
         _ego_default_last_used = "procedural"
-        return draw_ego_v2(img, zbuf, shadow=False)
+        return draw_ego_v2(img, zbuf, shadow=False,
+                           brightness=brightness)

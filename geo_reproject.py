@@ -149,7 +149,7 @@ def _box_triangles(center, size):
     return [np.array(t, dtype=float) for t in tris]
 
 
-def draw_ego(img, zbuf):
+def draw_ego(img, zbuf, brightness=1.0):
     """알려진 치수의 ego 박스 모델(하부 차체+캐빈)을 z-버퍼에 그린다."""
     height, width = img.shape[:2]
     boxes = [
@@ -169,7 +169,8 @@ def draw_ego(img, zbuf):
             if n < 1e-9:
                 continue
             shade = 0.72 + 0.28 * abs(float(normal / n @ light))
-            color = tuple(int(min(255, c * shade)) for c in base)
+            color = tuple(int(min(255, c * shade * brightness))
+                      for c in base)
             u0 = max(0, int(math.floor(uv[:, 0].min())))
             u1 = min(width - 1, int(math.ceil(uv[:, 0].max())))
             v0 = max(0, int(math.floor(uv[:, 1].min())))

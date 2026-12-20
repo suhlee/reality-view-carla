@@ -1,0 +1,145 @@
+{
+  "night_tone": "gamma0.45_s0.60",
+  "sweep": [
+    1.0,
+    0.75,
+    0.65,
+    0.6,
+    0.55,
+    0.5,
+    0.46,
+    0.42,
+    0.35,
+    0.28
+  ],
+  "variants": {
+    "1.0": {
+      "ssim": 0.3683,
+      "psnr": 17.685,
+      "edge_f1": 0.1941,
+      "coverage": 0.9831,
+      "hole_mae": 31.115,
+      "ego_mae": 61.71,
+      "ego_crop_ssim": 0.4558,
+      "ego_brightness": 129.76,
+      "gt_ego_brightness": 76.655
+    },
+    "0.75": {
+      "ssim": 0.3722,
+      "psnr": 18.1967,
+      "edge_f1": 0.1917,
+      "coverage": 0.9831,
+      "hole_mae": 27.5067,
+      "ego_mae": 34.635,
+      "ego_crop_ssim": 0.5264,
+      "ego_brightness": 99.0583,
+      "gt_ego_brightness": 76.655
+    },
+    "0.65": {
+      "ssim": 0.3737,
+      "psnr": 18.3117,
+      "edge_f1": 0.1892,
+      "coverage": 0.9831,
+      "hole_mae": 26.2417,
+      "ego_mae": 25.8483,
+      "ego_crop_ssim": 0.554,
+      "ego_brightness": 86.4867,
+      "gt_ego_brightness": 76.655
+    },
+    "0.6": {
+      "ssim": 0.3743,
+      "psnr": 18.35,
+      "edge_f1": 0.1883,
+      "coverage": 0.9831,
+      "hole_mae": 25.67,
+      "ego_mae": 22.8233,
+      "ego_crop_ssim": 0.565,
+      "ego_brightness": 80.1917,
+      "gt_ego_brightness": 76.655
+    },
+    "0.55": {
+      "ssim": 0.3747,
+      "psnr": 18.3633,
+      "edge_f1": 0.1881,
+      "coverage": 0.9831,
+      "hole_mae": 25.1533,
+      "ego_mae": 20.945,
+      "ego_crop_ssim": 0.5727,
+      "ego_brightness": 73.9,
+      "gt_ego_brightness": 76.655
+    },
+    "0.5": {
+      "ssim": 0.375,
+      "psnr": 18.3633,
+      "edge_f1": 0.188,
+      "coverage": 0.9831,
+      "hole_mae": 24.72,
+      "ego_mae": 20.5133,
+      "ego_crop_ssim": 0.5764,
+      "ego_brightness": 67.625,
+      "gt_ego_brightness": 76.655
+    },
+    "0.46": {
+      "ssim": 0.3749,
+      "psnr": 18.3517,
+      "edge_f1": 0.1876,
+      "coverage": 0.9831,
+      "hole_mae": 24.4483,
+      "ego_mae": 21.8267,
+      "ego_crop_ssim": 0.575,
+      "ego_brightness": 62.5867,
+      "gt_ego_brightness": 76.655
+    },
+    "0.42": {
+      "ssim": 0.3745,
+      "psnr": 18.33,
+      "edge_f1": 0.1871,
+      "coverage": 0.9831,
+      "hole_mae": 24.2517,
+      "ego_mae": 24.7117,
+      "ego_crop_ssim": 0.569,
+      "ego_brightness": 57.55,
+      "gt_ego_brightness": 76.655
+    },
+    "0.35": {
+      "ssim": 0.3733,
+      "psnr": 18.265,
+      "edge_f1": 0.1854,
+      "coverage": 0.9831,
+      "hole_mae": 24.0983,
+      "ego_mae": 31.9567,
+      "ego_crop_ssim": 0.5442,
+      "ego_brightness": 48.7517,
+      "gt_ego_brightness": 76.655
+    },
+    "0.28": {
+      "ssim": 0.3707,
+      "psnr": 18.1667,
+      "edge_f1": 0.1715,
+      "coverage": 0.9831,
+      "hole_mae": 24.2033,
+      "ego_mae": 40.0783,
+      "ego_crop_ssim": 0.4971,
+      "ego_brightness": 39.9517,
+      "gt_ego_brightness": 76.655
+    }
+  },
+  "best_by_ssim": 0.5,
+  "best_by_ego_mae": 0.5,
+  "ego_mask_px": 10317,
+  "ego_crop_box": [
+    324,
+    190,
+    445,
+    337
+  ],
+  "elapsed_s": 87.5,
+  "peak_vram_mib": 1974,
+  "ego_renderer": {
+    "choice": "auto",
+    "last_used": "extracted",
+    "extracted_assets": true,
+    "extracted_asset_dir": "~/carla-work/model3-extract",
+    "will_use": "extracted"
+  }
+}

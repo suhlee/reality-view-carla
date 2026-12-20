@@ -46,7 +46,8 @@ from geo_flicker import (DEFAULT_TEMPORAL_SMOOTHING,
                          STREAMING_SMOOTHING_CHOICES,
                          TemporalSmoother, label_frame,
                          smoothing_choice)
-from geo_ego import ego_renderer_status
+from geo_ego import (DEFAULT_NIGHT_EGO_BRIGHTNESS,
+                     ego_renderer_status)
 from geo_inpaint import DEFAULT_HOLE_FILL
 from geo_night_tone import DEFAULT_NIGHT_TONE
 from geo_nosem import (DEFAULT_ACCUMULATION,
@@ -104,7 +105,8 @@ def main():
                     help="run:start:end:stride ; 구분")
     ap.add_argument("--fps", type=int, default=10)
     ap.add_argument("--night", action="store_true",
-                    help="야간 기본 톤 매핑(감마0.45+0.60배) 적용")
+                    help="야간 기본 톤 매핑(감마0.45+0.60배)과 "
+                         "ego 야간 밝기 0.5배 적용")
     ap.add_argument("--display-mode", default=None,
                     choices=DISPLAY_MODE_CHOICES,
                     help="표시 경로 (기본 slerp2_ema05: 렌더 절반+"
@@ -155,6 +157,8 @@ def main():
                "hole_fill": DEFAULT_HOLE_FILL,
                "night": args.night,
                "night_tone": da3.night_tone,
+               "ego_brightness": (DEFAULT_NIGHT_EGO_BRIGHTNESS
+                                  if args.night else 1.0),
                "default_night_tone": DEFAULT_NIGHT_TONE}
     for run, start, end, stride in segments:
         seg_dir = os.path.join(args.out, run)
@@ -182,7 +186,8 @@ def main():
                 args.data_root, run, index, da3_by_anchor, "geo_both")
             raw_img, cov, zbuf = render(
                 points, colors, modes=("soft_r2",),
-                return_zbuf=True)["soft_r2"]
+                return_zbuf=True,
+                ego_brightness=summary["ego_brightness"])["soft_r2"]
             renders[n], zbufs[n], gts[n] = raw_img, zbuf, gt_img
             coverages[n] = cov
             elapsed[n] = time.time() - t0
