@@ -1,0 +1,2453 @@
+{
+  "collect": {
+    "collect_7pairs_s": 14.4,
+    "infer_ms_per_frame": 121.6,
+    "fused_ms_per_frame": 110.8
+  },
+  "best": "scale40_tol30",
+  "peak_vram_mib": 1842,
+  "variants": {
+    "base": {
+      "ssim_mean": 0.5119,
+      "psnr_mean": 16.76,
+      "edge_f1_mean": 0.2075,
+      "coverage_mean": 0.9899,
+      "hole_mae_mean": 35.81,
+      "render_ms_median": 16.1,
+      "params": {
+        "radius_scale": 2.0,
+        "cap": 4,
+        "preagg": "mean",
+        "depth_tol": 0.75,
+        "sigma_div": 1.5,
+        "hole_fill": "harmonic_fast"
+      },
+      "rows": [
+        {
+          "id": "town12_clear_55",
+          "ssim": 0.5238,
+          "psnr": 16.26,
+          "edge_f1": 0.2429,
+          "coverage": 0.9977,
+          "hole_mae": 40.66
+        },
+        {
+          "id": "town15_clear_10",
+          "ssim": 0.5642,
+          "psnr": 17.38,
+          "edge_f1": 0.2333,
+          "coverage": 0.9949,
+          "hole_mae": 28.17
+        },
+        {
+          "id": "town15_clear_260",
+          "ssim": 0.556,
+          "psnr": 16.89,
+          "edge_f1": 0.2859,
+          "coverage": 0.9924,
+          "hole_mae": 25.31
+        },
+        {
+          "id": "town15_clear_495",
+          "ssim": 0.5166,
+          "psnr": 16.6,
+          "edge_f1": 0.18,
+          "coverage": 0.9954,
+          "hole_mae": 24.24
+        },
+        {
+          "id": "town10_rain_10",
+          "ssim": 0.4781,
+          "psnr": 16.76,
+          "edge_f1": 0.186,
+          "coverage": 0.9787,
+          "hole_mae": 41.67
+        },
+        {
+          "id": "town10_rain_320",
+          "ssim": 0.4782,
+          "psnr": 17.07,
+          "edge_f1": 0.1733,
+          "coverage": 0.9946,
+          "hole_mae": 40.35
+        },
+        {
+          "id": "town10_rain_495",
+          "ssim": 0.4666,
+          "psnr": 16.36,
+          "edge_f1": 0.1513,
+          "coverage": 0.9757,
+          "hole_mae": 50.26
+        }
+      ]
+    },
+    "tol03": {
+      "ssim_mean": 0.4946,
+      "psnr_mean": 16.7,
+      "edge_f1_mean": 0.2223,
+      "coverage_mean": 0.9899,
+      "hole_mae_mean": 35.81,
+      "render_ms_median": 16.4,
+      "params": {
+        "radius_scale": 2.0,
+        "cap": 4,
+        "preagg": "mean",
+        "depth_tol": 0.3,
+        "sigma_div": 1.5,
+        "hole_fill": "harmonic_fast"
+      },
+      "rows": [
+        {
+          "id": "town12_clear_55",
+          "ssim": 0.5116,
+          "psnr": 16.21,
+          "edge_f1": 0.2761,
+          "coverage": 0.9977,
+          "hole_mae": 40.66
+        },
+        {
+          "id": "town15_clear_10",
+          "ssim": 0.5486,
+          "psnr": 17.35,
+          "edge_f1": 0.2413,
+          "coverage": 0.9949,
+          "hole_mae": 28.17
+        },
+        {
+          "id": "town15_clear_260",
+          "ssim": 0.5428,
+          "psnr": 16.83,
+          "edge_f1": 0.2933,
+          "coverage": 0.9924,
+          "hole_mae": 25.31
+        },
+        {
+          "id": "town15_clear_495",
+          "ssim": 0.506,
+          "psnr": 16.57,
+          "edge_f1": 0.1871,
+          "coverage": 0.9954,
+          "hole_mae": 24.24
+        },
+        {
+          "id": "town10_rain_10",
+          "ssim": 0.4489,
+          "psnr": 16.64,
+          "edge_f1": 0.2052,
+          "coverage": 0.9787,
+          "hole_mae": 41.67
+        },
+        {
+          "id": "town10_rain_320",
+          "ssim": 0.4546,
+          "psnr": 17.0,
+          "edge_f1": 0.1928,
+          "coverage": 0.9946,
+          "hole_mae": 40.35
+        },
+        {
+          "id": "town10_rain_495",
+          "ssim": 0.4497,
+          "psnr": 16.3,
+          "edge_f1": 0.1603,
+          "coverage": 0.9757,
+          "hole_mae": 50.26
+        }
+      ]
+    },
+    "tol015": {
+      "ssim_mean": 0.4817,
+      "psnr_mean": 16.64,
+      "edge_f1_mean": 0.2354,
+      "coverage_mean": 0.9899,
+      "hole_mae_mean": 35.81,
+      "render_ms_median": 15.8,
+      "params": {
+        "radius_scale": 2.0,
+        "cap": 4,
+        "preagg": "mean",
+        "depth_tol": 0.15,
+        "sigma_div": 1.5,
+        "hole_fill": "harmonic_fast"
+      },
+      "rows": [
+        {
+          "id": "town12_clear_55",
+          "ssim": 0.5047,
+          "psnr": 16.17,
+          "edge_f1": 0.3083,
+          "coverage": 0.9977,
+          "hole_mae": 40.66
+        },
+        {
+          "id": "town15_clear_10",
+          "ssim": 0.5351,
+          "psnr": 17.31,
+          "edge_f1": 0.2501,
+          "coverage": 0.9949,
+          "hole_mae": 28.17
+        },
+        {
+          "id": "town15_clear_260",
+          "ssim": 0.5297,
+          "psnr": 16.79,
+          "edge_f1": 0.2939,
+          "coverage": 0.9924,
+          "hole_mae": 25.31
+        },
+        {
+          "id": "town15_clear_495",
+          "ssim": 0.4999,
+          "psnr": 16.55,
+          "edge_f1": 0.191,
+          "coverage": 0.9954,
+          "hole_mae": 24.24
+        },
+        {
+          "id": "town10_rain_10",
+          "ssim": 0.4268,
+          "psnr": 16.52,
+          "edge_f1": 0.2175,
+          "coverage": 0.9787,
+          "hole_mae": 41.67
+        },
+        {
+          "id": "town10_rain_320",
+          "ssim": 0.439,
+          "psnr": 16.92,
+          "edge_f1": 0.2198,
+          "coverage": 0.9946,
+          "hole_mae": 40.35
+        },
+        {
+          "id": "town10_rain_495",
+          "ssim": 0.4365,
+          "psnr": 16.25,
+          "edge_f1": 0.1669,
+          "coverage": 0.9757,
+          "hole_mae": 50.26
+        }
+      ]
+    },
+    "tol15": {
+      "ssim_mean": 0.5216,
+      "psnr_mean": 16.8,
+      "edge_f1_mean": 0.1986,
+      "coverage_mean": 0.9899,
+      "hole_mae_mean": 35.81,
+      "render_ms_median": 16.3,
+      "params": {
+        "radius_scale": 2.0,
+        "cap": 4,
+        "preagg": "mean",
+        "depth_tol": 1.5,
+        "sigma_div": 1.5,
+        "hole_fill": "harmonic_fast"
+      },
+      "rows": [
+        {
+          "id": "town12_clear_55",
+          "ssim": 0.5375,
+          "psnr": 16.33,
+          "edge_f1": 0.2164,
+          "coverage": 0.9977,
+          "hole_mae": 40.66
+        },
+        {
+          "id": "town15_clear_10",
+          "ssim": 0.5736,
+          "psnr": 17.41,
+          "edge_f1": 0.2281,
+          "coverage": 0.9949,
+          "hole_mae": 28.17
+        },
+        {
+          "id": "town15_clear_260",
+          "ssim": 0.562,
+          "psnr": 16.93,
+          "edge_f1": 0.2757,
+          "coverage": 0.9924,
+          "hole_mae": 25.31
+        },
+        {
+          "id": "town15_clear_495",
+          "ssim": 0.5259,
+          "psnr": 16.64,
+          "edge_f1": 0.1849,
+          "coverage": 0.9954,
+          "hole_mae": 24.24
+        },
+        {
+          "id": "town10_rain_10",
+          "ssim": 0.4897,
+          "psnr": 16.79,
+          "edge_f1": 0.1786,
+          "coverage": 0.9787,
+          "hole_mae": 41.67
+        },
+        {
+          "id": "town10_rain_320",
+          "ssim": 0.4865,
+          "psnr": 17.1,
+          "edge_f1": 0.1563,
+          "coverage": 0.9946,
+          "hole_mae": 40.35
+        },
+        {
+          "id": "town10_rain_495",
+          "ssim": 0.4762,
+          "psnr": 16.39,
+          "edge_f1": 0.1501,
+          "coverage": 0.9757,
+          "hole_mae": 50.26
+        }
+      ]
+    },
+    "sigma20": {
+      "ssim_mean": 0.4987,
+      "psnr_mean": 16.73,
+      "edge_f1_mean": 0.2464,
+      "coverage_mean": 0.9899,
+      "hole_mae_mean": 35.81,
+      "render_ms_median": 16.2,
+      "params": {
+        "radius_scale": 2.0,
+        "cap": 4,
+        "preagg": "mean",
+        "depth_tol": 0.75,
+        "sigma_div": 2.0,
+        "hole_fill": "harmonic_fast"
+      },
+      "rows": [
+        {
+          "id": "town12_clear_55",
+          "ssim": 0.5138,
+          "psnr": 16.24,
+          "edge_f1": 0.263,
+          "coverage": 0.9977,
+          "hole_mae": 40.6
+        },
+        {
+          "id": "town15_clear_10",
+          "ssim": 0.5544,
+          "psnr": 17.35,
+          "edge_f1": 0.2773,
+          "coverage": 0.9949,
+          "hole_mae": 28.14
+        },
+        {
+          "id": "town15_clear_260",
+          "ssim": 0.5449,
+          "psnr": 16.87,
+          "edge_f1": 0.3169,
+          "coverage": 0.9924,
+          "hole_mae": 25.29
+        },
+        {
+          "id": "town15_clear_495",
+          "ssim": 0.5089,
+          "psnr": 16.58,
+          "edge_f1": 0.2213,
+          "coverage": 0.9954,
+          "hole_mae": 24.34
+        },
+        {
+          "id": "town10_rain_10",
+          "ssim": 0.4567,
+          "psnr": 16.72,
+          "edge_f1": 0.2103,
+          "coverage": 0.9787,
+          "hole_mae": 41.67
+        },
+        {
+          "id": "town10_rain_320",
+          "ssim": 0.4611,
+          "psnr": 17.03,
+          "edge_f1": 0.2498,
+          "coverage": 0.9946,
+          "hole_mae": 40.38
+        },
+        {
+          "id": "town10_rain_495",
+          "ssim": 0.4511,
+          "psnr": 16.32,
+          "edge_f1": 0.1859,
+          "coverage": 0.9757,
+          "hole_mae": 50.27
+        }
+      ]
+    },
+    "sigma25": {
+      "ssim_mean": 0.4824,
+      "psnr_mean": 16.7,
+      "edge_f1_mean": 0.2815,
+      "coverage_mean": 0.9899,
+      "hole_mae_mean": 35.81,
+      "render_ms_median": 16.2,
+      "params": {
+        "radius_scale": 2.0,
+        "cap": 4,
+        "preagg": "mean",
+        "depth_tol": 0.75,
+        "sigma_div": 2.5,
+        "hole_fill": "harmonic_fast"
+      },
+      "rows": [
+        {
+          "id": "town12_clear_55",
+          "ssim": 0.5009,
+          "psnr": 16.22,
+          "edge_f1": 0.3171,
+          "coverage": 0.9977,
+          "hole_mae": 40.48
+        },
+        {
+          "id": "town15_clear_10",
+          "ssim": 0.5421,
+          "psnr": 17.32,
+          "edge_f1": 0.3423,
+          "coverage": 0.9949,
+          "hole_mae": 28.11
+        },
+        {
+          "id": "town15_clear_260",
+          "ssim": 0.5327,
+          "psnr": 16.88,
+          "edge_f1": 0.3302,
+          "coverage": 0.9924,
+          "hole_mae": 25.27
+        },
+        {
+          "id": "town15_clear_495",
+          "ssim": 0.4987,
+          "psnr": 16.55,
+          "edge_f1": 0.2447,
+          "coverage": 0.9954,
+          "hole_mae": 24.42
+        },
+        {
+          "id": "town10_rain_10",
+          "ssim": 0.4305,
+          "psnr": 16.66,
+          "edge_f1": 0.2327,
+          "coverage": 0.9787,
+          "hole_mae": 41.67
+        },
+        {
+          "id": "town10_rain_320",
+          "ssim": 0.4399,
+          "psnr": 16.99,
+          "edge_f1": 0.3104,
+          "coverage": 0.9946,
+          "hole_mae": 40.41
+        },
+        {
+          "id": "town10_rain_495",
+          "ssim": 0.4322,
+          "psnr": 16.29,
+          "edge_f1": 0.1933,
+          "coverage": 0.9757,
+          "hole_mae": 50.28
+        }
+      ]
+    },
+    "sigma12": {
+      "ssim_mean": 0.5175,
+      "psnr_mean": 16.78,
+      "edge_f1_mean": 0.1879,
+      "coverage_mean": 0.9899,
+      "hole_mae_mean": 35.81,
+      "render_ms_median": 16.4,
+      "params": {
+        "radius_scale": 2.0,
+        "cap": 4,
+        "preagg": "mean",
+        "depth_tol": 0.75,
+        "sigma_div": 1.2,
+        "hole_fill": "harmonic_fast"
+      },
+      "rows": [
+        {
+          "id": "town12_clear_55",
+          "ssim": 0.5277,
+          "psnr": 16.27,
+          "edge_f1": 0.2161,
+          "coverage": 0.9977,
+          "hole_mae": 40.66
+        },
+        {
+          "id": "town15_clear_10",
+          "ssim": 0.5681,
+          "psnr": 17.4,
+          "edge_f1": 0.2103,
+          "coverage": 0.9949,
+          "hole_mae": 28.18
+        },
+        {
+          "id": "town15_clear_260",
+          "ssim": 0.5617,
+          "psnr": 16.91,
+          "edge_f1": 0.2479,
+          "coverage": 0.9924,
+          "hole_mae": 25.31
+        },
+        {
+          "id": "town15_clear_495",
+          "ssim": 0.5194,
+          "psnr": 16.61,
+          "edge_f1": 0.1698,
+          "coverage": 0.9954,
+          "hole_mae": 24.22
+        },
+        {
+          "id": "town10_rain_10",
+          "ssim": 0.4864,
+          "psnr": 16.78,
+          "edge_f1": 0.1723,
+          "coverage": 0.9787,
+          "hole_mae": 41.67
+        },
+        {
+          "id": "town10_rain_320",
+          "ssim": 0.4855,
+          "psnr": 17.09,
+          "edge_f1": 0.1533,
+          "coverage": 0.9946,
+          "hole_mae": 40.36
+        },
+        {
+          "id": "town10_rain_495",
+          "ssim": 0.4734,
+          "psnr": 16.37,
+          "edge_f1": 0.1455,
+          "coverage": 0.9757,
+          "hole_mae": 50.3
+        }
+      ]
+    },
+    "cap3": {
+      "ssim_mean": 0.5065,
+      "psnr_mean": 16.76,
+      "edge_f1_mean": 0.2108,
+      "coverage_mean": 0.9891,
+      "hole_mae_mean": 35.65,
+      "render_ms_median": 16.3,
+      "params": {
+        "radius_scale": 2.0,
+        "cap": 3,
+        "preagg": "mean",
+        "depth_tol": 0.75,
+        "sigma_div": 1.5,
+        "hole_fill": "harmonic_fast"
+      },
+      "rows": [
+        {
+          "id": "town12_clear_55",
+          "ssim": 0.5213,
+          "psnr": 16.27,
+          "edge_f1": 0.2511,
+          "coverage": 0.997,
+          "hole_mae": 42.49
+        },
+        {
+          "id": "town15_clear_10",
+          "ssim": 0.5627,
+          "psnr": 17.39,
+          "edge_f1": 0.235,
+          "coverage": 0.9943,
+          "hole_mae": 27.2
+        },
+        {
+          "id": "town15_clear_260",
+          "ssim": 0.5526,
+          "psnr": 16.89,
+          "edge_f1": 0.2858,
+          "coverage": 0.9918,
+          "hole_mae": 24.75
+        },
+        {
+          "id": "town15_clear_495",
+          "ssim": 0.5164,
+          "psnr": 16.59,
+          "edge_f1": 0.1891,
+          "coverage": 0.995,
+          "hole_mae": 22.42
+        },
+        {
+          "id": "town10_rain_10",
+          "ssim": 0.4663,
+          "psnr": 16.78,
+          "edge_f1": 0.1924,
+          "coverage": 0.9765,
+          "hole_mae": 42.33
+        },
+        {
+          "id": "town10_rain_320",
+          "ssim": 0.4691,
+          "psnr": 17.07,
+          "edge_f1": 0.1729,
+          "coverage": 0.9938,
+          "hole_mae": 40.53
+        },
+        {
+          "id": "town10_rain_495",
+          "ssim": 0.4571,
+          "psnr": 16.36,
+          "edge_f1": 0.1491,
+          "coverage": 0.9751,
+          "hole_mae": 49.82
+        }
+      ]
+    },
+    "cap5": {
+      "ssim_mean": 0.5113,
+      "psnr_mean": 16.72,
+      "edge_f1_mean": 0.2071,
+      "coverage_mean": 0.99,
+      "hole_mae_mean": 35.88,
+      "render_ms_median": 16.7,
+      "params": {
+        "radius_scale": 2.0,
+        "cap": 5,
+        "preagg": "mean",
+        "depth_tol": 0.75,
+        "sigma_div": 1.5,
+        "hole_fill": "harmonic_fast"
+      },
+      "rows": [
+        {
+          "id": "town12_clear_55",
+          "ssim": 0.5199,
+          "psnr": 16.18,
+          "edge_f1": 0.242,
+          "coverage": 0.9978,
+          "hole_mae": 41.18
+        },
+        {
+          "id": "town15_clear_10",
+          "ssim": 0.5627,
+          "psnr": 17.37,
+          "edge_f1": 0.2331,
+          "coverage": 0.9949,
+          "hole_mae": 28.26
+        },
+        {
+          "id": "town15_clear_260",
+          "ssim": 0.5568,
+          "psnr": 16.88,
+          "edge_f1": 0.2859,
+          "coverage": 0.9924,
+          "hole_mae": 25.31
+        },
+        {
+          "id": "town15_clear_495",
+          "ssim": 0.5139,
+          "psnr": 16.58,
+          "edge_f1": 0.1793,
+          "coverage": 0.9955,
+          "hole_mae": 24.61
+        },
+        {
+          "id": "town10_rain_10",
+          "ssim": 0.48,
+          "psnr": 16.71,
+          "edge_f1": 0.1856,
+          "coverage": 0.9789,
+          "hole_mae": 41.59
+        },
+        {
+          "id": "town10_rain_320",
+          "ssim": 0.4775,
+          "psnr": 17.0,
+          "edge_f1": 0.1732,
+          "coverage": 0.9947,
+          "hole_mae": 39.92
+        },
+        {
+          "id": "town10_rain_495",
+          "ssim": 0.468,
+          "psnr": 16.32,
+          "edge_f1": 0.1508,
+          "coverage": 0.9757,
+          "hole_mae": 50.26
+        }
+      ]
+    },
+    "scale15": {
+      "ssim_mean": 0.4905,
+      "psnr_mean": 16.69,
+      "edge_f1_mean": 0.2628,
+      "coverage_mean": 0.9872,
+      "hole_mae_mean": 34.83,
+      "render_ms_median": 16.8,
+      "params": {
+        "radius_scale": 1.5,
+        "cap": 4,
+        "preagg": "mean",
+        "depth_tol": 0.75,
+        "sigma_div": 1.5,
+        "hole_fill": "harmonic_fast"
+      },
+      "rows": [
+        {
+          "id": "town12_clear_55",
+          "ssim": 0.5063,
+          "psnr": 16.16,
+          "edge_f1": 0.2828,
+          "coverage": 0.996,
+          "hole_mae": 41.43
+        },
+        {
+          "id": "town15_clear_10",
+          "ssim": 0.547,
+          "psnr": 17.26,
+          "edge_f1": 0.2999,
+          "coverage": 0.9927,
+          "hole_mae": 25.88
+        },
+        {
+          "id": "town15_clear_260",
+          "ssim": 0.5329,
+          "psnr": 16.93,
+          "edge_f1": 0.3236,
+          "coverage": 0.9862,
+          "hole_mae": 24.58
+        },
+        {
+          "id": "town15_clear_495",
+          "ssim": 0.5019,
+          "psnr": 16.63,
+          "edge_f1": 0.2128,
+          "coverage": 0.9932,
+          "hole_mae": 21.76
+        },
+        {
+          "id": "town10_rain_10",
+          "ssim": 0.4457,
+          "psnr": 16.64,
+          "edge_f1": 0.2276,
+          "coverage": 0.9752,
+          "hole_mae": 41.54
+        },
+        {
+          "id": "town10_rain_320",
+          "ssim": 0.4516,
+          "psnr": 16.9,
+          "edge_f1": 0.3128,
+          "coverage": 0.9933,
+          "hole_mae": 39.43
+        },
+        {
+          "id": "town10_rain_495",
+          "ssim": 0.4482,
+          "psnr": 16.31,
+          "edge_f1": 0.1803,
+          "coverage": 0.9741,
+          "hole_mae": 49.2
+        }
+      ]
+    },
+    "scale25": {
+      "ssim_mean": 0.5234,
+      "psnr_mean": 16.81,
+      "edge_f1_mean": 0.1692,
+      "coverage_mean": 0.9905,
+      "hole_mae_mean": 34.85,
+      "render_ms_median": 16.5,
+      "params": {
+        "radius_scale": 2.5,
+        "cap": 4,
+        "preagg": "mean",
+        "depth_tol": 0.75,
+        "sigma_div": 1.5,
+        "hole_fill": "harmonic_fast"
+      },
+      "rows": [
+        {
+          "id": "town12_clear_55",
+          "ssim": 0.5334,
+          "psnr": 16.28,
+          "edge_f1": 0.1988,
+          "coverage": 0.9984,
+          "hole_mae": 32.93
+        },
+        {
+          "id": "town15_clear_10",
+          "ssim": 0.5729,
+          "psnr": 17.38,
+          "edge_f1": 0.2061,
+          "coverage": 0.9955,
+          "hole_mae": 28.02
+        },
+        {
+          "id": "town15_clear_260",
+          "ssim": 0.5687,
+          "psnr": 17.04,
+          "edge_f1": 0.2285,
+          "coverage": 0.9928,
+          "hole_mae": 24.93
+        },
+        {
+          "id": "town15_clear_495",
+          "ssim": 0.5214,
+          "psnr": 16.63,
+          "edge_f1": 0.1698,
+          "coverage": 0.9959,
+          "hole_mae": 24.74
+        },
+        {
+          "id": "town10_rain_10",
+          "ssim": 0.4951,
+          "psnr": 16.84,
+          "edge_f1": 0.1315,
+          "coverage": 0.9792,
+          "hole_mae": 41.93
+        },
+        {
+          "id": "town10_rain_320",
+          "ssim": 0.4928,
+          "psnr": 17.08,
+          "edge_f1": 0.1189,
+          "coverage": 0.9948,
+          "hole_mae": 41.19
+        },
+        {
+          "id": "town10_rain_495",
+          "ssim": 0.4796,
+          "psnr": 16.42,
+          "edge_f1": 0.1309,
+          "coverage": 0.9767,
+          "hole_mae": 50.21
+        }
+      ]
+    },
+    "bin": {
+      "ssim_mean": 0.4987,
+      "psnr_mean": 16.66,
+      "edge_f1_mean": 0.2213,
+      "coverage_mean": 0.9899,
+      "hole_mae_mean": 35.81,
+      "render_ms_median": 17.0,
+      "params": {
+        "radius_scale": 2.0,
+        "cap": 4,
+        "preagg": "bin",
+        "depth_tol": 0.75,
+        "sigma_div": 1.5,
+        "hole_fill": "harmonic_fast"
+      },
+      "rows": [
+        {
+          "id": "town12_clear_55",
+          "ssim": 0.5067,
+          "psnr": 16.06,
+          "edge_f1": 0.2871,
+          "coverage": 0.9977,
+          "hole_mae": 40.64
+        },
+        {
+          "id": "town15_clear_10",
+          "ssim": 0.5513,
+          "psnr": 17.33,
+          "edge_f1": 0.2421,
+          "coverage": 0.9949,
+          "hole_mae": 28.17
+        },
+        {
+          "id": "town15_clear_260",
+          "ssim": 0.5471,
+          "psnr": 16.8,
+          "edge_f1": 0.2886,
+          "coverage": 0.9924,
+          "hole_mae": 25.31
+        },
+        {
+          "id": "town15_clear_495",
+          "ssim": 0.5037,
+          "psnr": 16.52,
+          "edge_f1": 0.1863,
+          "coverage": 0.9954,
+          "hole_mae": 24.25
+        },
+        {
+          "id": "town10_rain_10",
+          "ssim": 0.4667,
+          "psnr": 16.67,
+          "edge_f1": 0.2039,
+          "coverage": 0.9787,
+          "hole_mae": 41.67
+        },
+        {
+          "id": "town10_rain_320",
+          "ssim": 0.4647,
+          "psnr": 16.95,
+          "edge_f1": 0.187,
+          "coverage": 0.9946,
+          "hole_mae": 40.34
+        },
+        {
+          "id": "town10_rain_495",
+          "ssim": 0.451,
+          "psnr": 16.27,
+          "edge_f1": 0.1539,
+          "coverage": 0.9757,
+          "hole_mae": 50.26
+        }
+      ]
+    },
+    "preagg_none": {
+      "ssim_mean": 0.5011,
+      "psnr_mean": 16.68,
+      "edge_f1_mean": 0.2224,
+      "coverage_mean": 0.9899,
+      "hole_mae_mean": 35.85,
+      "render_ms_median": 19.7,
+      "params": {
+        "radius_scale": 2.0,
+        "cap": 4,
+        "preagg": null,
+        "depth_tol": 0.75,
+        "sigma_div": 1.5,
+        "hole_fill": "harmonic_fast"
+      },
+      "rows": [
+        {
+          "id": "town12_clear_55",
+          "ssim": 0.5103,
+          "psnr": 16.11,
+          "edge_f1": 0.2937,
+          "coverage": 0.9977,
+          "hole_mae": 40.67
+        },
+        {
+          "id": "town15_clear_10",
+          "ssim": 0.5545,
+          "psnr": 17.34,
+          "edge_f1": 0.2418,
+          "coverage": 0.9949,
+          "hole_mae": 28.31
+        },
+        {
+          "id": "town15_clear_260",
+          "ssim": 0.5521,
+          "psnr": 16.82,
+          "edge_f1": 0.2839,
+          "coverage": 0.9924,
+          "hole_mae": 25.28
+        },
+        {
+          "id": "town15_clear_495",
+          "ssim": 0.5021,
+          "psnr": 16.52,
+          "edge_f1": 0.1886,
+          "coverage": 0.9954,
+          "hole_mae": 24.44
+        },
+        {
+          "id": "town10_rain_10",
+          "ssim": 0.4692,
+          "psnr": 16.74,
+          "edge_f1": 0.2052,
+          "coverage": 0.9787,
+          "hole_mae": 41.67
+        },
+        {
+          "id": "town10_rain_320",
+          "ssim": 0.4666,
+          "psnr": 16.98,
+          "edge_f1": 0.1883,
+          "coverage": 0.9946,
+          "hole_mae": 40.31
+        },
+        {
+          "id": "town10_rain_495",
+          "ssim": 0.4531,
+          "psnr": 16.28,
+          "edge_f1": 0.1556,
+          "coverage": 0.9757,
+          "hole_mae": 50.28
+        }
+      ]
+    },
+    "hole_nearest": {
+      "ssim_mean": 0.5114,
+      "psnr_mean": 16.72,
+      "edge_f1_mean": 0.2084,
+      "coverage_mean": 0.9899,
+      "hole_mae_mean": 46.93,
+      "render_ms_median": 35.3,
+      "params": {
+        "radius_scale": 2.0,
+        "cap": 4,
+        "preagg": "mean",
+        "depth_tol": 0.75,
+        "sigma_div": 1.5,
+        "hole_fill": "nearest"
+      },
+      "rows": [
+        {
+          "id": "town12_clear_55",
+          "ssim": 0.5236,
+          "psnr": 16.25,
+          "edge_f1": 0.2431,
+          "coverage": 0.9977,
+          "hole_mae": 52.22
+        },
+        {
+          "id": "town15_clear_10",
+          "ssim": 0.5638,
+          "psnr": 17.33,
+          "edge_f1": 0.2361,
+          "coverage": 0.9949,
+          "hole_mae": 45.87
+        },
+        {
+          "id": "town15_clear_260",
+          "ssim": 0.5551,
+          "psnr": 16.83,
+          "edge_f1": 0.2849,
+          "coverage": 0.9924,
+          "hole_mae": 41.82
+        },
+        {
+          "id": "town15_clear_495",
+          "ssim": 0.5159,
+          "psnr": 16.56,
+          "edge_f1": 0.1816,
+          "coverage": 0.9954,
+          "hole_mae": 37.43
+        },
+        {
+          "id": "town10_rain_10",
+          "ssim": 0.4774,
+          "psnr": 16.73,
+          "edge_f1": 0.1872,
+          "coverage": 0.9787,
+          "hole_mae": 44.57
+        },
+        {
+          "id": "town10_rain_320",
+          "ssim": 0.4783,
+          "psnr": 17.03,
+          "edge_f1": 0.1731,
+          "coverage": 0.9946,
+          "hole_mae": 54.6
+        },
+        {
+          "id": "town10_rain_495",
+          "ssim": 0.4654,
+          "psnr": 16.32,
+          "edge_f1": 0.1525,
+          "coverage": 0.9757,
+          "hole_mae": 51.97
+        }
+      ]
+    },
+    "hole_telea3": {
+      "ssim_mean": 0.5117,
+      "psnr_mean": 16.74,
+      "edge_f1_mean": 0.2077,
+      "coverage_mean": 0.9899,
+      "hole_mae_mean": 42.5,
+      "render_ms_median": 14.6,
+      "params": {
+        "radius_scale": 2.0,
+        "cap": 4,
+        "preagg": "mean",
+        "depth_tol": 0.75,
+        "sigma_div": 1.5,
+        "hole_fill": "telea3"
+      },
+      "rows": [
+        {
+          "id": "town12_clear_55",
+          "ssim": 0.5237,
+          "psnr": 16.26,
+          "edge_f1": 0.2428,
+          "coverage": 0.9977,
+          "hole_mae": 44.99
+        },
+        {
+          "id": "town15_clear_10",
+          "ssim": 0.564,
+          "psnr": 17.35,
+          "edge_f1": 0.2341,
+          "coverage": 0.9949,
+          "hole_mae": 40.35
+        },
+        {
+          "id": "town15_clear_260",
+          "ssim": 0.5556,
+          "psnr": 16.85,
+          "edge_f1": 0.2845,
+          "coverage": 0.9924,
+          "hole_mae": 35.16
+        },
+        {
+          "id": "town15_clear_495",
+          "ssim": 0.5163,
+          "psnr": 16.58,
+          "edge_f1": 0.1806,
+          "coverage": 0.9954,
+          "hole_mae": 31.16
+        },
+        {
+          "id": "town10_rain_10",
+          "ssim": 0.478,
+          "psnr": 16.75,
+          "edge_f1": 0.1873,
+          "coverage": 0.9787,
+          "hole_mae": 42.39
+        },
+        {
+          "id": "town10_rain_320",
+          "ssim": 0.4782,
+          "psnr": 17.04,
+          "edge_f1": 0.1723,
+          "coverage": 0.9946,
+          "hole_mae": 49.87
+        },
+        {
+          "id": "town10_rain_495",
+          "ssim": 0.4658,
+          "psnr": 16.32,
+          "edge_f1": 0.1522,
+          "coverage": 0.9757,
+          "hole_mae": 53.59
+        }
+      ]
+    },
+    "tol03_sigma20": {
+      "ssim_mean": 0.4825,
+      "psnr_mean": 16.67,
+      "edge_f1_mean": 0.2593,
+      "coverage_mean": 0.9899,
+      "hole_mae_mean": 35.81,
+      "render_ms_median": 16.7,
+      "params": {
+        "radius_scale": 2.0,
+        "cap": 4,
+        "preagg": "mean",
+        "depth_tol": 0.3,
+        "sigma_div": 2.0,
+        "hole_fill": "harmonic_fast"
+      },
+      "rows": [
+        {
+          "id": "town12_clear_55",
+          "ssim": 0.5023,
+          "psnr": 16.19,
+          "edge_f1": 0.3172,
+          "coverage": 0.9977,
+          "hole_mae": 40.6
+        },
+        {
+          "id": "town15_clear_10",
+          "ssim": 0.5394,
+          "psnr": 17.32,
+          "edge_f1": 0.2822,
+          "coverage": 0.9949,
+          "hole_mae": 28.14
+        },
+        {
+          "id": "town15_clear_260",
+          "ssim": 0.5329,
+          "psnr": 16.82,
+          "edge_f1": 0.3225,
+          "coverage": 0.9924,
+          "hole_mae": 25.29
+        },
+        {
+          "id": "town15_clear_495",
+          "ssim": 0.4987,
+          "psnr": 16.55,
+          "edge_f1": 0.2133,
+          "coverage": 0.9954,
+          "hole_mae": 24.34
+        },
+        {
+          "id": "town10_rain_10",
+          "ssim": 0.4299,
+          "psnr": 16.6,
+          "edge_f1": 0.2293,
+          "coverage": 0.9787,
+          "hole_mae": 41.67
+        },
+        {
+          "id": "town10_rain_320",
+          "ssim": 0.4387,
+          "psnr": 16.96,
+          "edge_f1": 0.2657,
+          "coverage": 0.9946,
+          "hole_mae": 40.38
+        },
+        {
+          "id": "town10_rain_495",
+          "ssim": 0.4357,
+          "psnr": 16.27,
+          "edge_f1": 0.1846,
+          "coverage": 0.9757,
+          "hole_mae": 50.27
+        }
+      ]
+    },
+    "bin_tol03": {
+      "ssim_mean": 0.4731,
+      "psnr_mean": 16.51,
+      "edge_f1_mean": 0.2449,
+      "coverage_mean": 0.9899,
+      "hole_mae_mean": 35.81,
+      "render_ms_median": 16.3,
+      "params": {
+        "radius_scale": 2.0,
+        "cap": 4,
+        "preagg": "bin",
+        "depth_tol": 0.3,
+        "sigma_div": 1.5,
+        "hole_fill": "harmonic_fast"
+      },
+      "rows": [
+        {
+          "id": "town12_clear_55",
+          "ssim": 0.4905,
+          "psnr": 15.93,
+          "edge_f1": 0.3254,
+          "coverage": 0.9977,
+          "hole_mae": 40.64
+        },
+        {
+          "id": "town15_clear_10",
+          "ssim": 0.5271,
+          "psnr": 17.25,
+          "edge_f1": 0.2871,
+          "coverage": 0.9949,
+          "hole_mae": 28.17
+        },
+        {
+          "id": "town15_clear_260",
+          "ssim": 0.5299,
+          "psnr": 16.72,
+          "edge_f1": 0.3036,
+          "coverage": 0.9924,
+          "hole_mae": 25.31
+        },
+        {
+          "id": "town15_clear_495",
+          "ssim": 0.4843,
+          "psnr": 16.44,
+          "edge_f1": 0.1997,
+          "coverage": 0.9954,
+          "hole_mae": 24.25
+        },
+        {
+          "id": "town10_rain_10",
+          "ssim": 0.4249,
+          "psnr": 16.44,
+          "edge_f1": 0.2264,
+          "coverage": 0.9787,
+          "hole_mae": 41.67
+        },
+        {
+          "id": "town10_rain_320",
+          "ssim": 0.4317,
+          "psnr": 16.71,
+          "edge_f1": 0.209,
+          "coverage": 0.9946,
+          "hole_mae": 40.34
+        },
+        {
+          "id": "town10_rain_495",
+          "ssim": 0.4232,
+          "psnr": 16.11,
+          "edge_f1": 0.1633,
+          "coverage": 0.9757,
+          "hole_mae": 50.26
+        }
+      ]
+    },
+    "scale30": {
+      "ssim_mean": 0.5293,
+      "psnr_mean": 16.82,
+      "edge_f1_mean": 0.1533,
+      "coverage_mean": 0.9908,
+      "hole_mae_mean": 34.84,
+      "render_ms_median": 16.4,
+      "params": {
+        "radius_scale": 3.0,
+        "cap": 4,
+        "preagg": "mean",
+        "depth_tol": 0.75,
+        "sigma_div": 1.5,
+        "hole_fill": "harmonic_fast"
+      },
+      "rows": [
+        {
+          "id": "town12_clear_55",
+          "ssim": 0.5365,
+          "psnr": 16.26,
+          "edge_f1": 0.1684,
+          "coverage": 0.9985,
+          "hole_mae": 32.41
+        },
+        {
+          "id": "town15_clear_10",
+          "ssim": 0.5764,
+          "psnr": 17.44,
+          "edge_f1": 0.1698,
+          "coverage": 0.9955,
+          "hole_mae": 27.81
+        },
+        {
+          "id": "town15_clear_260",
+          "ssim": 0.5756,
+          "psnr": 16.99,
+          "edge_f1": 0.2086,
+          "coverage": 0.9935,
+          "hole_mae": 24.19
+        },
+        {
+          "id": "town15_clear_495",
+          "ssim": 0.5274,
+          "psnr": 16.66,
+          "edge_f1": 0.1652,
+          "coverage": 0.996,
+          "hole_mae": 25.31
+        },
+        {
+          "id": "town10_rain_10",
+          "ssim": 0.5035,
+          "psnr": 16.89,
+          "edge_f1": 0.128,
+          "coverage": 0.9799,
+          "hole_mae": 42.51
+        },
+        {
+          "id": "town10_rain_320",
+          "ssim": 0.4992,
+          "psnr": 17.11,
+          "edge_f1": 0.1108,
+          "coverage": 0.9948,
+          "hole_mae": 41.25
+        },
+        {
+          "id": "town10_rain_495",
+          "ssim": 0.4863,
+          "psnr": 16.42,
+          "edge_f1": 0.1223,
+          "coverage": 0.9772,
+          "hole_mae": 50.4
+        }
+      ]
+    },
+    "scale35": {
+      "ssim_mean": 0.5325,
+      "psnr_mean": 16.84,
+      "edge_f1_mean": 0.1428,
+      "coverage_mean": 0.9909,
+      "hole_mae_mean": 34.41,
+      "render_ms_median": 16.3,
+      "params": {
+        "radius_scale": 3.5,
+        "cap": 4,
+        "preagg": "mean",
+        "depth_tol": 0.75,
+        "sigma_div": 1.5,
+        "hole_fill": "harmonic_fast"
+      },
+      "rows": [
+        {
+          "id": "town12_clear_55",
+          "ssim": 0.5388,
+          "psnr": 16.29,
+          "edge_f1": 0.1543,
+          "coverage": 0.9986,
+          "hole_mae": 29.73
+        },
+        {
+          "id": "town15_clear_10",
+          "ssim": 0.58,
+          "psnr": 17.46,
+          "edge_f1": 0.1634,
+          "coverage": 0.9956,
+          "hole_mae": 27.63
+        },
+        {
+          "id": "town15_clear_260",
+          "ssim": 0.5803,
+          "psnr": 17.02,
+          "edge_f1": 0.1721,
+          "coverage": 0.9936,
+          "hole_mae": 24.02
+        },
+        {
+          "id": "town15_clear_495",
+          "ssim": 0.5293,
+          "psnr": 16.71,
+          "edge_f1": 0.1486,
+          "coverage": 0.996,
+          "hole_mae": 25.12
+        },
+        {
+          "id": "town10_rain_10",
+          "ssim": 0.507,
+          "psnr": 16.88,
+          "edge_f1": 0.1283,
+          "coverage": 0.9799,
+          "hole_mae": 42.51
+        },
+        {
+          "id": "town10_rain_320",
+          "ssim": 0.5023,
+          "psnr": 17.11,
+          "edge_f1": 0.1101,
+          "coverage": 0.9948,
+          "hole_mae": 41.25
+        },
+        {
+          "id": "town10_rain_495",
+          "ssim": 0.4897,
+          "psnr": 16.42,
+          "edge_f1": 0.1227,
+          "coverage": 0.9776,
+          "hole_mae": 50.61
+        }
+      ]
+    },
+    "tol30": {
+      "ssim_mean": 0.5275,
+      "psnr_mean": 16.83,
+      "edge_f1_mean": 0.1916,
+      "coverage_mean": 0.9899,
+      "hole_mae_mean": 35.81,
+      "render_ms_median": 15.8,
+      "params": {
+        "radius_scale": 2.0,
+        "cap": 4,
+        "preagg": "mean",
+        "depth_tol": 3.0,
+        "sigma_div": 1.5,
+        "hole_fill": "harmonic_fast"
+      },
+      "rows": [
+        {
+          "id": "town12_clear_55",
+          "ssim": 0.5441,
+          "psnr": 16.39,
+          "edge_f1": 0.1936,
+          "coverage": 0.9977,
+          "hole_mae": 40.66
+        },
+        {
+          "id": "town15_clear_10",
+          "ssim": 0.578,
+          "psnr": 17.43,
+          "edge_f1": 0.2159,
+          "coverage": 0.9949,
+          "hole_mae": 28.17
+        },
+        {
+          "id": "town15_clear_260",
+          "ssim": 0.5656,
+          "psnr": 16.96,
+          "edge_f1": 0.2727,
+          "coverage": 0.9924,
+          "hole_mae": 25.31
+        },
+        {
+          "id": "town15_clear_495",
+          "ssim": 0.5321,
+          "psnr": 16.68,
+          "edge_f1": 0.1856,
+          "coverage": 0.9954,
+          "hole_mae": 24.24
+        },
+        {
+          "id": "town10_rain_10",
+          "ssim": 0.4949,
+          "psnr": 16.81,
+          "edge_f1": 0.176,
+          "coverage": 0.9787,
+          "hole_mae": 41.67
+        },
+        {
+          "id": "town10_rain_320",
+          "ssim": 0.4907,
+          "psnr": 17.11,
+          "edge_f1": 0.151,
+          "coverage": 0.9946,
+          "hole_mae": 40.35
+        },
+        {
+          "id": "town10_rain_495",
+          "ssim": 0.4872,
+          "psnr": 16.41,
+          "edge_f1": 0.1463,
+          "coverage": 0.9757,
+          "hole_mae": 50.26
+        }
+      ]
+    },
+    "sigma10": {
+      "ssim_mean": 0.5194,
+      "psnr_mean": 16.78,
+      "edge_f1_mean": 0.1805,
+      "coverage_mean": 0.9899,
+      "hole_mae_mean": 35.81,
+      "render_ms_median": 16.0,
+      "params": {
+        "radius_scale": 2.0,
+        "cap": 4,
+        "preagg": "mean",
+        "depth_tol": 0.75,
+        "sigma_div": 1.0,
+        "hole_fill": "harmonic_fast"
+      },
+      "rows": [
+        {
+          "id": "town12_clear_55",
+          "ssim": 0.529,
+          "psnr": 16.28,
+          "edge_f1": 0.2066,
+          "coverage": 0.9977,
+          "hole_mae": 40.63
+        },
+        {
+          "id": "town15_clear_10",
+          "ssim": 0.5693,
+          "psnr": 17.4,
+          "edge_f1": 0.2043,
+          "coverage": 0.9949,
+          "hole_mae": 28.19
+        },
+        {
+          "id": "town15_clear_260",
+          "ssim": 0.5636,
+          "psnr": 16.92,
+          "edge_f1": 0.2365,
+          "coverage": 0.9924,
+          "hole_mae": 25.31
+        },
+        {
+          "id": "town15_clear_495",
+          "ssim": 0.5203,
+          "psnr": 16.61,
+          "edge_f1": 0.1593,
+          "coverage": 0.9954,
+          "hole_mae": 24.18
+        },
+        {
+          "id": "town10_rain_10",
+          "ssim": 0.4892,
+          "psnr": 16.79,
+          "edge_f1": 0.1713,
+          "coverage": 0.9787,
+          "hole_mae": 41.67
+        },
+        {
+          "id": "town10_rain_320",
+          "ssim": 0.4883,
+          "psnr": 17.1,
+          "edge_f1": 0.1465,
+          "coverage": 0.9946,
+          "hole_mae": 40.35
+        },
+        {
+          "id": "town10_rain_495",
+          "ssim": 0.4759,
+          "psnr": 16.38,
+          "edge_f1": 0.139,
+          "coverage": 0.9757,
+          "hole_mae": 50.31
+        }
+      ]
+    },
+    "scale25_tol15": {
+      "ssim_mean": 0.5341,
+      "psnr_mean": 16.85,
+      "edge_f1_mean": 0.1597,
+      "coverage_mean": 0.9905,
+      "hole_mae_mean": 34.85,
+      "render_ms_median": 16.0,
+      "params": {
+        "radius_scale": 2.5,
+        "cap": 4,
+        "preagg": "mean",
+        "depth_tol": 1.5,
+        "sigma_div": 1.5,
+        "hole_fill": "harmonic_fast"
+      },
+      "rows": [
+        {
+          "id": "town12_clear_55",
+          "ssim": 0.5473,
+          "psnr": 16.35,
+          "edge_f1": 0.1776,
+          "coverage": 0.9984,
+          "hole_mae": 32.93
+        },
+        {
+          "id": "town15_clear_10",
+          "ssim": 0.5827,
+          "psnr": 17.41,
+          "edge_f1": 0.1961,
+          "coverage": 0.9955,
+          "hole_mae": 28.02
+        },
+        {
+          "id": "town15_clear_260",
+          "ssim": 0.5767,
+          "psnr": 17.09,
+          "edge_f1": 0.2171,
+          "coverage": 0.9928,
+          "hole_mae": 24.93
+        },
+        {
+          "id": "town15_clear_495",
+          "ssim": 0.5313,
+          "psnr": 16.67,
+          "edge_f1": 0.1622,
+          "coverage": 0.9959,
+          "hole_mae": 24.74
+        },
+        {
+          "id": "town10_rain_10",
+          "ssim": 0.5081,
+          "psnr": 16.87,
+          "edge_f1": 0.128,
+          "coverage": 0.9792,
+          "hole_mae": 41.93
+        },
+        {
+          "id": "town10_rain_320",
+          "ssim": 0.5023,
+          "psnr": 17.11,
+          "edge_f1": 0.1051,
+          "coverage": 0.9948,
+          "hole_mae": 41.19
+        },
+        {
+          "id": "town10_rain_495",
+          "ssim": 0.4901,
+          "psnr": 16.45,
+          "edge_f1": 0.1315,
+          "coverage": 0.9767,
+          "hole_mae": 50.21
+        }
+      ]
+    },
+    "scale25_sigma12": {
+      "ssim_mean": 0.5271,
+      "psnr_mean": 16.82,
+      "edge_f1_mean": 0.1596,
+      "coverage_mean": 0.9905,
+      "hole_mae_mean": 34.85,
+      "render_ms_median": 16.1,
+      "params": {
+        "radius_scale": 2.5,
+        "cap": 4,
+        "preagg": "mean",
+        "depth_tol": 0.75,
+        "sigma_div": 1.2,
+        "hole_fill": "harmonic_fast"
+      },
+      "rows": [
+        {
+          "id": "town12_clear_55",
+          "ssim": 0.536,
+          "psnr": 16.29,
+          "edge_f1": 0.1891,
+          "coverage": 0.9984,
+          "hole_mae": 32.94
+        },
+        {
+          "id": "town15_clear_10",
+          "ssim": 0.5751,
+          "psnr": 17.4,
+          "edge_f1": 0.1942,
+          "coverage": 0.9955,
+          "hole_mae": 28.04
+        },
+        {
+          "id": "town15_clear_260",
+          "ssim": 0.572,
+          "psnr": 17.05,
+          "edge_f1": 0.2032,
+          "coverage": 0.9928,
+          "hole_mae": 24.94
+        },
+        {
+          "id": "town15_clear_495",
+          "ssim": 0.5231,
+          "psnr": 16.64,
+          "edge_f1": 0.1589,
+          "coverage": 0.9959,
+          "hole_mae": 24.7
+        },
+        {
+          "id": "town10_rain_10",
+          "ssim": 0.5014,
+          "psnr": 16.85,
+          "edge_f1": 0.129,
+          "coverage": 0.9792,
+          "hole_mae": 41.94
+        },
+        {
+          "id": "town10_rain_320",
+          "ssim": 0.4978,
+          "psnr": 17.1,
+          "edge_f1": 0.1152,
+          "coverage": 0.9948,
+          "hole_mae": 41.19
+        },
+        {
+          "id": "town10_rain_495",
+          "ssim": 0.4845,
+          "psnr": 16.43,
+          "edge_f1": 0.1275,
+          "coverage": 0.9767,
+          "hole_mae": 50.23
+        }
+      ]
+    },
+    "scale25_cap6": {
+      "ssim_mean": 0.5245,
+      "psnr_mean": 16.77,
+      "edge_f1_mean": 0.1679,
+      "coverage_mean": 0.9911,
+      "hole_mae_mean": 35.28,
+      "render_ms_median": 17.9,
+      "params": {
+        "radius_scale": 2.5,
+        "cap": 6,
+        "preagg": "mean",
+        "depth_tol": 0.75,
+        "sigma_div": 1.5,
+        "hole_fill": "harmonic_fast"
+      },
+      "rows": [
+        {
+          "id": "town12_clear_55",
+          "ssim": 0.5294,
+          "psnr": 16.2,
+          "edge_f1": 0.1968,
+          "coverage": 0.9988,
+          "hole_mae": 31.71
+        },
+        {
+          "id": "town15_clear_10",
+          "ssim": 0.571,
+          "psnr": 17.37,
+          "edge_f1": 0.2052,
+          "coverage": 0.9961,
+          "hole_mae": 29.57
+        },
+        {
+          "id": "town15_clear_260",
+          "ssim": 0.5701,
+          "psnr": 17.03,
+          "edge_f1": 0.2285,
+          "coverage": 0.9932,
+          "hole_mae": 25.34
+        },
+        {
+          "id": "town15_clear_495",
+          "ssim": 0.5182,
+          "psnr": 16.62,
+          "edge_f1": 0.1646,
+          "coverage": 0.9962,
+          "hole_mae": 27.44
+        },
+        {
+          "id": "town10_rain_10",
+          "ssim": 0.5025,
+          "psnr": 16.79,
+          "edge_f1": 0.1304,
+          "coverage": 0.9807,
+          "hole_mae": 41.52
+        },
+        {
+          "id": "town10_rain_320",
+          "ssim": 0.4957,
+          "psnr": 17.02,
+          "edge_f1": 0.1188,
+          "coverage": 0.9956,
+          "hole_mae": 40.76
+        },
+        {
+          "id": "town10_rain_495",
+          "ssim": 0.4849,
+          "psnr": 16.38,
+          "edge_f1": 0.1308,
+          "coverage": 0.9772,
+          "hole_mae": 50.6
+        }
+      ]
+    },
+    "scale30_tol15": {
+      "ssim_mean": 0.5403,
+      "psnr_mean": 16.86,
+      "edge_f1_mean": 0.1468,
+      "coverage_mean": 0.9908,
+      "hole_mae_mean": 34.84,
+      "render_ms_median": 16.3,
+      "params": {
+        "radius_scale": 3.0,
+        "cap": 4,
+        "preagg": "mean",
+        "depth_tol": 1.5,
+        "sigma_div": 1.5,
+        "hole_fill": "harmonic_fast"
+      },
+      "rows": [
+        {
+          "id": "town12_clear_55",
+          "ssim": 0.5504,
+          "psnr": 16.33,
+          "edge_f1": 0.1602,
+          "coverage": 0.9985,
+          "hole_mae": 32.41
+        },
+        {
+          "id": "town15_clear_10",
+          "ssim": 0.587,
+          "psnr": 17.47,
+          "edge_f1": 0.1692,
+          "coverage": 0.9955,
+          "hole_mae": 27.81
+        },
+        {
+          "id": "town15_clear_260",
+          "ssim": 0.5846,
+          "psnr": 17.04,
+          "edge_f1": 0.1969,
+          "coverage": 0.9935,
+          "hole_mae": 24.19
+        },
+        {
+          "id": "town15_clear_495",
+          "ssim": 0.5375,
+          "psnr": 16.7,
+          "edge_f1": 0.152,
+          "coverage": 0.996,
+          "hole_mae": 25.31
+        },
+        {
+          "id": "town10_rain_10",
+          "ssim": 0.5171,
+          "psnr": 16.92,
+          "edge_f1": 0.1251,
+          "coverage": 0.9799,
+          "hole_mae": 42.51
+        },
+        {
+          "id": "town10_rain_320",
+          "ssim": 0.5086,
+          "psnr": 17.14,
+          "edge_f1": 0.1014,
+          "coverage": 0.9948,
+          "hole_mae": 41.25
+        },
+        {
+          "id": "town10_rain_495",
+          "ssim": 0.4966,
+          "psnr": 16.45,
+          "edge_f1": 0.123,
+          "coverage": 0.9772,
+          "hole_mae": 50.4
+        }
+      ]
+    },
+    "scale25_tol30": {
+      "ssim_mean": 0.5402,
+      "psnr_mean": 16.88,
+      "edge_f1_mean": 0.1556,
+      "coverage_mean": 0.9905,
+      "hole_mae_mean": 34.85,
+      "render_ms_median": 16.2,
+      "params": {
+        "radius_scale": 2.5,
+        "cap": 4,
+        "preagg": "mean",
+        "depth_tol": 3.0,
+        "sigma_div": 1.5,
+        "hole_fill": "harmonic_fast"
+      },
+      "rows": [
+        {
+          "id": "town12_clear_55",
+          "ssim": 0.5542,
+          "psnr": 16.4,
+          "edge_f1": 0.1656,
+          "coverage": 0.9984,
+          "hole_mae": 32.93
+        },
+        {
+          "id": "town15_clear_10",
+          "ssim": 0.5877,
+          "psnr": 17.43,
+          "edge_f1": 0.1865,
+          "coverage": 0.9955,
+          "hole_mae": 28.02
+        },
+        {
+          "id": "town15_clear_260",
+          "ssim": 0.5812,
+          "psnr": 17.13,
+          "edge_f1": 0.2136,
+          "coverage": 0.9928,
+          "hole_mae": 24.93
+        },
+        {
+          "id": "town15_clear_495",
+          "ssim": 0.5382,
+          "psnr": 16.72,
+          "edge_f1": 0.1613,
+          "coverage": 0.9959,
+          "hole_mae": 24.74
+        },
+        {
+          "id": "town10_rain_10",
+          "ssim": 0.5137,
+          "psnr": 16.9,
+          "edge_f1": 0.1263,
+          "coverage": 0.9792,
+          "hole_mae": 41.93
+        },
+        {
+          "id": "town10_rain_320",
+          "ssim": 0.5069,
+          "psnr": 17.13,
+          "edge_f1": 0.1042,
+          "coverage": 0.9948,
+          "hole_mae": 41.19
+        },
+        {
+          "id": "town10_rain_495",
+          "ssim": 0.4996,
+          "psnr": 16.48,
+          "edge_f1": 0.1315,
+          "coverage": 0.9767,
+          "hole_mae": 50.21
+        }
+      ]
+    },
+    "scale40": {
+      "ssim_mean": 0.535,
+      "psnr_mean": 16.87,
+      "edge_f1_mean": 0.1391,
+      "coverage_mean": 0.9909,
+      "hole_mae_mean": 34.31,
+      "render_ms_median": 16.5,
+      "params": {
+        "radius_scale": 4.0,
+        "cap": 4,
+        "preagg": "mean",
+        "depth_tol": 0.75,
+        "sigma_div": 1.5,
+        "hole_fill": "harmonic_fast"
+      },
+      "rows": [
+        {
+          "id": "town12_clear_55",
+          "ssim": 0.5394,
+          "psnr": 16.33,
+          "edge_f1": 0.1507,
+          "coverage": 0.9986,
+          "hole_mae": 29.19
+        },
+        {
+          "id": "town15_clear_10",
+          "ssim": 0.5821,
+          "psnr": 17.5,
+          "edge_f1": 0.1628,
+          "coverage": 0.9956,
+          "hole_mae": 27.63
+        },
+        {
+          "id": "town15_clear_260",
+          "ssim": 0.5841,
+          "psnr": 17.07,
+          "edge_f1": 0.1632,
+          "coverage": 0.9937,
+          "hole_mae": 23.88
+        },
+        {
+          "id": "town15_clear_495",
+          "ssim": 0.5315,
+          "psnr": 16.71,
+          "edge_f1": 0.1408,
+          "coverage": 0.996,
+          "hole_mae": 25.12
+        },
+        {
+          "id": "town10_rain_10",
+          "ssim": 0.5103,
+          "psnr": 16.9,
+          "edge_f1": 0.122,
+          "coverage": 0.9799,
+          "hole_mae": 42.51
+        },
+        {
+          "id": "town10_rain_320",
+          "ssim": 0.5059,
+          "psnr": 17.14,
+          "edge_f1": 0.1116,
+          "coverage": 0.9948,
+          "hole_mae": 41.25
+        },
+        {
+          "id": "town10_rain_495",
+          "ssim": 0.4919,
+          "psnr": 16.45,
+          "edge_f1": 0.1223,
+          "coverage": 0.9776,
+          "hole_mae": 50.61
+        }
+      ]
+    },
+    "scale35_tol15": {
+      "ssim_mean": 0.5436,
+      "psnr_mean": 16.88,
+      "edge_f1_mean": 0.1373,
+      "coverage_mean": 0.9909,
+      "hole_mae_mean": 34.41,
+      "render_ms_median": 16.6,
+      "params": {
+        "radius_scale": 3.5,
+        "cap": 4,
+        "preagg": "mean",
+        "depth_tol": 1.5,
+        "sigma_div": 1.5,
+        "hole_fill": "harmonic_fast"
+      },
+      "rows": [
+        {
+          "id": "town12_clear_55",
+          "ssim": 0.5528,
+          "psnr": 16.36,
+          "edge_f1": 0.1438,
+          "coverage": 0.9986,
+          "hole_mae": 29.73
+        },
+        {
+          "id": "town15_clear_10",
+          "ssim": 0.5904,
+          "psnr": 17.48,
+          "edge_f1": 0.1676,
+          "coverage": 0.9956,
+          "hole_mae": 27.63
+        },
+        {
+          "id": "town15_clear_260",
+          "ssim": 0.5897,
+          "psnr": 17.07,
+          "edge_f1": 0.1627,
+          "coverage": 0.9936,
+          "hole_mae": 24.02
+        },
+        {
+          "id": "town15_clear_495",
+          "ssim": 0.5395,
+          "psnr": 16.74,
+          "edge_f1": 0.139,
+          "coverage": 0.996,
+          "hole_mae": 25.12
+        },
+        {
+          "id": "town10_rain_10",
+          "ssim": 0.5207,
+          "psnr": 16.92,
+          "edge_f1": 0.1252,
+          "coverage": 0.9799,
+          "hole_mae": 42.51
+        },
+        {
+          "id": "town10_rain_320",
+          "ssim": 0.5119,
+          "psnr": 17.14,
+          "edge_f1": 0.0992,
+          "coverage": 0.9948,
+          "hole_mae": 41.25
+        },
+        {
+          "id": "town10_rain_495",
+          "ssim": 0.5002,
+          "psnr": 16.46,
+          "edge_f1": 0.1236,
+          "coverage": 0.9776,
+          "hole_mae": 50.61
+        }
+      ]
+    },
+    "scale35_tol30": {
+      "ssim_mean": 0.5503,
+      "psnr_mean": 16.91,
+      "edge_f1_mean": 0.1333,
+      "coverage_mean": 0.9909,
+      "hole_mae_mean": 34.41,
+      "render_ms_median": 16.6,
+      "params": {
+        "radius_scale": 3.5,
+        "cap": 4,
+        "preagg": "mean",
+        "depth_tol": 3.0,
+        "sigma_div": 1.5,
+        "hole_fill": "harmonic_fast"
+      },
+      "rows": [
+        {
+          "id": "town12_clear_55",
+          "ssim": 0.5604,
+          "psnr": 16.42,
+          "edge_f1": 0.1288,
+          "coverage": 0.9986,
+          "hole_mae": 29.73
+        },
+        {
+          "id": "town15_clear_10",
+          "ssim": 0.5959,
+          "psnr": 17.5,
+          "edge_f1": 0.1644,
+          "coverage": 0.9956,
+          "hole_mae": 27.63
+        },
+        {
+          "id": "town15_clear_260",
+          "ssim": 0.5956,
+          "psnr": 17.11,
+          "edge_f1": 0.1556,
+          "coverage": 0.9936,
+          "hole_mae": 24.02
+        },
+        {
+          "id": "town15_clear_495",
+          "ssim": 0.5468,
+          "psnr": 16.78,
+          "edge_f1": 0.1373,
+          "coverage": 0.996,
+          "hole_mae": 25.12
+        },
+        {
+          "id": "town10_rain_10",
+          "ssim": 0.526,
+          "psnr": 16.94,
+          "edge_f1": 0.1244,
+          "coverage": 0.9799,
+          "hole_mae": 42.51
+        },
+        {
+          "id": "town10_rain_320",
+          "ssim": 0.5178,
+          "psnr": 17.16,
+          "edge_f1": 0.0988,
+          "coverage": 0.9948,
+          "hole_mae": 41.25
+        },
+        {
+          "id": "town10_rain_495",
+          "ssim": 0.5097,
+          "psnr": 16.48,
+          "edge_f1": 0.1239,
+          "coverage": 0.9776,
+          "hole_mae": 50.61
+        }
+      ]
+    },
+    "scale40_tol30": {
+      "ssim_mean": 0.5526,
+      "psnr_mean": 16.94,
+      "edge_f1_mean": 0.1311,
+      "coverage_mean": 0.9909,
+      "hole_mae_mean": 34.31,
+      "render_ms_median": 17.0,
+      "params": {
+        "radius_scale": 4.0,
+        "cap": 4,
+        "preagg": "mean",
+        "depth_tol": 3.0,
+        "sigma_div": 1.5,
+        "hole_fill": "harmonic_fast"
+      },
+      "rows": [
+        {
+          "id": "town12_clear_55",
+          "ssim": 0.5607,
+          "psnr": 16.45,
+          "edge_f1": 0.1281,
+          "coverage": 0.9986,
+          "hole_mae": 29.19
+        },
+        {
+          "id": "town15_clear_10",
+          "ssim": 0.5978,
+          "psnr": 17.55,
+          "edge_f1": 0.1628,
+          "coverage": 0.9956,
+          "hole_mae": 27.63
+        },
+        {
+          "id": "town15_clear_260",
+          "ssim": 0.5999,
+          "psnr": 17.16,
+          "edge_f1": 0.1532,
+          "coverage": 0.9937,
+          "hole_mae": 23.88
+        },
+        {
+          "id": "town15_clear_495",
+          "ssim": 0.5478,
+          "psnr": 16.76,
+          "edge_f1": 0.1294,
+          "coverage": 0.996,
+          "hole_mae": 25.12
+        },
+        {
+          "id": "town10_rain_10",
+          "ssim": 0.5288,
+          "psnr": 16.95,
+          "edge_f1": 0.1213,
+          "coverage": 0.9799,
+          "hole_mae": 42.51
+        },
+        {
+          "id": "town10_rain_320",
+          "ssim": 0.5214,
+          "psnr": 17.19,
+          "edge_f1": 0.0989,
+          "coverage": 0.9948,
+          "hole_mae": 41.25
+        },
+        {
+          "id": "town10_rain_495",
+          "ssim": 0.5118,
+          "psnr": 16.5,
+          "edge_f1": 0.1239,
+          "coverage": 0.9776,
+          "hole_mae": 50.61
+        }
+      ]
+    },
+    "scale30_tol45": {
+      "ssim_mean": 0.5487,
+      "psnr_mean": 16.91,
+      "edge_f1_mean": 0.1405,
+      "coverage_mean": 0.9908,
+      "hole_mae_mean": 34.84,
+      "render_ms_median": 16.2,
+      "params": {
+        "radius_scale": 3.0,
+        "cap": 4,
+        "preagg": "mean",
+        "depth_tol": 4.5,
+        "sigma_div": 1.5,
+        "hole_fill": "harmonic_fast"
+      },
+      "rows": [
+        {
+          "id": "town12_clear_55",
+          "ssim": 0.5592,
+          "psnr": 16.41,
+          "edge_f1": 0.1447,
+          "coverage": 0.9985,
+          "hole_mae": 32.41
+        },
+        {
+          "id": "town15_clear_10",
+          "ssim": 0.5959,
+          "psnr": 17.53,
+          "edge_f1": 0.1583,
+          "coverage": 0.9955,
+          "hole_mae": 27.81
+        },
+        {
+          "id": "town15_clear_260",
+          "ssim": 0.5917,
+          "psnr": 17.11,
+          "edge_f1": 0.1866,
+          "coverage": 0.9935,
+          "hole_mae": 24.19
+        },
+        {
+          "id": "town15_clear_495",
+          "ssim": 0.5466,
+          "psnr": 16.76,
+          "edge_f1": 0.1498,
+          "coverage": 0.996,
+          "hole_mae": 25.31
+        },
+        {
+          "id": "town10_rain_10",
+          "ssim": 0.5245,
+          "psnr": 16.95,
+          "edge_f1": 0.1203,
+          "coverage": 0.9799,
+          "hole_mae": 42.51
+        },
+        {
+          "id": "town10_rain_320",
+          "ssim": 0.5155,
+          "psnr": 17.16,
+          "edge_f1": 0.1003,
+          "coverage": 0.9948,
+          "hole_mae": 41.25
+        },
+        {
+          "id": "town10_rain_495",
+          "ssim": 0.5077,
+          "psnr": 16.48,
+          "edge_f1": 0.1232,
+          "coverage": 0.9772,
+          "hole_mae": 50.4
+        }
+      ]
+    },
+    "scale30_tol15_sigma12": {
+      "ssim_mean": 0.5432,
+      "psnr_mean": 16.87,
+      "edge_f1_mean": 0.1424,
+      "coverage_mean": 0.9908,
+      "hole_mae_mean": 34.84,
+      "render_ms_median": 16.3,
+      "params": {
+        "radius_scale": 3.0,
+        "cap": 4,
+        "preagg": "mean",
+        "depth_tol": 1.5,
+        "sigma_div": 1.2,
+        "hole_fill": "harmonic_fast"
+      },
+      "rows": [
+        {
+          "id": "town12_clear_55",
+          "ssim": 0.5525,
+          "psnr": 16.34,
+          "edge_f1": 0.1551,
+          "coverage": 0.9985,
+          "hole_mae": 32.41
+        },
+        {
+          "id": "town15_clear_10",
+          "ssim": 0.5885,
+          "psnr": 17.48,
+          "edge_f1": 0.1687,
+          "coverage": 0.9955,
+          "hole_mae": 27.84
+        },
+        {
+          "id": "town15_clear_260",
+          "ssim": 0.5868,
+          "psnr": 17.05,
+          "edge_f1": 0.1775,
+          "coverage": 0.9935,
+          "hole_mae": 24.19
+        },
+        {
+          "id": "town15_clear_495",
+          "ssim": 0.5386,
+          "psnr": 16.7,
+          "edge_f1": 0.1479,
+          "coverage": 0.996,
+          "hole_mae": 25.27
+        },
+        {
+          "id": "town10_rain_10",
+          "ssim": 0.5226,
+          "psnr": 16.94,
+          "edge_f1": 0.1241,
+          "coverage": 0.9799,
+          "hole_mae": 42.52
+        },
+        {
+          "id": "town10_rain_320",
+          "ssim": 0.5128,
+          "psnr": 17.15,
+          "edge_f1": 0.1002,
+          "coverage": 0.9948,
+          "hole_mae": 41.25
+        },
+        {
+          "id": "town10_rain_495",
+          "ssim": 0.5009,
+          "psnr": 16.46,
+          "edge_f1": 0.1233,
+          "coverage": 0.9772,
+          "hole_mae": 50.42
+        }
+      ]
+    },
+    "scale30_tol15_cap6": {
+      "ssim_mean": 0.544,
+      "psnr_mean": 16.85,
+      "edge_f1_mean": 0.1462,
+      "coverage_mean": 0.992,
+      "hole_mae_mean": 35.81,
+      "render_ms_median": 17.7,
+      "params": {
+        "radius_scale": 3.0,
+        "cap": 6,
+        "preagg": "mean",
+        "depth_tol": 1.5,
+        "sigma_div": 1.5,
+        "hole_fill": "harmonic_fast"
+      },
+      "rows": [
+        {
+          "id": "town12_clear_55",
+          "ssim": 0.551,
+          "psnr": 16.31,
+          "edge_f1": 0.1578,
+          "coverage": 0.999,
+          "hole_mae": 29.21
+        },
+        {
+          "id": "town15_clear_10",
+          "ssim": 0.586,
+          "psnr": 17.45,
+          "edge_f1": 0.1689,
+          "coverage": 0.9966,
+          "hole_mae": 30.65
+        },
+        {
+          "id": "town15_clear_260",
+          "ssim": 0.5842,
+          "psnr": 17.03,
+          "edge_f1": 0.1969,
+          "coverage": 0.9944,
+          "hole_mae": 25.11
+        },
+        {
+          "id": "town15_clear_495",
+          "ssim": 0.5363,
+          "psnr": 16.69,
+          "edge_f1": 0.1506,
+          "coverage": 0.9968,
+          "hole_mae": 30.68
+        },
+        {
+          "id": "town10_rain_10",
+          "ssim": 0.5297,
+          "psnr": 16.91,
+          "edge_f1": 0.1245,
+          "coverage": 0.9826,
+          "hole_mae": 42.04
+        },
+        {
+          "id": "town10_rain_320",
+          "ssim": 0.5159,
+          "psnr": 17.13,
+          "edge_f1": 0.1015,
+          "coverage": 0.9962,
+          "hole_mae": 41.57
+        },
+        {
+          "id": "town10_rain_495",
+          "ssim": 0.5046,
+          "psnr": 16.46,
+          "edge_f1": 0.1235,
+          "coverage": 0.9784,
+          "hole_mae": 51.41
+        }
+      ]
+    }
+  }
+}

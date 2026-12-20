@@ -1,0 +1,8 @@
+{
+  "variant": "scale40_tol30",
+  "frames": 25,
+  "ssim_mean_ema05": 0.5889,
+  "elapsed_s": 24.7,
+  "per_keyframe_s": 0.986,
+  "video": "town15_clear_gt_vs_scale40_tol30.mp4"
+}
