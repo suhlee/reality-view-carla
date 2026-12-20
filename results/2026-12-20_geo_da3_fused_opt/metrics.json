@@ -1,0 +1,238 @@
+{
+  "base": {
+    "ssim_mean": 0.5091,
+    "coverage_mean": 0.9858,
+    "elapsed_7pairs_s": 14.2,
+    "per_unique_frame_s": 0.405,
+    "infer_ms_per_frame": 122.9,
+    "preload_ms_per_frame": 214.5,
+    "fused_ms_per_frame": 97.8,
+    "warmup_s": 9.7,
+    "rows": [
+      {
+        "id": "town12_clear_55",
+        "ssim": 0.5153,
+        "coverage": 0.9935
+      },
+      {
+        "id": "town15_clear_10",
+        "ssim": 0.5568,
+        "coverage": 0.9908
+      },
+      {
+        "id": "town15_clear_260",
+        "ssim": 0.551,
+        "coverage": 0.99
+      },
+      {
+        "id": "town15_clear_495",
+        "ssim": 0.5122,
+        "coverage": 0.9941
+      },
+      {
+        "id": "town10_rain_10",
+        "ssim": 0.4808,
+        "coverage": 0.9769
+      },
+      {
+        "id": "town10_rain_320",
+        "ssim": 0.4799,
+        "coverage": 0.9885
+      },
+      {
+        "id": "town10_rain_495",
+        "ssim": 0.4674,
+        "coverage": 0.9665
+      }
+    ]
+  },
+  "peak_vram_mib": 1731,
+  "compile": {
+    "ssim_mean": 0.5087,
+    "coverage_mean": 0.9858,
+    "elapsed_7pairs_s": 13.3,
+    "per_unique_frame_s": 0.379,
+    "infer_ms_per_frame": 92.4,
+    "preload_ms_per_frame": 188.9,
+    "fused_ms_per_frame": 96.7,
+    "warmup_s": 19.7,
+    "rows": [
+      {
+        "id": "town12_clear_55",
+        "ssim": 0.5159,
+        "coverage": 0.9936
+      },
+      {
+        "id": "town15_clear_10",
+        "ssim": 0.5569,
+        "coverage": 0.9908
+      },
+      {
+        "id": "town15_clear_260",
+        "ssim": 0.551,
+        "coverage": 0.99
+      },
+      {
+        "id": "town15_clear_495",
+        "ssim": 0.5118,
+        "coverage": 0.9941
+      },
+      {
+        "id": "town10_rain_10",
+        "ssim": 0.4799,
+        "coverage": 0.9771
+      },
+      {
+        "id": "town10_rain_320",
+        "ssim": 0.4789,
+        "coverage": 0.9885
+      },
+      {
+        "id": "town10_rain_495",
+        "ssim": 0.4667,
+        "coverage": 0.9668
+      }
+    ]
+  },
+  "fused_fast": {
+    "ssim_mean": 0.5095,
+    "coverage_mean": 0.9855,
+    "elapsed_7pairs_s": 13.5,
+    "per_unique_frame_s": 0.385,
+    "infer_ms_per_frame": 123.5,
+    "preload_ms_per_frame": 219.7,
+    "fused_ms_per_frame": 81.2,
+    "warmup_s": 2.0,
+    "rows": [
+      {
+        "id": "town12_clear_55",
+        "ssim": 0.518,
+        "coverage": 0.9934
+      },
+      {
+        "id": "town15_clear_10",
+        "ssim": 0.5581,
+        "coverage": 0.9909
+      },
+      {
+        "id": "town15_clear_260",
+        "ssim": 0.5503,
+        "coverage": 0.9896
+      },
+      {
+        "id": "town15_clear_495",
+        "ssim": 0.5114,
+        "coverage": 0.9939
+      },
+      {
+        "id": "town10_rain_10",
+        "ssim": 0.4811,
+        "coverage": 0.9758
+      },
+      {
+        "id": "town10_rain_320",
+        "ssim": 0.482,
+        "coverage": 0.989
+      },
+      {
+        "id": "town10_rain_495",
+        "ssim": 0.4653,
+        "coverage": 0.9659
+      }
+    ]
+  },
+  "combo": {
+    "ssim_mean": 0.5095,
+    "coverage_mean": 0.9855,
+    "elapsed_7pairs_s": 12.3,
+    "per_unique_frame_s": 0.353,
+    "infer_ms_per_frame": 92.5,
+    "preload_ms_per_frame": 183.1,
+    "fused_ms_per_frame": 81.0,
+    "warmup_s": 1.8,
+    "rows": [
+      {
+        "id": "town12_clear_55",
+        "ssim": 0.5179,
+        "coverage": 0.9933
+      },
+      {
+        "id": "town15_clear_10",
+        "ssim": 0.5591,
+        "coverage": 0.9911
+      },
+      {
+        "id": "town15_clear_260",
+        "ssim": 0.5505,
+        "coverage": 0.9897
+      },
+      {
+        "id": "town15_clear_495",
+        "ssim": 0.5112,
+        "coverage": 0.994
+      },
+      {
+        "id": "town10_rain_10",
+        "ssim": 0.4804,
+        "coverage": 0.9755
+      },
+      {
+        "id": "town10_rain_320",
+        "ssim": 0.481,
+        "coverage": 0.989
+      },
+      {
+        "id": "town10_rain_495",
+        "ssim": 0.4665,
+        "coverage": 0.9656
+      }
+    ]
+  },
+  "compile_small": {
+    "ssim_mean": 0.5049,
+    "coverage_mean": 0.989,
+    "elapsed_7pairs_s": 11.6,
+    "per_unique_frame_s": 0.331,
+    "infer_ms_per_frame": 42.4,
+    "preload_ms_per_frame": 138.1,
+    "fused_ms_per_frame": 96.8,
+    "warmup_s": 7.2,
+    "rows": [
+      {
+        "id": "town12_clear_55",
+        "ssim": 0.5146,
+        "coverage": 0.9935
+      },
+      {
+        "id": "town15_clear_10",
+        "ssim": 0.5619,
+        "coverage": 0.9944
+      },
+      {
+        "id": "town15_clear_260",
+        "ssim": 0.5288,
+        "coverage": 0.9933
+      },
+      {
+        "id": "town15_clear_495",
+        "ssim": 0.4949,
+        "coverage": 0.9925
+      },
+      {
+        "id": "town10_rain_10",
+        "ssim": 0.4761,
+        "coverage": 0.9847
+      },
+      {
+        "id": "town10_rain_320",
+        "ssim": 0.4865,
+        "coverage": 0.9884
+      },
+      {
+        "id": "town10_rain_495",
+        "ssim": 0.4715,
+        "coverage": 0.9759
+      }
+    ]
+  }
+}
