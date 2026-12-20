@@ -101,6 +101,27 @@ DA3_PREPROCESS_CHOICES = ("gpu_area", "cpu_batch", "gpu_bilinear")
 DEFAULT_DA3_FUSED = "gpu"
 DA3_FUSED_CHOICES = ("gpu", "cpu")
 
+# DA3 추론·합성 최적화 기본값 (2026-12-20 Lee 결정: combo 확정).
+# combo = torch.compile(모델 그래프를 미리 컴파일해 GPU 커널
+# 실행을 합치는 방식) 추론 + fused_fast 깊이 합성이다.
+# fused_fast는 합성 float32(공동 정렬 설계행렬·누적), 표본 축소
+# (앵커 ::4, 독립 정렬 상한 4000, 공동 지면 상한 1500/뷰,
+# 겹침 상한 4000/쌍), IRLS(반복 재가중 최소제곱) 4회->2회다.
+# 근거: 같은 7쌍 base SSIM 0.5091·커버리지 0.9858·추론
+# 122.9ms·합성 97.8ms/고유 프레임·7쌍 14.2초,
+# combo SSIM 0.5095·커버리지 0.9855·추론 92.5ms·합성 81.0ms·
+# 7쌍 12.3초, 영상 SSIM 0.5532(기존 0.5527 동급).
+# compile 첫 실행 컴파일 시간(캐시 없으면 약 40초, 있으면 수 초)
+# 은 warmup_compile()로 흡수한다(geo_video 기본 경로가 DA3
+# 로딩 직후 호출). compile이 실패하면 원본 모델로 폴백하고
+# da3_opt_status()에 사유를 기록한다.
+# compile_model=False/fused_fast=False 명시 시 기존 경로를
+# 비교용으로 쓸 수 있다. DA3-SMALL+compile은 SSIM -0.0042
+# 품질 교환이라 기본값이 아니다.
+DEFAULT_DA3_OPT = "combo"
+DEFAULT_DA3_COMPILE = True
+DEFAULT_DA3_FUSED_FAST = True
+
 # 렌더·구성 기본값 (2026-12-20 Lee 결정: both+구성 GPU 확정).
 # both는 스플랫(점구름을 화면 픽셀에 가우시안 가중으로 번지게
 # 찍는 단계) GPU 투영+오프셋 순회 누적과, 추출 ego(자기 차량)
@@ -377,7 +398,9 @@ class Da3DepthMode(Da3Depth):
                  night=False, night_tone=None,
                  batch=DEFAULT_DA3_BATCH,
                  preprocess=DEFAULT_DA3_PREPROCESS,
-                 fused=DEFAULT_DA3_FUSED):
+                 fused=DEFAULT_DA3_FUSED,
+                 compile_model=DEFAULT_DA3_COMPILE,
+                 fused_fast=DEFAULT_DA3_FUSED_FAST):
         super().__init__(model_path, process_res=process_res)
         # 품질 교환 변형 옵션. process_res 기본값 336은
         # 2026-12-20 Lee 결정, 기존 504는 명시하면 비교용.
@@ -408,12 +431,111 @@ class Da3DepthMode(Da3Depth):
                 "GPU 깊이 합성은 anchor_mode='geo' 전용이다. "
                 "시맨틱 앵커 비교는 fused='cpu'를 명시할 것")
         self.fused = fused
+        # combo 기본값 (2026-12-20 Lee 결정). compile은 forward
+        # 직접 호출 경로(_batch_predict)에만 걸리고, 뷰별
+        # inference() 경로(_run)와 cpu_batch 전처리 헬퍼는
+        # 원본 모델을 쓴다. 첫 컴파일은 warmup_compile() 흡수,
+        # 실패 시 원본 폴백+사유 기록.
+        self.compile_model = bool(compile_model)
+        self.fused_fast = bool(fused_fast)
+        self._raw_model = self.model
+        self._compile_used = False
+        self._compile_succeeded = False
+        self._compile_fallback_reason = None
+        self._compile_warmup = None
+        if self.compile_model:
+            try:
+                self.model = self.torch.compile(self.model)
+                self._compile_used = True
+            except Exception as exc:  # 컴파일 래핑 실패 폴백
+                self.model = self._raw_model
+                self._compile_fallback_reason = (
+                    f"{type(exc).__name__}: {exc}")
         self._batch_preds = {}
         self._gpu_preds = {}
         self._geom_gpu = {}
         self._cache = {}
         self._rgb_small_cache = {}
         self._img_cache = {}
+
+    def _forward(self, batch):
+        """배치 forward. compile 첫 실행 실패 시 원본으로 폴백한다."""
+        try:
+            with self.torch.no_grad():
+                out = self.model(batch, None, None, [], False,
+                                 False, "saddle_balanced")
+        except Exception as exc:
+            if not self._compile_used or self._compile_succeeded:
+                raise
+            self.model = self._raw_model
+            self._compile_used = False
+            self._compile_fallback_reason = (
+                f"{type(exc).__name__}: {exc}")
+            with self.torch.no_grad():
+                out = self.model(batch, None, None, [], False,
+                                 False, "saddle_balanced")
+        self._compile_succeeded = True
+        return out
+
+    def warmup_compile(self):
+        """compile 첫 컴파일을 더미 12뷰 배치로 흡수한다.
+
+        geo_video 기본 경로가 DA3 로딩 직후 호출한다. 첫 실행
+        (컴파일 포함)과 두 번째 실행(정상 추론) 시간을 기록해
+        상태 dict를 반환한다. compile을 안 쓰면 즉시 반환한다.
+        """
+        if self._compile_warmup is not None:
+            return dict(self._compile_warmup)
+        status = {"requested": self.compile_model,
+                  "used": self._compile_used,
+                  "fallback_reason":
+                      self._compile_fallback_reason,
+                  "warmup_ms": None, "steady_ms": None}
+        if self.compile_model:
+            tw, th = da3_target_size(self.unfold_w, self.unfold_h,
+                                     self.process_res)
+            n = len(CAMERAS) * len(self.views)
+            dummy = self.torch.zeros(
+                (n, 1, 3, th, tw), dtype=self.torch.float32,
+                device="cuda")
+            # 1회차는 컴파일, 2회차도 autotune 잔여가 있어
+            # 3회차 시간을 steady로 기록한다 (실측 375->91ms).
+            for i in range(3):
+                self.torch.cuda.synchronize()
+                t0 = time.perf_counter()
+                self._forward(dummy)
+                self.torch.cuda.synchronize()
+                ms = round((time.perf_counter() - t0) * 1000, 1)
+                if i == 0:
+                    status["warmup_ms"] = ms
+                status["steady_ms"] = ms
+            status["used"] = self._compile_used
+            status["fallback_reason"] = \
+                self._compile_fallback_reason
+            del dummy
+        self._compile_warmup = status
+        return dict(status)
+
+    def da3_opt_status(self):
+        """combo 적용 상태 (compile 사용/폴백·fused_fast)."""
+        return {"opt": DEFAULT_DA3_OPT,
+                "compile_requested": self.compile_model,
+                "compile_used": self._compile_used,
+                "compile_fallback_reason":
+                    self._compile_fallback_reason,
+                "compile_warmup": (dict(self._compile_warmup)
+                                   if self._compile_warmup
+                                   else None),
+                "fused_fast": self.fused_fast}
+
+    def _run(self, arr):
+        # 뷰별 inference() 경로는 compile 대상이 아니다(예전
+        # compile 무효가 이 경로였다). 원본 모델로 실행한다.
+        model, self.model = self.model, self._raw_model
+        try:
+            return super()._run(arr)
+        finally:
+            self.model = model
 
     def preload_frame(self, frame_dir):
         """카메라 4대 PNG를 스레드로 병렬 디코딩한다.
@@ -470,10 +592,10 @@ class Da3DepthMode(Da3Depth):
             # 비교용: 뷰별 CPU 전처리 (gpu_area 확정 전 기본).
             tensors = []
             for arr in arrs:
-                imgs_cpu, ex, ix = self.model._preprocess_inputs(
+                imgs_cpu, ex, ix = self._raw_model._preprocess_inputs(
                     [arr], None, None, self.process_res,
                     "upper_bound_resize")
-                imgs, _ex, _ix = self.model._prepare_model_inputs(
+                imgs, _ex, _ix = self._raw_model._prepare_model_inputs(
                     imgs_cpu, ex, ix)
                 tensors.append(imgs)
             batch = self.torch.cat(tensors, dim=0)
@@ -482,9 +604,7 @@ class Da3DepthMode(Da3Depth):
                                    self.process_res, self.preprocess)
         self.torch.cuda.synchronize()
         t0 = time.time()
-        with self.torch.no_grad():
-            out = self.model(batch, None, None, [], False, False,
-                             "saddle_balanced")
+        out = self._forward(batch)
         self.torch.cuda.synchronize()
         per_view_ms = (time.time() - t0) * 1000 / len(arrs)
         self.infer_ms.extend([per_view_ms] * len(arrs))
@@ -619,8 +739,10 @@ class Da3DepthMode(Da3Depth):
         mask = torch.zeros_like(valid)
         if int(valid.sum()) < 50:
             return mask
+        # fused_fast는 앵커 표본을 ::4로 줄인다 (combo 기본값).
+        step = 4 if self.fused_fast else 2
         sub = torch.zeros_like(valid)
-        sub[::2, ::2] = valid[::2, ::2]
+        sub[::step, ::step] = valid[::step, ::step]
         log_sub = torch.log(ground_t[sub] * cos_axis[sub] / pred[sub])
         lo = float(torch.quantile(log_sub, 0.01))
         hi = float(torch.quantile(log_sub, 0.99))
@@ -642,9 +764,11 @@ class Da3DepthMode(Da3Depth):
 
     def _align_gpu(self, pred, cos_axis, ground_t, mask):
         torch = self.torch
+        # fused_fast는 독립 정렬 표본 상한 4000·float32다.
+        cap = 4000 if self.fused_fast else 20000
         idx = torch.nonzero(mask.ravel()).ravel()
-        if len(idx) > 20000:
-            idx = idx[::stride_step(len(idx), 20000)]
+        if len(idx) > cap:
+            idx = idx[::stride_step(len(idx), cap)]
         p = pred.ravel()[idx]
         c = cos_axis.ravel()[idx]
         g = ground_t.ravel()[idx]
@@ -659,8 +783,12 @@ class Da3DepthMode(Da3Depth):
         keep = resid < torch.clamp(3.0 * torch.median(resid),
                                    min=0.5)
         A = torch.stack([p[keep] / c[keep], 1.0 / c[keep]], dim=1)
-        sol = torch.linalg.lstsq(A.double(),
-                                 g[keep].double()[:, None]).solution
+        if self.fused_fast:
+            sol = torch.linalg.lstsq(
+                A, g[keep][:, None]).solution
+        else:
+            sol = torch.linalg.lstsq(
+                A.double(), g[keep].double()[:, None]).solution
         return float(sol[0]), float(sol[1])
 
     def _joint_gpu(self, preds, geoms, masks, indep_params, pairs):
@@ -672,9 +800,11 @@ class Da3DepthMode(Da3Depth):
             mask = (masks[v] & torch.isfinite(gt) & (gt > 2)
                     & (gt < 25) & (preds[v] > 0)
                     & (geoms[v]["cos"] > 0.2))
+            # fused_fast는 공동 지면 표본 상한 1500/뷰다.
+            cap = 1500 if self.fused_fast else 6000
             idx = torch.nonzero(mask.ravel()).ravel()
-            if len(idx) > 6000:
-                idx = idx[::stride_step(len(idx), 6000)]
+            if len(idx) > cap:
+                idx = idx[::stride_step(len(idx), cap)]
             ground.append((preds[v].ravel()[idx],
                            geoms[v]["cos"].ravel()[idx],
                            gt.ravel()[idx]))
@@ -701,6 +831,25 @@ class Da3DepthMode(Da3Depth):
                 & (di > 0.5) & (di < 40) & (dj > 0.5) & (dj < 40)
             ratio = di / dj
             ok = ok & (ratio >= 0.5) & (ratio <= 2.0)
+            if self.fused_fast:
+                # fused_fast는 겹침 표본 상한 4000/쌍이다.
+                idx = torch.nonzero(ok).ravel()
+                if len(idx) == 0:
+                    continue
+                if len(idx) > 4000:
+                    idx = idx[::stride_step(len(idx), 4000)]
+                ii, jj = pair["idx_i"][idx], pair["idx_j"][idx]
+                ov_blocks.append({
+                    "i": i, "j": j,
+                    "p_i": pred_sub[i][ii],
+                    "c_i": pair["cos_i"][idx],
+                    "p_j": pred_sub[j][jj],
+                    "c_j": pair["cos_j"][idx],
+                    "d_ref": torch.sqrt(di[idx] * dj[idx]),
+                    "w": (pair["cos_i"][idx]
+                          * pair["cos_j"][idx]) ** 2,
+                })
+                continue
             if not bool(ok.any()):
                 continue
             ov_blocks.append({
@@ -722,17 +871,19 @@ class Da3DepthMode(Da3Depth):
             overlap_scale = 0.0
 
         rows = n_ground + (n_ov if overlap_scale > 0 else 0)
-        design = torch.zeros((rows, 2 * n_view), dtype=torch.float64,
+        # fused_fast는 공동 정렬 설계행렬·누적을 float32로 푼다.
+        dtype = torch.float32 if self.fused_fast else torch.float64
+        design = torch.zeros((rows, 2 * n_view), dtype=dtype,
                              device="cuda")
-        rhs = torch.zeros(rows, dtype=torch.float64, device="cuda")
-        base_w = torch.zeros(rows, dtype=torch.float64, device="cuda")
+        rhs = torch.zeros(rows, dtype=dtype, device="cuda")
+        base_w = torch.zeros(rows, dtype=dtype, device="cuda")
         pos = 0
         for v, (p, c, t) in enumerate(ground):
             n = len(p)
             if n == 0:
                 continue
-            design[pos:pos + n, 2 * v] = (p / (c * t)).double()
-            design[pos:pos + n, 2 * v + 1] = (1.0 / (c * t)).double()
+            design[pos:pos + n, 2 * v] = (p / (c * t)).to(dtype)
+            design[pos:pos + n, 2 * v + 1] = (1.0 / (c * t)).to(dtype)
             rhs[pos:pos + n] = 1.0
             base_w[pos:pos + n] = 1.0
             pos += n
@@ -741,27 +892,28 @@ class Da3DepthMode(Da3Depth):
                 n = len(b["w"])
                 sl = slice(pos, pos + n)
                 design[sl, 2 * b["i"]] = (
-                    b["p_i"] / (b["c_i"] * b["d_ref"])).double()
+                    b["p_i"] / (b["c_i"] * b["d_ref"])).to(dtype)
                 design[sl, 2 * b["i"] + 1] = (
-                    1.0 / (b["c_i"] * b["d_ref"])).double()
+                    1.0 / (b["c_i"] * b["d_ref"])).to(dtype)
                 design[sl, 2 * b["j"]] = (
-                    -b["p_j"] / (b["c_j"] * b["d_ref"])).double()
+                    -b["p_j"] / (b["c_j"] * b["d_ref"])).to(dtype)
                 design[sl, 2 * b["j"] + 1] = (
-                    -1.0 / (b["c_j"] * b["d_ref"])).double()
-                base_w[sl] = (overlap_scale ** 2) * b["w"].double()
+                    -1.0 / (b["c_j"] * b["d_ref"])).to(dtype)
+                base_w[sl] = (overlap_scale ** 2) * b["w"].to(dtype)
                 pos += n
 
         theta0 = torch.tensor(
             [v for pair in indep_params for v in pair],
-            dtype=torch.float64, device="cuda")
+            dtype=dtype, device="cuda")
         theta = theta0.clone()
         scale = torch.tensor(
             [max(abs(a), 0.1) if k % 2 == 0 else 1.0
              for k, a in enumerate(theta0.tolist())],
-            dtype=torch.float64, device="cuda")
+            dtype=dtype, device="cuda")
         prior_weight = 50.0
         prior_diag = prior_weight / scale ** 2
-        for _ in range(4):
+        # fused_fast는 IRLS 2회, 기존 경로는 4회다.
+        for _ in range(2 if self.fused_fast else 4):
             resid = design @ theta - rhs
             huber = torch.where(
                 resid.abs() <= 0.2, torch.ones_like(resid),
@@ -816,7 +968,10 @@ class Da3DepthMode(Da3Depth):
                 mask))
         params = self._joint_gpu(preds, geoms, masks, indep_params,
                                  pairs)
-        acc = torch.zeros(TARGET_H * TARGET_W, dtype=torch.float64,
+        # fused_fast는 log 가중 누적도 float32다.
+        acc_dtype = (torch.float32 if self.fused_fast
+                     else torch.float64)
+        acc = torch.zeros(TARGET_H * TARGET_W, dtype=acc_dtype,
                           device="cuda")
         wsum = torch.zeros_like(acc)
         for v in range(len(self.views)):
@@ -825,10 +980,10 @@ class Da3DepthMode(Da3Depth):
                      / torch.clamp(geoms[v]["cos"], min=0.05))
             valid = ((depth > 0.1) & (depth < 60)).ravel()
             lin = geoms[v]["fuse_lin"][valid]
-            weight = geoms[v]["fuse_weight"][valid].double()
+            weight = geoms[v]["fuse_weight"][valid].to(acc_dtype)
             acc.index_add_(0, lin,
                            weight * torch.log(
-                               depth.ravel()[valid].double()))
+                               depth.ravel()[valid].to(acc_dtype)))
             wsum.index_add_(0, lin, weight)
         fused_t = torch.full_like(acc, float("nan"))
         ok = wsum > 0

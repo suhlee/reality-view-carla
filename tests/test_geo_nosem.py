@@ -9,7 +9,9 @@ from geo_da3 import DEFAULT_PROCESS_RES, Da3Depth
 from geo_nosem import (CONSTRUCTION_MODE_CHOICES, DA3_FUSED_CHOICES,
                        DEFAULT_ACCUMULATION,
                        DEFAULT_CONSTRUCTION_MODE, DEFAULT_DA3_BATCH,
-                       DEFAULT_DA3_COLLECTION, DEFAULT_DA3_FUSED,
+                       DEFAULT_DA3_COLLECTION, DEFAULT_DA3_COMPILE,
+                       DEFAULT_DA3_FUSED, DEFAULT_DA3_FUSED_FAST,
+                       DEFAULT_DA3_OPT,
                        DEFAULT_DA3_PREPROCESS, DEFAULT_RENDER_MODE,
                        DEFAULT_SPLAT_CAP, DEFAULT_SPLAT_FALLBACK,
                        DEFAULT_SPLAT_KERNEL, DEFAULT_SPLAT_MODE,
@@ -269,3 +271,20 @@ def test_da3_evict_frame_clears_frame_caches():
     assert obj.evict_frame("/f1") == 4
     assert list(obj._cache) == [("geo", "identity", "/f2", "front")]
     assert obj._rgb_small_cache == {}
+
+
+def test_default_da3_opt_is_combo():
+    # 2026-12-20 Lee 결정: combo 기본 확정.
+    # torch.compile 추론 + fused_fast 합성이 기본이고,
+    # compile_model=False/fused_fast=False 명시 시에만 기존
+    # 경로다. 첫 컴파일은 warmup_compile()로 흡수하고 실패
+    # 시 원본 모델로 폴백한다.
+    import inspect
+    assert DEFAULT_DA3_OPT == "combo"
+    assert DEFAULT_DA3_COMPILE is True
+    assert DEFAULT_DA3_FUSED_FAST is True
+    params = inspect.signature(Da3DepthMode.__init__).parameters
+    assert params["compile_model"].default is DEFAULT_DA3_COMPILE
+    assert params["fused_fast"].default is DEFAULT_DA3_FUSED_FAST
+    assert callable(Da3DepthMode.warmup_compile)
+    assert callable(Da3DepthMode.da3_opt_status)

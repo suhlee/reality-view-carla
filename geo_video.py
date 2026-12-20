@@ -53,7 +53,9 @@ from geo_night_tone import DEFAULT_NIGHT_TONE
 from geo_nosem import (CONSTRUCTION_MODE_CHOICES,
                        DEFAULT_ACCUMULATION,
                        DEFAULT_CONSTRUCTION_MODE, DEFAULT_DA3_BATCH,
-                       DEFAULT_DA3_COLLECTION, DEFAULT_DA3_FUSED,
+                       DEFAULT_DA3_COLLECTION,
+                       DEFAULT_DA3_COMPILE, DEFAULT_DA3_FUSED,
+                       DEFAULT_DA3_FUSED_FAST, DEFAULT_DA3_OPT,
                        DEFAULT_DA3_PREPROCESS, DEFAULT_RENDER_MODE,
                        DEFAULT_SPLAT_CAP, DEFAULT_SPLAT_FALLBACK,
                        DEFAULT_SPLAT_KERNEL, DEFAULT_SPLAT_MODE,
@@ -166,6 +168,10 @@ def main():
     da3_by_anchor = {"geo": da3, "sem": da3}
     print("DA3 loaded", round(time.time() - t_start, 1), "s",
           flush=True)
+    # combo 기본 경로: torch.compile 첫 컴파일을 측정 구간
+    # 밖에서 흡수한다. 실패 시 원본 모델 폴백+사유 기록.
+    da3_warmup = da3.warmup_compile()
+    print("da3 compile warmup", da3_warmup, flush=True)
 
     segments = []
     for part in args.segments.split(";"):
@@ -192,6 +198,14 @@ def main():
                "da3_preprocess_default": DEFAULT_DA3_PREPROCESS,
                "da3_fused": da3.fused,
                "da3_fused_default": DEFAULT_DA3_FUSED,
+               "da3_opt": DEFAULT_DA3_OPT,
+               "da3_compile": da3.compile_model,
+               "da3_compile_default": DEFAULT_DA3_COMPILE,
+               "da3_compile_used": da3.da3_opt_status()[
+                   "compile_used"],
+               "da3_fused_fast": da3.fused_fast,
+               "da3_fused_fast_default": DEFAULT_DA3_FUSED_FAST,
+               "da3_warmup": da3_warmup,
                "hole_fill": DEFAULT_HOLE_FILL,
                "render_mode": args.render_mode,
                "render_mode_default": DEFAULT_RENDER_MODE,

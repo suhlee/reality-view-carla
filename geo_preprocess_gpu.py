@@ -61,6 +61,9 @@ class ProfileDa3(Da3DepthMode):
     def __init__(self, *a, preprocess="cpu_batch", **kw):
         kw["batch"] = True
         kw["preprocess"] = preprocess
+        # combo 기본 확정 전 조건 재현 (compile/fused_fast 끔).
+        kw["compile_model"] = False
+        kw["fused_fast"] = False
         super().__init__(*a, **kw)
         self.timers = {s: [] for s in STAGES}
         self.last_batch_tensor = None

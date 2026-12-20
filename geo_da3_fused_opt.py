@@ -44,30 +44,28 @@ from PIL import Image, ImageDraw
 logging.disable(logging.WARNING)
 
 from da3_depth import CAMERAS
-from da3_joint import PRIMARY_LAMBDA
-from da3_multiview import TARGET_H, TARGET_W
 from geo_da3 import image_metrics
 from geo_fused_gpu import PAIRS
-from geo_night_tone import apply_tone
-from geo_nosem import Da3DepthMode, collect_variant, render, \
-    stride_step
+from geo_nosem import Da3DepthMode, collect_variant, render
 
 VARIANTS = ("base", "compile", "fused_fast", "combo",
             "compile_small")
 
 
 class OptDa3(Da3DepthMode):
-    """추론 compile / 합성 fast 교체 + 단계 타이머."""
+    """추론 compile / 합성 fast 교체 + 단계 타이머.
+
+    본체는 2026-12-20 combo 기본 확정과 함께
+    geo_nosem.Da3DepthMode로 옮겼다. 변형은 compile_model/
+    fused_fast를 명시해 당시 조건을 재현한다(base는 둘 다 끔).
+    """
 
     def __init__(self, *a, compile_model=False, fused_fast=False,
                  **kw):
+        kw["compile_model"] = compile_model
+        kw["fused_fast"] = fused_fast
         super().__init__(*a, **kw)
-        self.fused_fast = fused_fast
         self.timers = {"preload": [], "fused": []}
-        if compile_model:
-            import torch
-            self._raw_model = self.model
-            self.model = torch.compile(self.model)
 
     def reset_timers(self):
         self.timers = {"preload": [], "fused": []}
@@ -83,249 +81,6 @@ class OptDa3(Da3DepthMode):
         out = super().fused_depth(frame_dir, name)
         self.timers["fused"].append(time.perf_counter() - t0)
         return out
-
-    # --- fused_fast: 앵커 표본 ::4 ---
-    def _anchor_mask_gpu(self, pred, cos_axis, ground_t):
-        if not self.fused_fast:
-            return super()._anchor_mask_gpu(pred, cos_axis,
-                                            ground_t)
-        torch = self.torch
-        valid = (torch.isfinite(pred) & torch.isfinite(ground_t)
-                 & (pred > 0) & (cos_axis > 0.2)
-                 & (ground_t > 2) & (ground_t < 25))
-        mask = torch.zeros_like(valid)
-        if int(valid.sum()) < 50:
-            return mask
-        sub = torch.zeros_like(valid)
-        sub[::4, ::4] = valid[::4, ::4]
-        log_sub = torch.log(ground_t[sub] * cos_axis[sub]
-                            / pred[sub])
-        lo = float(torch.quantile(log_sub, 0.01))
-        hi = float(torch.quantile(log_sub, 0.99))
-        edges = np.arange(lo, hi + 0.05, 0.05)
-        if len(edges) < 2:
-            return mask
-        hist = torch.histc(log_sub, bins=len(edges) - 1,
-                           min=float(edges[0]),
-                           max=float(edges[-1]))
-        threshold = max(0.3 * float(hist.max()), 5)
-        first = int(torch.argmax((hist >= threshold).int()))
-        in_peak = (log_sub >= float(edges[first])) & \
-            (log_sub < float(edges[first]) + 0.2)
-        center = float(torch.median(log_sub[in_peak]))
-        ratio = ground_t * cos_axis / pred
-        return valid & (ratio > math.exp(center - 0.35)) & \
-            (ratio < math.exp(center + 0.35))
-
-    # --- fused_fast: 독립 정렬 상한 4000, float32 lstsq ---
-    def _align_gpu(self, pred, cos_axis, ground_t, mask):
-        if not self.fused_fast:
-            return super()._align_gpu(pred, cos_axis, ground_t,
-                                      mask)
-        torch = self.torch
-        idx = torch.nonzero(mask.ravel()).ravel()
-        if len(idx) > 4000:
-            idx = idx[::stride_step(len(idx), 4000)]
-        p = pred.ravel()[idx]
-        c = cos_axis.ravel()[idx]
-        g = ground_t.ravel()[idx]
-        ok = torch.isfinite(p) & torch.isfinite(g) & (p > 0) \
-            & (c > 0.2)
-        p, c, g = p[ok], c[ok], g[ok]
-        if len(p) < 10:
-            return 1.0, 0.0
-        a0 = torch.median(g * c) / torch.clamp(torch.median(p),
-                                               min=1e-9)
-        resid = torch.abs(a0 * p / c - g)
-        keep = resid < torch.clamp(3.0 * torch.median(resid),
-                                   min=0.5)
-        A = torch.stack([p[keep] / c[keep], 1.0 / c[keep]], dim=1)
-        sol = torch.linalg.lstsq(A, g[keep][:, None]).solution
-        return float(sol[0]), float(sol[1])
-
-    # --- fused_fast: 공동 정렬 float32·표본 축소·IRLS 2회 ---
-    def _joint_gpu(self, preds, geoms, masks, indep_params,
-                   pairs):
-        if not self.fused_fast:
-            return super()._joint_gpu(preds, geoms, masks,
-                                      indep_params, pairs)
-        torch = self.torch
-        n_view = len(preds)
-        ground = []
-        for v in range(n_view):
-            gt = geoms[v]["ground_t"]
-            mask = (masks[v] & torch.isfinite(gt) & (gt > 2)
-                    & (gt < 25) & (preds[v] > 0)
-                    & (geoms[v]["cos"] > 0.2))
-            idx = torch.nonzero(mask.ravel()).ravel()
-            if len(idx) > 1500:
-                idx = idx[::stride_step(len(idx), 1500)]
-            ground.append((preds[v].ravel()[idx],
-                           geoms[v]["cos"].ravel()[idx],
-                           gt.ravel()[idx]))
-        n_ground = sum(len(g[0]) for g in ground)
-        pred_sub = [preds[v][::4, ::4].ravel()
-                    for v in range(n_view)]
-        depth_sub = []
-        for v in range(n_view):
-            a, b = indep_params[v]
-            depth_sub.append(
-                ((a * preds[v][::4, ::4] + b)
-                 / torch.clamp(geoms[v]["cos"][::4, ::4],
-                               min=0.05)).ravel())
-        ov_blocks = []
-        for pair in pairs:
-            i, j = pair["i"], pair["j"]
-            di = depth_sub[i][pair["idx_i"]]
-            dj = depth_sub[j][pair["idx_j"]]
-            ok = (pred_sub[i][pair["idx_i"]] > 0) \
-                & (pred_sub[j][pair["idx_j"]] > 0) \
-                & (pair["cos_i"] > 0.5) & (pair["cos_j"] > 0.5) \
-                & torch.isfinite(di) & torch.isfinite(dj) \
-                & (di > 0.5) & (di < 40) & (dj > 0.5) \
-                & (dj < 40)
-            ratio = di / dj
-            ok = ok & (ratio >= 0.5) & (ratio <= 2.0)
-            idx = torch.nonzero(ok).ravel()
-            if len(idx) == 0:
-                continue
-            if len(idx) > 4000:
-                idx = idx[::stride_step(len(idx), 4000)]
-            ii, jj = pair["idx_i"][idx], pair["idx_j"][idx]
-            ov_blocks.append({
-                "i": i, "j": j,
-                "p_i": pred_sub[i][ii], "c_i": pair["cos_i"][idx],
-                "p_j": pred_sub[j][jj], "c_j": pair["cos_j"][idx],
-                "d_ref": torch.sqrt(di[idx] * dj[idx]),
-                "w": (pair["cos_i"][idx]
-                      * pair["cos_j"][idx]) ** 2,
-            })
-        n_ov = sum(len(b["w"]) for b in ov_blocks)
-        if n_ov and PRIMARY_LAMBDA > 0:
-            w_sum = float(sum(float(b["w"].sum())
-                              for b in ov_blocks))
-            overlap_scale = math.sqrt(PRIMARY_LAMBDA * n_ground
-                                      / w_sum)
-        else:
-            overlap_scale = 0.0
-        rows = n_ground + (n_ov if overlap_scale > 0 else 0)
-        design = torch.zeros((rows, 2 * n_view),
-                             dtype=torch.float32, device="cuda")
-        rhs = torch.zeros(rows, dtype=torch.float32,
-                          device="cuda")
-        base_w = torch.zeros(rows, dtype=torch.float32,
-                             device="cuda")
-        pos = 0
-        for v, (p, c, t) in enumerate(ground):
-            n = len(p)
-            if n == 0:
-                continue
-            design[pos:pos + n, 2 * v] = p / (c * t)
-            design[pos:pos + n, 2 * v + 1] = 1.0 / (c * t)
-            rhs[pos:pos + n] = 1.0
-            base_w[pos:pos + n] = 1.0
-            pos += n
-        if overlap_scale > 0:
-            for b in ov_blocks:
-                n = len(b["w"])
-                sl = slice(pos, pos + n)
-                design[sl, 2 * b["i"]] = \
-                    b["p_i"] / (b["c_i"] * b["d_ref"])
-                design[sl, 2 * b["i"] + 1] = \
-                    1.0 / (b["c_i"] * b["d_ref"])
-                design[sl, 2 * b["j"]] = \
-                    -b["p_j"] / (b["c_j"] * b["d_ref"])
-                design[sl, 2 * b["j"] + 1] = \
-                    -1.0 / (b["c_j"] * b["d_ref"])
-                base_w[sl] = (overlap_scale ** 2) * b["w"]
-                pos += n
-        theta0 = torch.tensor(
-            [v for pair in indep_params for v in pair],
-            dtype=torch.float32, device="cuda")
-        theta = theta0.clone()
-        scale = torch.tensor(
-            [max(abs(a), 0.1) if k % 2 == 0 else 1.0
-             for k, a in enumerate(theta0.tolist())],
-            dtype=torch.float32, device="cuda")
-        prior_weight = 50.0
-        prior_diag = prior_weight / scale ** 2
-        for _ in range(2):
-            resid = design @ theta - rhs
-            huber = torch.where(
-                resid.abs() <= 0.2, torch.ones_like(resid),
-                0.2 / torch.clamp(resid.abs(), min=1e-9))
-            w = base_w * huber
-            ata = design.T @ (design * w[:, None])
-            aty = design.T @ (w * rhs)
-            ata[range(len(theta)), range(len(theta))] += prior_diag
-            aty = aty + prior_weight * theta0 / scale ** 2
-            theta = torch.linalg.solve(ata, aty)
-        vals = theta.tolist()
-        return [(float(vals[2 * v]), float(vals[2 * v + 1]))
-                for v in range(n_view)]
-
-    # --- fused_fast: 누적 float32 ---
-    def _fused_gpu(self, frame_dir, name):
-        if not self.fused_fast:
-            return super()._fused_gpu(frame_dir, name)
-        torch = self.torch
-        import torch.nn.functional as F
-        img = self._img_cache.pop((frame_dir, name), None)
-        if img is None:
-            img = np.asarray(Image.open(
-                os.path.join(frame_dir, f"{name}.png"))
-                .convert("RGB"))
-        if self.night_tone != "identity":
-            img = apply_tone(img, self.night_tone)
-        x = torch.from_numpy(np.ascontiguousarray(img)).cuda()
-        x = x.permute(2, 0, 1)[None].float()
-        small = F.interpolate(x, size=(TARGET_H, TARGET_W),
-                              mode="bilinear",
-                              align_corners=False,
-                              antialias=True)[0]
-        self._rgb_small_cache[(frame_dir, name)] = (
-            small.permute(1, 2, 0).round().clamp(0, 255)
-            .to(torch.uint8).cpu().numpy())
-        key = (self.night_tone, frame_dir, name)
-        if key not in self._gpu_preds:
-            self._batch_predict(frame_dir, [name])
-        preds_t = self._gpu_preds[key]
-        geoms, pairs = self._geometry(name, img.shape)
-        preds = [preds_t[v] for v in range(len(self.views))]
-        masks, indep_params, anchor_frac = [], [], []
-        for v in range(len(self.views)):
-            mask = self._anchor_mask_gpu(
-                preds[v], geoms[v]["cos"],
-                geoms[v]["ground_t"])
-            masks.append(mask)
-            anchor_frac.append(float(mask.float().mean()))
-            indep_params.append(self._align_gpu(
-                preds[v], geoms[v]["cos"],
-                geoms[v]["ground_t"], mask))
-        params = self._joint_gpu(preds, geoms, masks,
-                                 indep_params, pairs)
-        acc = torch.zeros(TARGET_H * TARGET_W,
-                          dtype=torch.float32, device="cuda")
-        wsum = torch.zeros_like(acc)
-        for v in range(len(self.views)):
-            a, b = params[v]
-            depth = ((a * preds[v] + b)
-                     / torch.clamp(geoms[v]["cos"], min=0.05))
-            valid = ((depth > 0.1) & (depth < 60)).ravel()
-            lin = geoms[v]["fuse_lin"][valid]
-            weight = geoms[v]["fuse_weight"][valid]
-            acc.index_add_(0, lin,
-                           weight * torch.log(
-                               depth.ravel()[valid]))
-            wsum.index_add_(0, lin, weight)
-        fused_t = torch.full_like(acc, float("nan"))
-        ok = wsum > 0
-        fused_t[ok] = torch.exp(acc[ok] / wsum[ok])
-        fused = fused_t.reshape(TARGET_H,
-                                TARGET_W).cpu().numpy()
-        stats = {"anchor_frac_mean": float(np.mean(anchor_frac)),
-                 "coverage": float(np.mean(np.isfinite(fused)))}
-        return fused, stats
 
 
 def make_da3(weights_root, variant):

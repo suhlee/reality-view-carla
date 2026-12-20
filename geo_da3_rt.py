@@ -69,7 +69,10 @@ def make_da3(weights_root, model, kw, compile_model):
     import torch
     # 기본값이 batch=True가 됐으므로 비배치 기준선 변형은
     # batch=False를 명시해 당시 조건을 재현한다.
-    kw = {**kw, "batch": compile_model == "batch"}
+    # combo 기본 확정 전 조건 재현: compile/fused_fast는 끄고,
+    # compile336 변형만 아래에서 inference 경로에 직접 건다.
+    kw = {**kw, "batch": compile_model == "batch",
+          "compile_model": False, "fused_fast": False}
     cls = BatchDa3 if compile_model == "batch" else Da3DepthMode
     da3 = cls(os.path.join(weights_root, model), "geo",
               eval_gt=False, **kw)

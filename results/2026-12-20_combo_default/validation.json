@@ -1,0 +1,27 @@
+{
+  "frame": "town15_clear_260",
+  "combo_default": {
+    "ssim": 0.5505, "coverage": 0.9897,
+    "infer_ms_per_frame": 92.4, "collect_s": 1.666,
+    "render_ms_median": 18.5,
+    "warmup_ms": 18838.1, "steady_ms": 91.8,
+    "compile_used": true, "fused_fast": true
+  },
+  "base_explicit": {
+    "ssim": 0.551, "coverage": 0.99,
+    "infer_ms_per_frame": 123.0, "collect_s": 1.939,
+    "render_ms_median": 18.0,
+    "compile_used": false, "fused_fast": false
+  },
+  "pixel_diff_mean": 3.0709,
+  "pixel_diff_max": 133,
+  "fallback_wrap": "used=false, reason recorded, warmup steady 122.8ms",
+  "fallback_first_run": "used=false after retry with raw model, steady 122.8ms",
+  "geo_video_smoke": {
+    "segment": "town15_clear:250:254:2",
+    "ssim_mean": 0.5368,
+    "da3_opt": "combo", "da3_compile_used": true,
+    "da3_warmup_ms": 18133.2, "da3_steady_ms": 92.4
+  },
+  "peak_vram_mib": 2254
+}

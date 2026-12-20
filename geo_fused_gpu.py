@@ -63,6 +63,9 @@ class FusedDa3(Da3DepthMode):
             raise ValueError(fused_mode)
         kw["batch"] = True
         kw["preprocess"] = "gpu_area"
+        # combo 기본 확정 전 조건 재현 (compile/fused_fast 끔).
+        kw["compile_model"] = False
+        kw["fused_fast"] = False
         # gpu 본체는 기본 경로 geo_nosem으로 옮겼다(2026-12-20
         # Lee 결정: gpu 합성 기본 확정). cpu/cpu_sub2 비교는
         # 기본 경로에 fused="cpu"를 명시해 재현한다.
