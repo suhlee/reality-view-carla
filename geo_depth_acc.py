@@ -49,6 +49,9 @@ VARIANTS = {
 
 def make_da3(weights_root, variant):
     kw = dict(VARIANTS[variant])
+    # 기본 확정 전 조건 재현: 뷰 미지정 변형은 기존 3뷰,
+    # 렌더는 기존 triton_fused(반경 2.0·허용오차 0.75m).
+    kw.setdefault("views", ["center", "left", "right"])
     kw.setdefault("compile_model", True)
     kw.setdefault("fused_fast", True)
     return OptDa3(os.path.join(weights_root, "DA3-BASE"), "geo",
@@ -63,7 +66,8 @@ def run_variant(data_root, weights_root, variant):
     t_w = time.perf_counter()
     _p, _c, _g, _u, _e = collect_variant(
         data_root, "town15_clear", 100, by_anchor, "geo_both")
-    render(_p, _c, modes=("soft_r2",))
+    render(_p, _c, modes=("soft_r2",),
+           splat_mode="triton_fused")
     warmup_s = time.perf_counter() - t_w
     da3.reset_timers()
     rows, imgs = [], {}
@@ -71,8 +75,8 @@ def run_variant(data_root, weights_root, variant):
     for run, idx in PAIRS:
         points, colors, gt, _used, _extra = collect_variant(
             data_root, run, idx, by_anchor, "geo_both")
-        img, cov = render(points, colors,
-                          modes=("soft_r2",))["soft_r2"]
+        img, cov = render(points, colors, modes=("soft_r2",),
+                          splat_mode="triton_fused")["soft_r2"]
         m = image_metrics(img, gt, img)
         rows.append({"id": f"{run}_{idx}",
                      "ssim": round(m["ssim_gt"], 4),
@@ -107,7 +111,8 @@ def run_video(data_root, weights_root, out, variant):
     by_anchor = {"geo": da3, "sem": da3}
     _p, _c, _g, _u, _e = collect_variant(
         data_root, "town15_clear", 100, by_anchor, "geo_both")
-    render(_p, _c, modes=("soft_r2",))
+    render(_p, _c, modes=("soft_r2",),
+           splat_mode="triton_fused")
     da3.reset_timers()
     frames, ssims = [], []
     prev = None

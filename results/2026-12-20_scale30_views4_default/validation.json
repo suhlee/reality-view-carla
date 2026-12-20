@@ -1,0 +1,29 @@
+{
+  "defaults": {
+    "render_expr": "scale30_tol15",
+    "splat_mode": "scale30_tol15",
+    "radius_scale": 3.0,
+    "depth_tol": 1.5,
+    "da3_view_mode": "views4_down",
+    "da3_views": ["center", "left", "right", "down"],
+    "da3_views_actual": ["center", "left", "right", "down"]
+  },
+  "warmup": {"requested": "triton_fused", "used": "triton_fused", "fallback_reason": null, "warmup_ms": 1688.1},
+  "compile_warmup": {"requested": true, "used": true, "fallback_reason": null, "warmup_ms": 17956.9, "steady_ms": 128.7},
+  "pair": "town15_clear_260",
+  "used_frames": [260, 258, 256, 254, 252],
+  "n_points": 1094920,
+  "collect_s": 2.073,
+  "infer_ms_per_frame": 120.9,
+  "renders": {
+    "scale30_tol15": {"ssim": 0.5846, "coverage": 0.9935, "render_median_ms": 17.0},
+    "triton_fused": {"ssim": 0.556, "coverage": 0.9924, "render_median_ms": 17.1}
+  },
+  "expected_scale30_tol15_town15_260": {"ssim": 0.5846, "coverage": 0.9935},
+  "peak_vram_mib": 1841,
+  "tests": {
+    "local": "test_geo_nosem 19, test_geo_video 4 pass",
+    "server": "test_geo_render_expr+test_geo_depth_acc 4 OK, test_geo_nosem 19, test_geo_video 4 pass, md5 일치"
+  },
+  "log93_commit": "fbb6899911d999ecd536fed04f74e9af025a39a2"
+}

@@ -12,10 +12,14 @@ from geo_nosem import (CONSTRUCTION_MODE_CHOICES, DA3_FUSED_CHOICES,
                        DEFAULT_DA3_COLLECTION, DEFAULT_DA3_COMPILE,
                        DEFAULT_DA3_FUSED, DEFAULT_DA3_FUSED_FAST,
                        DEFAULT_DA3_OPT,
-                       DEFAULT_DA3_PREPROCESS, DEFAULT_RENDER_MODE,
+                       DEFAULT_DA3_PREPROCESS, DEFAULT_DA3_VIEW_MODE,
+                       DEFAULT_DA3_VIEWS, DEFAULT_RENDER_EXPR,
+                       DEFAULT_RENDER_MODE,
                        DEFAULT_SPLAT_CAP, DEFAULT_SPLAT_FALLBACK,
-                       DEFAULT_SPLAT_KERNEL, DEFAULT_SPLAT_MODE,
-                       DEFAULT_SPLAT_PREAGG, DEFAULT_TEMPORAL_OFFSETS,
+                       DEFAULT_SPLAT_DEPTH_TOL, DEFAULT_SPLAT_KERNEL,
+                       DEFAULT_SPLAT_MODE, DEFAULT_SPLAT_PREAGG,
+                       DEFAULT_SPLAT_RADIUS_SCALE,
+                       DEFAULT_TEMPORAL_OFFSETS,
                        RENDER_MODE_CHOICES, SPLAT_MODE_CHOICES,
                        Da3DepthMode, PointCache, collect_variant,
                        geometric_anchor_mask,
@@ -203,7 +207,7 @@ def test_default_render_both_construction_gpu_cache():
         is True
 
 
-def test_default_splat_is_triton_fused():
+def test_default_splat_is_scale30_tol15():
     # 2026-12-20 Lee 결정: triton_fused 기본 확정.
     # 사전 집계+반경 상한 4 위에 Triton 커널 합치기가 기본이고,
     # Triton이 없으면 expand_group으로 폴백한다.
@@ -211,14 +215,20 @@ def test_default_splat_is_triton_fused():
     import inspect
 
     from geo_nosem import render, splat_gpu_offset
-    assert DEFAULT_SPLAT_MODE == "triton_fused"
-    assert SPLAT_MODE_CHOICES == ("triton_fused",
+    assert DEFAULT_RENDER_EXPR == "scale30_tol15"
+    assert DEFAULT_SPLAT_MODE == "scale30_tol15"
+    assert DEFAULT_SPLAT_RADIUS_SCALE == 3.0
+    assert DEFAULT_SPLAT_DEPTH_TOL == 1.5
+    assert SPLAT_MODE_CHOICES == ("scale30_tol15", "triton_fused",
                                   "preagg_mean_cap4", "both_cap6")
     assert DEFAULT_SPLAT_CAP == 4
     assert DEFAULT_SPLAT_PREAGG == "mean"
     assert DEFAULT_SPLAT_KERNEL == "triton_fused"
     assert DEFAULT_SPLAT_FALLBACK == "expand_group"
     params = inspect.signature(splat_gpu_offset).parameters
+    assert params["radius_scale"].default == \
+        DEFAULT_SPLAT_RADIUS_SCALE
+    assert params["depth_tol"].default == DEFAULT_SPLAT_DEPTH_TOL
     assert params["cap"].default == DEFAULT_SPLAT_CAP
     assert params["preagg"].default == DEFAULT_SPLAT_PREAGG
     assert params["kernel"].default == DEFAULT_SPLAT_KERNEL
@@ -288,3 +298,14 @@ def test_default_da3_opt_is_combo():
     assert params["fused_fast"].default is DEFAULT_DA3_FUSED_FAST
     assert callable(Da3DepthMode.warmup_compile)
     assert callable(Da3DepthMode.da3_opt_status)
+
+
+def test_default_da3_views_is_views4_down():
+    # 2026-12-20 Lee 결정: views4_down 기본 확정.
+    # 카메라당 center/left/right/down 4뷰가 기본이고,
+    # views 명시 시에만 기존 3뷰 등 비교 조건이다.
+    import inspect
+    assert DEFAULT_DA3_VIEW_MODE == "views4_down"
+    assert DEFAULT_DA3_VIEWS == ("center", "left", "right", "down")
+    params = inspect.signature(Da3DepthMode.__init__).parameters
+    assert params["views"].default is None

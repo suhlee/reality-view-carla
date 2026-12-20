@@ -122,6 +122,18 @@ DEFAULT_DA3_OPT = "combo"
 DEFAULT_DA3_COMPILE = True
 DEFAULT_DA3_FUSED_FAST = True
 
+# DA3 가상 핀홀 뷰 기본값 (2026-12-20 Lee 결정: views4_down 확정).
+# 어안 카메라당 center/left/right에 아래쪽 근거리 지면을 보는
+# down 뷰를 추가해 4뷰, 어안 4대 합계 16뷰를 한 묶음으로
+# 추론한다. 근거: 같은 7쌍 SSIM 0.5095 -> 0.5119,
+# 커버리지 0.9855 -> 0.9899, 영상 SSIM 0.5532 -> 0.5586.
+# 대가는 추론 92.4 -> 121.9ms, 합성 79.5 -> 110.0ms로
+# 고유 프레임당 약 60ms 증가다. process_res 상향은 역효과라
+# 336을 유지한다. views=["center", "left", "right"] 명시 시
+# 기존 3뷰를 비교용으로 쓸 수 있다.
+DEFAULT_DA3_VIEW_MODE = "views4_down"
+DEFAULT_DA3_VIEWS = ("center", "left", "right", "down")
+
 # 렌더·구성 기본값 (2026-12-20 Lee 결정: both+구성 GPU 확정).
 # both는 스플랫(점구름을 화면 픽셀에 가우시안 가중으로 번지게
 # 찍는 단계) GPU 투영+오프셋 순회 누적과, 추출 ego(자기 차량)
@@ -144,7 +156,17 @@ RENDER_MODE_CHOICES = ("both", "base", "ego_gpu", "splat_gpu")
 DEFAULT_CONSTRUCTION_MODE = "gpu_cache"
 CONSTRUCTION_MODE_CHOICES = ("gpu_cache", "cpu")
 
-# 스플랫 기본값 (2026-12-20 Lee 결정: triton_fused 확정).
+# 스플랫·렌더 표현 기본값 (2026-12-20 Lee 결정:
+# scale30_tol15 확정, triton_fused 커널 유지).
+# scale30_tol15는 반경 배율 3.0 + 깊이 허용오차 1.5m로
+# 점을 더 부드럽게 번지게 찍는 균형 후보이다. 근거:
+# views4_down 같은 7쌍 SSIM 0.5119 -> 0.5403, 영상
+# 0.5586 -> 0.5790, 엣지 F1 0.2075 -> 0.1468, 렌더
+# 16.1 -> 16.3ms로 사실상 동일. SSIM 최대 후보
+# scale40_tol30(0.5526)은 건물·먼 차량 윤곽 뭉개짐이
+# 더 커서 Lee가 균형 후보를 골랐다. 야간·고속·급회전
+# 전이는 미검증이다. splat_mode="triton_fused" 명시 시
+# 기존 반경 배율 2.0·허용오차 0.75m를 비교용으로 쓴다.
 # preagg는 점 사전 집계다: 같은 중심 픽셀·같은 반경의 점들을
 # 스플랫 전에 하나로 합치며, mean은 색 평균+최근접 깊이를 쓴다.
 # cap4는 가까운 점이 번지는 최대 반경을 4픽셀로 제한해 오프셋
@@ -165,21 +187,29 @@ CONSTRUCTION_MODE_CHOICES = ("gpu_cache", "cpu")
 # "both_cap6"(cap6·사전 집계 없음) 명시 시 비교용으로 쓸 수
 # 있다. soft_r3 비교 모드는 기존 cap6·사전 집계 없음·기존
 # 오프셋 루프로 유지한다(실험은 soft_r2 기준).
-DEFAULT_SPLAT_MODE = "triton_fused"
-SPLAT_MODE_CHOICES = ("triton_fused", "preagg_mean_cap4",
-                      "both_cap6")
+DEFAULT_RENDER_EXPR = "scale30_tol15"
+DEFAULT_SPLAT_RADIUS_SCALE = 3.0
+DEFAULT_SPLAT_DEPTH_TOL = 1.5
+DEFAULT_SPLAT_MODE = "scale30_tol15"
+SPLAT_MODE_CHOICES = ("scale30_tol15", "triton_fused",
+                      "preagg_mean_cap4", "both_cap6")
 DEFAULT_SPLAT_CAP = 4
 DEFAULT_SPLAT_PREAGG = "mean"
 DEFAULT_SPLAT_KERNEL = "triton_fused"
 SPLAT_KERNEL_CHOICES = ("triton_fused", "expand_group",
                         "base_loop")
 DEFAULT_SPLAT_FALLBACK = "expand_group"
+# (cap, preagg, kernel, radius_scale, depth_tol)
 _SPLAT_MODE_PARAMS = {
+    "scale30_tol15": (DEFAULT_SPLAT_CAP, DEFAULT_SPLAT_PREAGG,
+                      DEFAULT_SPLAT_KERNEL,
+                      DEFAULT_SPLAT_RADIUS_SCALE,
+                      DEFAULT_SPLAT_DEPTH_TOL),
     "triton_fused": (DEFAULT_SPLAT_CAP, DEFAULT_SPLAT_PREAGG,
-                     DEFAULT_SPLAT_KERNEL),
+                     DEFAULT_SPLAT_KERNEL, 2.0, 0.75),
     "preagg_mean_cap4": (DEFAULT_SPLAT_CAP, DEFAULT_SPLAT_PREAGG,
-                         "base_loop"),
-    "both_cap6": (6, None, "base_loop"),
+                         "base_loop", 2.0, 0.75),
+    "both_cap6": (6, None, "base_loop", 2.0, 0.75),
 }
 # 마지막 스플랫 커널 실제 사용 상태 (폴백 여부 기록용).
 _splat_kernel_status = {"requested": None, "used": None,
@@ -406,7 +436,7 @@ class Da3DepthMode(Da3Depth):
         # 2026-12-20 Lee 결정, 기존 504는 명시하면 비교용.
         self.unfold_w, self.unfold_h = unfold_w, unfold_h
         self.process_res = process_res
-        self.views = views or LSS_VIEWS
+        self.views = list(views) if views else list(DEFAULT_DA3_VIEWS)
         self.anchor_mode = anchor_mode
         # 야간 기본 톤 매핑 (2026-12-20 Lee 결정: 감마0.45+0.60배
         # 확정). night=True면 깊이 입력과 점구름 색상에
@@ -1344,14 +1374,18 @@ def warmup_splat_kernel(device="cuda", cap=DEFAULT_SPLAT_CAP):
     return status
 
 
-def splat_gpu_offset(points, colors, radius_scale=2.0,
+def splat_gpu_offset(points, colors,
+                     radius_scale=DEFAULT_SPLAT_RADIUS_SCALE,
                      cap=DEFAULT_SPLAT_CAP,
                      preagg=DEFAULT_SPLAT_PREAGG,
                      kernel=DEFAULT_SPLAT_KERNEL,
-                     depth_tol=0.75, sigma_div=1.5, device="cuda"):
+                     depth_tol=DEFAULT_SPLAT_DEPTH_TOL, sigma_div=1.5,
+                     device="cuda"):
     """GPU 투영 + 오프셋 순회 소프트 스플랫.
 
-    기본은 triton_fused(2026-12-20 Lee 결정)다: 같은 중심
+    기본은 scale30_tol15(2026-12-20 Lee 결정)다: 반경
+    배율 3.0·깊이 허용오차 1.5m로 부드럽게 번지게 찍고,
+    같은 중심
     픽셀·같은 반경 점의 색 평균+최근접 깊이로 사전 집계하고
     번짐 반경 상한을 4픽셀로 둔 뒤, Triton 커널 1개가
     오프셋 81회를 커널 안에서 순회한다. Triton이 없거나
@@ -1359,8 +1393,8 @@ def splat_gpu_offset(points, colors, radius_scale=2.0,
     splat_kernel_status()). kernel="base_loop" 명시 시 기존
     오프셋 루프, cap=6, preagg=None 명시 시 기존 both_cap6
     경로를 비교용으로 쓸 수 있다.
-    가중치(가우시안, sigma=max(radius/1.5, 0.6))·깊이
-    허용오차(중심 최근접 깊이 +0.75m)는 기존과 같다.
+    가중치(가우시안, sigma=max(radius/1.5, 0.6))는 기존과
+    같고, 깊이 허용오차는 중심 최근접 깊이 +1.5m가 기본이다.
     반환 (img uint8, hole bool, zbuf float32).
     """
     import torch
@@ -1910,8 +1944,10 @@ def render(points, colors, modes=("soft_r2", "soft_r3", "median5"),
     폴백으로 내려간다. EGO_RENDERER로 강제 가능.
     render_mode="base"(기존 스플랫+CPU ego 합성),
     "ego_gpu", "splat_gpu"는 비교용으로 명시할 수 있다.
-    스플랫 기본은 triton_fused(2026-12-20 Lee 결정, Triton
-    없으면 expand_group 폴백)이고 splat_mode="preagg_mean_cap4"
+    스플랫 기본은 scale30_tol15(2026-12-20 Lee 결정, 반경
+    배율 3.0·허용오차 1.5m·Triton 커널, 없으면
+    expand_group 폴백)이고 splat_mode="triton_fused"(기존
+    2.0/0.75m) 또는 "preagg_mean_cap4"
     (기존 오프셋 루프) 또는 "both_cap6" 명시 시 비교할 수 있다.
     soft_r3 비교 모드는 기존 cap6·사전 집계 없음으로 유지한다.
     CUDA가 없으면 both여도 기존 CPU 렌더로 간다.
@@ -1923,8 +1959,8 @@ def render(points, colors, modes=("soft_r2", "soft_r3", "median5"),
         raise ValueError(render_mode)
     if splat_mode not in SPLAT_MODE_CHOICES:
         raise ValueError(splat_mode)
-    splat_cap, splat_preagg, splat_kernel = \
-        _SPLAT_MODE_PARAMS[splat_mode]
+    (splat_cap, splat_preagg, splat_kernel, splat_radius_scale,
+     splat_depth_tol) = _SPLAT_MODE_PARAMS[splat_mode]
     use_splat_gpu = (render_mode in ("both", "splat_gpu")
                      and _cuda_available())
     use_ego_gpu = render_mode in ("both", "ego_gpu")
@@ -1936,9 +1972,13 @@ def render(points, colors, modes=("soft_r2", "soft_r3", "median5"),
             continue
         if use_splat_gpu:
             if name == "soft_r2":
+                # soft_r2 이름은 기존 모드 이름이고, 실제 반경
+                # 배율·허용오차는 splat_mode가 정한다
+                # (기본 scale30_tol15: 3.0/1.5m).
                 img, hole, zbuf = splat_gpu_offset(
-                    points, colors, scale, cap=splat_cap,
-                    preagg=splat_preagg, kernel=splat_kernel)
+                    points, colors, splat_radius_scale,
+                    cap=splat_cap, preagg=splat_preagg,
+                    kernel=splat_kernel, depth_tol=splat_depth_tol)
             else:
                 img, hole, zbuf = splat_gpu_offset(
                     points, colors, scale, cap=6, preagg=None,

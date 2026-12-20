@@ -56,10 +56,14 @@ from geo_nosem import (CONSTRUCTION_MODE_CHOICES,
                        DEFAULT_DA3_COLLECTION,
                        DEFAULT_DA3_COMPILE, DEFAULT_DA3_FUSED,
                        DEFAULT_DA3_FUSED_FAST, DEFAULT_DA3_OPT,
-                       DEFAULT_DA3_PREPROCESS, DEFAULT_RENDER_MODE,
+                       DEFAULT_DA3_PREPROCESS, DEFAULT_DA3_VIEW_MODE,
+                       DEFAULT_DA3_VIEWS, DEFAULT_RENDER_EXPR,
+                       DEFAULT_RENDER_MODE,
                        DEFAULT_SPLAT_CAP, DEFAULT_SPLAT_FALLBACK,
                        DEFAULT_SPLAT_KERNEL, DEFAULT_SPLAT_MODE,
-                       DEFAULT_SPLAT_PREAGG, DEFAULT_TEMPORAL_OFFSETS,
+                       DEFAULT_SPLAT_DEPTH_TOL, DEFAULT_SPLAT_PREAGG,
+                       DEFAULT_SPLAT_RADIUS_SCALE,
+                       DEFAULT_TEMPORAL_OFFSETS,
                        RENDER_MODE_CHOICES, SPLAT_MODE_CHOICES,
                        Da3DepthMode, PointCacheGpu, collect_variant,
                        render, warmup_splat_kernel)
@@ -128,11 +132,12 @@ def main():
                          "base/ego_gpu/splat_gpu는 비교용)")
     ap.add_argument("--splat-mode", default=DEFAULT_SPLAT_MODE,
                     choices=SPLAT_MODE_CHOICES,
-                    help="스플랫 경로 (기본 triton_fused: 같은 "
-                         "픽셀 색 평균 사전 집계+반경 상한 4+"
-                         "Triton 커널 합치기, 없으면 expand_group "
-                         "폴백; preagg_mean_cap4/both_cap6은 "
-                         "기존 비교용)")
+                    help="스플랫 경로 (기본 scale30_tol15: "
+                         "반경 배율 3.0+깊이 허용오차 1.5m+"
+                         "사전 집계+반경 상한 4+Triton 커널, "
+                         "없으면 expand_group 폴백; "
+                         "triton_fused/preagg_mean_cap4/"
+                         "both_cap6은 기존 비교용)")
     ap.add_argument("--construction-mode",
                     default=DEFAULT_CONSTRUCTION_MODE,
                     choices=CONSTRUCTION_MODE_CHOICES,
@@ -206,6 +211,9 @@ def main():
                "da3_fused_fast": da3.fused_fast,
                "da3_fused_fast_default": DEFAULT_DA3_FUSED_FAST,
                "da3_warmup": da3_warmup,
+               "da3_view_mode": DEFAULT_DA3_VIEW_MODE,
+               "da3_views": list(da3.views),
+               "da3_views_default": list(DEFAULT_DA3_VIEWS),
                "hole_fill": DEFAULT_HOLE_FILL,
                "render_mode": args.render_mode,
                "render_mode_default": DEFAULT_RENDER_MODE,
@@ -215,6 +223,10 @@ def main():
                "splat_preagg_default": DEFAULT_SPLAT_PREAGG,
                "splat_kernel_default": DEFAULT_SPLAT_KERNEL,
                "splat_fallback_default": DEFAULT_SPLAT_FALLBACK,
+               "render_expr_default": DEFAULT_RENDER_EXPR,
+               "splat_radius_scale_default":
+                   DEFAULT_SPLAT_RADIUS_SCALE,
+               "splat_depth_tol_default": DEFAULT_SPLAT_DEPTH_TOL,
                "splat_warmup": splat_warmup,
                "construction_mode": args.construction_mode,
                "construction_mode_default":
