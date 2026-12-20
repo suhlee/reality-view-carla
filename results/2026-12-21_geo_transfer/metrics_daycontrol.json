@@ -1,0 +1,622 @@
+{
+  "segments": {
+    "town10_day": {
+      "frames": 50,
+      "indices": [
+        20,
+        118
+      ],
+      "stride": 2,
+      "sim_seconds": 4.9,
+      "display_mode": "slerp2_ema05",
+      "keyframes_rendered": 26,
+      "render_fraction": 0.52,
+      "display_delay_s": 0.2,
+      "ssim_mean": 0.578,
+      "ssim_min": 0.5513,
+      "coverage_mean": 0.9115,
+      "render_mad_mean": 4.389,
+      "gt_mad_mean": 12.343,
+      "excess_flicker_mean": 12.853,
+      "excess_flicker_max": 15.695,
+      "elapsed_s": 51.7,
+      "temporal_smoothing": "ema05",
+      "render_mode": "both",
+      "construction_mode": "gpu_cache",
+      "point_cache": {
+        "entries": 5,
+        "max_entries": 5,
+        "misses": 54,
+        "evicted": 49,
+        "cache_bytes": 20195475,
+        "prune_window": true,
+        "cleared_at_segment_end": 5,
+        "entries_after_clear": 0
+      },
+      "video": "town10_day_gt_vs_geo.mp4",
+      "rows": [
+        {
+          "index": 20,
+          "ssim": 0.5638,
+          "coverage": 0.9943,
+          "keyframe": true,
+          "elapsed_s": 8.62
+        },
+        {
+          "index": 22,
+          "ssim": 0.5754,
+          "coverage": 0.7989,
+          "keyframe": false,
+          "elapsed_s": 0.25,
+          "render_mad": 4.665,
+          "gt_mad": 14.273,
+          "excess_flicker": 14.856
+        },
+        {
+          "index": 24,
+          "ssim": 0.5927,
+          "coverage": 0.9933,
+          "keyframe": true,
+          "elapsed_s": 0.82,
+          "render_mad": 4.266,
+          "gt_mad": 13.277,
+          "excess_flicker": 14.101
+        },
+        {
+          "index": 26,
+          "ssim": 0.5918,
+          "coverage": 0.7941,
+          "keyframe": false,
+          "elapsed_s": 0.25,
+          "render_mad": 4.697,
+          "gt_mad": 12.833,
+          "excess_flicker": 14.042
+        },
+        {
+          "index": 28,
+          "ssim": 0.5868,
+          "coverage": 0.994,
+          "keyframe": true,
+          "elapsed_s": 0.8,
+          "render_mad": 4.292,
+          "gt_mad": 13.188,
+          "excess_flicker": 13.843
+        },
+        {
+          "index": 30,
+          "ssim": 0.5792,
+          "coverage": 0.7995,
+          "keyframe": false,
+          "elapsed_s": 0.25,
+          "render_mad": 4.433,
+          "gt_mad": 13.238,
+          "excess_flicker": 13.911
+        },
+        {
+          "index": 32,
+          "ssim": 0.5784,
+          "coverage": 0.9937,
+          "keyframe": true,
+          "elapsed_s": 0.81,
+          "render_mad": 4.449,
+          "gt_mad": 14.603,
+          "excess_flicker": 15.357
+        },
+        {
+          "index": 34,
+          "ssim": 0.5682,
+          "coverage": 0.8426,
+          "keyframe": false,
+          "elapsed_s": 0.25,
+          "render_mad": 4.544,
+          "gt_mad": 13.712,
+          "excess_flicker": 14.504
+        },
+        {
+          "index": 36,
+          "ssim": 0.5721,
+          "coverage": 0.9925,
+          "keyframe": true,
+          "elapsed_s": 0.8,
+          "render_mad": 4.528,
+          "gt_mad": 13.277,
+          "excess_flicker": 13.898
+        },
+        {
+          "index": 38,
+          "ssim": 0.5667,
+          "coverage": 0.8716,
+          "keyframe": false,
+          "elapsed_s": 0.25,
+          "render_mad": 4.502,
+          "gt_mad": 14.041,
+          "excess_flicker": 14.57
+        },
+        {
+          "index": 40,
+          "ssim": 0.5705,
+          "coverage": 0.9946,
+          "keyframe": true,
+          "elapsed_s": 0.8,
+          "render_mad": 4.85,
+          "gt_mad": 14.157,
+          "excess_flicker": 14.429
+        },
+        {
+          "index": 42,
+          "ssim": 0.565,
+          "coverage": 0.8674,
+          "keyframe": false,
+          "elapsed_s": 0.25,
+          "render_mad": 4.91,
+          "gt_mad": 13.034,
+          "excess_flicker": 13.175
+        },
+        {
+          "index": 44,
+          "ssim": 0.5536,
+          "coverage": 0.994,
+          "keyframe": true,
+          "elapsed_s": 0.8,
+          "render_mad": 5.198,
+          "gt_mad": 14.168,
+          "excess_flicker": 14.198
+        },
+        {
+          "index": 46,
+          "ssim": 0.5513,
+          "coverage": 0.8561,
+          "keyframe": false,
+          "elapsed_s": 0.25,
+          "render_mad": 5.412,
+          "gt_mad": 12.699,
+          "excess_flicker": 12.666
+        },
+        {
+          "index": 48,
+          "ssim": 0.5619,
+          "coverage": 0.9942,
+          "keyframe": true,
+          "elapsed_s": 0.79,
+          "render_mad": 4.811,
+          "gt_mad": 10.962,
+          "excess_flicker": 11.609
+        },
+        {
+          "index": 50,
+          "ssim": 0.5661,
+          "coverage": 0.8498,
+          "keyframe": false,
+          "elapsed_s": 0.25,
+          "render_mad": 4.961,
+          "gt_mad": 11.225,
+          "excess_flicker": 11.474
+        },
+        {
+          "index": 52,
+          "ssim": 0.5791,
+          "coverage": 0.9949,
+          "keyframe": true,
+          "elapsed_s": 0.8,
+          "render_mad": 4.843,
+          "gt_mad": 11.645,
+          "excess_flicker": 11.652
+        },
+        {
+          "index": 54,
+          "ssim": 0.5858,
+          "coverage": 0.8394,
+          "keyframe": false,
+          "elapsed_s": 0.25,
+          "render_mad": 5.396,
+          "gt_mad": 12.159,
+          "excess_flicker": 12.223
+        },
+        {
+          "index": 56,
+          "ssim": 0.5944,
+          "coverage": 0.9958,
+          "keyframe": true,
+          "elapsed_s": 0.81,
+          "render_mad": 4.239,
+          "gt_mad": 9.774,
+          "excess_flicker": 10.62
+        },
+        {
+          "index": 58,
+          "ssim": 0.5869,
+          "coverage": 0.8255,
+          "keyframe": false,
+          "elapsed_s": 0.25,
+          "render_mad": 4.393,
+          "gt_mad": 10.212,
+          "excess_flicker": 10.788
+        },
+        {
+          "index": 60,
+          "ssim": 0.5912,
+          "coverage": 0.9915,
+          "keyframe": true,
+          "elapsed_s": 0.81,
+          "render_mad": 3.839,
+          "gt_mad": 10.466,
+          "excess_flicker": 10.869
+        },
+        {
+          "index": 62,
+          "ssim": 0.5885,
+          "coverage": 0.8221,
+          "keyframe": false,
+          "elapsed_s": 0.25,
+          "render_mad": 4.281,
+          "gt_mad": 10.401,
+          "excess_flicker": 11.452
+        },
+        {
+          "index": 64,
+          "ssim": 0.587,
+          "coverage": 0.9922,
+          "keyframe": true,
+          "elapsed_s": 0.81,
+          "render_mad": 3.752,
+          "gt_mad": 10.481,
+          "excess_flicker": 11.186
+        },
+        {
+          "index": 66,
+          "ssim": 0.5792,
+          "coverage": 0.814,
+          "keyframe": false,
+          "elapsed_s": 0.25,
+          "render_mad": 4.098,
+          "gt_mad": 11.017,
+          "excess_flicker": 11.766
+        },
+        {
+          "index": 68,
+          "ssim": 0.5787,
+          "coverage": 0.9919,
+          "keyframe": true,
+          "elapsed_s": 0.81,
+          "render_mad": 4.182,
+          "gt_mad": 10.992,
+          "excess_flicker": 11.942
+        },
+        {
+          "index": 70,
+          "ssim": 0.5683,
+          "coverage": 0.8043,
+          "keyframe": false,
+          "elapsed_s": 0.25,
+          "render_mad": 4.246,
+          "gt_mad": 10.664,
+          "excess_flicker": 11.734
+        },
+        {
+          "index": 72,
+          "ssim": 0.5693,
+          "coverage": 0.9935,
+          "keyframe": true,
+          "elapsed_s": 0.81,
+          "render_mad": 4.349,
+          "gt_mad": 10.956,
+          "excess_flicker": 11.87
+        },
+        {
+          "index": 74,
+          "ssim": 0.5689,
+          "coverage": 0.7916,
+          "keyframe": false,
+          "elapsed_s": 0.25,
+          "render_mad": 4.376,
+          "gt_mad": 11.095,
+          "excess_flicker": 11.959
+        },
+        {
+          "index": 76,
+          "ssim": 0.5808,
+          "coverage": 0.9959,
+          "keyframe": true,
+          "elapsed_s": 0.8,
+          "render_mad": 4.458,
+          "gt_mad": 11.006,
+          "excess_flicker": 11.894
+        },
+        {
+          "index": 78,
+          "ssim": 0.5844,
+          "coverage": 0.7957,
+          "keyframe": false,
+          "elapsed_s": 0.25,
+          "render_mad": 4.475,
+          "gt_mad": 10.878,
+          "excess_flicker": 11.715
+        },
+        {
+          "index": 80,
+          "ssim": 0.582,
+          "coverage": 0.9932,
+          "keyframe": true,
+          "elapsed_s": 0.79,
+          "render_mad": 4.244,
+          "gt_mad": 11.261,
+          "excess_flicker": 11.558
+        },
+        {
+          "index": 82,
+          "ssim": 0.5772,
+          "coverage": 0.8107,
+          "keyframe": false,
+          "elapsed_s": 0.25,
+          "render_mad": 4.286,
+          "gt_mad": 12.426,
+          "excess_flicker": 12.696
+        },
+        {
+          "index": 84,
+          "ssim": 0.5875,
+          "coverage": 0.9909,
+          "keyframe": true,
+          "elapsed_s": 0.8,
+          "render_mad": 3.727,
+          "gt_mad": 9.822,
+          "excess_flicker": 10.396
+        },
+        {
+          "index": 86,
+          "ssim": 0.5857,
+          "coverage": 0.8276,
+          "keyframe": false,
+          "elapsed_s": 0.25,
+          "render_mad": 3.767,
+          "gt_mad": 11.15,
+          "excess_flicker": 11.548
+        },
+        {
+          "index": 88,
+          "ssim": 0.5866,
+          "coverage": 0.9948,
+          "keyframe": true,
+          "elapsed_s": 0.8,
+          "render_mad": 3.706,
+          "gt_mad": 11.254,
+          "excess_flicker": 11.389
+        },
+        {
+          "index": 90,
+          "ssim": 0.5761,
+          "coverage": 0.8162,
+          "keyframe": false,
+          "elapsed_s": 0.25,
+          "render_mad": 4.11,
+          "gt_mad": 11.065,
+          "excess_flicker": 11.259
+        },
+        {
+          "index": 92,
+          "ssim": 0.5747,
+          "coverage": 0.9932,
+          "keyframe": true,
+          "elapsed_s": 0.81,
+          "render_mad": 4.5,
+          "gt_mad": 13.282,
+          "excess_flicker": 13.494
+        },
+        {
+          "index": 94,
+          "ssim": 0.5708,
+          "coverage": 0.8108,
+          "keyframe": false,
+          "elapsed_s": 0.25,
+          "render_mad": 4.743,
+          "gt_mad": 14.75,
+          "excess_flicker": 15.656
+        },
+        {
+          "index": 96,
+          "ssim": 0.5829,
+          "coverage": 0.9939,
+          "keyframe": true,
+          "elapsed_s": 0.81,
+          "render_mad": 4.389,
+          "gt_mad": 14.642,
+          "excess_flicker": 15.695
+        },
+        {
+          "index": 98,
+          "ssim": 0.583,
+          "coverage": 0.8077,
+          "keyframe": false,
+          "elapsed_s": 0.25,
+          "render_mad": 3.812,
+          "gt_mad": 13.272,
+          "excess_flicker": 14.048
+        },
+        {
+          "index": 100,
+          "ssim": 0.588,
+          "coverage": 0.9934,
+          "keyframe": true,
+          "elapsed_s": 0.82,
+          "render_mad": 4.134,
+          "gt_mad": 12.606,
+          "excess_flicker": 13.426
+        },
+        {
+          "index": 102,
+          "ssim": 0.5846,
+          "coverage": 0.8125,
+          "keyframe": false,
+          "elapsed_s": 0.25,
+          "render_mad": 3.989,
+          "gt_mad": 11.989,
+          "excess_flicker": 12.783
+        },
+        {
+          "index": 104,
+          "ssim": 0.5875,
+          "coverage": 0.9931,
+          "keyframe": true,
+          "elapsed_s": 0.79,
+          "render_mad": 3.595,
+          "gt_mad": 11.615,
+          "excess_flicker": 12.036
+        },
+        {
+          "index": 106,
+          "ssim": 0.5818,
+          "coverage": 0.8199,
+          "keyframe": false,
+          "elapsed_s": 0.25,
+          "render_mad": 3.755,
+          "gt_mad": 12.134,
+          "excess_flicker": 12.589
+        },
+        {
+          "index": 108,
+          "ssim": 0.5854,
+          "coverage": 0.9926,
+          "keyframe": true,
+          "elapsed_s": 0.81,
+          "render_mad": 3.971,
+          "gt_mad": 12.489,
+          "excess_flicker": 12.882
+        },
+        {
+          "index": 110,
+          "ssim": 0.5762,
+          "coverage": 0.823,
+          "keyframe": false,
+          "elapsed_s": 0.25,
+          "render_mad": 3.946,
+          "gt_mad": 12.884,
+          "excess_flicker": 13.085
+        },
+        {
+          "index": 112,
+          "ssim": 0.576,
+          "coverage": 0.9961,
+          "keyframe": true,
+          "elapsed_s": 0.8,
+          "render_mad": 4.475,
+          "gt_mad": 13.79,
+          "excess_flicker": 13.838
+        },
+        {
+          "index": 114,
+          "ssim": 0.5706,
+          "coverage": 0.8324,
+          "keyframe": false,
+          "elapsed_s": 0.25,
+          "render_mad": 4.478,
+          "gt_mad": 14.583,
+          "excess_flicker": 14.367
+        },
+        {
+          "index": 116,
+          "ssim": 0.5753,
+          "coverage": 0.9956,
+          "keyframe": true,
+          "elapsed_s": 0.81,
+          "render_mad": 5.053,
+          "gt_mad": 14.747,
+          "excess_flicker": 14.559
+        },
+        {
+          "index": 118,
+          "ssim": 0.5838,
+          "coverage": 0.9967,
+          "keyframe": true,
+          "elapsed_s": 0.44,
+          "render_mad": 4.924,
+          "gt_mad": 14.625,
+          "excess_flicker": 14.195
+        }
+      ],
+      "mad_ratio": 0.356
+    }
+  },
+  "fps": 10,
+  "display_mode": "slerp2_ema05",
+  "render_fraction": 0.5,
+  "display_delay_s": 0.2,
+  "keyframe_step": 2,
+  "temporal_smoothing": "ema05",
+  "temporal_accumulation": "short",
+  "temporal_offsets": [
+    0,
+    -2,
+    -4,
+    -6,
+    -8
+  ],
+  "da3_process_res": 336,
+  "da3_collection": "batch_base336",
+  "da3_batch": true,
+  "da3_batch_default": true,
+  "da3_preprocess": "gpu_area",
+  "da3_preprocess_default": "gpu_area",
+  "da3_fused": "gpu",
+  "da3_fused_default": "gpu",
+  "da3_opt": "combo",
+  "da3_compile": true,
+  "da3_compile_default": true,
+  "da3_compile_used": true,
+  "da3_fused_fast": true,
+  "da3_fused_fast_default": true,
+  "da3_warmup": {
+    "requested": true,
+    "used": true,
+    "fallback_reason": null,
+    "warmup_ms": 17904.4,
+    "steady_ms": 122.4
+  },
+  "da3_view_mode": "views4_down",
+  "da3_views": [
+    "center",
+    "left",
+    "right",
+    "down"
+  ],
+  "da3_views_default": [
+    "center",
+    "left",
+    "right",
+    "down"
+  ],
+  "depth_correction": "cross_mean",
+  "depth_correction_default": "cross_mean",
+  "hole_fill": "harmonic_fast",
+  "render_mode": "both",
+  "render_mode_default": "both",
+  "splat_mode": "scale30_tol15",
+  "splat_mode_default": "scale30_tol15",
+  "splat_cap_default": 4,
+  "splat_preagg_default": "mean",
+  "splat_kernel_default": "triton_fused",
+  "splat_fallback_default": "expand_group",
+  "render_expr_default": "scale30_tol15",
+  "splat_radius_scale_default": 3.0,
+  "splat_depth_tol_default": 1.5,
+  "splat_warmup": {
+    "requested": "triton_fused",
+    "used": "triton_fused",
+    "fallback_reason": null,
+    "warmup_ms": 1688.6
+  },
+  "construction_mode": "gpu_cache",
+  "construction_mode_default": "gpu_cache",
+  "night": false,
+  "night_tone": "identity",
+  "ego_brightness": 1.0,
+  "default_night_tone": "gamma0.45_s0.60",
+  "elapsed_s": 74.7,
+  "peak_vram_mib": 1887,
+  "ego_renderer": {
+    "choice": "auto",
+    "last_used": "extracted",
+    "extracted_assets": true,
+    "extracted_asset_dir": "/home/user/carla-work/model3-extract",
+    "will_use": "extracted"
+  }
+}
