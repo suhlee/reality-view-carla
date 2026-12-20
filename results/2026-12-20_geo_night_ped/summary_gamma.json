@@ -1,0 +1,27 @@
+{
+  "scenes": {
+    "town10_night_nopost_gamma": {
+      "ssim": 0.3106,
+      "psnr": 13.6,
+      "edge_f1": 0.3498,
+      "coverage": 0.9772,
+      "hole_frac": 0.0228,
+      "hole_mae_harmonic": 58.81,
+      "hole_mae_nearest": 63.52,
+      "gt_brightness": 47.1967,
+      "ped_px": 0.0,
+      "anchor_frac_mean": 0.2961,
+      "past_kept_frac": 0.8691,
+      "ego_speed_kmh": 15.7667
+    }
+  },
+  "elapsed_s": 24.8,
+  "peak_vram_mib": 1947,
+  "ego_renderer": {
+    "choice": "auto",
+    "last_used": "extracted",
+    "extracted_assets": true,
+    "extracted_asset_dir": "~/carla-work/model3-extract",
+    "will_use": "extracted"
+  }
+}

@@ -228,7 +228,7 @@ class AsyncSaver:
 
 
 def make_camera(world, ego, name, pose, width, height, mode="fisheye10",
-                face_size=512, role_name=None):
+                face_size=512, role_name=None, fisheye_attrs=None):
     """카메라 1대를 스폰한다. GT는 모드와 무관하게 핀홀 rgb fov 90."""
     if name == "gt":
         bp = world.get_blueprint_library().find("sensor.camera.rgb")
@@ -246,6 +246,8 @@ def make_camera(world, ego, name, pose, width, height, mode="fisheye10",
     elif mode == "fisheye10":
         bp = world.get_blueprint_library().find("sensor.camera.rgb_fisheye")
         attrs = dict(FISHEYE10_ATTRS)
+        if fisheye_attrs:
+            attrs.update(fisheye_attrs)
         attrs["face_size"] = str(face_size)
         for key, value in attrs.items():
             bp.set_attribute(key, value)
@@ -290,6 +292,22 @@ def main():
                         help="autopilot 없이 정지 상태로 수집 (같은 장면 비교용)")
     parser.add_argument("--face-size", type=int, default=512,
                         help="어안 큐브면 해상도. 8GiB VRAM에서는 512 유지")
+    parser.add_argument("--fisheye-exposure-compensation", type=float,
+                        default=None,
+                        help="RGB 어안 exposure_compensation. 기본값 "
+                             "0에서는 ClearNight 어안 평균 밝기가 약 "
+                             "2/255로 거의 검다 (2026-12-20 실측, "
+                             "GT 핀홀은 약 48). 생략하면 센서 기본값")
+    parser.add_argument("--fisheye-exposure-min-bright", type=float,
+                        default=None,
+                        help="RGB 어안 exposure_min_bright (기본 10)")
+    parser.add_argument("--fisheye-exposure-max-bright", type=float,
+                        default=None,
+                        help="RGB 어안 exposure_max_bright (기본 12)")
+    parser.add_argument("--fisheye-attr", action="append", default=[],
+                        metavar="KEY=VALUE",
+                        help="RGB 어안 블루프린트 속성 추가 지정 "
+                             "(반복 가능, 예: exposure_mode=manual)")
     parser.add_argument("--warmup", type=int, default=10,
                         help="저장 전 버리는 tick 수 (셰이더/텍스처 워밍업)")
     parser.add_argument("--sensor-timeout", type=float, default=30.0,
@@ -334,7 +352,12 @@ def main():
                              "제한한다. 0=제한 없음 (기존 동작). Town12/15 같은 "
                              "큰 맵에서 교통이 ego 근처에 있게 할 때 쓴다")
     parser.add_argument("--pedestrians", type=int, default=0,
-                        help="정지 보행자 수 (내비게이션 위치에 스폰, 태그 확인용)")
+                        help="보행자 수 (내비게이션 위치에 스폰). 기본은 "
+                             "정지 상태 (태그 확인용 기존 동작)")
+    parser.add_argument("--pedestrian-ai", action="store_true",
+                        help="보행자에 AI 컨트롤러를 붙여 걷게 한다 "
+                             "(야간·보행자 일반화 검증용, 2026-12-20). "
+                             "생략하면 기존 정지 보행자")
     parser.add_argument("--save-mode",
                         choices=["sync", "async", "async-zlib", "raw", "none"],
                         default="async",
@@ -348,6 +371,21 @@ def main():
     parser.add_argument("--png-level", type=int, default=6,
                         help="async-zlib PNG zlib 압축 레벨 0~9")
     args = parser.parse_args()
+    fisheye_attrs = {}
+    if args.fisheye_exposure_compensation is not None:
+        fisheye_attrs["exposure_compensation"] = str(
+            args.fisheye_exposure_compensation)
+    if args.fisheye_exposure_min_bright is not None:
+        fisheye_attrs["exposure_min_bright"] = str(
+            args.fisheye_exposure_min_bright)
+    if args.fisheye_exposure_max_bright is not None:
+        fisheye_attrs["exposure_max_bright"] = str(
+            args.fisheye_exposure_max_bright)
+    for item in args.fisheye_attr:
+        if "=" not in item:
+            parser.error(f"--fisheye-attr는 KEY=VALUE 형식: {item}")
+        key, value = item.split("=", 1)
+        fisheye_attrs[key] = value
     if args.save_workers < 1 or args.save_queue_frames < 1:
         parser.error("--save-workers/--save-queue-frames는 1 이상이어야 한다")
 
@@ -477,7 +515,8 @@ def main():
                 sensor, q = make_camera(world, ego, dummy, pose,
                                         dw, dh, mode=args.camera_mode,
                                         face_size=dfs,
-                                        role_name="prewarm")
+                                        role_name="prewarm",
+                                        fisheye_attrs=fisheye_attrs)
                 for _ in range(15):
                     world.tick()
                     q.get(timeout=args.sensor_timeout)
@@ -488,7 +527,8 @@ def main():
         for name, pose in RIGS[args.rig].items():
             sensor, q = make_camera(world, ego, name, pose, 1280, 720,
                                     mode=args.camera_mode,
-                                    face_size=args.face_size)
+                                    face_size=args.face_size,
+                                    fisheye_attrs=fisheye_attrs)
             actors.append(sensor)
             queues[name] = q
         if args.semantic:
@@ -554,23 +594,55 @@ def main():
         if args.pedestrians > 0:
             rng = random.Random(args.traffic_seed + 1)
             walker_bps = list(bp_lib.filter("walker.pedestrian.*"))
+            # 내비게이션 무작위 위치는 맵 전역에서 뽑혀 ego 근처
+            # (10~60m) 비율이 낮다. 2026-12-20 실측: 200회 시도에
+            # 2명만 스폰됐다. 후보를 많이 뽑아 ego에서 가까운 순으로
+            # 정렬하고, 보행자끼리 2m 이상 띄워 스폰한다.
+            candidates = []
+            for _ in range(args.pedestrians * 200):
+                loc = world.get_random_location_from_navigation()
+                if loc is None:
+                    continue
+                dist = loc.distance(spawn.location)
+                if 8.0 <= dist <= 80.0:
+                    candidates.append((dist, loc))
+            candidates.sort(key=lambda kv: kv[0])
+            print(f"pedestrian candidates: {len(candidates)} "
+                  f"(8~80m)", flush=True)
             spawned = 0
-            for _ in range(args.pedestrians * 5):
+            chosen = []
+            for _dist, loc in candidates:
                 if spawned >= args.pedestrians:
                     break
-                loc = world.get_random_location_from_navigation()
-                if loc is None or loc.distance(spawn.location) < 10.0 \
-                        or loc.distance(spawn.location) > 60.0:
+                if any(loc.distance(c) < 2.0 for c in chosen):
                     continue
                 walker = world.try_spawn_actor(
                     rng.choice(walker_bps),
                     carla.Transform(loc, carla.Rotation(yaw=rng.uniform(0, 360))))
                 if walker is None:
                     continue
+                chosen.append(loc)
                 actors.append(walker)
+                if args.pedestrian_ai:
+                    # AI 컨트롤러를 보행자에 붙여 내비게이션 경로를
+                    # 걷게 한다. 컨트롤러는 actors 뒤쪽에 들어가므로
+                    # 종료 시 역순 destroy에서 보행자보다 먼저 지워진다.
+                    try:
+                        ctrl_bp = bp_lib.find("controller.ai.walker")
+                        ctrl = world.spawn_actor(
+                            ctrl_bp, carla.Transform(), walker)
+                        actors.append(ctrl)
+                        ctrl.start()
+                        dest = world.get_random_location_from_navigation()
+                        if dest is not None:
+                            ctrl.go_to_location(dest)
+                        ctrl.set_max_speed(rng.uniform(0.8, 1.8))
+                    except Exception as exc:  # noqa: BLE001
+                        print(f"pedestrian AI failed: {exc}", flush=True)
                 spawned += 1
                 drain_ticks(1)
-            print(f"pedestrians spawned: {spawned}/{args.pedestrians}", flush=True)
+            print(f"pedestrians spawned: {spawned}/{args.pedestrians} "
+                  f"ai={args.pedestrian_ai}", flush=True)
 
         if args.traffic > 0 or args.pedestrians > 0:
             drain_ticks(10)
@@ -632,6 +704,9 @@ def main():
                     "semantic": bool(args.semantic),
                     "depth": bool(args.depth),
                     "traffic": args.traffic,
+                    "pedestrians": args.pedestrians,
+                    "pedestrian_ai": bool(args.pedestrian_ai),
+                    "fisheye_attrs": fisheye_attrs,
                     "ego_desired_speed": args.ego_desired_speed,
                     "ego_speed_pct": args.ego_speed_pct,
                     "ego_ignore_lights": args.ego_ignore_lights,
@@ -680,6 +755,9 @@ def main():
             "weather": args.weather,
             "spawn_index": spawn_index_actual,
             "traffic": args.traffic,
+            "pedestrians": args.pedestrians,
+            "pedestrian_ai": bool(args.pedestrian_ai),
+            "fisheye_attrs": fisheye_attrs,
             "traffic_seed": args.traffic_seed,
             "save_mode": args.save_mode,
             "save_workers": args.save_workers if saver else None,
