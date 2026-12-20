@@ -50,11 +50,14 @@ from geo_ego import (DEFAULT_NIGHT_EGO_BRIGHTNESS,
                      ego_renderer_status)
 from geo_inpaint import DEFAULT_HOLE_FILL
 from geo_night_tone import DEFAULT_NIGHT_TONE
-from geo_nosem import (DEFAULT_ACCUMULATION, DEFAULT_DA3_BATCH,
+from geo_nosem import (CONSTRUCTION_MODE_CHOICES,
+                       DEFAULT_ACCUMULATION,
+                       DEFAULT_CONSTRUCTION_MODE, DEFAULT_DA3_BATCH,
                        DEFAULT_DA3_COLLECTION, DEFAULT_DA3_FUSED,
-                       DEFAULT_DA3_PREPROCESS,
-                       DEFAULT_TEMPORAL_OFFSETS, Da3DepthMode,
-                       collect_variant, render)
+                       DEFAULT_DA3_PREPROCESS, DEFAULT_RENDER_MODE,
+                       DEFAULT_TEMPORAL_OFFSETS, RENDER_MODE_CHOICES,
+                       Da3DepthMode, PointCacheGpu, collect_variant,
+                       render)
 from geo_slerp import (DEFAULT_DISPLAY_MODE, DISPLAY_DELAY_S,
                        DISPLAY_MODE_CHOICES, KEYFRAME_STEP,
                        RENDER_FRACTION, display_mode_choice,
@@ -114,6 +117,16 @@ def main():
                     help="표시 경로 (기본 slerp2_ema05: 렌더 절반+"
                          "SLERP 중간 프레임+ema05, 0.2초 지연 전제; "
                          "VIDEO_DISPLAY_MODE로도 지정)")
+    ap.add_argument("--render-mode", default=DEFAULT_RENDER_MODE,
+                    choices=RENDER_MODE_CHOICES,
+                    help="렌더 경로 (기본 both: 스플랫 GPU+ego GPU; "
+                         "base/ego_gpu/splat_gpu는 비교용)")
+    ap.add_argument("--construction-mode",
+                    default=DEFAULT_CONSTRUCTION_MODE,
+                    choices=CONSTRUCTION_MODE_CHOICES,
+                    help="구성 경로 (기본 gpu_cache: 점구름 GPU 캐시"
+                         "+GPU 자세 변환·동적 제외, 구간 밖 폐기; "
+                         "cpu는 기존 재구성 비교용)")
     ap.add_argument("--smooth", default=None,
                     choices=STREAMING_SMOOTHING_CHOICES,
                     help="시간 평활 (every_frame에서만 변경 가능, "
@@ -164,6 +177,11 @@ def main():
                "da3_fused": da3.fused,
                "da3_fused_default": DEFAULT_DA3_FUSED,
                "hole_fill": DEFAULT_HOLE_FILL,
+               "render_mode": args.render_mode,
+               "render_mode_default": DEFAULT_RENDER_MODE,
+               "construction_mode": args.construction_mode,
+               "construction_mode_default":
+                   DEFAULT_CONSTRUCTION_MODE,
                "night": args.night,
                "night_tone": da3.night_tone,
                "ego_brightness": (DEFAULT_NIGHT_EGO_BRIGHTNESS
@@ -182,6 +200,10 @@ def main():
         coverages = [None] * total
         elapsed = [0.0] * total
         keyframes = 0
+        point_cache = (PointCacheGpu(da3)
+                       if args.construction_mode
+                       == DEFAULT_CONSTRUCTION_MODE else None)
+        point_cache_stats = None
         for n, index in enumerate(indices):
             metas[n] = _load_meta(args.data_root, run, index)
             if (display_mode == DEFAULT_DISPLAY_MODE
@@ -191,12 +213,24 @@ def main():
                 gts[n] = _load_gt(args.data_root, run, index)
                 continue
             t0 = time.time()
-            points, colors, gt_img, used, extra = collect_variant(
-                args.data_root, run, index, da3_by_anchor, "geo_both")
+            if point_cache is not None:
+                # 구성 GPU 기본 경로: 점구름 GPU 캐시에서
+                # 자세 변환·동적 제외까지 GPU로 하고, 누적
+                # 구간 밖 프레임은 collect_gpu가 폐기한다.
+                points, colors = point_cache.collect_gpu(
+                    args.data_root, run, index,
+                    offsets=DEFAULT_TEMPORAL_OFFSETS)
+                gt_img = _load_gt(args.data_root, run, index)
+            else:
+                points, colors, gt_img, used, extra = \
+                    collect_variant(
+                        args.data_root, run, index, da3_by_anchor,
+                        "geo_both")
             raw_img, cov, zbuf = render(
                 points, colors, modes=("soft_r2",),
                 return_zbuf=True,
-                ego_brightness=summary["ego_brightness"])["soft_r2"]
+                ego_brightness=summary["ego_brightness"],
+                render_mode=args.render_mode)["soft_r2"]
             renders[n], zbufs[n], gts[n] = raw_img, zbuf, gt_img
             coverages[n] = cov
             elapsed[n] = time.time() - t0
@@ -205,6 +239,12 @@ def main():
                   f"{keyframes} rendered, {n + 1}/{total} display",
                   flush=True)
 
+        if point_cache is not None:
+            point_cache_stats = point_cache.stats()
+            point_cache_stats["cleared_at_segment_end"] = \
+                point_cache.clear()
+            point_cache_stats["entries_after_clear"] = \
+                point_cache.stats()["entries"]
         if display_mode == DEFAULT_DISPLAY_MODE:
             t0 = time.time()
             imgs, holes = slerp2_ema05_sequence(renders, zbufs, metas)
@@ -274,6 +314,9 @@ def main():
                 [r["excess_flicker"] for r in temp])), 3),
             "elapsed_s": round(time.time() - t_seg, 1),
             "temporal_smoothing": smoothing,
+            "render_mode": args.render_mode,
+            "construction_mode": args.construction_mode,
+            "point_cache": point_cache_stats,
             "video": os.path.basename(video),
             "rows": rows,
         }

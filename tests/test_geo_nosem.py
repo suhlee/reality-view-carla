@@ -6,11 +6,14 @@ import numpy as np
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 
 from geo_da3 import DEFAULT_PROCESS_RES, Da3Depth
-from geo_nosem import (DA3_FUSED_CHOICES, DEFAULT_ACCUMULATION,
-                       DEFAULT_DA3_BATCH, DEFAULT_DA3_COLLECTION,
-                       DEFAULT_DA3_FUSED, DEFAULT_DA3_PREPROCESS,
-                       DEFAULT_TEMPORAL_OFFSETS, Da3DepthMode,
-                       collect_variant, geometric_anchor_mask,
+from geo_nosem import (CONSTRUCTION_MODE_CHOICES, DA3_FUSED_CHOICES,
+                       DEFAULT_ACCUMULATION,
+                       DEFAULT_CONSTRUCTION_MODE, DEFAULT_DA3_BATCH,
+                       DEFAULT_DA3_COLLECTION, DEFAULT_DA3_FUSED,
+                       DEFAULT_DA3_PREPROCESS, DEFAULT_RENDER_MODE,
+                       DEFAULT_TEMPORAL_OFFSETS, RENDER_MODE_CHOICES,
+                       Da3DepthMode, PointCache, collect_variant,
+                       geometric_anchor_mask,
                        geometric_dynamic_keep)
 
 
@@ -173,3 +176,69 @@ def test_default_da3_fused_is_gpu():
     assert DA3_FUSED_CHOICES == ("gpu", "cpu")
     params = inspect.signature(Da3DepthMode.__init__).parameters
     assert params["fused"].default == DEFAULT_DA3_FUSED
+
+
+def test_default_render_both_construction_gpu_cache():
+    # 2026-12-20 Lee 결정: both+구성 GPU 기본 확정.
+    # both(스플랫 GPU+ego GPU)와 점구름 GPU 캐시 구성이
+    # 기본이고, base/cpu 명시 시에만 기존 경로다.
+    import inspect
+
+    from geo_nosem import render
+    assert DEFAULT_RENDER_MODE == "both"
+    assert RENDER_MODE_CHOICES == ("both", "base", "ego_gpu",
+                                   "splat_gpu")
+    assert DEFAULT_CONSTRUCTION_MODE == "gpu_cache"
+    assert CONSTRUCTION_MODE_CHOICES == ("gpu_cache", "cpu")
+    assert inspect.signature(
+        render).parameters["render_mode"].default == \
+        DEFAULT_RENDER_MODE
+    assert inspect.signature(
+        PointCache.__init__).parameters["prune_window"].default \
+        is True
+
+
+def test_point_cache_prune_to_window_evicts_old_and_other_run():
+    # 점구름 캐시 수명 관리: short 구간(현재-8..현재) 밖과
+    # 다른 run 프레임은 폐기되고 DA3 캐시도 함께 비워진다.
+    evicted = []
+
+    class FakeDa3:
+        def evict_frame(self, frame_dir):
+            evicted.append(frame_dir)
+            return 1
+
+    cache = PointCache(FakeDa3())
+    pts = np.zeros((2, 3), dtype=np.float32)
+    cols = np.zeros((2, 3), dtype=np.uint8)
+    for run, idx in (("town15_clear", 250), ("town15_clear", 254),
+                     ("town15_clear", 260), ("town10_rain", 260)):
+        cache.cache[f"/data/{run}/frame_{idx:06d}"] = (pts, cols)
+    cache._note_entries()
+    removed = cache.prune_to_window("/data", "town15_clear", 260)
+    assert removed == 2
+    assert sorted(cache.cache) == [
+        "/data/town15_clear/frame_000254",
+        "/data/town15_clear/frame_000260"]
+    assert sorted(evicted) == [
+        "/data/town10_rain/frame_000260",
+        "/data/town15_clear/frame_000250"]
+    stats = cache.stats()
+    assert stats["entries"] == 2
+    assert stats["max_entries"] == 4
+    assert stats["evicted"] == 2
+    assert cache.clear() == 2
+    assert cache.stats()["entries"] == 0
+
+
+def test_da3_evict_frame_clears_frame_caches():
+    obj = object.__new__(Da3DepthMode)
+    obj._cache = {("geo", "identity", "/f1", "front"): 1,
+                  ("geo", "identity", "/f2", "front"): 2}
+    obj._rgb_small_cache = {("/f1", "front"): 1}
+    obj._img_cache = {("/f1", "front"): 1}
+    obj._batch_preds = {("identity", "/f1", "front"): 1}
+    obj._gpu_preds = {("identity", "/f2", "front"): 2}
+    assert obj.evict_frame("/f1") == 4
+    assert list(obj._cache) == [("geo", "identity", "/f2", "front")]
+    assert obj._rgb_small_cache == {}

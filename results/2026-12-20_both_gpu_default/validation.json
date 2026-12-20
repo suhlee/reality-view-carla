@@ -1,0 +1,56 @@
+{
+  "date": "2026-12-20",
+  "decision": "both+construction GPU default",
+  "segment": "town15_clear:250:348:2",
+  "display_frames": 50,
+  "keyframes_rendered": 26,
+  "default_both_gpu_cache": {
+    "ssim_mean": 0.542,
+    "ssim_min": 0.5007,
+    "coverage_mean": 0.8959,
+    "segment_elapsed_s": 52.5,
+    "keyframe_elapsed_median_s": 0.83,
+    "peak_vram_mib": 1762,
+    "point_cache": {
+      "entries_before_clear": 5,
+      "max_entries": 5,
+      "misses": 54,
+      "evicted": 49,
+      "cache_bytes": 17139795,
+      "prune_window": true,
+      "cleared_at_segment_end": 5,
+      "entries_after_clear": 0
+    }
+  },
+  "comparison_base_cpu": {
+    "ssim_mean": 0.542,
+    "ssim_min": 0.5007,
+    "coverage_mean": 0.8959,
+    "segment_elapsed_s": 70.2,
+    "keyframe_elapsed_median_s": 1.55,
+    "peak_vram_mib": 2017,
+    "point_cache": null
+  },
+  "experiment_basis": {
+    "pairs_ssim_base": 0.5035,
+    "pairs_ssim_both": 0.5035,
+    "render_ms_base": 385.6,
+    "render_ms_both": 139.4,
+    "construction_ms_recollect": 406.1,
+    "construction_ms_gpu_cold": 28.3,
+    "construction_ms_gpu_warm": 5.8,
+    "video_ssim_ema05": 0.548
+  },
+  "tests": {
+    "test_geo_nosem": "16/16",
+    "test_geo_render_opt": "3/3",
+    "test_geo_video": "4/4"
+  },
+  "server": {
+    "carla_running": false,
+    "gpu_percent_after": 4,
+    "gpu_mib_after": 295,
+    "disk_free_gib": 51,
+    "deleted": false
+  }
+}

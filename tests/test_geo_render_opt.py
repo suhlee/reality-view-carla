@@ -30,6 +30,17 @@ class TestSplatGpuOffset(unittest.TestCase):
         both = np.isfinite(z0) & np.isfinite(z1)
         self.assertLess(np.abs(z0[both] - z1[both]).max(), 0.01)
 
+    def test_experiment_alias_is_default_path(self):
+        # both+구성 GPU 기본 확정으로 본체는 geo_nosem에 있고
+        # 실험 스크립트는 같은 객체를 별칭으로 재사용한다.
+        import geo_nosem
+        import geo_render_opt
+        self.assertIs(geo_render_opt.splat_gpu_offset,
+                      geo_nosem.splat_gpu_offset)
+        self.assertIs(geo_render_opt.EgoGpu, geo_nosem.EgoGpu)
+        self.assertIs(geo_render_opt.PointCacheGpu,
+                      geo_nosem.PointCacheGpu)
+
     def test_accepts_gpu_tensors(self):
         from geo_render_opt import splat_gpu_offset
         points = torch.tensor([[5.0, 0.0, 0.0], [6.0, 1.0, 0.0]],

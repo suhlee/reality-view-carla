@@ -42,8 +42,9 @@ from geo_da3 import (DEFAULT_PROCESS_RES, LSS_VIEWS, Da3Depth,
 from geo_ego import draw_ego_default
 from geo_inpaint import DEFAULT_HOLE_FILL, fill_holes
 from geo_night_tone import DEFAULT_NIGHT_TONE, apply_tone
-from geo_reproject import (DYNAMIC_TAGS, EGO_HALF, load_meta, splat,
-                           transform_points)
+from geo_reproject import (DYNAMIC_TAGS, EGO_HALF, GT_FOV, GT_PITCH,
+                           GT_POS, GT_YAW, ego_matrix, load_meta,
+                           splat, transform_points)
 from geo_splat import edge_f1, splat_soft
 
 W, H = 768, 432
@@ -99,6 +100,28 @@ DA3_PREPROCESS_CHOICES = ("gpu_area", "cpu_batch", "gpu_bilinear")
 # 시맨틱 앵커 비교는 fused="cpu"를 명시해야 한다.
 DEFAULT_DA3_FUSED = "gpu"
 DA3_FUSED_CHOICES = ("gpu", "cpu")
+
+# 렌더·구성 기본값 (2026-12-20 Lee 결정: both+구성 GPU 확정).
+# both는 스플랫(점구름을 화면 픽셀에 가우시안 가중으로 번지게
+# 찍는 단계) GPU 투영+오프셋 순회 누적과, 추출 ego(자기 차량)
+# 고정 래스터 GPU float32 합성을 함께 쓰는 렌더다. 구성 GPU는
+# 프레임별 점구름을 GPU 텐서 캐시에 두고 자세 변환·ego 상자
+# 제외·동적 제외까지 GPU에서 수행해 렌더에 바로 넘긴다.
+# 근거: 같은 7쌍 both SSIM 0.5035·커버리지 0.9859로 base와
+# 동일하고 렌더 385.6ms -> 139.4ms/키프레임, 구성은 영상
+# 25키프레임에서 현행 재구성 406.1ms -> GPU cold 28.3ms/
+# warm 5.8ms/키프레임, 영상 SSIM 0.5480 동일이었다.
+# 점구름 캐시는 현재 누적 구간 밖 프레임을 폐기해 수명을
+# 제한한다(PointCache.prune_to_window). 구간은 short 기본
+# 오프셋 0/-2/-4/-6/-8이라 캐시는 최대 5프레임이다.
+# render_mode="base"/"ego_gpu"/"splat_gpu"와
+# construction_mode="cpu"는 비교용으로 명시할 수 있다.
+# 추출 ego 에셋이 없으면 ego 합성만 절차적 폴백으로 내려가고
+# 스플랫 GPU는 유지한다. CUDA가 없으면 기존 CPU 렌더로 간다.
+DEFAULT_RENDER_MODE = "both"
+RENDER_MODE_CHOICES = ("both", "base", "ego_gpu", "splat_gpu")
+DEFAULT_CONSTRUCTION_MODE = "gpu_cache"
+CONSTRUCTION_MODE_CHOICES = ("gpu_cache", "cpu")
 _IMAGENET_MEAN = (0.485, 0.456, 0.406)
 _IMAGENET_STD = (0.229, 0.224, 0.225)
 
@@ -483,6 +506,24 @@ class Da3DepthMode(Da3Depth):
         return result
 
 
+    def evict_frame(self, frame_dir):
+        """한 프레임의 깊이·RGB 캐시를 폐기한다.
+
+        점구름 캐시가 누적 구간 밖 프레임을 버릴 때 함께
+        호출해, 깊이 합성 캐시가 영상 길이에 비례해 자라지
+        않게 한다. 다시 필요해지면 preload부터 재계산한다.
+        폐기한 항목 수를 반환한다.
+        """
+        removed = 0
+        for cache in (self._cache, self._rgb_small_cache,
+                      self._img_cache, self._batch_preds,
+                      self._gpu_preds):
+            for key in list(cache):
+                if frame_dir in key:
+                    del cache[key]
+                    removed += 1
+        return removed
+
     def _geometry(self, name, img_shape):
         """카메라별 기하 텐서와 겹침 쌍 (한 번만 준비)."""
         if name in self._geom_gpu:
@@ -842,6 +883,214 @@ def _dirs32(name, w, h):
     return _dirs32_cache[key]
 
 
+def splat_gpu_offset(points, colors, radius_scale=2.0, cap=6,
+                     depth_tol=0.75, sigma_div=1.5, device="cuda"):
+    """GPU 투영 + 오프셋 순회 소프트 스플랫.
+
+    기존 splat_soft_torch와 같은 가중치(가우시안, sigma=
+    max(radius/1.5, 0.6))·깊이 허용오차(중심 최근접 깊이
+    +0.75m)를 쓴다. 차이는 투영을 GPU float32로 하고 기여
+    배열을 펼치지 않는 것뿐이라 픽셀 차이는 반올림 수준이다.
+    반환 (img uint8, hole bool, zbuf float32).
+    """
+    import torch
+    if isinstance(points, torch.Tensor):
+        pts = points.to(device=device, dtype=torch.float32)
+        col_all = colors.to(device=device, dtype=torch.float32)
+    else:
+        pts = torch.as_tensor(
+            np.ascontiguousarray(points, dtype=np.float32),
+            device=device)
+        col_all = torch.as_tensor(np.ascontiguousarray(colors),
+                                  device=device).float()
+    p, y = math.radians(GT_PITCH), math.radians(GT_YAW)
+    f = torch.tensor([math.cos(p) * math.cos(y),
+                      math.cos(p) * math.sin(y), math.sin(p)],
+                     dtype=torch.float32, device=device)
+    r = torch.tensor([-math.sin(y), math.cos(y), 0.0],
+                     dtype=torch.float32, device=device)
+    u = torch.cross(f, r, dim=0)
+    d = pts - torch.tensor(GT_POS, dtype=torch.float32, device=device)
+    depth = d @ f
+    fx = (W / 2.0) / math.tan(math.radians(GT_FOV) / 2.0)
+    u_px = W / 2.0 + fx * (d @ r) / depth
+    v_px = H / 2.0 - fx * (d @ u) / depth
+    valid = ((depth > 0.5) & (u_px >= -2) & (u_px <= W + 1)
+             & (v_px >= -2) & (v_px <= H + 1))
+    depth, col = depth[valid], col_all[valid]
+    base_u = torch.round(u_px[valid]).long()
+    base_v = torch.round(v_px[valid]).long()
+    inb = (base_u >= 0) & (base_u < W) & (base_v >= 0) & (base_v < H)
+    depth, col = depth[inb], col[inb]
+    base_u, base_v = base_u[inb], base_v[inb]
+    radius = torch.clamp(
+        torch.round(14.0 / torch.clamp(depth, min=1.0) * radius_scale),
+        1, cap).long()
+    order = torch.argsort(-radius, stable=True)
+    base_u, base_v = base_u[order], base_v[order]
+    depth, col, radius = depth[order], col[order], radius[order]
+    znear = torch.full((H * W,), float("inf"), device=device)
+    znear.scatter_reduce_(0, base_v * W + base_u, depth,
+                          reduce="amin", include_self=True)
+    # 가중치 표 [반경, dv+cap, du+cap]
+    offs = torch.arange(-cap, cap + 1, dtype=torch.float32,
+                        device=device)
+    dist2 = offs[None, :] ** 2 + offs[:, None] ** 2
+    rads = torch.arange(cap + 1, dtype=torch.float32, device=device)
+    sigma = torch.clamp(rads / sigma_div, min=0.6)
+    wtab = torch.exp(-dist2[None] / (2.0 * sigma[:, None, None] ** 2))
+    prefix = {k: int((radius >= k).sum()) for k in range(1, cap + 1)}
+    acc = torch.zeros((H * W, 4), device=device)
+    zbuf = torch.full((H * W,), float("inf"), device=device)
+    for dv in range(-cap, cap + 1):
+        for du in range(-cap, cap + 1):
+            n = prefix[max(abs(du), abs(dv), 1)]
+            if n == 0:
+                continue
+            uu, vv = base_u[:n] + du, base_v[:n] + dv
+            ok = (uu >= 0) & (uu < W) & (vv >= 0) & (vv < H)
+            idx = torch.nonzero(ok).flatten()
+            if len(idx) == 0:
+                continue
+            lin = vv[idx] * W + uu[idx]
+            dep = depth[idx]
+            keep = dep <= znear[lin] + depth_tol
+            idx, lin, dep = idx[keep], lin[keep], dep[keep]
+            if len(idx) == 0:
+                continue
+            w = wtab[radius[idx], dv + cap, du + cap]
+            vals = torch.cat([col[idx] * w[:, None], w[:, None]], dim=1)
+            acc.index_add_(0, lin, vals)
+            zbuf.scatter_reduce_(0, lin, dep, reduce="amin",
+                                 include_self=True)
+    wsum = acc[:, 3]
+    hole = wsum <= 0
+    img = torch.zeros((H * W, 3), device=device)
+    img[~hole] = acc[~hole, :3] / wsum[~hole, None]
+    img = img.reshape(H, W, 3).clamp(0, 255).to(torch.uint8)
+    return (img.cpu().numpy(), hole.reshape(H, W).cpu().numpy(),
+            zbuf.reshape(H, W).cpu().numpy())
+
+
+class EgoGpu:
+    """추출 ego 고정 래스터를 GPU float32로 합성한다.
+
+    draw_extracted와 같은 수식(슈퍼샘플 2배, 배경 깊이 가림,
+    알파 합성, 평균 다운샘플, 커버리지 절반 이상 z버퍼 갱신)을
+    쓰되 float64 전체 화면 numpy 반복 대신 GPU 텐서로 한다.
+    """
+
+    def __init__(self, width=W, height=H, supersample=2,
+                 brightness=1.0, device="cuda"):
+        import torch
+        from geo_ego_extracted import _raster_cache, get_parts
+        from geo_ego_extracted import draw_extracted
+        self.ss = supersample
+        self.device = device
+        parts = get_parts()
+        # 캐시 채우기 (첫 래스터 비용은 워밍업에서 제외)
+        dummy = np.zeros((height, width, 3), dtype=np.uint8)
+        dz = np.full((height, width), np.inf, dtype=np.float32)
+        draw_extracted(parts, dummy, dz, supersample=supersample,
+                       brightness=brightness)
+        key = (id(parts), width * supersample, height * supersample,
+               brightness)
+        color, depth, alpha = _raster_cache[key]
+        self.color = torch.as_tensor(
+            np.ascontiguousarray(color, dtype=np.float32), device=device)
+        self.depth = torch.as_tensor(
+            np.ascontiguousarray(depth, dtype=np.float32), device=device)
+        self.alpha = torch.as_tensor(
+            np.ascontiguousarray(alpha, dtype=np.float32), device=device)
+
+    def __call__(self, img, zbuf):
+        import torch
+        ss = self.ss
+        height, width = img.shape[:2]
+        bg = torch.as_tensor(np.ascontiguousarray(img), device=self.device)
+        bg = bg.float().repeat_interleave(ss, 0).repeat_interleave(ss, 1)
+        bg_depth = torch.as_tensor(
+            np.ascontiguousarray(zbuf), device=self.device)
+        bg_depth = bg_depth.repeat_interleave(ss, 0) \
+            .repeat_interleave(ss, 1)
+        visible = (self.depth < bg_depth) & (self.alpha > 0)
+        a = torch.where(visible, self.alpha,
+                        torch.zeros_like(self.alpha))[..., None]
+        comp = self.color * a + bg * (1 - a)
+        out = comp.reshape(height, ss, width, ss, 3).mean(dim=(1, 3))
+        out = out.clamp(0, 255).to(torch.uint8).cpu().numpy()
+        ego_depth = torch.where(
+            visible & (self.alpha > 0.5), self.depth,
+            torch.full_like(self.depth, float("inf")))
+        ego_depth = ego_depth.reshape(height, ss, width, ss) \
+            .amin(dim=(1, 3))
+        cov = (visible & (self.alpha > 0.5)).float() \
+            .reshape(height, ss, width, ss).mean(dim=(1, 3))
+        zb = torch.as_tensor(np.ascontiguousarray(zbuf),
+                             device=self.device).clone()
+        upd = cov >= 0.5
+        zb[upd] = torch.minimum(zb[upd], ego_depth[upd])
+        return out, zb.cpu().numpy()
+
+_ego_gpu_cache = {}
+
+
+def _cuda_available():
+    try:
+        import torch
+        return torch.cuda.is_available()
+    except ImportError:
+        return False
+
+
+def _to_numpy(points, colors):
+    """GPU 텐서 점구름을 CPU 비교 경로용 numpy로 내린다."""
+    try:
+        import torch
+    except ImportError:
+        return points, colors
+    if isinstance(points, torch.Tensor):
+        points = points.detach().cpu().numpy()
+    if isinstance(colors, torch.Tensor):
+        colors = colors.detach().cpu().numpy()
+    return points, colors
+
+
+def draw_ego_gpu_or_default(img, zbuf, brightness=1.0):
+    """추출 ego GPU 합성(both의 ego 부분)을 기본으로 쓴다.
+
+    EGO_RENDERER가 procedural/box면 그 선택을 존중해 기존
+    합성으로 간다. auto에서 추출 에셋/CUDA가 없으면 절차적
+    폴백으로 내려간다. extracted 명시 시 실패를 숨기지 않는다.
+    밝기별로 EgoGpu 래스터를 캐시하므로 야간 0.5배도 같은
+    경로를 탄다.
+    """
+    if brightness <= 0:
+        raise ValueError(f"ego brightness는 양수여야 한다: {brightness}")
+    choice = (os.environ.get("EGO_RENDERER") or "auto").lower()
+    if choice in ("procedural", "box") or not _cuda_available():
+        return draw_ego_default(img, zbuf, brightness=brightness)
+    key = (img.shape[1], img.shape[0], float(brightness))
+    ego_gpu = _ego_gpu_cache.get(key)
+    if ego_gpu is None:
+        try:
+            ego_gpu = EgoGpu(width=key[0], height=key[1],
+                             brightness=brightness)
+        except Exception:
+            if choice == "extracted":
+                raise
+            return draw_ego_default(img, zbuf,
+                                    brightness=brightness)
+        _ego_gpu_cache[key] = ego_gpu
+    out = ego_gpu(img, zbuf)
+    try:
+        import geo_ego
+        geo_ego._ego_default_last_used = "extracted"
+    except Exception:
+        pass
+    return out
+
+
 def frame_points_mode(da3, frame_dir, dynamic_mode, is_past):
     """dynamic_mode: 'sem' | 'geo' | 'none'. geo/none은 과거 점
     필터를 호출자가 적용하므로 여기서는 제외하지 않는다."""
@@ -942,31 +1191,297 @@ def collect_variant(data_root, run, index, da3_by_anchor, variant,
                   if s.get("gt_all")] or [np.nan]))})
 
 
+class PointCache:
+    """프레임별 점구름(자기 ego 좌표계) 캐시.
+
+    영상에서는 각 프레임이 현재 1회+과거 4회로 재사용되므로,
+    깊이에서 점구름을 만드는 비용을 한 번만 낸다. 자세 변환과
+    동적 제외는 키프레임마다 다시 한다(현재 자세 기준이라서).
+    """
+
+    def __init__(self, da3, prune_window=True):
+        self.da3 = da3
+        self.prune_window = prune_window
+        self.cache = {}
+        self.timers = {"frame_points_s": 0.0, "transform_dyn_s": 0.0,
+                       "concat_s": 0.0}
+        self.misses = 0
+        self.evicted = 0
+        self.max_entries = 0
+
+    def _cached_dirs(self):
+        dirs = set(self.cache)
+        dirs.update(getattr(self, "gpu_cache", {}))
+        return dirs
+
+    def _note_entries(self):
+        self.max_entries = max(self.max_entries,
+                               len(self._cached_dirs()))
+
+    @staticmethod
+    def _frame_index(frame_dir):
+        name = os.path.basename(os.path.normpath(frame_dir))
+        if not name.startswith("frame_"):
+            return None
+        try:
+            return int(name[6:])
+        except ValueError:
+            return None
+
+    def _evict(self, frame_dir):
+        removed = False
+        if frame_dir in self.cache:
+            del self.cache[frame_dir]
+            removed = True
+        gpu_cache = getattr(self, "gpu_cache", None)
+        if gpu_cache is not None and frame_dir in gpu_cache:
+            del gpu_cache[frame_dir]
+            removed = True
+        if removed:
+            self.evicted += 1
+            evict = getattr(self.da3, "evict_frame", None)
+            if evict is not None:
+                evict(frame_dir)
+        return removed
+
+    def prune_to_window(self, data_root, run, index,
+                        offsets=DEFAULT_TEMPORAL_OFFSETS):
+        """누적 구간 밖 점구름을 폐기해 캐시 수명을 제한한다.
+
+        short 기본 오프셋(0/-2/-4/-6/-8)에서는 현재 키프레임
+        기준 과거 8프레임까지만 남으므로 캐시는 최대
+        5프레임이다. 다른 run의 프레임도 함께 버린다.
+        폐기한 프레임 수를 반환한다.
+        """
+        run_dir = os.path.join(data_root, run)
+        lo = index + min(offsets)
+        hi = index + max(offsets)
+        removed = 0
+        for frame_dir in list(self._cached_dirs()):
+            idx = self._frame_index(frame_dir)
+            if (os.path.dirname(os.path.normpath(frame_dir)) != run_dir
+                    or idx is None or idx < lo or idx > hi):
+                removed += int(self._evict(frame_dir))
+        return removed
+
+    def clear(self):
+        """구간 종료 시 캐시를 전부 비운다. 폐기 수를 반환한다."""
+        removed = 0
+        for frame_dir in list(self._cached_dirs()):
+            removed += int(self._evict(frame_dir))
+        return removed
+
+    def cache_bytes(self):
+        total = sum(p.nbytes + c.nbytes
+                    for p, c in self.cache.values())
+        for pts, cols in getattr(self, "gpu_cache", {}).values():
+            total += (pts.numel() * pts.element_size()
+                      + cols.numel() * cols.element_size())
+        return int(total)
+
+    def stats(self):
+        return {"entries": len(self._cached_dirs()),
+                "max_entries": self.max_entries,
+                "misses": self.misses,
+                "evicted": self.evicted,
+                "cache_bytes": self.cache_bytes(),
+                "prune_window": self.prune_window}
+
+    def frame_points(self, frame_dir):
+        if frame_dir not in self.cache:
+            t0 = time.perf_counter()
+            pts, cols, _ = frame_points_mode(
+                self.da3, frame_dir, "geo", is_past=False)
+            self.timers["frame_points_s"] += time.perf_counter() - t0
+            self.cache[frame_dir] = (pts, cols)
+            self.misses += 1
+            self._note_entries()
+        return self.cache[frame_dir]
+
+    def collect(self, data_root, run, index,
+                offsets=DEFAULT_TEMPORAL_OFFSETS):
+        if self.prune_window:
+            self.prune_to_window(data_root, run, index, offsets)
+        run_dir = os.path.join(data_root, run)
+        cur_dir = os.path.join(run_dir, f"frame_{index:06d}")
+        cur_meta = load_meta(cur_dir)
+        cur_pts, cur_cols = self.frame_points(cur_dir)
+        pts_list, col_list = [cur_pts], [cur_cols]
+        dyn_ref = prepare_dynamic_reference(cur_pts)
+        for off in offsets[1:]:
+            idx = index + off
+            if idx < 0:
+                continue
+            frame_dir = os.path.join(run_dir, f"frame_{idx:06d}")
+            if not os.path.isdir(frame_dir):
+                continue
+            pts, cols = self.frame_points(frame_dir)
+            t0 = time.perf_counter()
+            pts = transform_points(pts, load_meta(frame_dir), cur_meta)
+            keep = ~((np.abs(pts[:, 0]) < EGO_HALF[0] + 0.25)
+                     & (np.abs(pts[:, 1]) < EGO_HALF[1] + 0.25)
+                     & (pts[:, 2] < EGO_HALF[2]))
+            sub = np.flatnonzero(keep)
+            dyn = geometric_dynamic_keep(pts, reference=dyn_ref,
+                                         indices=sub)
+            final = sub[dyn]
+            pts_list.append(pts[final])
+            col_list.append(cols[final])
+            self.timers["transform_dyn_s"] += time.perf_counter() - t0
+        t0 = time.perf_counter()
+        out = (np.concatenate(pts_list), np.concatenate(col_list))
+        self.timers["concat_s"] += time.perf_counter() - t0
+        return out
+
+
+class PointCacheGpu(PointCache):
+    """점구름 캐시를 GPU 텐서로 두고 구성까지 GPU에서 한다.
+
+    자세 변환·ego 상자 제외·동적 제외(현재 복셀 격자 27 이웃
+    팽창 조회)를 GPU 텐서 연산으로 수행하고, 결과를 GPU에 둔
+    채 splat_gpu_offset에 바로 넘긴다. 판정 수식은 CPU 구성과
+    동일하다.
+    """
+
+    def __init__(self, da3, device="cuda", prune_window=True):
+        super().__init__(da3, prune_window=prune_window)
+        self.device = device
+        self.gpu_cache = {}
+
+    def frame_points_gpu(self, frame_dir):
+        import torch
+        if frame_dir not in self.gpu_cache:
+            pts, cols = self.frame_points(frame_dir)
+            self.gpu_cache[frame_dir] = (
+                torch.as_tensor(np.ascontiguousarray(pts),
+                                device=self.device),
+                torch.as_tensor(np.ascontiguousarray(cols),
+                                device=self.device))
+            # GPU 복사본만 남긴다. CPU/GPU 중복 보관을 없애
+            # 캐시 상한이 프레임 수 x 점구름 1벌로 읽힌다.
+            self.cache.pop(frame_dir, None)
+            self._note_entries()
+        return self.gpu_cache[frame_dir]
+
+    def _dilated_grid(self, cur_pts):
+        import torch
+        import torch.nn.functional as F
+        cell = torch.clamp(
+            torch.floor(cur_pts / VOXEL).long() + 256, 0, 511)
+        lo = torch.clamp(cell.amin(dim=0) - 1, 0, 511)
+        hi = torch.clamp(cell.amax(dim=0) + 1, 0, 511)
+        dims = (hi - lo + 1).tolist()
+        grid = torch.zeros(dims, dtype=torch.bool, device=self.device)
+        q = cell - lo
+        grid[q[:, 0], q[:, 1], q[:, 2]] = True
+        dilated = F.max_pool3d(
+            grid.float()[None, None], kernel_size=3, stride=1,
+            padding=1)[0, 0] > 0
+        return dilated, lo, hi
+
+    def collect_gpu(self, data_root, run, index,
+                    offsets=DEFAULT_TEMPORAL_OFFSETS):
+        import torch
+        if self.prune_window:
+            self.prune_to_window(data_root, run, index, offsets)
+        run_dir = os.path.join(data_root, run)
+        cur_dir = os.path.join(run_dir, f"frame_{index:06d}")
+        cur_meta = load_meta(cur_dir)
+        cur_pts, cur_cols = self.frame_points_gpu(cur_dir)
+        pts_list, col_list = [cur_pts], [cur_cols]
+        t0 = time.perf_counter()
+        dilated, lo, hi = self._dilated_grid(cur_pts)
+        _r_to, t_to = ego_matrix(cur_meta)
+        for off in offsets[1:]:
+            idx = index + off
+            if idx < 0:
+                continue
+            frame_dir = os.path.join(run_dir, f"frame_{idx:06d}")
+            if not os.path.isdir(frame_dir):
+                continue
+            pts, cols = self.frame_points_gpu(frame_dir)
+            r_from, t_from = ego_matrix(load_meta(frame_dir))
+            r_to, _ = ego_matrix(cur_meta)
+            matrix = torch.as_tensor(
+                (r_from.T @ r_to).astype(np.float32),
+                device=self.device)
+            offset = torch.as_tensor(
+                ((t_from - t_to) @ r_to).astype(np.float32),
+                device=self.device)
+            pts = pts @ matrix + offset
+            ego_keep = ~((pts[:, 0].abs() < EGO_HALF[0] + 0.25)
+                         & (pts[:, 1].abs() < EGO_HALF[1] + 0.25)
+                         & (pts[:, 2] < EGO_HALF[2]))
+            cell = torch.clamp(
+                torch.floor(pts / VOXEL).long() + 256, 0, 511)
+            inside = ((cell >= lo) & (cell <= hi)).all(dim=1)
+            hit = torch.zeros(len(pts), dtype=torch.bool,
+                              device=self.device)
+            q = cell[inside] - lo
+            hit[inside] = dilated[q[:, 0], q[:, 1], q[:, 2]]
+            keep = ego_keep & ((pts[:, 2] < GROUND_Z_MAX) | hit)
+            pts_list.append(pts[keep])
+            col_list.append(cols[keep])
+        torch.cuda.synchronize()
+        self.timers["transform_dyn_s"] += time.perf_counter() - t0
+        t0 = time.perf_counter()
+        out = (torch.cat(pts_list), torch.cat(col_list))
+        torch.cuda.synchronize()
+        self.timers["concat_s"] += time.perf_counter() - t0
+        return out
+
+
 def render(points, colors, modes=("soft_r2", "soft_r3", "median5"),
            hole_fill=DEFAULT_HOLE_FILL, return_zbuf=False,
-           ego_brightness=1.0):
-    """최종 렌더. ego는 기본 렌더러(로컬 추출 Model3 v2,
-    없으면 절차적 메시 폴백)를 쓴다. EGO_RENDERER로 강제 가능.
+           ego_brightness=1.0, render_mode=DEFAULT_RENDER_MODE):
+    """최종 렌더. 기본은 both(2026-12-20 Lee 결정)다.
+
+    both = 스플랫 GPU 투영+오프셋 순회 누적(splat_gpu_offset)
+    + 추출 ego GPU float32 합성(EgoGpu). ego는 로컬 추출
+    Model3 v2를 쓰고, 에셋이 없으면 ego 합성만 절차적 메시
+    폴백으로 내려간다. EGO_RENDERER로 강제 가능.
+    render_mode="base"(기존 스플랫+CPU ego 합성),
+    "ego_gpu", "splat_gpu"는 비교용으로 명시할 수 있다.
+    CUDA가 없으면 both여도 기존 CPU 렌더로 간다.
     구멍 채움 기본값은 harmonic_fast(2026-12-20 Lee 결정)이고,
     hole_fill="nearest"로 기존 방식을 비교용으로 쓸 수 있다.
     주의: 2026-12-19 시맨틱 제거 실험 수치는 박스 ego 기준이라,
     이 함수 재실행 수치는 그때와 직접 비교하면 안 된다."""
+    if render_mode not in RENDER_MODE_CHOICES:
+        raise ValueError(render_mode)
+    use_splat_gpu = (render_mode in ("both", "splat_gpu")
+                     and _cuda_available())
+    use_ego_gpu = render_mode in ("both", "ego_gpu")
+    cpu_points, cpu_colors = (points, colors) if use_splat_gpu \
+        else _to_numpy(points, colors)
     out = {}
     for name, scale in (("soft_r2", 2.0), ("soft_r3", 3.0)):
         if name not in modes:
             continue
-        img, hole, zbuf = splat_soft(points, colors, scale)
-        img, zbuf = draw_ego_default(img, zbuf,
-                                     brightness=ego_brightness)
+        if use_splat_gpu:
+            img, hole, zbuf = splat_gpu_offset(points, colors, scale)
+        else:
+            img, hole, zbuf = splat_soft(cpu_points, cpu_colors, scale)
+        if use_ego_gpu:
+            img, zbuf = draw_ego_gpu_or_default(
+                img, zbuf, brightness=ego_brightness)
+        else:
+            img, zbuf = draw_ego_default(img, zbuf,
+                                         brightness=ego_brightness)
         hole = ~np.isfinite(zbuf)
         filled = fill_holes(img, hole, hole_fill)
         out[name] = ((filled, float((~hole).mean()), zbuf)
                      if return_zbuf
                      else (filled, float((~hole).mean())))
     if "median5" in modes:
-        img, hole, zbuf = splat(points, colors)
-        img, zbuf = draw_ego_default(img, zbuf,
-                                     brightness=ego_brightness)
+        cpu_points, cpu_colors = _to_numpy(points, colors)
+        img, hole, zbuf = splat(cpu_points, cpu_colors)
+        if use_ego_gpu:
+            img, zbuf = draw_ego_gpu_or_default(
+                img, zbuf, brightness=ego_brightness)
+        else:
+            img, zbuf = draw_ego_default(img, zbuf,
+                                         brightness=ego_brightness)
         hole = ~np.isfinite(zbuf)
         filled = fill_holes(img, hole, hole_fill)
         med = median_filter(filled, 5)
