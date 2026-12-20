@@ -1,0 +1,36 @@
+         133523 function calls (120940 primitive calls) in 3.955 seconds
+
+   Ordered by: cumulative time
+   List reduced from 756 to 28 due to restriction <28>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+       20    0.000    0.000    2.111    0.106 ~/carla-work/geo_preprocess_gpu.py:186(fused_depth)
+       20    0.004    0.000    2.111    0.106 ~/carla-work/geo_nosem.py:323(fused_depth)
+       20    0.054    0.003    2.027    0.101 ~/carla-work/geo_nosem.py:332(_fused_depth_uncached)
+        5    0.001    0.000    1.173    0.235 ~/carla-work/geo_preprocess_gpu.py:126(_batch_predict)
+   2000/5    0.004    0.000    0.768    0.154 ~/carla-work/venv-da3/lib/python3.12/site-packages/torch/nn/modules/module.py:1783(_wrapped_call_impl)
+       25    0.000    0.000    0.752    0.030 python3.12/concurrent/futures/_base.py:612(result_iterator)
+       20    0.000    0.000    0.751    0.038 python3.12/concurrent/futures/_base.py:314(_result_or_cancel)
+       20    0.000    0.000    0.706    0.035 python3.12/concurrent/futures/_base.py:428(result)
+       20    0.000    0.000    0.569    0.028 python3.12/threading.py:1117(join)
+       20    0.000    0.000    0.568    0.028 python3.12/threading.py:1155(_wait_for_tstate_lock)
+       60    0.341    0.006    0.539    0.009 ~/carla-work/geo_nosem.py:73(geometric_anchor_mask)
+       20    0.470    0.024    0.489    0.024 ~/carla-work/da3_multiview.py:205(fuse_depths)
+3878/2782    0.015    0.000    0.459    0.000 ~/carla-work/venv-da3/lib/python3.12/site-packages/PIL/PngImagePlugin.py:1012(load_read)
+       81    0.001    0.000    0.415    0.005 ~/carla-work/venv-da3/lib/python3.12/site-packages/PIL/Image.py:2332(resize)
+   2000/5    0.006    0.000    0.414    0.083 ~/carla-work/venv-da3/lib/python3.12/site-packages/torch/nn/modules/module.py:1791(_call_impl)
+       81    0.414    0.005    0.414    0.005 {method 'resize' of 'ImagingCore' objects}
+    54/53    0.002    0.000    0.393    0.007 python3.12/threading.py:323(wait)
+        1    0.000    0.000    0.357    0.357 ~/carla-work/geo_preprocess_gpu.py:193(render_timed)
+        5    0.000    0.000    0.353    0.071 python3.12/concurrent/futures/_base.py:646(__exit__)
+        5    0.000    0.000    0.353    0.071 python3.12/concurrent/futures/thread.py:220(shutdown)
+     20/5    0.000    0.000    0.351    0.070 python3.12/threading.py:1018(_bootstrap)
+     20/5    0.000    0.000    0.351    0.070 python3.12/threading.py:1058(_bootstrap_inner)
+       20    0.001    0.000    0.327    0.016 ~/carla-work/da3_joint.py:228(joint_align)
+        5    0.000    0.000    0.324    0.065 ~/carla-work/venv-da3/lib/python3.12/site-packages/torch/utils/_contextlib.py:154(inference_mode)
+        5    0.000    0.000    0.324    0.065 ~/carla-work/venv-da3/lib/python3.12/site-packages/torch/autograd/grad_mode.py:294(__exit__)
+        5    0.000    0.000    0.324    0.065 ~/carla-work/venv-da3/lib/python3.12/site-packages/depth_anything_3/api.py:99(forward)
+        5    0.000    0.000    0.323    0.065 ~/carla-work/venv-da3/lib/python3.12/site-packages/depth_anything_3/model/da3.py:100(forward)
+       15    0.000    0.000    0.294    0.020 ~/carla-work/venv-da3/lib/python3.12/site-packages/torch/cuda/__init__.py:1361(synchronize)
+
+
