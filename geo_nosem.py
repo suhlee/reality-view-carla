@@ -69,6 +69,60 @@ DEFAULT_TEMPORAL_OFFSETS = (0, -2, -4, -6, -8)
 DEFAULT_DA3_COLLECTION = "batch_base336"
 DEFAULT_DA3_BATCH = True
 
+# DA3 전처리 기본값 (2026-12-20 Lee 결정: gpu_area 확정).
+# 가상 핀홀 뷰 640x480을 336x252로 축소하고 ImageNet 평균·
+# 표준편차로 정규화하는 전처리를, 12뷰 한 텐서로 GPU에서
+# area 축소+정규화로 한 번에 한다. 근거: 같은 7쌍 전처리
+# 76.6ms/프레임 -> 3.9ms, 고유 프레임당 0.920초 -> 0.843초,
+# SSIM 0.5040 -> 0.5034(-0.0006), 커버리지 0.9843 -> 0.9859.
+# CPU 전처리와 깊이가 완전 동일하진 않다(평균 상대 차이
+# 1.70%, cv2 INTER_AREA와 torch area 축소 경계 가중 차이).
+# preprocess="cpu_batch" 명시 시 기존 뷰별 CPU 전처리를
+# 비교용으로 쓸 수 있고, "gpu_bilinear"도 비교용이다.
+DEFAULT_DA3_PREPROCESS = "gpu_area"
+DA3_PREPROCESS_CHOICES = ("gpu_area", "cpu_batch", "gpu_bilinear")
+_IMAGENET_MEAN = (0.485, 0.456, 0.406)
+_IMAGENET_STD = (0.229, 0.224, 0.225)
+
+
+def da3_target_size(w, h, process_res, patch=14):
+    """InputProcessor upper_bound_resize + patch 배수 반올림 재현."""
+    longest = max(w, h)
+    if longest != process_res:
+        scale = process_res / float(longest)
+        w = max(1, int(round(w * scale)))
+        h = max(1, int(round(h * scale)))
+
+    def nearest(x):
+        down = (x // patch) * patch
+        up = down + patch
+        return up if abs(up - x) <= abs(x - down) else down
+    return max(patch, nearest(w)), max(patch, nearest(h))
+
+
+def gpu_preprocess(torch, arrs, process_res, mode="gpu_area"):
+    """뷰 uint8 배열 목록 -> (B,1,3,H,W) 정규화 GPU 텐서.
+
+    gpu_area가 기본값이다. gpu_bilinear는 비교용이다.
+    """
+    import torch.nn.functional as F
+    if mode not in ("gpu_area", "gpu_bilinear"):
+        raise ValueError(mode)
+    h, w = arrs[0].shape[:2]
+    tw, th = da3_target_size(w, h, process_res)
+    x = torch.from_numpy(np.stack(arrs)).cuda()
+    x = x.permute(0, 3, 1, 2).float() / 255.0
+    if (tw, th) != (w, h):
+        if mode == "gpu_area":
+            x = F.interpolate(x, size=(th, tw), mode="area")
+        else:
+            x = F.interpolate(x, size=(th, tw), mode="bilinear",
+                              align_corners=False, antialias=True)
+    mean = torch.tensor(_IMAGENET_MEAN, device="cuda").view(1, 3, 1, 1)
+    std = torch.tensor(_IMAGENET_STD, device="cuda").view(1, 3, 1, 1)
+    x = (x - mean) / std
+    return x[:, None].contiguous()
+
 
 def geometric_anchor_mask(pred, cos_axis, ground_t):
     """시맨틱 없이 지면 앵커 픽셀을 고른다.
@@ -207,7 +261,8 @@ class Da3DepthMode(Da3Depth):
                  unfold_w=640, unfold_h=480,
                  process_res=DEFAULT_PROCESS_RES, views=None,
                  night=False, night_tone=None,
-                 batch=DEFAULT_DA3_BATCH):
+                 batch=DEFAULT_DA3_BATCH,
+                 preprocess=DEFAULT_DA3_PREPROCESS):
         super().__init__(model_path, process_res=process_res)
         # 품질 교환 변형 옵션. process_res 기본값 336은
         # 2026-12-20 Lee 결정, 기존 504는 명시하면 비교용.
@@ -228,6 +283,9 @@ class Da3DepthMode(Da3Depth):
         # 없으므로 기본 끔 (2026-12-19 속도 최적화).
         self.eval_gt = eval_gt
         self.batch = batch
+        if preprocess not in DA3_PREPROCESS_CHOICES:
+            raise ValueError(preprocess)
+        self.preprocess = preprocess
         self._batch_preds = {}
         self._cache = {}
         self._rgb_small_cache = {}
@@ -282,15 +340,20 @@ class Da3DepthMode(Da3Depth):
                                    out_h=self.unfold_h)
                 arrs.append(view["image"])
                 owners.append(name)
-        tensors = []
-        for arr in arrs:
-            imgs_cpu, ex, ix = self.model._preprocess_inputs(
-                [arr], None, None, self.process_res,
-                "upper_bound_resize")
-            imgs, _ex, _ix = self.model._prepare_model_inputs(
-                imgs_cpu, ex, ix)
-            tensors.append(imgs)
-        batch = self.torch.cat(tensors, dim=0)
+        if self.preprocess == "cpu_batch":
+            # 비교용: 뷰별 CPU 전처리 (gpu_area 확정 전 기본).
+            tensors = []
+            for arr in arrs:
+                imgs_cpu, ex, ix = self.model._preprocess_inputs(
+                    [arr], None, None, self.process_res,
+                    "upper_bound_resize")
+                imgs, _ex, _ix = self.model._prepare_model_inputs(
+                    imgs_cpu, ex, ix)
+                tensors.append(imgs)
+            batch = self.torch.cat(tensors, dim=0)
+        else:
+            batch = gpu_preprocess(self.torch, arrs,
+                                   self.process_res, self.preprocess)
         self.torch.cuda.synchronize()
         t0 = time.time()
         with self.torch.no_grad():

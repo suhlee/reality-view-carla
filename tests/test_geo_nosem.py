@@ -8,6 +8,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 from geo_da3 import DEFAULT_PROCESS_RES, Da3Depth
 from geo_nosem import (DEFAULT_ACCUMULATION, DEFAULT_DA3_BATCH,
                        DEFAULT_DA3_COLLECTION,
+                       DEFAULT_DA3_PREPROCESS,
                        DEFAULT_TEMPORAL_OFFSETS, Da3DepthMode,
                        collect_variant, geometric_anchor_mask,
                        geometric_dynamic_keep)
@@ -147,3 +148,16 @@ def test_default_da3_collection_is_batch_base336():
     params = inspect.signature(Da3DepthMode.__init__).parameters
     assert params["batch"].default is DEFAULT_DA3_BATCH
     assert params["process_res"].default == DEFAULT_PROCESS_RES
+
+
+def test_default_da3_preprocess_is_gpu_area():
+    # 2026-12-20 Lee 결정: gpu_area 기본 확정.
+    # 12뷰 GPU area 축소+정규화가 기본 전처리이고,
+    # cpu_batch 명시 시에만 뷰별 CPU 전처리다.
+    import inspect
+
+    from geo_nosem import da3_target_size
+    assert DEFAULT_DA3_PREPROCESS == "gpu_area"
+    params = inspect.signature(Da3DepthMode.__init__).parameters
+    assert params["preprocess"].default == DEFAULT_DA3_PREPROCESS
+    assert da3_target_size(640, 480, 336) == (336, 252)

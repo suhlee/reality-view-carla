@@ -52,6 +52,7 @@ from geo_inpaint import DEFAULT_HOLE_FILL
 from geo_night_tone import DEFAULT_NIGHT_TONE
 from geo_nosem import (DEFAULT_ACCUMULATION, DEFAULT_DA3_BATCH,
                        DEFAULT_DA3_COLLECTION,
+                       DEFAULT_DA3_PREPROCESS,
                        DEFAULT_TEMPORAL_OFFSETS, Da3DepthMode,
                        collect_variant, render)
 from geo_slerp import (DEFAULT_DISPLAY_MODE, DISPLAY_DELAY_S,
@@ -158,6 +159,8 @@ def main():
                "da3_collection": DEFAULT_DA3_COLLECTION,
                "da3_batch": da3.batch,
                "da3_batch_default": DEFAULT_DA3_BATCH,
+               "da3_preprocess": da3.preprocess,
+               "da3_preprocess_default": DEFAULT_DA3_PREPROCESS,
                "hole_fill": DEFAULT_HOLE_FILL,
                "night": args.night,
                "night_tone": da3.night_tone,

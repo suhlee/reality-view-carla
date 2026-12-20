@@ -8,8 +8,8 @@ ImageNet 정규화)는 뷰마다 CPU에서 _preprocess_inputs를 따로
 한 번에 하는 변형과 비교한다.
 
 변형:
-- cpu_batch: 현행 기본 재현 (뷰별 CPU 전처리)
-- gpu_area: GPU F.interpolate area 축소 + 정규화
+- cpu_batch: gpu_area 확정 전 기본 재현 (뷰별 CPU 전처리)
+- gpu_area: GPU F.interpolate area 축소 + 정규화 (현행 기본)
 - gpu_bilinear: GPU F.interpolate bilinear(antialias) + 정규화
 
 같은 7쌍(short 0.4초 누적, soft r2, harmonic_fast)에서
@@ -37,54 +37,22 @@ from geo_da3 import image_metrics
 from geo_ego import draw_ego_default
 from geo_inpaint import fill_holes
 from geo_night_tone import apply_tone
-from geo_nosem import Da3DepthMode, collect_variant
+from geo_nosem import (Da3DepthMode, collect_variant,
+                       da3_target_size, gpu_preprocess)
 from geo_splat import splat_soft
 
 PAIRS = [("town12_clear", 55), ("town15_clear", 10),
          ("town15_clear", 260), ("town15_clear", 495),
          ("town10_rain", 10), ("town10_rain", 320),
          ("town10_rain", 495)]
-MEAN = (0.485, 0.456, 0.406)
-STD = (0.229, 0.224, 0.225)
 STAGES = ("decode", "unfold_batch", "preprocess", "forward",
           "depth_post", "fused", "collect_rest", "render_splat",
           "render_ego", "render_hole")
 
 
-def target_size(w, h, process_res, patch=14):
-    """InputProcessor upper_bound_resize + patch 배수 반올림 재현."""
-    longest = max(w, h)
-    if longest != process_res:
-        scale = process_res / float(longest)
-        w = max(1, int(round(w * scale)))
-        h = max(1, int(round(h * scale)))
-
-    def nearest(x):
-        down = (x // patch) * patch
-        up = down + patch
-        return up if abs(up - x) <= abs(x - down) else down
-    return max(patch, nearest(w)), max(patch, nearest(h))
-
-
-def gpu_preprocess(torch, arrs, process_res, mode):
-    """12뷰 uint8 배열 -> (B,1,3,H,W) 정규화 GPU 텐서."""
-    import torch.nn.functional as F
-    h, w = arrs[0].shape[:2]
-    tw, th = target_size(w, h, process_res)
-    x = torch.from_numpy(np.stack(arrs)).cuda()
-    x = x.permute(0, 3, 1, 2).float() / 255.0
-    if (tw, th) != (w, h):
-        if mode == "gpu_area":
-            x = F.interpolate(x, size=(th, tw), mode="area")
-        elif mode == "gpu_bilinear":
-            x = F.interpolate(x, size=(th, tw), mode="bilinear",
-                              align_corners=False, antialias=True)
-        else:
-            raise ValueError(mode)
-    mean = torch.tensor(MEAN, device="cuda").view(1, 3, 1, 1)
-    std = torch.tensor(STD, device="cuda").view(1, 3, 1, 1)
-    x = (x - mean) / std
-    return x[:, None].contiguous()
+# target_size/gpu_preprocess 본체는 geo_nosem 기본 경로로 이동했다
+# (2026-12-20 gpu_area 기본 확정). 실험 스크립트 호환용 별칭.
+target_size = da3_target_size
 
 
 class ProfileDa3(Da3DepthMode):
@@ -92,8 +60,8 @@ class ProfileDa3(Da3DepthMode):
 
     def __init__(self, *a, preprocess="cpu_batch", **kw):
         kw["batch"] = True
+        kw["preprocess"] = preprocess
         super().__init__(*a, **kw)
-        self.preprocess = preprocess
         self.timers = {s: [] for s in STAGES}
         self.last_batch_tensor = None
 
