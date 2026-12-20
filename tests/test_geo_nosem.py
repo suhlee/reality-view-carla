@@ -6,7 +6,8 @@ import numpy as np
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 
 from geo_da3 import DEFAULT_PROCESS_RES, Da3Depth
-from geo_nosem import (DEFAULT_ACCUMULATION,
+from geo_nosem import (DEFAULT_ACCUMULATION, DEFAULT_DA3_BATCH,
+                       DEFAULT_DA3_COLLECTION,
                        DEFAULT_TEMPORAL_OFFSETS, Da3DepthMode,
                        collect_variant, geometric_anchor_mask,
                        geometric_dynamic_keep)
@@ -133,3 +134,16 @@ def test_default_night_tone_gamma045_s060():
                else DEFAULT_NIGHT_TONE if night else "identity")
         assert got == want
     assert obj is not None
+
+
+def test_default_da3_collection_is_batch_base336():
+    # 2026-12-20 Lee 결정: batch_base336 기본 확정.
+    # DA3-BASE + process_res 336 + 12뷰 B 차원 배치 추론이
+    # 기본 수집 경로이고, batch=False 명시 시에만 뷰별 추론이다.
+    import inspect
+    assert DEFAULT_DA3_COLLECTION == "batch_base336"
+    assert DEFAULT_DA3_BATCH is True
+    assert DEFAULT_PROCESS_RES == 336
+    params = inspect.signature(Da3DepthMode.__init__).parameters
+    assert params["batch"].default is DEFAULT_DA3_BATCH
+    assert params["process_res"].default == DEFAULT_PROCESS_RES

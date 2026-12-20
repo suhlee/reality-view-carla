@@ -50,7 +50,8 @@ from geo_ego import (DEFAULT_NIGHT_EGO_BRIGHTNESS,
                      ego_renderer_status)
 from geo_inpaint import DEFAULT_HOLE_FILL
 from geo_night_tone import DEFAULT_NIGHT_TONE
-from geo_nosem import (DEFAULT_ACCUMULATION,
+from geo_nosem import (DEFAULT_ACCUMULATION, DEFAULT_DA3_BATCH,
+                       DEFAULT_DA3_COLLECTION,
                        DEFAULT_TEMPORAL_OFFSETS, Da3DepthMode,
                        collect_variant, render)
 from geo_slerp import (DEFAULT_DISPLAY_MODE, DISPLAY_DELAY_S,
@@ -154,6 +155,9 @@ def main():
                "temporal_accumulation": DEFAULT_ACCUMULATION,
                "temporal_offsets": list(DEFAULT_TEMPORAL_OFFSETS),
                "da3_process_res": DEFAULT_PROCESS_RES,
+               "da3_collection": DEFAULT_DA3_COLLECTION,
+               "da3_batch": da3.batch,
+               "da3_batch_default": DEFAULT_DA3_BATCH,
                "hole_fill": DEFAULT_HOLE_FILL,
                "night": args.night,
                "night_tone": da3.night_tone,

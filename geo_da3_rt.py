@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """DA3 수집 실시간화 실험 (2026-12-20, Lee 결정).
 
-현재 기본: DA3-BASE(135M), process_res 336(DA3 내부 처리 해상도
-상한), 어안 4대 x 가상 핀홀 3뷰 = 12뷰/키프레임, 수집 약
-1.05초/키프레임. 배치 추론은 깊이 34~41% 변화로 기각됐고
-fp16/autocast는 이득이 없었다.
+실험 당시 기본: DA3-BASE(135M), process_res 336(DA3 내부 처리
+해상도 상한), 어안 4대 x 가상 핀홀 3뷰 = 12뷰/키프레임,
+뷰별 추론. 이후 2026-12-20 Lee 결정으로 batch_base336(B 차원
+배치)이 기본 수집 경로로 확정됐다. 이 스크립트의 비배치
+변형은 batch=False를 명시해 당시 기준선을 재현한다.
 
 이번 변형 (같은 7쌍, short 0.4초 누적, soft r2, harmonic_fast):
 - base336: 기준선 재현 (SSIM 0.5040 기대, 인페인팅 실험 기준)
@@ -28,66 +29,22 @@ from PIL import Image, ImageDraw
 
 logging.disable(logging.WARNING)
 
-from da3_depth import CAMERAS
-from da3_multiview import VIEWS, unfold_view
 from geo_da3 import image_metrics
-from geo_night_tone import apply_tone
 from geo_nosem import Da3DepthMode, collect_variant, render
 
 
 class BatchDa3(Da3DepthMode):
-    """12뷰(어안 4대 x 가상 핀홀 3뷰)를 B 차원 배치로 한 번에
-    추론한다. 이전 배치 기각은 inference() 리스트 입력이 N
-    차원(같은 장면 다중 뷰)으로 취급돼 깊이가 섞인 것이고,
-    B 차원은 독립 샘플이라 깊이가 사실상 동일하다 (2026-12-20
-    진단: 상대 차이 최대 0.26%, forward 354ms -> 123ms)."""
+    """batch_base336 기본 경로의 별칭.
+
+    B 차원 배치 구현은 2026-12-20 기본 확정과 함께
+    geo_nosem.Da3DepthMode로 옮겼다. 이 클래스는 실험 스크립트
+    호환용으로 batch=True를 강제한다.
+    """
 
     def __init__(self, *a, **kw):
+        kw["batch"] = True
         super().__init__(*a, **kw)
-        self._pred_queue = []
 
-    def preload_frame(self, frame_dir):
-        super().preload_frame(frame_dir)
-        todo = [n for n in CAMERAS
-                if (self.anchor_mode, self.night_tone, frame_dir, n)
-                not in self._cache]
-        if not todo:
-            return
-        arrs = []
-        for name in todo:
-            img = self._img_cache[(frame_dir, name)]
-            if self.night_tone != "identity":
-                img = apply_tone(img, self.night_tone)
-            for view_name in self.views:
-                view = unfold_view(img, None, name, *VIEWS[view_name],
-                                   out_w=self.unfold_w,
-                                   out_h=self.unfold_h)
-                arrs.append(view["image"])
-        tensors = []
-        for arr in arrs:
-            imgs_cpu, ex, ix = self.model._preprocess_inputs(
-                [arr], None, None, self.process_res,
-                "upper_bound_resize")
-            imgs, _ex, _ix = self.model._prepare_model_inputs(
-                imgs_cpu, ex, ix)
-            tensors.append(imgs)
-        batch = self.torch.cat(tensors, dim=0)
-        self.torch.cuda.synchronize()
-        t0 = time.time()
-        with self.torch.no_grad():
-            out = self.model(batch, None, None, [], False, False,
-                             "saddle_balanced")
-        self.torch.cuda.synchronize()
-        self.infer_ms.append((time.time() - t0) * 1000 / len(arrs))
-        depth = out["depth"][:, 0].float().cpu().numpy()
-        for arr, d in zip(arrs, depth):
-            if d.shape != arr.shape[:2]:
-                d = np.asarray(Image.fromarray(d).resize(
-                    (arr.shape[1], arr.shape[0]), Image.BILINEAR))
-            self._pred_queue.append(d.astype(np.float32))
-
-    def _run(self, arr):
-        return self._pred_queue.pop(0)
 
 PAIRS = [("town12_clear", 55), ("town15_clear", 10),
          ("town15_clear", 260), ("town15_clear", 495),
@@ -110,6 +67,9 @@ VARIANTS = [
 
 def make_da3(weights_root, model, kw, compile_model):
     import torch
+    # 기본값이 batch=True가 됐으므로 비배치 기준선 변형은
+    # batch=False를 명시해 당시 조건을 재현한다.
+    kw = {**kw, "batch": compile_model == "batch"}
     cls = BatchDa3 if compile_model == "batch" else Da3DepthMode
     da3 = cls(os.path.join(weights_root, model), "geo",
               eval_gt=False, **kw)

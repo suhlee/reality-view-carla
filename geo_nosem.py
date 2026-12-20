@@ -57,6 +57,18 @@ VOXEL = 0.4
 DEFAULT_ACCUMULATION = "short"
 DEFAULT_TEMPORAL_OFFSETS = (0, -2, -4, -6, -8)
 
+# DA3 수집 기본값 (2026-12-20 Lee 결정: batch_base336 확정).
+# DA3-BASE + process_res 336 + 어안 4대 x 가상 핀홀 3뷰=12뷰를
+# B 차원(서로 영향 없는 독립 샘플 묶음)으로 한 번에 추론한다.
+# 근거: 같은 7쌍 SSIM 0.5040 동일, 고유 프레임당 수집
+# 1.337초 -> 1.044초, 추론 42.2ms/뷰 -> 10.3ms/뷰.
+# inference() 리스트 입력(N 차원, 같은 장면 다중 뷰)은 깊이가
+# 섞이므로 쓰지 않는다. batch=False 명시 시 기존 뷰별 추론을
+# 비교용으로 쓸 수 있다. DA3-SMALL 배치는 품질 -0.0064라
+# 기본값이 아니다.
+DEFAULT_DA3_COLLECTION = "batch_base336"
+DEFAULT_DA3_BATCH = True
+
 
 def geometric_anchor_mask(pred, cos_axis, ground_t):
     """시맨틱 없이 지면 앵커 픽셀을 고른다.
@@ -194,7 +206,8 @@ class Da3DepthMode(Da3Depth):
     def __init__(self, model_path, anchor_mode, eval_gt=False,
                  unfold_w=640, unfold_h=480,
                  process_res=DEFAULT_PROCESS_RES, views=None,
-                 night=False, night_tone=None):
+                 night=False, night_tone=None,
+                 batch=DEFAULT_DA3_BATCH):
         super().__init__(model_path, process_res=process_res)
         # 품질 교환 변형 옵션. process_res 기본값 336은
         # 2026-12-20 Lee 결정, 기존 504는 명시하면 비교용.
@@ -214,6 +227,8 @@ class Da3DepthMode(Da3Depth):
         # 정답 깊이 대조 통계는 실험용이다. 실차 경로에는 정답이
         # 없으므로 기본 끔 (2026-12-19 속도 최적화).
         self.eval_gt = eval_gt
+        self.batch = batch
+        self._batch_preds = {}
         self._cache = {}
         self._rgb_small_cache = {}
         self._img_cache = {}
@@ -223,24 +238,94 @@ class Da3DepthMode(Da3Depth):
 
         직렬 약 0.17초 -> 병렬 약 0.06초/프레임 (2026-12-20).
         실차에서는 PNG 디코딩 자체가 없다. 결과 배열은 동일하다.
+        기본 batch_base336 경로에서는 이어서 12뷰를 B 차원
+        배치로 한 번에 추론해 둔다.
         """
-        if all((frame_dir, n) in self._img_cache for n in CAMERAS):
-            return
-        from concurrent.futures import ThreadPoolExecutor
+        if not all((frame_dir, n) in self._img_cache for n in CAMERAS):
+            from concurrent.futures import ThreadPoolExecutor
 
-        def load(name):
-            img = np.asarray(Image.open(
-                os.path.join(frame_dir, f"{name}.png")).convert("RGB"))
-            return name, img
-        with ThreadPoolExecutor(max_workers=len(CAMERAS)) as ex:
-            for name, img in ex.map(load, CAMERAS):
+            def load(name):
+                img = np.asarray(Image.open(
+                    os.path.join(frame_dir, f"{name}.png")).convert("RGB"))
+                return name, img
+            with ThreadPoolExecutor(max_workers=len(CAMERAS)) as ex:
+                for name, img in ex.map(load, CAMERAS):
+                    self._img_cache[(frame_dir, name)] = img
+        if self.batch:
+            todo = [n for n in CAMERAS
+                    if (self.anchor_mode, self.night_tone, frame_dir, n)
+                    not in self._cache
+                    and (self.night_tone, frame_dir, n)
+                    not in self._batch_preds]
+            if todo:
+                self._batch_predict(frame_dir, todo)
+
+    def _batch_predict(self, frame_dir, names):
+        """names 카메라들의 가상 핀홀 뷰를 B 차원 배치로 추론한다.
+
+        각 뷰를 독립 샘플로 전처리한 뒤 B 차원으로 쌓아 모델을
+        한 번만 호출한다. 결과는 (night_tone, frame_dir, 카메라)
+        키로 뷰 순서대로 보관한다.
+        """
+        arrs, owners = [], []
+        for name in names:
+            img = self._img_cache.get((frame_dir, name))
+            if img is None:
+                img = np.asarray(Image.open(
+                    os.path.join(frame_dir, f"{name}.png")).convert("RGB"))
                 self._img_cache[(frame_dir, name)] = img
+            if self.night_tone != "identity":
+                img = apply_tone(img, self.night_tone)
+            for view_name in self.views:
+                view = unfold_view(img, None, name, *VIEWS[view_name],
+                                   out_w=self.unfold_w,
+                                   out_h=self.unfold_h)
+                arrs.append(view["image"])
+                owners.append(name)
+        tensors = []
+        for arr in arrs:
+            imgs_cpu, ex, ix = self.model._preprocess_inputs(
+                [arr], None, None, self.process_res,
+                "upper_bound_resize")
+            imgs, _ex, _ix = self.model._prepare_model_inputs(
+                imgs_cpu, ex, ix)
+            tensors.append(imgs)
+        batch = self.torch.cat(tensors, dim=0)
+        self.torch.cuda.synchronize()
+        t0 = time.time()
+        with self.torch.no_grad():
+            out = self.model(batch, None, None, [], False, False,
+                             "saddle_balanced")
+        self.torch.cuda.synchronize()
+        per_view_ms = (time.time() - t0) * 1000 / len(arrs)
+        self.infer_ms.extend([per_view_ms] * len(arrs))
+        depth = out["depth"][:, 0].float().cpu().numpy()
+        grouped = {name: [] for name in names}
+        for name, arr, d in zip(owners, arrs, depth):
+            if d.shape != arr.shape[:2]:
+                d = np.asarray(Image.fromarray(d).resize(
+                    (arr.shape[1], arr.shape[0]), Image.BILINEAR))
+            grouped[name].append(d.astype(np.float32))
+        for name, preds in grouped.items():
+            self._batch_preds[(self.night_tone, frame_dir, name)] = preds
+
+    def _predict_view(self, frame_dir, name, view_index, arr):
+        if not self.batch:
+            return self._run(arr)
+        key = (self.night_tone, frame_dir, name)
+        if key not in self._batch_preds:
+            # preload 없이 직접 호출된 경우 이 카메라 3뷰만이라도
+            # B 차원 배치로 추론한다. frame_points_mode 경로는
+            # preload_frame에서 4대 12뷰를 한 번에 처리한다.
+            self._batch_predict(frame_dir, [name])
+        return self._batch_preds[key][view_index]
 
     def fused_depth(self, frame_dir, name):
         key = (self.anchor_mode, self.night_tone, frame_dir, name)
         if key in self._cache:
             return self._cache[key]
         result = self._fused_depth_uncached(frame_dir, name)
+        self._batch_preds.pop((self.night_tone, frame_dir, name), None)
         self._cache[key] = result
         return result
 
@@ -268,10 +353,11 @@ class Da3DepthMode(Da3Depth):
             sem_full = None
         view_data, indep_params, views = [], [], []
         anchor_frac = []
-        for view_name in self.views:
+        for view_index, view_name in enumerate(self.views):
             view = unfold_view(img, sem_full, name, *VIEWS[view_name],
                                out_w=self.unfold_w, out_h=self.unfold_h)
-            pred = self._run(view["image"])
+            pred = self._predict_view(frame_dir, name, view_index,
+                                      view["image"])
             cos_axis = view.get("cos_axis")
             if cos_axis is None:
                 cos_axis = np.cos(view["axis_angle"])
