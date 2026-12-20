@@ -55,11 +55,12 @@ from geo_nosem import (CONSTRUCTION_MODE_CHOICES,
                        DEFAULT_CONSTRUCTION_MODE, DEFAULT_DA3_BATCH,
                        DEFAULT_DA3_COLLECTION, DEFAULT_DA3_FUSED,
                        DEFAULT_DA3_PREPROCESS, DEFAULT_RENDER_MODE,
-                       DEFAULT_SPLAT_CAP, DEFAULT_SPLAT_MODE,
+                       DEFAULT_SPLAT_CAP, DEFAULT_SPLAT_FALLBACK,
+                       DEFAULT_SPLAT_KERNEL, DEFAULT_SPLAT_MODE,
                        DEFAULT_SPLAT_PREAGG, DEFAULT_TEMPORAL_OFFSETS,
                        RENDER_MODE_CHOICES, SPLAT_MODE_CHOICES,
                        Da3DepthMode, PointCacheGpu, collect_variant,
-                       render)
+                       render, warmup_splat_kernel)
 from geo_slerp import (DEFAULT_DISPLAY_MODE, DISPLAY_DELAY_S,
                        DISPLAY_MODE_CHOICES, KEYFRAME_STEP,
                        RENDER_FRACTION, display_mode_choice,
@@ -125,9 +126,11 @@ def main():
                          "base/ego_gpu/splat_gpu는 비교용)")
     ap.add_argument("--splat-mode", default=DEFAULT_SPLAT_MODE,
                     choices=SPLAT_MODE_CHOICES,
-                    help="스플랫 경로 (기본 preagg_mean_cap4: 같은 "
-                         "픽셀 색 평균 사전 집계+반경 상한 4; "
-                         "both_cap6은 기존 비교용)")
+                    help="스플랫 경로 (기본 triton_fused: 같은 "
+                         "픽셀 색 평균 사전 집계+반경 상한 4+"
+                         "Triton 커널 합치기, 없으면 expand_group "
+                         "폴백; preagg_mean_cap4/both_cap6은 "
+                         "기존 비교용)")
     ap.add_argument("--construction-mode",
                     default=DEFAULT_CONSTRUCTION_MODE,
                     choices=CONSTRUCTION_MODE_CHOICES,
@@ -152,6 +155,12 @@ def main():
     import torch
     assert torch.cuda.is_available(), "CUDA 필요"
     torch.cuda.reset_peak_memory_stats()
+    # 첫 실행 Triton 커널 컴파일을 측정 구간 밖에서 흡수한다.
+    splat_warmup = (warmup_splat_kernel()
+                    if args.splat_mode == DEFAULT_SPLAT_MODE
+                    else None)
+    if splat_warmup is not None:
+        print("splat warmup", splat_warmup, flush=True)
     t_start = time.time()
     da3 = Da3DepthMode(args.model, "geo", night=args.night)
     da3_by_anchor = {"geo": da3, "sem": da3}
@@ -190,6 +199,9 @@ def main():
                "splat_mode_default": DEFAULT_SPLAT_MODE,
                "splat_cap_default": DEFAULT_SPLAT_CAP,
                "splat_preagg_default": DEFAULT_SPLAT_PREAGG,
+               "splat_kernel_default": DEFAULT_SPLAT_KERNEL,
+               "splat_fallback_default": DEFAULT_SPLAT_FALLBACK,
+               "splat_warmup": splat_warmup,
                "construction_mode": args.construction_mode,
                "construction_mode_default":
                    DEFAULT_CONSTRUCTION_MODE,

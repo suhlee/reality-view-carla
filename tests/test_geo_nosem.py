@@ -11,7 +11,8 @@ from geo_nosem import (CONSTRUCTION_MODE_CHOICES, DA3_FUSED_CHOICES,
                        DEFAULT_CONSTRUCTION_MODE, DEFAULT_DA3_BATCH,
                        DEFAULT_DA3_COLLECTION, DEFAULT_DA3_FUSED,
                        DEFAULT_DA3_PREPROCESS, DEFAULT_RENDER_MODE,
-                       DEFAULT_SPLAT_CAP, DEFAULT_SPLAT_MODE,
+                       DEFAULT_SPLAT_CAP, DEFAULT_SPLAT_FALLBACK,
+                       DEFAULT_SPLAT_KERNEL, DEFAULT_SPLAT_MODE,
                        DEFAULT_SPLAT_PREAGG, DEFAULT_TEMPORAL_OFFSETS,
                        RENDER_MODE_CHOICES, SPLAT_MODE_CHOICES,
                        Da3DepthMode, PointCache, collect_variant,
@@ -200,20 +201,25 @@ def test_default_render_both_construction_gpu_cache():
         is True
 
 
-def test_default_splat_is_preagg_mean_cap4():
-    # 2026-12-20 Lee 결정: preagg_mean_cap4 기본 확정.
-    # 같은 픽셀 색 평균 사전 집계+반경 상한 4가 기본이고,
-    # both_cap6 명시 시에만 기존 경로다.
+def test_default_splat_is_triton_fused():
+    # 2026-12-20 Lee 결정: triton_fused 기본 확정.
+    # 사전 집계+반경 상한 4 위에 Triton 커널 합치기가 기본이고,
+    # Triton이 없으면 expand_group으로 폴백한다.
+    # preagg_mean_cap4/both_cap6 명시 시에만 기존 경로다.
     import inspect
 
     from geo_nosem import render, splat_gpu_offset
-    assert DEFAULT_SPLAT_MODE == "preagg_mean_cap4"
-    assert SPLAT_MODE_CHOICES == ("preagg_mean_cap4", "both_cap6")
+    assert DEFAULT_SPLAT_MODE == "triton_fused"
+    assert SPLAT_MODE_CHOICES == ("triton_fused",
+                                  "preagg_mean_cap4", "both_cap6")
     assert DEFAULT_SPLAT_CAP == 4
     assert DEFAULT_SPLAT_PREAGG == "mean"
+    assert DEFAULT_SPLAT_KERNEL == "triton_fused"
+    assert DEFAULT_SPLAT_FALLBACK == "expand_group"
     params = inspect.signature(splat_gpu_offset).parameters
     assert params["cap"].default == DEFAULT_SPLAT_CAP
     assert params["preagg"].default == DEFAULT_SPLAT_PREAGG
+    assert params["kernel"].default == DEFAULT_SPLAT_KERNEL
     assert inspect.signature(
         render).parameters["splat_mode"].default == \
         DEFAULT_SPLAT_MODE

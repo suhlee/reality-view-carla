@@ -123,27 +123,46 @@ RENDER_MODE_CHOICES = ("both", "base", "ego_gpu", "splat_gpu")
 DEFAULT_CONSTRUCTION_MODE = "gpu_cache"
 CONSTRUCTION_MODE_CHOICES = ("gpu_cache", "cpu")
 
-# 스플랫 기본값 (2026-12-20 Lee 결정: preagg_mean_cap4 확정).
+# 스플랫 기본값 (2026-12-20 Lee 결정: triton_fused 확정).
 # preagg는 점 사전 집계다: 같은 중심 픽셀·같은 반경의 점들을
 # 스플랫 전에 하나로 합치며, mean은 색 평균+최근접 깊이를 쓴다.
 # cap4는 가까운 점이 번지는 최대 반경을 4픽셀로 제한해 오프셋
-# 순회를 13x13=169회에서 9x9=81회로 줄인다. 근거: 같은 7쌍
-# both_cap6 SSIM 0.5035·커버리지 0.9859·스플랫 130.2ms,
-# preagg_mean_cap4 SSIM 0.5091(+0.0056)·커버리지 0.9858·
-# 스플랫 66.7ms·렌더 78.0ms, 영상 SSIM 0.5527(vs 0.5480).
+# 순회를 13x13=169회에서 9x9=81회로 줄인다. triton_fused는
+# Triton(GPU 커널 작성 도구) 커널 1개가 점마다 오프셋 81회를
+# 커널 안에서 순회해 동기화 없는 원자적 덧셈으로 누적한다.
+# 근거: 같은 7쌍 preagg_mean_cap4(base_loop) SSIM 0.5091·
+# 커버리지 0.9858·스플랫 70.1ms, triton_fused SSIM·커버리지
+# 동일·스플랫 7.2ms(약 10배)·렌더 합 81.7->18.6ms, 영상
+# SSIM 0.5527 동일·키프레임 중앙값 0.394->0.330초.
+# Triton이 없거나 커널 실행이 실패하면 expand_group(반경
+# 그룹별 점x오프셋 펼침, 같은 7쌍 스플랫 12.8ms·품질 동일)
+# 으로 폴백한다. 첫 실행 커널 컴파일은 warmup_splat_kernel()
+# 로 흡수한다(geo_video 기본 경로가 시작 시 호출).
 # 주의: 깊이와 무관하게 같은 픽셀 색을 평균하므로 전경·배경
 # 경계에서 색이 섞일 수 있고, 야간·비·고속 전이는 미검증이다.
-# splat_mode="both_cap6" 명시 시 기존 cap6·사전 집계 없음
-# 경로를 비교용으로 쓸 수 있다. soft_r3 비교 모드는 기존
-# cap6·사전 집계 없음으로 유지한다(실험은 soft_r2 기준).
-DEFAULT_SPLAT_MODE = "preagg_mean_cap4"
-SPLAT_MODE_CHOICES = ("preagg_mean_cap4", "both_cap6")
+# splat_mode="preagg_mean_cap4"(기존 오프셋 루프) 또는
+# "both_cap6"(cap6·사전 집계 없음) 명시 시 비교용으로 쓸 수
+# 있다. soft_r3 비교 모드는 기존 cap6·사전 집계 없음·기존
+# 오프셋 루프로 유지한다(실험은 soft_r2 기준).
+DEFAULT_SPLAT_MODE = "triton_fused"
+SPLAT_MODE_CHOICES = ("triton_fused", "preagg_mean_cap4",
+                      "both_cap6")
 DEFAULT_SPLAT_CAP = 4
 DEFAULT_SPLAT_PREAGG = "mean"
+DEFAULT_SPLAT_KERNEL = "triton_fused"
+SPLAT_KERNEL_CHOICES = ("triton_fused", "expand_group",
+                        "base_loop")
+DEFAULT_SPLAT_FALLBACK = "expand_group"
 _SPLAT_MODE_PARAMS = {
-    "preagg_mean_cap4": (DEFAULT_SPLAT_CAP, DEFAULT_SPLAT_PREAGG),
-    "both_cap6": (6, None),
+    "triton_fused": (DEFAULT_SPLAT_CAP, DEFAULT_SPLAT_PREAGG,
+                     DEFAULT_SPLAT_KERNEL),
+    "preagg_mean_cap4": (DEFAULT_SPLAT_CAP, DEFAULT_SPLAT_PREAGG,
+                         "base_loop"),
+    "both_cap6": (6, None, "base_loop"),
 }
+# 마지막 스플랫 커널 실제 사용 상태 (폴백 여부 기록용).
+_splat_kernel_status = {"requested": None, "used": None,
+                        "fallback_reason": None}
 _IMAGENET_MEAN = (0.485, 0.456, 0.406)
 _IMAGENET_STD = (0.229, 0.224, 0.225)
 
@@ -952,16 +971,239 @@ def preaggregate_points(torch, base_u, base_v, depth, col, radius,
             col_sum / counts[:, None], radius[first_idx], n_out)
 
 
+def _splat_wtab(torch, cap, sigma_div, device):
+    offs = torch.arange(-cap, cap + 1, dtype=torch.float32,
+                        device=device)
+    dist2 = offs[None, :] ** 2 + offs[:, None] ** 2
+    rads = torch.arange(cap + 1, dtype=torch.float32, device=device)
+    sigma = torch.clamp(rads / sigma_div, min=0.6)
+    return torch.exp(-dist2[None]
+                     / (2.0 * sigma[:, None, None] ** 2))
+
+
+def _splat_base_loop(torch, base_u, base_v, depth, col, radius,
+                     znear, cap, depth_tol, sigma_div, device):
+    """기존 오프셋 순회 루프 (비교용 preagg_mean_cap4/both_cap6)."""
+    wtab = _splat_wtab(torch, cap, sigma_div, device)
+    prefix = {k: int((radius >= k).sum())
+              for k in range(1, cap + 1)}
+    acc = torch.zeros((H * W, 4), device=device)
+    zbuf = torch.full((H * W,), float("inf"), device=device)
+    for dv in range(-cap, cap + 1):
+        for du in range(-cap, cap + 1):
+            n = prefix[max(abs(du), abs(dv), 1)]
+            if n == 0:
+                continue
+            uu, vv = base_u[:n] + du, base_v[:n] + dv
+            ok = (uu >= 0) & (uu < W) & (vv >= 0) & (vv < H)
+            idx = torch.nonzero(ok).flatten()
+            if len(idx) == 0:
+                continue
+            lin = vv[idx] * W + uu[idx]
+            dep = depth[idx]
+            keep = dep <= znear[lin] + depth_tol
+            idx, lin, dep = idx[keep], lin[keep], dep[keep]
+            if len(idx) == 0:
+                continue
+            w = wtab[radius[idx], dv + cap, du + cap]
+            vals = torch.cat([col[idx] * w[:, None], w[:, None]],
+                             dim=1)
+            acc.index_add_(0, lin, vals)
+            zbuf.scatter_reduce_(0, lin, dep, reduce="amin",
+                                 include_self=True)
+    return acc, zbuf
+
+
+def _splat_expand_group(torch, base_u, base_v, depth, col, radius,
+                        znear, cap, depth_tol, sigma_div, device):
+    """반경 그룹별 점x오프셋 펼침. Triton 폴백 기본값이다.
+
+    radius 내림차순 정렬을 전제한다(호출부에서 정렬한다).
+    같은 7쌍 스플랫 12.8ms·SSIM/커버리지 base_loop와 동일.
+    """
+    wtab = _splat_wtab(torch, cap, sigma_div, device)
+    counts = torch.bincount(radius, minlength=cap + 1).tolist()
+    acc = torch.zeros((H * W, 4), device=device)
+    zbuf = torch.full((H * W,), float("inf"), device=device)
+    inf = float("inf")
+    start = 0
+    for rad in range(cap, 0, -1):
+        n = int(counts[rad])
+        if n == 0:
+            continue
+        s, e = start, start + n
+        start = e
+        offs = torch.arange(-rad, rad + 1, device=device)
+        dv_g, du_g = torch.meshgrid(offs, offs, indexing="ij")
+        du_f, dv_f = du_g.reshape(-1), dv_g.reshape(-1)
+        k = len(du_f)
+        uu = (base_u[s:e, None] + du_f[None, :]).reshape(-1)
+        vv = (base_v[s:e, None] + dv_f[None, :]).reshape(-1)
+        ok = (uu >= 0) & (uu < W) & (vv >= 0) & (vv < H)
+        lin = vv.clamp(0, H - 1) * W + uu.clamp(0, W - 1)
+        dep = depth[s:e, None].expand(n, k).reshape(-1)
+        keep = ok & (dep <= znear[lin] + depth_tol)
+        w_off = wtab[rad, dv_f + cap, du_f + cap]
+        w = w_off[None, :].expand(n, k).reshape(-1) * keep
+        vals = torch.empty((n, k, 4), device=device)
+        vals[:, :, :3] = col[s:e, None, :] * w.reshape(n, k, 1)
+        vals[:, :, 3] = w.reshape(n, k)
+        acc.index_add_(0, lin, vals.reshape(-1, 4))
+        zbuf.scatter_reduce_(
+            0, lin,
+            torch.where(keep, dep, torch.full_like(dep, inf)),
+            reduce="amin", include_self=True)
+    return acc, zbuf
+
+
+_triton_splat_kernel = None
+
+
+def _get_triton_splat_kernel():
+    """Triton 커널을 처음 쓸 때 한 번만 정의한다.
+
+    Triton이 없으면 ImportError를 올려 호출부가 폴백한다.
+    """
+    global _triton_splat_kernel
+    if _triton_splat_kernel is not None:
+        return _triton_splat_kernel
+    import triton
+    import triton.language as tl
+
+    @triton.jit
+    def _kernel(bu_ptr, bv_ptr, dep_ptr, cr_ptr, cg_ptr, cb_ptr,
+                rad_ptr, znear_ptr, acc_ptr, zbuf_ptr, n,
+                depth_tol, sigma_div,
+                CAP: tl.constexpr, W_: tl.constexpr,
+                H_: tl.constexpr, BLOCK: tl.constexpr):
+        pid = tl.program_id(0)
+        offs = pid * BLOCK + tl.arange(0, BLOCK)
+        mask = offs < n
+        bu = tl.load(bu_ptr + offs, mask=mask)
+        bv = tl.load(bv_ptr + offs, mask=mask)
+        dep = tl.load(dep_ptr + offs, mask=mask, other=1e9)
+        rad = tl.load(rad_ptr + offs, mask=mask)
+        cr = tl.load(cr_ptr + offs, mask=mask)
+        cg = tl.load(cg_ptr + offs, mask=mask)
+        cb = tl.load(cb_ptr + offs, mask=mask)
+        sigma = tl.maximum(rad.to(tl.float32) / sigma_div, 0.6)
+        inv = 1.0 / (2.0 * sigma * sigma)
+        dep_bits = dep.to(tl.int32, bitcast=True)
+        for dv in tl.static_range(-CAP, CAP + 1):
+            for du in tl.static_range(-CAP, CAP + 1):
+                rr = du if du >= 0 else -du
+                rv = dv if dv >= 0 else -dv
+                rr = rr if rr >= rv else rv
+                rr = rr if rr >= 1 else 1
+                uu = bu + du
+                vv = bv + dv
+                bounds = mask & (rad >= rr) & (uu >= 0) & (uu < W_) \
+                    & (vv >= 0) & (vv < H_)
+                lin = vv * W_ + uu
+                lin_c = tl.maximum(tl.minimum(lin, W_ * H_ - 1), 0)
+                zn = tl.load(znear_ptr + lin_c, mask=bounds,
+                             other=float("inf"))
+                keep = bounds & (dep <= zn + depth_tol)
+                w = tl.exp(-(du * du + dv * dv) * inv)
+                tl.atomic_add(acc_ptr + lin_c * 4 + 0, cr * w,
+                              mask=keep)
+                tl.atomic_add(acc_ptr + lin_c * 4 + 1, cg * w,
+                              mask=keep)
+                tl.atomic_add(acc_ptr + lin_c * 4 + 2, cb * w,
+                              mask=keep)
+                tl.atomic_add(acc_ptr + lin_c * 4 + 3, w, mask=keep)
+                # 깊이는 양수라 float 비트 패턴 순서가 값 순서와
+                # 같아 int32 atomic_min으로 최소 깊이를 구한다.
+                tl.atomic_min(zbuf_ptr + lin_c, dep_bits, mask=keep)
+
+    _triton_splat_kernel = _kernel
+    return _kernel
+
+
+def _splat_triton_fused(torch, base_u, base_v, depth, col, radius,
+                        znear, cap, depth_tol, sigma_div, device,
+                        block=128):
+    kernel = _get_triton_splat_kernel()
+    acc = torch.zeros((H * W, 4), device=device)
+    zbuf_i = torch.full((H * W,), 0x7F800000, dtype=torch.int32,
+                        device=device)
+    n = int(len(depth))
+    if n == 0:
+        return acc, zbuf_i.view(torch.float32)
+    grid = ((n + block - 1) // block,)
+    kernel[grid](
+        base_u.to(torch.int32).contiguous(),
+        base_v.to(torch.int32).contiguous(),
+        depth.contiguous(),
+        col[:, 0].contiguous(), col[:, 1].contiguous(),
+        col[:, 2].contiguous(),
+        radius.to(torch.int32).contiguous(),
+        znear.contiguous(), acc, zbuf_i, n,
+        float(depth_tol), float(sigma_div),
+        CAP=cap, W_=W, H_=H, BLOCK=block)
+    return acc, zbuf_i.view(torch.float32)
+
+
+def splat_kernel_status():
+    """마지막 스플랫에서 요청/실제 사용 커널과 폴백 이유."""
+    return dict(_splat_kernel_status)
+
+
+def warmup_splat_kernel(device="cuda", cap=DEFAULT_SPLAT_CAP):
+    """첫 실행 Triton 컴파일을 미리 흡수한다.
+
+    작은 더미 점으로 기본 커널을 한 번 돌리고 동기화한다.
+    Triton이 없으면 폴백 상태로 기록하고 예외 없이 반환한다.
+    반환 dict는 geo_video summary 기록용이다.
+    """
+    import torch
+    t0 = time.perf_counter()
+    status = {"requested": DEFAULT_SPLAT_KERNEL, "used": None,
+              "fallback_reason": None, "warmup_ms": None}
+    if not torch.cuda.is_available():
+        status["fallback_reason"] = "cuda 없음"
+        status["warmup_ms"] = round(
+            (time.perf_counter() - t0) * 1000, 1)
+        return status
+    n = 256
+    base_u = torch.arange(n, device=device) % W
+    base_v = (torch.arange(n, device=device) // W) % H
+    depth = torch.full((n,), 5.0, device=device)
+    col = torch.full((n, 3), 128.0, device=device)
+    radius = torch.full((n,), cap, dtype=torch.long, device=device)
+    znear = torch.full((H * W,), float("inf"), device=device)
+    znear.scatter_reduce_(0, base_v * W + base_u, depth,
+                          reduce="amin", include_self=True)
+    try:
+        _splat_triton_fused(torch, base_u, base_v, depth, col,
+                            radius, znear, cap, 0.75, 1.5, device)
+        torch.cuda.synchronize()
+        status["used"] = "triton_fused"
+    except Exception as exc:  # Triton 없음·컴파일 실패 등
+        status["used"] = DEFAULT_SPLAT_FALLBACK
+        status["fallback_reason"] = f"{type(exc).__name__}: {exc}"
+    status["warmup_ms"] = round((time.perf_counter() - t0) * 1000, 1)
+    _splat_kernel_status.update(
+        requested=status["requested"], used=status["used"],
+        fallback_reason=status["fallback_reason"])
+    return status
+
+
 def splat_gpu_offset(points, colors, radius_scale=2.0,
                      cap=DEFAULT_SPLAT_CAP,
                      preagg=DEFAULT_SPLAT_PREAGG,
+                     kernel=DEFAULT_SPLAT_KERNEL,
                      depth_tol=0.75, sigma_div=1.5, device="cuda"):
     """GPU 투영 + 오프셋 순회 소프트 스플랫.
 
-    기본은 preagg_mean_cap4(2026-12-20 Lee 결정)다: 같은 중심
+    기본은 triton_fused(2026-12-20 Lee 결정)다: 같은 중심
     픽셀·같은 반경 점의 색 평균+최근접 깊이로 사전 집계하고
-    번짐 반경 상한을 4픽셀로 둔다. cap=6, preagg=None 명시 시
-    기존 both_cap6 경로를 비교용으로 쓸 수 있다.
+    번짐 반경 상한을 4픽셀로 둔 뒤, Triton 커널 1개가
+    오프셋 81회를 커널 안에서 순회한다. Triton이 없거나
+    실행이 실패하면 expand_group으로 폴백한다(상태는
+    splat_kernel_status()). kernel="base_loop" 명시 시 기존
+    오프셋 루프, cap=6, preagg=None 명시 시 기존 both_cap6
+    경로를 비교용으로 쓸 수 있다.
     가중치(가우시안, sigma=max(radius/1.5, 0.6))·깊이
     허용오차(중심 최근접 깊이 +0.75m)는 기존과 같다.
     반환 (img uint8, hole bool, zbuf float32).
@@ -1009,37 +1251,30 @@ def splat_gpu_offset(points, colors, radius_scale=2.0,
     znear = torch.full((H * W,), float("inf"), device=device)
     znear.scatter_reduce_(0, base_v * W + base_u, depth,
                           reduce="amin", include_self=True)
-    # 가중치 표 [반경, dv+cap, du+cap]
-    offs = torch.arange(-cap, cap + 1, dtype=torch.float32,
-                        device=device)
-    dist2 = offs[None, :] ** 2 + offs[:, None] ** 2
-    rads = torch.arange(cap + 1, dtype=torch.float32, device=device)
-    sigma = torch.clamp(rads / sigma_div, min=0.6)
-    wtab = torch.exp(-dist2[None] / (2.0 * sigma[:, None, None] ** 2))
-    prefix = {k: int((radius >= k).sum()) for k in range(1, cap + 1)}
-    acc = torch.zeros((H * W, 4), device=device)
-    zbuf = torch.full((H * W,), float("inf"), device=device)
-    for dv in range(-cap, cap + 1):
-        for du in range(-cap, cap + 1):
-            n = prefix[max(abs(du), abs(dv), 1)]
-            if n == 0:
-                continue
-            uu, vv = base_u[:n] + du, base_v[:n] + dv
-            ok = (uu >= 0) & (uu < W) & (vv >= 0) & (vv < H)
-            idx = torch.nonzero(ok).flatten()
-            if len(idx) == 0:
-                continue
-            lin = vv[idx] * W + uu[idx]
-            dep = depth[idx]
-            keep = dep <= znear[lin] + depth_tol
-            idx, lin, dep = idx[keep], lin[keep], dep[keep]
-            if len(idx) == 0:
-                continue
-            w = wtab[radius[idx], dv + cap, du + cap]
-            vals = torch.cat([col[idx] * w[:, None], w[:, None]], dim=1)
-            acc.index_add_(0, lin, vals)
-            zbuf.scatter_reduce_(0, lin, dep, reduce="amin",
-                                 include_self=True)
+    if kernel not in SPLAT_KERNEL_CHOICES:
+        raise ValueError(kernel)
+    _splat_kernel_status.update(requested=kernel, used=kernel,
+                                fallback_reason=None)
+    if kernel == "triton_fused":
+        try:
+            acc, zbuf = _splat_triton_fused(
+                torch, base_u, base_v, depth, col, radius, znear,
+                cap, depth_tol, sigma_div, device)
+        except Exception as exc:  # Triton 없음·컴파일 실패 등
+            _splat_kernel_status.update(
+                used=DEFAULT_SPLAT_FALLBACK,
+                fallback_reason=f"{type(exc).__name__}: {exc}")
+            acc, zbuf = _splat_expand_group(
+                torch, base_u, base_v, depth, col, radius, znear,
+                cap, depth_tol, sigma_div, device)
+    elif kernel == "expand_group":
+        acc, zbuf = _splat_expand_group(
+            torch, base_u, base_v, depth, col, radius, znear,
+            cap, depth_tol, sigma_div, device)
+    else:
+        acc, zbuf = _splat_base_loop(
+            torch, base_u, base_v, depth, col, radius, znear,
+            cap, depth_tol, sigma_div, device)
     wsum = acc[:, 3]
     hole = wsum <= 0
     img = torch.zeros((H * W, 3), device=device)
@@ -1520,8 +1755,9 @@ def render(points, colors, modes=("soft_r2", "soft_r3", "median5"),
     폴백으로 내려간다. EGO_RENDERER로 강제 가능.
     render_mode="base"(기존 스플랫+CPU ego 합성),
     "ego_gpu", "splat_gpu"는 비교용으로 명시할 수 있다.
-    스플랫 기본은 preagg_mean_cap4(2026-12-20 Lee 결정)이고
-    splat_mode="both_cap6" 명시 시 기존 경로를 비교할 수 있다.
+    스플랫 기본은 triton_fused(2026-12-20 Lee 결정, Triton
+    없으면 expand_group 폴백)이고 splat_mode="preagg_mean_cap4"
+    (기존 오프셋 루프) 또는 "both_cap6" 명시 시 비교할 수 있다.
     soft_r3 비교 모드는 기존 cap6·사전 집계 없음으로 유지한다.
     CUDA가 없으면 both여도 기존 CPU 렌더로 간다.
     구멍 채움 기본값은 harmonic_fast(2026-12-20 Lee 결정)이고,
@@ -1532,7 +1768,8 @@ def render(points, colors, modes=("soft_r2", "soft_r3", "median5"),
         raise ValueError(render_mode)
     if splat_mode not in SPLAT_MODE_CHOICES:
         raise ValueError(splat_mode)
-    splat_cap, splat_preagg = _SPLAT_MODE_PARAMS[splat_mode]
+    splat_cap, splat_preagg, splat_kernel = \
+        _SPLAT_MODE_PARAMS[splat_mode]
     use_splat_gpu = (render_mode in ("both", "splat_gpu")
                      and _cuda_available())
     use_ego_gpu = render_mode in ("both", "ego_gpu")
@@ -1546,10 +1783,11 @@ def render(points, colors, modes=("soft_r2", "soft_r3", "median5"),
             if name == "soft_r2":
                 img, hole, zbuf = splat_gpu_offset(
                     points, colors, scale, cap=splat_cap,
-                    preagg=splat_preagg)
+                    preagg=splat_preagg, kernel=splat_kernel)
             else:
                 img, hole, zbuf = splat_gpu_offset(
-                    points, colors, scale, cap=6, preagg=None)
+                    points, colors, scale, cap=6, preagg=None,
+                    kernel="base_loop")
         else:
             img, hole, zbuf = splat_soft(cpu_points, cpu_colors, scale)
         if use_ego_gpu:

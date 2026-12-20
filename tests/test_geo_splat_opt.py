@@ -22,7 +22,7 @@ class TestSplatVariant(unittest.TestCase):
         return points, colors
 
     def test_cap6_matches_explicit_both_cap6_splat(self):
-        # 기본은 preagg_mean_cap4라 기존 both_cap6 비교는 명시한다.
+        # 기본은 triton_fused라 기존 both_cap6 비교는 명시한다.
         from geo_nosem import splat_gpu_offset
         from geo_splat_opt import splat_variant
         points, colors = self._points()
@@ -34,7 +34,7 @@ class TestSplatVariant(unittest.TestCase):
         self.assertGreater((hole0 == hole1).mean(), 0.999)
         self.assertEqual(stats["n_aggregated"], stats["n_projected"])
 
-    def test_default_splat_is_preagg_mean_cap4_variant(self):
+    def test_default_splat_matches_preagg_mean_cap4_variant(self):
         import geo_nosem
         import geo_splat_opt
         from geo_nosem import splat_gpu_offset

@@ -1,0 +1,27 @@
+{
+  "defaults": {
+    "splat_mode": "triton_fused",
+    "splat_cap": 4,
+    "splat_preagg": "mean",
+    "splat_kernel": "triton_fused",
+    "splat_fallback": "expand_group",
+    "render_mode": "both",
+    "da3_collection": "batch_base336",
+    "da3_batch": true,
+    "da3_preprocess": "gpu_area",
+    "da3_fused": "gpu"
+  },
+  "warmup": {"requested": "triton_fused", "used": "triton_fused", "fallback_reason": null, "warmup_ms": 10580.1, "warmup_ms_cached_second_run": 1807.6},
+  "pair": "town15_clear_260",
+  "used_frames": [260, 258, 256, 254, 252],
+  "n_points": 939330,
+  "collect_s": 1.972,
+  "renders": {
+    "triton_fused": {"ssim": 0.551, "coverage": 0.99, "render_median_ms": 18.8, "kernel_status": {"requested": "triton_fused", "used": "triton_fused", "fallback_reason": null}},
+    "preagg_mean_cap4": {"ssim": 0.551, "coverage": 0.99, "render_median_ms": 79.6, "kernel_status": {"requested": "base_loop", "used": "base_loop", "fallback_reason": null}}
+  },
+  "pixel_diff_mean_vs_base_loop": 0.0014,
+  "fallback_forced": {"status": {"requested": "triton_fused", "used": "expand_group", "fallback_reason": "RuntimeError: forced fallback test"}, "img_shape": [432, 768, 3]},
+  "peak_vram_mib": 1731,
+  "log87_commit": "1bdca0951e1e04fc26fc2cdb93c75f1c9fd52803"
+}
