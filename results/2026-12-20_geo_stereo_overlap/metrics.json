@@ -1,0 +1,681 @@
+{
+  "collect": {
+    "infer_ms_per_frame": 121.2,
+    "fused_ms_per_frame": 161.6
+  },
+  "best": "cross_median",
+  "peak_vram_mib": 1842,
+  "variants": {
+    "base": {
+      "ssim_mean": 0.5403,
+      "psnr_mean": 16.86,
+      "edge_f1_mean": 0.1468,
+      "coverage_mean": 0.9908,
+      "elapsed_7pairs_s": 23.2,
+      "render_ms_median": 16.2,
+      "correct_ms_per_frame": 0.0,
+      "corrected_frac_mean": 0.0,
+      "rows": [
+        {
+          "id": "town12_clear_55",
+          "ssim": 0.5504,
+          "psnr": 16.33,
+          "edge_f1": 0.1602,
+          "coverage": 0.9985
+        },
+        {
+          "id": "town15_clear_10",
+          "ssim": 0.587,
+          "psnr": 17.47,
+          "edge_f1": 0.1692,
+          "coverage": 0.9955
+        },
+        {
+          "id": "town15_clear_260",
+          "ssim": 0.5846,
+          "psnr": 17.04,
+          "edge_f1": 0.1969,
+          "coverage": 0.9935
+        },
+        {
+          "id": "town15_clear_495",
+          "ssim": 0.5375,
+          "psnr": 16.7,
+          "edge_f1": 0.152,
+          "coverage": 0.996
+        },
+        {
+          "id": "town10_rain_10",
+          "ssim": 0.5171,
+          "psnr": 16.92,
+          "edge_f1": 0.1251,
+          "coverage": 0.9799
+        },
+        {
+          "id": "town10_rain_320",
+          "ssim": 0.5086,
+          "psnr": 17.14,
+          "edge_f1": 0.1014,
+          "coverage": 0.9948
+        },
+        {
+          "id": "town10_rain_495",
+          "ssim": 0.4966,
+          "psnr": 16.45,
+          "edge_f1": 0.123,
+          "coverage": 0.9772
+        }
+      ]
+    },
+    "cross03_gate": {
+      "ssim_mean": 0.5403,
+      "psnr_mean": 16.87,
+      "edge_f1_mean": 0.1459,
+      "coverage_mean": 0.9906,
+      "elapsed_7pairs_s": 5.3,
+      "render_ms_median": 17.2,
+      "correct_ms_per_frame": 58.5,
+      "corrected_frac_mean": 0.0872,
+      "rows": [
+        {
+          "id": "town12_clear_55",
+          "ssim": 0.5494,
+          "psnr": 16.31,
+          "edge_f1": 0.1631,
+          "coverage": 0.9985
+        },
+        {
+          "id": "town15_clear_10",
+          "ssim": 0.5857,
+          "psnr": 17.47,
+          "edge_f1": 0.1672,
+          "coverage": 0.9955
+        },
+        {
+          "id": "town15_clear_260",
+          "ssim": 0.5883,
+          "psnr": 17.14,
+          "edge_f1": 0.1905,
+          "coverage": 0.9932
+        },
+        {
+          "id": "town15_clear_495",
+          "ssim": 0.5351,
+          "psnr": 16.69,
+          "edge_f1": 0.1504,
+          "coverage": 0.996
+        },
+        {
+          "id": "town10_rain_10",
+          "ssim": 0.5151,
+          "psnr": 16.91,
+          "edge_f1": 0.1259,
+          "coverage": 0.9795
+        },
+        {
+          "id": "town10_rain_320",
+          "ssim": 0.5099,
+          "psnr": 17.12,
+          "edge_f1": 0.1015,
+          "coverage": 0.9944
+        },
+        {
+          "id": "town10_rain_495",
+          "ssim": 0.4985,
+          "psnr": 16.46,
+          "edge_f1": 0.1224,
+          "coverage": 0.9768
+        }
+      ]
+    },
+    "cross05_gate": {
+      "ssim_mean": 0.5406,
+      "psnr_mean": 16.88,
+      "edge_f1_mean": 0.1467,
+      "coverage_mean": 0.9903,
+      "elapsed_7pairs_s": 5.3,
+      "render_ms_median": 17.2,
+      "correct_ms_per_frame": 60.1,
+      "corrected_frac_mean": 0.0872,
+      "rows": [
+        {
+          "id": "town12_clear_55",
+          "ssim": 0.5491,
+          "psnr": 16.31,
+          "edge_f1": 0.1627,
+          "coverage": 0.9985
+        },
+        {
+          "id": "town15_clear_10",
+          "ssim": 0.5862,
+          "psnr": 17.46,
+          "edge_f1": 0.1668,
+          "coverage": 0.9955
+        },
+        {
+          "id": "town15_clear_260",
+          "ssim": 0.5886,
+          "psnr": 17.17,
+          "edge_f1": 0.1923,
+          "coverage": 0.9932
+        },
+        {
+          "id": "town15_clear_495",
+          "ssim": 0.5338,
+          "psnr": 16.68,
+          "edge_f1": 0.1584,
+          "coverage": 0.996
+        },
+        {
+          "id": "town10_rain_10",
+          "ssim": 0.5152,
+          "psnr": 16.94,
+          "edge_f1": 0.1226,
+          "coverage": 0.9781
+        },
+        {
+          "id": "town10_rain_320",
+          "ssim": 0.5101,
+          "psnr": 17.13,
+          "edge_f1": 0.1023,
+          "coverage": 0.9941
+        },
+        {
+          "id": "town10_rain_495",
+          "ssim": 0.501,
+          "psnr": 16.48,
+          "edge_f1": 0.1221,
+          "coverage": 0.9765
+        }
+      ]
+    },
+    "cross_median": {
+      "ssim_mean": 0.5485,
+      "psnr_mean": 16.98,
+      "edge_f1_mean": 0.1383,
+      "coverage_mean": 0.9823,
+      "elapsed_7pairs_s": 5.2,
+      "render_ms_median": 17.6,
+      "correct_ms_per_frame": 54.3,
+      "corrected_frac_mean": 0.3224,
+      "rows": [
+        {
+          "id": "town12_clear_55",
+          "ssim": 0.5571,
+          "psnr": 16.24,
+          "edge_f1": 0.1438,
+          "coverage": 0.9983
+        },
+        {
+          "id": "town15_clear_10",
+          "ssim": 0.5936,
+          "psnr": 17.4,
+          "edge_f1": 0.1693,
+          "coverage": 0.9652
+        },
+        {
+          "id": "town15_clear_260",
+          "ssim": 0.5911,
+          "psnr": 17.09,
+          "edge_f1": 0.1584,
+          "coverage": 0.9931
+        },
+        {
+          "id": "town15_clear_495",
+          "ssim": 0.5373,
+          "psnr": 16.62,
+          "edge_f1": 0.1511,
+          "coverage": 0.9953
+        },
+        {
+          "id": "town10_rain_10",
+          "ssim": 0.5301,
+          "psnr": 17.25,
+          "edge_f1": 0.1205,
+          "coverage": 0.9634
+        },
+        {
+          "id": "town10_rain_320",
+          "ssim": 0.5199,
+          "psnr": 17.44,
+          "edge_f1": 0.0985,
+          "coverage": 0.9947
+        },
+        {
+          "id": "town10_rain_495",
+          "ssim": 0.5102,
+          "psnr": 16.82,
+          "edge_f1": 0.1263,
+          "coverage": 0.966
+        }
+      ]
+    },
+    "cross_median_blend05": {
+      "ssim_mean": 0.5426,
+      "psnr_mean": 16.9,
+      "edge_f1_mean": 0.1424,
+      "coverage_mean": 0.9897,
+      "elapsed_7pairs_s": 5.3,
+      "render_ms_median": 17.4,
+      "correct_ms_per_frame": 60.6,
+      "corrected_frac_mean": 0.3224,
+      "rows": [
+        {
+          "id": "town12_clear_55",
+          "ssim": 0.5481,
+          "psnr": 16.24,
+          "edge_f1": 0.1579,
+          "coverage": 0.9986
+        },
+        {
+          "id": "town15_clear_10",
+          "ssim": 0.5878,
+          "psnr": 17.46,
+          "edge_f1": 0.1666,
+          "coverage": 0.9942
+        },
+        {
+          "id": "town15_clear_260",
+          "ssim": 0.5868,
+          "psnr": 17.06,
+          "edge_f1": 0.1764,
+          "coverage": 0.9936
+        },
+        {
+          "id": "town15_clear_495",
+          "ssim": 0.5357,
+          "psnr": 16.63,
+          "edge_f1": 0.15,
+          "coverage": 0.996
+        },
+        {
+          "id": "town10_rain_10",
+          "ssim": 0.5234,
+          "psnr": 17.02,
+          "edge_f1": 0.1207,
+          "coverage": 0.9726
+        },
+        {
+          "id": "town10_rain_320",
+          "ssim": 0.5129,
+          "psnr": 17.27,
+          "edge_f1": 0.1018,
+          "coverage": 0.9949
+        },
+        {
+          "id": "town10_rain_495",
+          "ssim": 0.5036,
+          "psnr": 16.62,
+          "edge_f1": 0.1233,
+          "coverage": 0.9778
+        }
+      ]
+    },
+    "cross_mean": {
+      "ssim_mean": 0.5454,
+      "psnr_mean": 17.06,
+      "edge_f1_mean": 0.1501,
+      "coverage_mean": 0.9903,
+      "elapsed_7pairs_s": 5.0,
+      "render_ms_median": 17.8,
+      "correct_ms_per_frame": 49.8,
+      "corrected_frac_mean": 0.3224,
+      "rows": [
+        {
+          "id": "town12_clear_55",
+          "ssim": 0.5442,
+          "psnr": 16.44,
+          "edge_f1": 0.1704,
+          "coverage": 0.9978
+        },
+        {
+          "id": "town15_clear_10",
+          "ssim": 0.5923,
+          "psnr": 17.56,
+          "edge_f1": 0.1824,
+          "coverage": 0.9942
+        },
+        {
+          "id": "town15_clear_260",
+          "ssim": 0.5941,
+          "psnr": 17.49,
+          "edge_f1": 0.1968,
+          "coverage": 0.9931
+        },
+        {
+          "id": "town15_clear_495",
+          "ssim": 0.5404,
+          "psnr": 16.82,
+          "edge_f1": 0.1553,
+          "coverage": 0.9961
+        },
+        {
+          "id": "town10_rain_10",
+          "ssim": 0.5231,
+          "psnr": 16.96,
+          "edge_f1": 0.122,
+          "coverage": 0.9826
+        },
+        {
+          "id": "town10_rain_320",
+          "ssim": 0.5139,
+          "psnr": 17.39,
+          "edge_f1": 0.1012,
+          "coverage": 0.993
+        },
+        {
+          "id": "town10_rain_495",
+          "ssim": 0.5098,
+          "psnr": 16.73,
+          "edge_f1": 0.1229,
+          "coverage": 0.9753
+        }
+      ]
+    },
+    "stereo_lam001": {
+      "ssim_mean": 0.53,
+      "psnr_mean": 16.91,
+      "edge_f1_mean": 0.1574,
+      "coverage_mean": 0.9907,
+      "elapsed_7pairs_s": 6.0,
+      "render_ms_median": 16.0,
+      "correct_ms_per_frame": 78.2,
+      "corrected_frac_mean": 0.1776,
+      "rows": [
+        {
+          "id": "town12_clear_55",
+          "ssim": 0.5487,
+          "psnr": 16.25,
+          "edge_f1": 0.1729,
+          "coverage": 0.9957
+        },
+        {
+          "id": "town15_clear_10",
+          "ssim": 0.5836,
+          "psnr": 17.52,
+          "edge_f1": 0.1821,
+          "coverage": 0.996
+        },
+        {
+          "id": "town15_clear_260",
+          "ssim": 0.5861,
+          "psnr": 17.38,
+          "edge_f1": 0.2087,
+          "coverage": 0.9952
+        },
+        {
+          "id": "town15_clear_495",
+          "ssim": 0.5273,
+          "psnr": 16.49,
+          "edge_f1": 0.155,
+          "coverage": 0.996
+        },
+        {
+          "id": "town10_rain_10",
+          "ssim": 0.4972,
+          "psnr": 17.08,
+          "edge_f1": 0.1246,
+          "coverage": 0.9725
+        },
+        {
+          "id": "town10_rain_320",
+          "ssim": 0.4924,
+          "psnr": 17.2,
+          "edge_f1": 0.1096,
+          "coverage": 0.9963
+        },
+        {
+          "id": "town10_rain_495",
+          "ssim": 0.4747,
+          "psnr": 16.46,
+          "edge_f1": 0.1487,
+          "coverage": 0.9829
+        }
+      ]
+    },
+    "stereo_lam003": {
+      "ssim_mean": 0.5343,
+      "psnr_mean": 16.92,
+      "edge_f1_mean": 0.1484,
+      "coverage_mean": 0.9894,
+      "elapsed_7pairs_s": 6.0,
+      "render_ms_median": 17.2,
+      "correct_ms_per_frame": 78.3,
+      "corrected_frac_mean": 0.1665,
+      "rows": [
+        {
+          "id": "town12_clear_55",
+          "ssim": 0.5533,
+          "psnr": 16.27,
+          "edge_f1": 0.1441,
+          "coverage": 0.9964
+        },
+        {
+          "id": "town15_clear_10",
+          "ssim": 0.5839,
+          "psnr": 17.5,
+          "edge_f1": 0.1725,
+          "coverage": 0.9945
+        },
+        {
+          "id": "town15_clear_260",
+          "ssim": 0.5923,
+          "psnr": 17.31,
+          "edge_f1": 0.1922,
+          "coverage": 0.9935
+        },
+        {
+          "id": "town15_clear_495",
+          "ssim": 0.5312,
+          "psnr": 16.55,
+          "edge_f1": 0.1487,
+          "coverage": 0.9953
+        },
+        {
+          "id": "town10_rain_10",
+          "ssim": 0.5007,
+          "psnr": 17.01,
+          "edge_f1": 0.1274,
+          "coverage": 0.97
+        },
+        {
+          "id": "town10_rain_320",
+          "ssim": 0.497,
+          "psnr": 17.25,
+          "edge_f1": 0.1074,
+          "coverage": 0.9946
+        },
+        {
+          "id": "town10_rain_495",
+          "ssim": 0.4819,
+          "psnr": 16.55,
+          "edge_f1": 0.1463,
+          "coverage": 0.9816
+        }
+      ]
+    },
+    "stereo_lam01": {
+      "ssim_mean": 0.5378,
+      "psnr_mean": 16.89,
+      "edge_f1_mean": 0.1419,
+      "coverage_mean": 0.9883,
+      "elapsed_7pairs_s": 6.0,
+      "render_ms_median": 17.9,
+      "correct_ms_per_frame": 78.6,
+      "corrected_frac_mean": 0.1171,
+      "rows": [
+        {
+          "id": "town12_clear_55",
+          "ssim": 0.5519,
+          "psnr": 16.24,
+          "edge_f1": 0.138,
+          "coverage": 0.9972
+        },
+        {
+          "id": "town15_clear_10",
+          "ssim": 0.5876,
+          "psnr": 17.53,
+          "edge_f1": 0.1716,
+          "coverage": 0.9912
+        },
+        {
+          "id": "town15_clear_260",
+          "ssim": 0.5912,
+          "psnr": 17.19,
+          "edge_f1": 0.1781,
+          "coverage": 0.9935
+        },
+        {
+          "id": "town15_clear_495",
+          "ssim": 0.5314,
+          "psnr": 16.59,
+          "edge_f1": 0.1527,
+          "coverage": 0.9952
+        },
+        {
+          "id": "town10_rain_10",
+          "ssim": 0.5064,
+          "psnr": 16.91,
+          "edge_f1": 0.1216,
+          "coverage": 0.9671
+        },
+        {
+          "id": "town10_rain_320",
+          "ssim": 0.5054,
+          "psnr": 17.25,
+          "edge_f1": 0.1005,
+          "coverage": 0.9943
+        },
+        {
+          "id": "town10_rain_495",
+          "ssim": 0.4905,
+          "psnr": 16.53,
+          "edge_f1": 0.131,
+          "coverage": 0.9795
+        }
+      ]
+    },
+    "stereo_blend05": {
+      "ssim_mean": 0.5325,
+      "psnr_mean": 16.83,
+      "edge_f1_mean": 0.1478,
+      "coverage_mean": 0.9901,
+      "elapsed_7pairs_s": 5.9,
+      "render_ms_median": 16.6,
+      "correct_ms_per_frame": 78.7,
+      "corrected_frac_mean": 0.1665,
+      "rows": [
+        {
+          "id": "town12_clear_55",
+          "ssim": 0.5445,
+          "psnr": 16.28,
+          "edge_f1": 0.1419,
+          "coverage": 0.9975
+        },
+        {
+          "id": "town15_clear_10",
+          "ssim": 0.582,
+          "psnr": 17.5,
+          "edge_f1": 0.1695,
+          "coverage": 0.9962
+        },
+        {
+          "id": "town15_clear_260",
+          "ssim": 0.589,
+          "psnr": 17.11,
+          "edge_f1": 0.2037,
+          "coverage": 0.9945
+        },
+        {
+          "id": "town15_clear_495",
+          "ssim": 0.5292,
+          "psnr": 16.58,
+          "edge_f1": 0.1537,
+          "coverage": 0.9962
+        },
+        {
+          "id": "town10_rain_10",
+          "ssim": 0.5037,
+          "psnr": 16.81,
+          "edge_f1": 0.1231,
+          "coverage": 0.9708
+        },
+        {
+          "id": "town10_rain_320",
+          "ssim": 0.4958,
+          "psnr": 17.1,
+          "edge_f1": 0.1102,
+          "coverage": 0.9947
+        },
+        {
+          "id": "town10_rain_495",
+          "ssim": 0.4834,
+          "psnr": 16.43,
+          "edge_f1": 0.1325,
+          "coverage": 0.9808
+        }
+      ]
+    },
+    "stereo_near15": {
+      "ssim_mean": 0.5328,
+      "psnr_mean": 16.91,
+      "edge_f1_mean": 0.1532,
+      "coverage_mean": 0.9896,
+      "elapsed_7pairs_s": 5.9,
+      "render_ms_median": 17.0,
+      "correct_ms_per_frame": 78.0,
+      "corrected_frac_mean": 0.132,
+      "rows": [
+        {
+          "id": "town12_clear_55",
+          "ssim": 0.5498,
+          "psnr": 16.25,
+          "edge_f1": 0.1599,
+          "coverage": 0.9969
+        },
+        {
+          "id": "town15_clear_10",
+          "ssim": 0.5822,
+          "psnr": 17.57,
+          "edge_f1": 0.1731,
+          "coverage": 0.9945
+        },
+        {
+          "id": "town15_clear_260",
+          "ssim": 0.5914,
+          "psnr": 17.16,
+          "edge_f1": 0.2029,
+          "coverage": 0.9934
+        },
+        {
+          "id": "town15_clear_495",
+          "ssim": 0.531,
+          "psnr": 16.57,
+          "edge_f1": 0.1538,
+          "coverage": 0.9961
+        },
+        {
+          "id": "town10_rain_10",
+          "ssim": 0.4975,
+          "psnr": 17.02,
+          "edge_f1": 0.1309,
+          "coverage": 0.97
+        },
+        {
+          "id": "town10_rain_320",
+          "ssim": 0.496,
+          "psnr": 17.27,
+          "edge_f1": 0.1074,
+          "coverage": 0.9946
+        },
+        {
+          "id": "town10_rain_495",
+          "ssim": 0.4816,
+          "psnr": 16.55,
+          "edge_f1": 0.1444,
+          "coverage": 0.9816
+        }
+      ]
+    }
+  }
+}

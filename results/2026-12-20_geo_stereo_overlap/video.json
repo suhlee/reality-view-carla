@@ -1,0 +1,38 @@
+{
+  "base": {
+    "variant": "base",
+    "frames": 25,
+    "ssim_mean_ema05": 0.579,
+    "ssim_mean_raw": 0.5614,
+    "frame_diff_mean": 10.48,
+    "gt_frame_diff_mean": 11.94,
+    "correct_ms_per_frame": 0.0,
+    "elapsed_s": 30.9,
+    "per_keyframe_s": 1.237,
+    "video": "town15_clear_gt_vs_base.mp4"
+  },
+  "cross_median": {
+    "variant": "cross_median",
+    "frames": 25,
+    "ssim_mean_ema05": 0.5854,
+    "ssim_mean_raw": 0.5695,
+    "frame_diff_mean": 9.63,
+    "gt_frame_diff_mean": 11.94,
+    "correct_ms_per_frame": 43.9,
+    "elapsed_s": 32.0,
+    "per_keyframe_s": 1.279,
+    "video": "town15_clear_gt_vs_cross_median.mp4"
+  },
+  "cross_mean": {
+    "variant": "cross_mean",
+    "frames": 25,
+    "ssim_mean_ema05": 0.5871,
+    "ssim_mean_raw": 0.5726,
+    "frame_diff_mean": 9.57,
+    "gt_frame_diff_mean": 11.94,
+    "correct_ms_per_frame": 40.1,
+    "elapsed_s": 32.1,
+    "per_keyframe_s": 1.282,
+    "video": "town15_clear_gt_vs_cross_mean.mp4"
+  }
+}
