@@ -1,0 +1,8 @@
+{
+  "variant": "batch_base336",
+  "frames": 25,
+  "ssim_mean_ema05": 0.5492,
+  "elapsed_s": 49.7,
+  "per_keyframe_s": 1.99,
+  "video": "town15_clear_gt_vs_batch_base336.mp4"
+}
