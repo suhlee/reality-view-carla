@@ -88,3 +88,24 @@ def test_default_process_res_is_336():
         default = inspect.signature(
             cls.__init__).parameters["process_res"].default
         assert default == DEFAULT_PROCESS_RES
+
+
+def test_default_hole_fill_is_harmonic_fast():
+    # 2026-12-20 Lee 결정: harmonic_fast 기본 채움 확정
+    import inspect
+
+    from geo_inpaint import DEFAULT_HOLE_FILL, fill_holes
+    from geo_nosem import render
+    assert DEFAULT_HOLE_FILL == "harmonic_fast"
+    assert inspect.signature(
+        render).parameters["hole_fill"].default == DEFAULT_HOLE_FILL
+    assert inspect.signature(
+        fill_holes).parameters["method"].default == DEFAULT_HOLE_FILL
+    img = np.zeros((5, 5, 3), dtype=np.uint8)
+    img[:, 0] = 0
+    img[:, -1] = 200
+    hole = np.zeros((5, 5), dtype=bool)
+    hole[:, 1:-1] = True
+    out = fill_holes(img, hole)
+    assert (out[~hole] == img[~hole]).all()
+    assert 0 < int(out[2, 2, 0]) < 200

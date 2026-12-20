@@ -38,6 +38,7 @@ from geo_flicker import (DEFAULT_TEMPORAL_SMOOTHING,
                          STREAMING_SMOOTHING_CHOICES,
                          TemporalSmoother, smoothing_choice)
 from geo_ego import ego_renderer_status
+from geo_inpaint import DEFAULT_HOLE_FILL
 from geo_nosem import (DEFAULT_ACCUMULATION,
                        DEFAULT_TEMPORAL_OFFSETS, Da3DepthMode,
                        collect_variant, render)
@@ -107,7 +108,8 @@ def main():
                "temporal_smoothing": smoothing,
                "temporal_accumulation": DEFAULT_ACCUMULATION,
                "temporal_offsets": list(DEFAULT_TEMPORAL_OFFSETS),
-               "da3_process_res": DEFAULT_PROCESS_RES}
+               "da3_process_res": DEFAULT_PROCESS_RES,
+               "hole_fill": DEFAULT_HOLE_FILL}
     for run, start, end, stride in segments:
         seg_dir = os.path.join(args.out, run)
         os.makedirs(seg_dir, exist_ok=True)

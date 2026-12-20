@@ -34,6 +34,14 @@ from PIL import Image, ImageDraw
 
 logging.disable(logging.WARNING)
 
+# 구멍 채움 기본값 (2026-12-20 Lee 결정: harmonic_fast 확정).
+# harmonic_fast는 구멍 안 색이 주변과 매끄럽게 이어지도록
+# 라플라스 방정식을 희소 선형방정식으로 직접 푸는 방식이다.
+# 근거: 같은 7쌍 SSIM 0.5040 vs nearest 0.5023, 구멍 MAE
+# 35.11 vs 45.70, 채움 시간 9.8ms vs 46.2ms.
+# nearest는 fill_holes(..., method="nearest")로 비교용 유지.
+DEFAULT_HOLE_FILL = "harmonic_fast"
+
 PAIRS = [("town12_clear", 55), ("town15_clear", 10),
          ("town15_clear", 260), ("town15_clear", 495),
          ("town10_rain", 10), ("town10_rain", 320),
@@ -121,6 +129,16 @@ def fill_harmonic_fast(img, hole):
     out = img.copy()
     out[ys, xs] = np.clip(np.rint(sol), 0, 255).astype(np.uint8)
     return out
+
+
+def fill_holes(img, hole, method=DEFAULT_HOLE_FILL):
+    """기본 구멍 채움 진입점. method로 비교용 방식을 명시할 수 있다."""
+    if method == "harmonic_fast":
+        return fill_harmonic_fast(img, hole)
+    if method == "nearest":
+        from geo_reproject import fill_holes_nearest
+        return fill_holes_nearest(img, hole)
+    raise ValueError(f"unknown hole fill method: {method}")
 
 
 def hole_stats(hole):

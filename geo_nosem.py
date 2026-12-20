@@ -37,8 +37,8 @@ from da3_multiview import (VIEWS, align_depth_z, decode_carla_depth,
 from geo_da3 import (DEFAULT_PROCESS_RES, LSS_VIEWS, Da3Depth,
                      image_metrics, median_filter)
 from geo_ego import draw_ego_default
-from geo_reproject import (DYNAMIC_TAGS, EGO_HALF,
-                           fill_holes_nearest, load_meta, splat,
+from geo_inpaint import DEFAULT_HOLE_FILL, fill_holes
+from geo_reproject import (DYNAMIC_TAGS, EGO_HALF, load_meta, splat,
                            transform_points)
 from geo_splat import edge_f1, splat_soft
 
@@ -410,9 +410,12 @@ def collect_variant(data_root, run, index, da3_by_anchor, variant,
                   if s.get("gt_all")] or [np.nan]))})
 
 
-def render(points, colors, modes=("soft_r2", "soft_r3", "median5")):
+def render(points, colors, modes=("soft_r2", "soft_r3", "median5"),
+           hole_fill=DEFAULT_HOLE_FILL):
     """최종 렌더. ego는 기본 렌더러(로컬 추출 Model3 v2,
     없으면 절차적 메시 폴백)를 쓴다. EGO_RENDERER로 강제 가능.
+    구멍 채움 기본값은 harmonic_fast(2026-12-20 Lee 결정)이고,
+    hole_fill="nearest"로 기존 방식을 비교용으로 쓸 수 있다.
     주의: 2026-12-19 시맨틱 제거 실험 수치는 박스 ego 기준이라,
     이 함수 재실행 수치는 그때와 직접 비교하면 안 된다."""
     out = {}
@@ -422,13 +425,13 @@ def render(points, colors, modes=("soft_r2", "soft_r3", "median5")):
         img, hole, zbuf = splat_soft(points, colors, scale)
         img, zbuf = draw_ego_default(img, zbuf)
         hole = ~np.isfinite(zbuf)
-        out[name] = (fill_holes_nearest(img, hole),
+        out[name] = (fill_holes(img, hole, hole_fill),
                      float((~hole).mean()))
     if "median5" in modes:
         img, hole, zbuf = splat(points, colors)
         img, zbuf = draw_ego_default(img, zbuf)
         hole = ~np.isfinite(zbuf)
-        filled = fill_holes_nearest(img, hole)
+        filled = fill_holes(img, hole, hole_fill)
         out["median5"] = (median_filter(filled, 5),
                           float((~hole).mean()))
     return out
