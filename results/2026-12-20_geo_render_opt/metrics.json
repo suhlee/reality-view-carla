@@ -1,0 +1,393 @@
+{
+  "variants": {
+    "base": {
+      "ssim_mean": 0.5035,
+      "coverage_mean": 0.9859,
+      "splat_ms_median": 194.2,
+      "ego_ms_median": 182.1,
+      "hole_ms_median": 9.3,
+      "render_ms_median": 385.6,
+      "rows": [
+        {
+          "id": "town12_clear_55",
+          "rep": 0,
+          "coverage": 0.9938,
+          "splat_ms": 205.8,
+          "ego_ms": 176.8,
+          "hole_ms": 5.9,
+          "ssim": 0.5093
+        },
+        {
+          "id": "town15_clear_10",
+          "rep": 0,
+          "coverage": 0.991,
+          "splat_ms": 191.6,
+          "ego_ms": 180.1,
+          "hole_ms": 8.4,
+          "ssim": 0.5483
+        },
+        {
+          "id": "town15_clear_260",
+          "rep": 0,
+          "coverage": 0.99,
+          "splat_ms": 185.3,
+          "ego_ms": 184.8,
+          "hole_ms": 9.3,
+          "ssim": 0.5476
+        },
+        {
+          "id": "town15_clear_495",
+          "rep": 0,
+          "coverage": 0.9942,
+          "splat_ms": 197.7,
+          "ego_ms": 181.2,
+          "hole_ms": 6.1,
+          "ssim": 0.5017
+        },
+        {
+          "id": "town10_rain_10",
+          "rep": 0,
+          "coverage": 0.977,
+          "splat_ms": 193.1,
+          "ego_ms": 187.1,
+          "hole_ms": 22.2,
+          "ssim": 0.478
+        },
+        {
+          "id": "town10_rain_320",
+          "rep": 0,
+          "coverage": 0.9886,
+          "splat_ms": 199.4,
+          "ego_ms": 181.3,
+          "hole_ms": 10.5,
+          "ssim": 0.4748
+        },
+        {
+          "id": "town10_rain_495",
+          "rep": 0,
+          "coverage": 0.9665,
+          "splat_ms": 227.5,
+          "ego_ms": 175.7,
+          "hole_ms": 30.7,
+          "ssim": 0.465
+        }
+      ]
+    },
+    "ego_gpu": {
+      "ssim_mean": 0.5035,
+      "coverage_mean": 0.9859,
+      "splat_ms_median": 196.5,
+      "ego_ms_median": 2.5,
+      "hole_ms_median": 9.7,
+      "render_ms_median": 208.7,
+      "pixel_diff_mean": 0.001,
+      "pixel_diff_max": 1,
+      "rows": [
+        {
+          "id": "town12_clear_55",
+          "rep": 0,
+          "coverage": 0.9938,
+          "splat_ms": 197.3,
+          "ego_ms": 2.5,
+          "hole_ms": 6.2,
+          "ssim": 0.5093,
+          "pixel_diff_mean": 0.001,
+          "pixel_diff_max": 1
+        },
+        {
+          "id": "town15_clear_10",
+          "rep": 0,
+          "coverage": 0.991,
+          "splat_ms": 195.1,
+          "ego_ms": 2.4,
+          "hole_ms": 8.5,
+          "ssim": 0.5483,
+          "pixel_diff_mean": 0.001,
+          "pixel_diff_max": 1
+        },
+        {
+          "id": "town15_clear_260",
+          "rep": 0,
+          "coverage": 0.99,
+          "splat_ms": 173.1,
+          "ego_ms": 2.5,
+          "hole_ms": 9.3,
+          "ssim": 0.5476,
+          "pixel_diff_mean": 0.001,
+          "pixel_diff_max": 1
+        },
+        {
+          "id": "town15_clear_495",
+          "rep": 0,
+          "coverage": 0.9942,
+          "splat_ms": 189.1,
+          "ego_ms": 2.6,
+          "hole_ms": 5.9,
+          "ssim": 0.5017,
+          "pixel_diff_mean": 0.001,
+          "pixel_diff_max": 1
+        },
+        {
+          "id": "town10_rain_10",
+          "rep": 0,
+          "coverage": 0.977,
+          "splat_ms": 184.5,
+          "ego_ms": 2.5,
+          "hole_ms": 22.1,
+          "ssim": 0.478,
+          "pixel_diff_mean": 0.001,
+          "pixel_diff_max": 1
+        },
+        {
+          "id": "town10_rain_320",
+          "rep": 0,
+          "coverage": 0.9886,
+          "splat_ms": 193.1,
+          "ego_ms": 2.6,
+          "hole_ms": 11.0,
+          "ssim": 0.4747,
+          "pixel_diff_mean": 0.001,
+          "pixel_diff_max": 1
+        },
+        {
+          "id": "town10_rain_495",
+          "rep": 0,
+          "coverage": 0.9665,
+          "splat_ms": 224.4,
+          "ego_ms": 2.5,
+          "hole_ms": 29.8,
+          "ssim": 0.465,
+          "pixel_diff_mean": 0.001,
+          "pixel_diff_max": 1
+        }
+      ]
+    },
+    "splat_gpu": {
+      "ssim_mean": 0.5035,
+      "coverage_mean": 0.9859,
+      "splat_ms_median": 128.3,
+      "ego_ms_median": 180.1,
+      "hole_ms_median": 9.5,
+      "render_ms_median": 317.9,
+      "pixel_diff_mean": 0.006,
+      "pixel_diff_max": 29,
+      "rows": [
+        {
+          "id": "town12_clear_55",
+          "rep": 0,
+          "coverage": 0.9938,
+          "splat_ms": 127.6,
+          "ego_ms": 184.7,
+          "hole_ms": 6.0,
+          "ssim": 0.5093,
+          "pixel_diff_mean": 0.004,
+          "pixel_diff_max": 2
+        },
+        {
+          "id": "town15_clear_10",
+          "rep": 0,
+          "coverage": 0.991,
+          "splat_ms": 127.3,
+          "ego_ms": 185.3,
+          "hole_ms": 8.5,
+          "ssim": 0.5482,
+          "pixel_diff_mean": 0.007,
+          "pixel_diff_max": 9
+        },
+        {
+          "id": "town15_clear_260",
+          "rep": 0,
+          "coverage": 0.99,
+          "splat_ms": 94.0,
+          "ego_ms": 180.1,
+          "hole_ms": 9.4,
+          "ssim": 0.5476,
+          "pixel_diff_mean": 0.006,
+          "pixel_diff_max": 29
+        },
+        {
+          "id": "town15_clear_495",
+          "rep": 0,
+          "coverage": 0.9942,
+          "splat_ms": 127.2,
+          "ego_ms": 178.8,
+          "hole_ms": 6.1,
+          "ssim": 0.5017,
+          "pixel_diff_mean": 0.005,
+          "pixel_diff_max": 2
+        },
+        {
+          "id": "town10_rain_10",
+          "rep": 0,
+          "coverage": 0.977,
+          "splat_ms": 133.7,
+          "ego_ms": 180.8,
+          "hole_ms": 22.3,
+          "ssim": 0.478,
+          "pixel_diff_mean": 0.01,
+          "pixel_diff_max": 1
+        },
+        {
+          "id": "town10_rain_320",
+          "rep": 0,
+          "coverage": 0.9886,
+          "splat_ms": 127.3,
+          "ego_ms": 180.5,
+          "hole_ms": 10.5,
+          "ssim": 0.4748,
+          "pixel_diff_mean": 0.004,
+          "pixel_diff_max": 2
+        },
+        {
+          "id": "town10_rain_495",
+          "rep": 0,
+          "coverage": 0.9665,
+          "splat_ms": 133.9,
+          "ego_ms": 179.8,
+          "hole_ms": 29.9,
+          "ssim": 0.465,
+          "pixel_diff_mean": 0.009,
+          "pixel_diff_max": 11
+        }
+      ]
+    },
+    "both": {
+      "ssim_mean": 0.5035,
+      "coverage_mean": 0.9859,
+      "splat_ms_median": 127.8,
+      "ego_ms_median": 2.3,
+      "hole_ms_median": 9.3,
+      "render_ms_median": 139.4,
+      "pixel_diff_mean": 0.007,
+      "pixel_diff_max": 29,
+      "rows": [
+        {
+          "id": "town12_clear_55",
+          "rep": 0,
+          "coverage": 0.9938,
+          "splat_ms": 126.5,
+          "ego_ms": 2.3,
+          "hole_ms": 5.9,
+          "ssim": 0.5093,
+          "pixel_diff_mean": 0.005,
+          "pixel_diff_max": 2
+        },
+        {
+          "id": "town15_clear_10",
+          "rep": 0,
+          "coverage": 0.991,
+          "splat_ms": 127.8,
+          "ego_ms": 2.4,
+          "hole_ms": 8.4,
+          "ssim": 0.5482,
+          "pixel_diff_mean": 0.007,
+          "pixel_diff_max": 9
+        },
+        {
+          "id": "town15_clear_260",
+          "rep": 0,
+          "coverage": 0.99,
+          "splat_ms": 97.5,
+          "ego_ms": 2.3,
+          "hole_ms": 9.6,
+          "ssim": 0.5476,
+          "pixel_diff_mean": 0.007,
+          "pixel_diff_max": 29
+        },
+        {
+          "id": "town15_clear_495",
+          "rep": 0,
+          "coverage": 0.9942,
+          "splat_ms": 127.8,
+          "ego_ms": 2.3,
+          "hole_ms": 6.1,
+          "ssim": 0.5017,
+          "pixel_diff_mean": 0.006,
+          "pixel_diff_max": 2
+        },
+        {
+          "id": "town10_rain_10",
+          "rep": 0,
+          "coverage": 0.977,
+          "splat_ms": 127.4,
+          "ego_ms": 2.2,
+          "hole_ms": 21.8,
+          "ssim": 0.478,
+          "pixel_diff_mean": 0.011,
+          "pixel_diff_max": 1
+        },
+        {
+          "id": "town10_rain_320",
+          "rep": 0,
+          "coverage": 0.9886,
+          "splat_ms": 127.0,
+          "ego_ms": 2.3,
+          "hole_ms": 10.6,
+          "ssim": 0.4748,
+          "pixel_diff_mean": 0.005,
+          "pixel_diff_max": 2
+        },
+        {
+          "id": "town10_rain_495",
+          "rep": 0,
+          "coverage": 0.9665,
+          "splat_ms": 133.1,
+          "ego_ms": 2.3,
+          "hole_ms": 29.7,
+          "ssim": 0.465,
+          "pixel_diff_mean": 0.009,
+          "pixel_diff_max": 11
+        }
+      ]
+    }
+  },
+  "compose": {
+    "keyframes": 25,
+    "base_recollect_s": 10.153,
+    "base_per_keyframe_ms": 406.1,
+    "point_cache_cold_s": 6.992,
+    "point_cache_cold_per_keyframe_ms": 279.7,
+    "point_cache_warm_s": 6.308,
+    "point_cache_warm_per_keyframe_ms": 252.3,
+    "cache_misses": 29,
+    "cold_timers_s": {
+      "frame_points_s": 1.078,
+      "transform_dyn_s": 4.245,
+      "concat_s": 0.161
+    },
+    "warm_timers_s": {
+      "frame_points_s": 0.0,
+      "transform_dyn_s": 4.153,
+      "concat_s": 0.077
+    },
+    "cache_frames": 29,
+    "cache_mb": 95.1
+  },
+  "compose_gpu": {
+    "keyframes": 25,
+    "cold_s": 0.708,
+    "cold_per_keyframe_ms": 28.3,
+    "warm_s": 0.145,
+    "warm_per_keyframe_ms": 5.8,
+    "cold_timers_s": {
+      "frame_points_s": 0.527,
+      "transform_dyn_s": 0.215,
+      "concat_s": 0.002
+    },
+    "warm_timers_s": {
+      "frame_points_s": 0.0,
+      "transform_dyn_s": 0.139,
+      "concat_s": 0.002
+    },
+    "point_counts_match_cpu": false,
+    "point_count_diff_max": 1
+  },
+  "video": {
+    "variant": "both+point_cache_gpu",
+    "frames": 25,
+    "ssim_mean_ema05": 0.548,
+    "render_only_elapsed_s": 6.0,
+    "video": "town15_clear_gt_vs_both.mp4"
+  },
+  "peak_vram_mib": 2080
+}
