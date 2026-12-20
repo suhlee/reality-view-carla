@@ -1,0 +1,8 @@
+{
+  "variant": "views4_down",
+  "frames": 25,
+  "ssim_mean_ema05": 0.5586,
+  "elapsed_s": 24.5,
+  "per_keyframe_s": 0.98,
+  "video": "town15_clear_gt_vs_views4_down.mp4"
+}
