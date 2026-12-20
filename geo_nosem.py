@@ -24,6 +24,7 @@
 
 import argparse
 import json
+import math
 import os
 import time
 
@@ -32,8 +33,10 @@ from PIL import Image
 
 from da3_depth import CAMERAS, GROUND_TAGS, RIG, ground_range
 from da3_joint import PRIMARY_LAMBDA, aligned_depth, joint_align
-from da3_multiview import (VIEWS, align_depth_z, decode_carla_depth,
-                           eval_depth, fuse_depths, unfold_view)
+import da3_multiview
+from da3_multiview import (TARGET_H, TARGET_W, VIEWS, align_depth_z,
+                           decode_carla_depth, eval_depth,
+                           fuse_depths, unfold_view)
 from geo_da3 import (DEFAULT_PROCESS_RES, LSS_VIEWS, Da3Depth,
                      image_metrics, median_filter)
 from geo_ego import draw_ego_default
@@ -81,6 +84,21 @@ DEFAULT_DA3_BATCH = True
 # 비교용으로 쓸 수 있고, "gpu_bilinear"도 비교용이다.
 DEFAULT_DA3_PREPROCESS = "gpu_area"
 DA3_PREPROCESS_CHOICES = ("gpu_area", "cpu_batch", "gpu_bilinear")
+
+# DA3 깊이 합성 기본값 (2026-12-20 Lee 결정: gpu 합성 확정).
+# 어안 4대를 가상 핀홀 3뷰씩 펼친 12뷰의 DA3 깊이를 카메라마다
+# 한 장의 어안 깊이 지도로 합치는 단계(지면 앵커, 뷰별 독립
+# 정렬, 뷰 간 공동 정렬, log 가중 합성, 색상 축소본)를 깊이
+# 텐서를 GPU에 둔 채 수행한다. 근거: 같은 7쌍 cpu SSIM 0.5034·
+# 커버리지 0.9859·0.841초/고유 프레임·합성 417.3ms,
+# gpu SSIM 0.5035·0.9859·0.470초·합성 93.8ms, 같은 프레임
+# 합성 깊이 상대 차이 평균 0.092%(p99 0.221%). cpu_sub2는
+# SSIM -0.0013·깊이 p99 3.56%로 기각돼 기본값이 아니다.
+# fused="cpu" 명시 시 기존 CPU 합성을 비교용으로 쓸 수 있다.
+# GPU 합성은 기하 지면 앵커(anchor_mode="geo") 전용이다.
+# 시맨틱 앵커 비교는 fused="cpu"를 명시해야 한다.
+DEFAULT_DA3_FUSED = "gpu"
+DA3_FUSED_CHOICES = ("gpu", "cpu")
 _IMAGENET_MEAN = (0.485, 0.456, 0.406)
 _IMAGENET_STD = (0.229, 0.224, 0.225)
 
@@ -122,6 +140,38 @@ def gpu_preprocess(torch, arrs, process_res, mode="gpu_area"):
     std = torch.tensor(_IMAGENET_STD, device="cuda").view(1, 3, 1, 1)
     x = (x - mean) / std
     return x[:, None].contiguous()
+
+
+def stride_step(n, max_n):
+    """n개를 max_n 이하로 줄이는 결정적 간격."""
+    if n <= max_n:
+        return 1
+    return int(math.ceil(n / max_n))
+
+
+def overlap_pairs(src_list):
+    """뷰별 src_index(2D)에서 겹침 대응 쌍을 미리 계산한다.
+
+    da3_joint.build_equations의 겹침 부분과 같은 규칙이다:
+    4픽셀 간격 부분표본, 뷰마다 src 첫 관측만, 쌍마다 공통
+    src의 부분표본 평탄 인덱스 (idx_i, idx_j)를 돌려준다.
+    기하 고정이라 프레임과 무관하게 재사용할 수 있다.
+    """
+    per_view = []
+    for src in src_list:
+        sub = src[::4, ::4].ravel()
+        uniq, first = np.unique(sub, return_index=True)
+        per_view.append((uniq, first))
+    pairs = []
+    for i in range(len(src_list)):
+        for j in range(i + 1, len(src_list)):
+            src_i, first_i = per_view[i]
+            src_j, first_j = per_view[j]
+            _common, a, b = np.intersect1d(
+                src_i, src_j, assume_unique=True,
+                return_indices=True)
+            pairs.append((i, j, first_i[a], first_j[b]))
+    return pairs
 
 
 def geometric_anchor_mask(pred, cos_axis, ground_t):
@@ -262,7 +312,8 @@ class Da3DepthMode(Da3Depth):
                  process_res=DEFAULT_PROCESS_RES, views=None,
                  night=False, night_tone=None,
                  batch=DEFAULT_DA3_BATCH,
-                 preprocess=DEFAULT_DA3_PREPROCESS):
+                 preprocess=DEFAULT_DA3_PREPROCESS,
+                 fused=DEFAULT_DA3_FUSED):
         super().__init__(model_path, process_res=process_res)
         # 품질 교환 변형 옵션. process_res 기본값 336은
         # 2026-12-20 Lee 결정, 기존 504는 명시하면 비교용.
@@ -286,7 +337,16 @@ class Da3DepthMode(Da3Depth):
         if preprocess not in DA3_PREPROCESS_CHOICES:
             raise ValueError(preprocess)
         self.preprocess = preprocess
+        if fused not in DA3_FUSED_CHOICES:
+            raise ValueError(fused)
+        if fused == "gpu" and anchor_mode != "geo":
+            raise ValueError(
+                "GPU 깊이 합성은 anchor_mode='geo' 전용이다. "
+                "시맨틱 앵커 비교는 fused='cpu'를 명시할 것")
+        self.fused = fused
         self._batch_preds = {}
+        self._gpu_preds = {}
+        self._geom_gpu = {}
         self._cache = {}
         self._rgb_small_cache = {}
         self._img_cache = {}
@@ -314,7 +374,9 @@ class Da3DepthMode(Da3Depth):
                     if (self.anchor_mode, self.night_tone, frame_dir, n)
                     not in self._cache
                     and (self.night_tone, frame_dir, n)
-                    not in self._batch_preds]
+                    not in self._batch_preds
+                    and (self.night_tone, frame_dir, n)
+                    not in self._gpu_preds]
             if todo:
                 self._batch_predict(frame_dir, todo)
 
@@ -362,7 +424,25 @@ class Da3DepthMode(Da3Depth):
         self.torch.cuda.synchronize()
         per_view_ms = (time.time() - t0) * 1000 / len(arrs)
         self.infer_ms.extend([per_view_ms] * len(arrs))
-        depth = out["depth"][:, 0].float().cpu().numpy()
+        depth_t = out["depth"][:, 0].float()
+        if self.fused == "gpu":
+            # 깊이를 GPU에 둔 채 전개 해상도로 확대한다
+            # (CPU PIL 리사이즈 + 호스트 복사 제거).
+            import torch.nn.functional as F
+            if depth_t.shape[1:] != (self.unfold_h, self.unfold_w):
+                depth_t = F.interpolate(
+                    depth_t[:, None],
+                    size=(self.unfold_h, self.unfold_w),
+                    mode="bilinear", align_corners=False)[:, 0]
+            depth_t = depth_t.contiguous()
+            pos = 0
+            for name in names:
+                n = len(self.views)
+                self._gpu_preds[(self.night_tone, frame_dir, name)] = \
+                    depth_t[pos:pos + n]
+                pos += n
+            return
+        depth = depth_t.cpu().numpy()
         grouped = {name: [] for name in names}
         for name, arr, d in zip(owners, arrs, depth):
             if d.shape != arr.shape[:2]:
@@ -387,10 +467,300 @@ class Da3DepthMode(Da3Depth):
         key = (self.anchor_mode, self.night_tone, frame_dir, name)
         if key in self._cache:
             return self._cache[key]
-        result = self._fused_depth_uncached(frame_dir, name)
-        self._batch_preds.pop((self.night_tone, frame_dir, name), None)
+        if self.fused == "gpu":
+            if self.anchor_mode != "geo":
+                raise ValueError(
+                    "GPU 깊이 합성은 anchor_mode='geo' 전용이다. "
+                    "시맨틱 앵커 비교는 fused='cpu'를 명시할 것")
+            result = self._fused_gpu(frame_dir, name)
+            self._gpu_preds.pop(
+                (self.night_tone, frame_dir, name), None)
+        else:
+            result = self._fused_depth_uncached(frame_dir, name)
+            self._batch_preds.pop(
+                (self.night_tone, frame_dir, name), None)
         self._cache[key] = result
         return result
+
+
+    def _geometry(self, name, img_shape):
+        """카메라별 기하 텐서와 겹침 쌍 (한 번만 준비)."""
+        if name in self._geom_gpu:
+            return self._geom_gpu[name]
+        torch = self.torch
+        h, w = img_shape[:2]
+        geoms = []
+        for view_name in self.views:
+            yaw, pitch = VIEWS[view_name]
+            key = (name, yaw, pitch, self.unfold_w, self.unfold_h,
+                   90.0, h, w)
+            cached = da3_multiview._unfold_geom_cache.get(key)
+            if cached is None:
+                dummy = np.zeros((h, w, 3), dtype=np.uint8)
+                unfold_view(dummy, None, name, yaw, pitch,
+                            out_w=self.unfold_w, out_h=self.unfold_h)
+                cached = da3_multiview._unfold_geom_cache[key]
+            rest = cached[2]
+            geoms.append({
+                "cos": torch.from_numpy(
+                    np.ascontiguousarray(rest["cos_axis"])).cuda(),
+                "ground_t": torch.from_numpy(
+                    np.ascontiguousarray(rest["ground_t"])).cuda(),
+                "fuse_weight": torch.from_numpy(
+                    np.ascontiguousarray(
+                        rest["fuse_weight"])).cuda().ravel(),
+                "fuse_lin": torch.from_numpy(
+                    np.ascontiguousarray(
+                        rest["fuse_lin"])).cuda(),
+                "src_index": rest["src_v"] * 640 + rest["src_u"],
+            })
+        pairs = []
+        for i, j, idx_i, idx_j in overlap_pairs(
+                [g["src_index"] for g in geoms]):
+            cos_i = geoms[i]["cos"][::4, ::4].ravel()
+            cos_j = geoms[j]["cos"][::4, ::4].ravel()
+            t_i = torch.from_numpy(idx_i.astype(np.int64)).cuda()
+            t_j = torch.from_numpy(idx_j.astype(np.int64)).cuda()
+            pairs.append({
+                "i": i, "j": j, "idx_i": t_i, "idx_j": t_j,
+                "cos_i": cos_i[t_i], "cos_j": cos_j[t_j],
+            })
+        out = (geoms, pairs)
+        self._geom_gpu[name] = out
+        return out
+
+    def _anchor_mask_gpu(self, pred, cos_axis, ground_t):
+        torch = self.torch
+        valid = (torch.isfinite(pred) & torch.isfinite(ground_t)
+                 & (pred > 0) & (cos_axis > 0.2)
+                 & (ground_t > 2) & (ground_t < 25))
+        mask = torch.zeros_like(valid)
+        if int(valid.sum()) < 50:
+            return mask
+        sub = torch.zeros_like(valid)
+        sub[::2, ::2] = valid[::2, ::2]
+        log_sub = torch.log(ground_t[sub] * cos_axis[sub] / pred[sub])
+        lo = float(torch.quantile(log_sub, 0.01))
+        hi = float(torch.quantile(log_sub, 0.99))
+        edges = np.arange(lo, hi + 0.05, 0.05)
+        if len(edges) < 2:
+            return mask
+        hist = torch.histc(log_sub, bins=len(edges) - 1,
+                           min=float(edges[0]),
+                           max=float(edges[-1]))
+        threshold = max(0.3 * float(hist.max()), 5)
+        first = int(torch.argmax((hist >= threshold).int()))
+        in_peak = (log_sub >= float(edges[first])) & \
+            (log_sub < float(edges[first]) + 0.2)
+        center = float(torch.median(log_sub[in_peak]))
+        ratio = ground_t * cos_axis / pred
+        keep = valid & (ratio > math.exp(center - 0.35)) \
+            & (ratio < math.exp(center + 0.35))
+        return keep
+
+    def _align_gpu(self, pred, cos_axis, ground_t, mask):
+        torch = self.torch
+        idx = torch.nonzero(mask.ravel()).ravel()
+        if len(idx) > 20000:
+            idx = idx[::stride_step(len(idx), 20000)]
+        p = pred.ravel()[idx]
+        c = cos_axis.ravel()[idx]
+        g = ground_t.ravel()[idx]
+        ok = torch.isfinite(p) & torch.isfinite(g) & (p > 0) \
+            & (c > 0.2)
+        p, c, g = p[ok], c[ok], g[ok]
+        if len(p) < 10:
+            return 1.0, 0.0
+        a0 = torch.median(g * c) / torch.clamp(torch.median(p),
+                                               min=1e-9)
+        resid = torch.abs(a0 * p / c - g)
+        keep = resid < torch.clamp(3.0 * torch.median(resid),
+                                   min=0.5)
+        A = torch.stack([p[keep] / c[keep], 1.0 / c[keep]], dim=1)
+        sol = torch.linalg.lstsq(A.double(),
+                                 g[keep].double()[:, None]).solution
+        return float(sol[0]), float(sol[1])
+
+    def _joint_gpu(self, preds, geoms, masks, indep_params, pairs):
+        torch = self.torch
+        n_view = len(preds)
+        ground = []
+        for v in range(n_view):
+            gt = geoms[v]["ground_t"]
+            mask = (masks[v] & torch.isfinite(gt) & (gt > 2)
+                    & (gt < 25) & (preds[v] > 0)
+                    & (geoms[v]["cos"] > 0.2))
+            idx = torch.nonzero(mask.ravel()).ravel()
+            if len(idx) > 6000:
+                idx = idx[::stride_step(len(idx), 6000)]
+            ground.append((preds[v].ravel()[idx],
+                           geoms[v]["cos"].ravel()[idx],
+                           gt.ravel()[idx]))
+        n_ground = sum(len(g[0]) for g in ground)
+
+        # 겹침 항: 미리 계산한 대응 쌍에서 현재 깊이로 거른다.
+        pred_sub = [preds[v][::4, ::4].ravel() for v in range(n_view)]
+        depth_sub = []
+        for v in range(n_view):
+            a, b = indep_params[v]
+            depth_sub.append(
+                ((a * preds[v][::4, ::4] + b)
+                 / torch.clamp(geoms[v]["cos"][::4, ::4],
+                               min=0.05)).ravel())
+        ov_blocks = []
+        for pair in pairs:
+            i, j = pair["i"], pair["j"]
+            di = depth_sub[i][pair["idx_i"]]
+            dj = depth_sub[j][pair["idx_j"]]
+            ok = (pred_sub[i][pair["idx_i"]] > 0) \
+                & (pred_sub[j][pair["idx_j"]] > 0) \
+                & (pair["cos_i"] > 0.5) & (pair["cos_j"] > 0.5) \
+                & torch.isfinite(di) & torch.isfinite(dj) \
+                & (di > 0.5) & (di < 40) & (dj > 0.5) & (dj < 40)
+            ratio = di / dj
+            ok = ok & (ratio >= 0.5) & (ratio <= 2.0)
+            if not bool(ok.any()):
+                continue
+            ov_blocks.append({
+                "i": i, "j": j,
+                "p_i": pred_sub[i][pair["idx_i"]][ok],
+                "c_i": pair["cos_i"][ok],
+                "p_j": pred_sub[j][pair["idx_j"]][ok],
+                "c_j": pair["cos_j"][ok],
+                "d_ref": torch.sqrt(di[ok] * dj[ok]),
+                "w": (pair["cos_i"][ok] * pair["cos_j"][ok]) ** 2,
+            })
+        n_ov = sum(len(b["w"]) for b in ov_blocks)
+        if n_ov and PRIMARY_LAMBDA > 0:
+            w_sum = float(sum(float(b["w"].sum())
+                              for b in ov_blocks))
+            overlap_scale = math.sqrt(PRIMARY_LAMBDA * n_ground
+                                      / w_sum)
+        else:
+            overlap_scale = 0.0
+
+        rows = n_ground + (n_ov if overlap_scale > 0 else 0)
+        design = torch.zeros((rows, 2 * n_view), dtype=torch.float64,
+                             device="cuda")
+        rhs = torch.zeros(rows, dtype=torch.float64, device="cuda")
+        base_w = torch.zeros(rows, dtype=torch.float64, device="cuda")
+        pos = 0
+        for v, (p, c, t) in enumerate(ground):
+            n = len(p)
+            if n == 0:
+                continue
+            design[pos:pos + n, 2 * v] = (p / (c * t)).double()
+            design[pos:pos + n, 2 * v + 1] = (1.0 / (c * t)).double()
+            rhs[pos:pos + n] = 1.0
+            base_w[pos:pos + n] = 1.0
+            pos += n
+        if overlap_scale > 0:
+            for b in ov_blocks:
+                n = len(b["w"])
+                sl = slice(pos, pos + n)
+                design[sl, 2 * b["i"]] = (
+                    b["p_i"] / (b["c_i"] * b["d_ref"])).double()
+                design[sl, 2 * b["i"] + 1] = (
+                    1.0 / (b["c_i"] * b["d_ref"])).double()
+                design[sl, 2 * b["j"]] = (
+                    -b["p_j"] / (b["c_j"] * b["d_ref"])).double()
+                design[sl, 2 * b["j"] + 1] = (
+                    -1.0 / (b["c_j"] * b["d_ref"])).double()
+                base_w[sl] = (overlap_scale ** 2) * b["w"].double()
+                pos += n
+
+        theta0 = torch.tensor(
+            [v for pair in indep_params for v in pair],
+            dtype=torch.float64, device="cuda")
+        theta = theta0.clone()
+        scale = torch.tensor(
+            [max(abs(a), 0.1) if k % 2 == 0 else 1.0
+             for k, a in enumerate(theta0.tolist())],
+            dtype=torch.float64, device="cuda")
+        prior_weight = 50.0
+        prior_diag = prior_weight / scale ** 2
+        for _ in range(4):
+            resid = design @ theta - rhs
+            huber = torch.where(
+                resid.abs() <= 0.2, torch.ones_like(resid),
+                0.2 / torch.clamp(resid.abs(), min=1e-9))
+            w = base_w * huber
+            ata = design.T @ (design * w[:, None])
+            aty = design.T @ (w * rhs)
+            ata[range(len(theta)), range(len(theta))] += prior_diag
+            aty = aty + prior_weight * theta0 / scale ** 2
+            theta_new = torch.linalg.solve(ata, aty)
+            if float((theta_new - theta).abs().max()) < 1e-10:
+                theta = theta_new
+                break
+            theta = theta_new
+        vals = theta.tolist()
+        return [(float(vals[2 * v]), float(vals[2 * v + 1]))
+                for v in range(n_view)]
+
+    def _fused_gpu(self, frame_dir, name):
+        torch = self.torch
+        import torch.nn.functional as F
+        img = self._img_cache.pop((frame_dir, name), None)
+        if img is None:
+            img = np.asarray(Image.open(
+                os.path.join(frame_dir, f"{name}.png")).convert("RGB"))
+        if self.night_tone != "identity":
+            img = apply_tone(img, self.night_tone)
+        # 색상 축소본도 GPU에서 만든다 (PIL 리사이즈 제거).
+        x = torch.from_numpy(np.ascontiguousarray(img)).cuda()
+        x = x.permute(2, 0, 1)[None].float()
+        small = F.interpolate(x, size=(TARGET_H, TARGET_W),
+                              mode="bilinear", align_corners=False,
+                              antialias=True)[0]
+        self._rgb_small_cache[(frame_dir, name)] = (
+            small.permute(1, 2, 0).round().clamp(0, 255)
+            .to(torch.uint8).cpu().numpy())
+
+        key = (self.night_tone, frame_dir, name)
+        if key not in self._gpu_preds:
+            self._batch_predict(frame_dir, [name])
+        preds_t = self._gpu_preds[key]
+        geoms, pairs = self._geometry(name, img.shape)
+        preds = [preds_t[v] for v in range(len(self.views))]
+        masks, indep_params, anchor_frac = [], [], []
+        for v in range(len(self.views)):
+            mask = self._anchor_mask_gpu(
+                preds[v], geoms[v]["cos"], geoms[v]["ground_t"])
+            masks.append(mask)
+            anchor_frac.append(float(mask.float().mean()))
+            indep_params.append(self._align_gpu(
+                preds[v], geoms[v]["cos"], geoms[v]["ground_t"],
+                mask))
+        params = self._joint_gpu(preds, geoms, masks, indep_params,
+                                 pairs)
+        acc = torch.zeros(TARGET_H * TARGET_W, dtype=torch.float64,
+                          device="cuda")
+        wsum = torch.zeros_like(acc)
+        for v in range(len(self.views)):
+            a, b = params[v]
+            depth = ((a * preds[v] + b)
+                     / torch.clamp(geoms[v]["cos"], min=0.05))
+            valid = ((depth > 0.1) & (depth < 60)).ravel()
+            lin = geoms[v]["fuse_lin"][valid]
+            weight = geoms[v]["fuse_weight"][valid].double()
+            acc.index_add_(0, lin,
+                           weight * torch.log(
+                               depth.ravel()[valid].double()))
+            wsum.index_add_(0, lin, weight)
+        fused_t = torch.full_like(acc, float("nan"))
+        ok = wsum > 0
+        fused_t[ok] = torch.exp(acc[ok] / wsum[ok])
+        fused = fused_t.reshape(TARGET_H, TARGET_W).cpu().numpy()
+        stats = {"anchor_frac_mean": float(np.mean(anchor_frac)),
+                 "coverage": float(np.mean(np.isfinite(fused)))}
+        depth_path = os.path.join(frame_dir, f"{name}_depth.png")
+        if self.eval_gt and os.path.exists(depth_path):
+            gt = decode_carla_depth(np.asarray(
+                Image.open(depth_path).convert("RGB")))
+            valid = np.isfinite(gt) & (gt > 0.5) & (gt < 25)
+            stats["gt_all"] = eval_depth(fused, gt, valid)
+        return fused, stats
 
     def _fused_depth_uncached(self, frame_dir, name):
         img = self._img_cache.pop((frame_dir, name), None)
@@ -621,7 +991,8 @@ def main():
     torch.cuda.reset_peak_memory_stats()
     t_start = time.time()
     # 모델은 1개만 올리고 anchor_mode만 바꿔 쓴다.
-    da3 = Da3DepthMode(args.model, "sem", eval_gt=True)
+    da3 = Da3DepthMode(args.model, "sem", eval_gt=True,
+                       fused="cpu")
     da3_by_anchor = {"sem": da3, "geo": da3}
     print("DA3 loaded", round(time.time() - t_start, 1), "s", flush=True)
 

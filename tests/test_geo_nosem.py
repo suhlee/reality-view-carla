@@ -6,9 +6,9 @@ import numpy as np
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 
 from geo_da3 import DEFAULT_PROCESS_RES, Da3Depth
-from geo_nosem import (DEFAULT_ACCUMULATION, DEFAULT_DA3_BATCH,
-                       DEFAULT_DA3_COLLECTION,
-                       DEFAULT_DA3_PREPROCESS,
+from geo_nosem import (DA3_FUSED_CHOICES, DEFAULT_ACCUMULATION,
+                       DEFAULT_DA3_BATCH, DEFAULT_DA3_COLLECTION,
+                       DEFAULT_DA3_FUSED, DEFAULT_DA3_PREPROCESS,
                        DEFAULT_TEMPORAL_OFFSETS, Da3DepthMode,
                        collect_variant, geometric_anchor_mask,
                        geometric_dynamic_keep)
@@ -161,3 +161,15 @@ def test_default_da3_preprocess_is_gpu_area():
     params = inspect.signature(Da3DepthMode.__init__).parameters
     assert params["preprocess"].default == DEFAULT_DA3_PREPROCESS
     assert da3_target_size(640, 480, 336) == (336, 252)
+
+
+def test_default_da3_fused_is_gpu():
+    # 2026-12-20 Lee 결정: gpu 깊이 합성 기본 확정.
+    # 깊이 텐서를 GPU에 둔 채 앵커·정렬·합성을 수행하는
+    # 방식이 기본이고, fused="cpu" 명시 시에만 CPU 합성이다.
+    import inspect
+
+    assert DEFAULT_DA3_FUSED == "gpu"
+    assert DA3_FUSED_CHOICES == ("gpu", "cpu")
+    params = inspect.signature(Da3DepthMode.__init__).parameters
+    assert params["fused"].default == DEFAULT_DA3_FUSED

@@ -51,7 +51,7 @@ from geo_ego import (DEFAULT_NIGHT_EGO_BRIGHTNESS,
 from geo_inpaint import DEFAULT_HOLE_FILL
 from geo_night_tone import DEFAULT_NIGHT_TONE
 from geo_nosem import (DEFAULT_ACCUMULATION, DEFAULT_DA3_BATCH,
-                       DEFAULT_DA3_COLLECTION,
+                       DEFAULT_DA3_COLLECTION, DEFAULT_DA3_FUSED,
                        DEFAULT_DA3_PREPROCESS,
                        DEFAULT_TEMPORAL_OFFSETS, Da3DepthMode,
                        collect_variant, render)
@@ -161,6 +161,8 @@ def main():
                "da3_batch_default": DEFAULT_DA3_BATCH,
                "da3_preprocess": da3.preprocess,
                "da3_preprocess_default": DEFAULT_DA3_PREPROCESS,
+               "da3_fused": da3.fused,
+               "da3_fused_default": DEFAULT_DA3_FUSED,
                "hole_fill": DEFAULT_HOLE_FILL,
                "night": args.night,
                "night_tone": da3.night_tone,
