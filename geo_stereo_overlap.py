@@ -46,16 +46,13 @@ logging.disable(logging.WARNING)
 from da3_depth import CAMERAS, RIG, camera_axes
 from geo_da3 import image_metrics
 from geo_fused_gpu import PAIRS
-from geo_nosem import _dirs32, render
+from geo_nosem import (CROSS_NEIGHBORS as NEIGHBORS, _dirs32,
+                       _project_torch,
+                       log_mean_depth_gpu, log_median_depth_gpu,
+                       render, warp_neighbor_depth)
 from geo_splat import edge_f1
 from geo_temporal_depth import TemporalDepth, blend_depth, make_da3
 
-NEIGHBORS = {
-    "front": ("left", "right"),
-    "rear": ("left", "right"),
-    "left": ("front", "rear"),
-    "right": ("front", "rear"),
-}
 VARIANTS = ("base", "cross03_gate", "cross05_gate", "cross_median",
             "cross_median_blend05", "cross_mean",
             "stereo_lam001", "stereo_lam003", "stereo_lam01",
@@ -89,89 +86,8 @@ def log_median_depth(depths):
     return np.exp(med).astype(np.float32)
 
 
-def log_median_depth_gpu(depths):
-    """log 중앙값을 GPU로 계산한다 (CPU nanmedian이 병목이었다)."""
-    import torch
-    stack = []
-    for d in depths:
-        t = torch.as_tensor(np.ascontiguousarray(d), device="cuda")
-        t = torch.where(torch.isfinite(t) & (t > 0.3) & (t < 80.0),
-                        torch.log(t.clamp(min=0.3)),
-                        torch.full_like(t, float("nan")))
-        stack.append(t)
-    arr = torch.stack(stack)
-    med = torch.nanmedian(arr, dim=0).values
-    return torch.exp(med).cpu().numpy().astype(np.float32)
 
 
-def log_mean_depth_gpu(depths):
-    """log 평균을 GPU로 계산한다."""
-    import torch
-    stack = []
-    for d in depths:
-        t = torch.as_tensor(np.ascontiguousarray(d), device="cuda")
-        t = torch.where(torch.isfinite(t) & (t > 0.3) & (t < 80.0),
-                        torch.log(t.clamp(min=0.3)),
-                        torch.full_like(t, float("nan")))
-        stack.append(t)
-    arr = torch.stack(stack)
-    mean = torch.nanmean(arr, dim=0)
-    return torch.exp(mean).cpu().numpy().astype(np.float32)
-
-
-def _project_torch(pts, cam):
-    """ego 좌표 점들을 cam 어안 픽셀로 투영한다 (GPU).
-
-    반환 px, py (float), dist, theta.
-    """
-    import torch
-    h, w = 360, 640
-    pos = torch.tensor(RIG[cam]["pos"], dtype=torch.float32,
-                       device="cuda")
-    rel = pts - pos[None, :]
-    dist = torch.linalg.norm(rel, dim=1)
-    f, r, u = camera_axes(RIG[cam]["pitch"], RIG[cam]["yaw"])
-    axes = torch.as_tensor(np.stack([f, r, u]).astype(np.float32),
-                           device="cuda")
-    local = (rel / dist[:, None].clamp(min=1e-9)) @ axes.T
-    theta = torch.acos(local[:, 0].clamp(-1, 1))
-    f_px = (h / 2.0) / math.radians(190.0 / 2.0)
-    rho = f_px * theta
-    sin_t = torch.sin(theta)
-    scale = torch.where(sin_t > 1e-9, rho / sin_t.clamp(min=1e-9),
-                        torch.zeros_like(rho))
-    px = w / 2.0 + scale * local[:, 1]
-    py = h / 2.0 - scale * local[:, 2]
-    return px, py, dist, theta
-
-
-def warp_neighbor_depth(src_depth, src_cam, dst_cam):
-    """인접 카메라 깊이 점을 dst 카메라 깊이 지도로 옮긴다."""
-    import torch
-    h, w = src_depth.shape
-    depth = torch.as_tensor(np.ascontiguousarray(src_depth),
-                            device="cuda")
-    dirs = torch.as_tensor(_dirs32(src_cam, w, h), device="cuda")
-    valid = torch.isfinite(depth) & (depth > 0.3) & (depth < 80.0)
-    idx = torch.nonzero(valid.ravel()).ravel()
-    if len(idx) == 0:
-        return np.full((h, w), np.nan, dtype=np.float32)
-    pos = torch.tensor(RIG[src_cam]["pos"], dtype=torch.float32,
-                       device="cuda")
-    pts = pos[None, :] + dirs[idx] * depth.ravel()[idx, None]
-    px, py, dist, _theta = _project_torch(pts, dst_cam)
-    px = torch.round(px).long()
-    py = torch.round(py).long()
-    inside = ((px >= 0) & (px < w) & (py >= 0) & (py < h)
-              & (dist > 0.3) & (dist < 80.0))
-    buf = torch.full((h * w,), float("inf"), dtype=torch.float32,
-                     device="cuda")
-    lin = py[inside] * w + px[inside]
-    buf.scatter_reduce_(0, lin, dist[inside], reduce="amin",
-                        include_self=True)
-    out = buf.reshape(h, w).cpu().numpy()
-    out[~np.isfinite(out)] = np.nan
-    return out.astype(np.float32)
 
 
 def _blur_rgb(rgb):

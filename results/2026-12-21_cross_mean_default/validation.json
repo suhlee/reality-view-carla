@@ -1,0 +1,12 @@
+{
+  "defaults": {"depth_correction": "cross_mean", "choices": ["cross_mean", "cross_median", "none"]},
+  "pair": "town15_clear_260",
+  "expected": {"cross_mean": {"ssim": 0.5941, "coverage": 0.9931}, "none": {"ssim": 0.5846, "coverage": 0.9935}},
+  "runs": {
+    "cross_mean": {"mode": "cross_mean", "ssim": 0.5941, "edge_f1": 0.1968, "coverage": 0.9931, "n_points": 1131520, "used_frames": [260, 258, 256, 254, 252], "collect_s": 2.203, "infer_ms_per_frame": 121.3, "render_median_ms": 17.2, "depth_correction_status": {"mode": "cross_mean", "default": "cross_mean", "fallback_reason": null, "frames": 5, "ms_per_frame_median": 31.1, "corrected_frac_mean": 0.3241}},
+    "none": {"mode": "none", "ssim": 0.5846, "edge_f1": 0.1969, "coverage": 0.9935, "n_points": 1094919, "used_frames": [260, 258, 256, 254, 252], "collect_s": 2.063, "infer_ms_per_frame": 121.8, "render_median_ms": 16.6, "depth_correction_status": {"mode": "none", "default": "cross_mean", "fallback_reason": null, "frames": 0, "ms_per_frame_median": null, "corrected_frac_mean": null}}
+  },
+  "peak_vram_mib": 1841,
+  "tests": {"test_geo_nosem_functions": 20, "test_geo_stereo_overlap": 5, "server_md5_match": true},
+  "server": {"carla_running": false, "gpu_after": "0%/295MiB", "disk_free": "51G"}
+}

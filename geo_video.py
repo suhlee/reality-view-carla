@@ -57,7 +57,9 @@ from geo_nosem import (CONSTRUCTION_MODE_CHOICES,
                        DEFAULT_DA3_COMPILE, DEFAULT_DA3_FUSED,
                        DEFAULT_DA3_FUSED_FAST, DEFAULT_DA3_OPT,
                        DEFAULT_DA3_PREPROCESS, DEFAULT_DA3_VIEW_MODE,
-                       DEFAULT_DA3_VIEWS, DEFAULT_RENDER_EXPR,
+                       DEFAULT_DA3_VIEWS, DEFAULT_DEPTH_CORRECTION,
+                       DEPTH_CORRECTION_CHOICES,
+                       DEFAULT_RENDER_EXPR,
                        DEFAULT_RENDER_MODE,
                        DEFAULT_SPLAT_CAP, DEFAULT_SPLAT_FALLBACK,
                        DEFAULT_SPLAT_KERNEL, DEFAULT_SPLAT_MODE,
@@ -144,6 +146,12 @@ def main():
                     help="구성 경로 (기본 gpu_cache: 점구름 GPU 캐시"
                          "+GPU 자세 변환·동적 제외, 구간 밖 폐기; "
                          "cpu는 기존 재구성 비교용)")
+    ap.add_argument("--depth-correction",
+                    default=DEFAULT_DEPTH_CORRECTION,
+                    choices=DEPTH_CORRECTION_CHOICES,
+                    help="겹침 영역 교차 깊이 보정 (기본 "
+                         "cross_mean: 자기+인접 2대 깊이 log 평균; "
+                         "cross_median/none은 비교용)")
     ap.add_argument("--smooth", default=None,
                     choices=STREAMING_SMOOTHING_CHOICES,
                     help="시간 평활 (every_frame에서만 변경 가능, "
@@ -169,7 +177,8 @@ def main():
     if splat_warmup is not None:
         print("splat warmup", splat_warmup, flush=True)
     t_start = time.time()
-    da3 = Da3DepthMode(args.model, "geo", night=args.night)
+    da3 = Da3DepthMode(args.model, "geo", night=args.night,
+                       depth_correction=args.depth_correction)
     da3_by_anchor = {"geo": da3, "sem": da3}
     print("DA3 loaded", round(time.time() - t_start, 1), "s",
           flush=True)
@@ -214,6 +223,9 @@ def main():
                "da3_view_mode": DEFAULT_DA3_VIEW_MODE,
                "da3_views": list(da3.views),
                "da3_views_default": list(DEFAULT_DA3_VIEWS),
+               "depth_correction": da3.depth_correction,
+               "depth_correction_default":
+                   DEFAULT_DEPTH_CORRECTION,
                "hole_fill": DEFAULT_HOLE_FILL,
                "render_mode": args.render_mode,
                "render_mode_default": DEFAULT_RENDER_MODE,

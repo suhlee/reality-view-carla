@@ -13,7 +13,9 @@ from geo_nosem import (CONSTRUCTION_MODE_CHOICES, DA3_FUSED_CHOICES,
                        DEFAULT_DA3_FUSED, DEFAULT_DA3_FUSED_FAST,
                        DEFAULT_DA3_OPT,
                        DEFAULT_DA3_PREPROCESS, DEFAULT_DA3_VIEW_MODE,
-                       DEFAULT_DA3_VIEWS, DEFAULT_RENDER_EXPR,
+                       DEFAULT_DA3_VIEWS, DEFAULT_DEPTH_CORRECTION,
+                       DEPTH_CORRECTION_CHOICES,
+                       DEFAULT_RENDER_EXPR,
                        DEFAULT_RENDER_MODE,
                        DEFAULT_SPLAT_CAP, DEFAULT_SPLAT_FALLBACK,
                        DEFAULT_SPLAT_DEPTH_TOL, DEFAULT_SPLAT_KERNEL,
@@ -309,3 +311,39 @@ def test_default_da3_views_is_views4_down():
     assert DEFAULT_DA3_VIEWS == ("center", "left", "right", "down")
     params = inspect.signature(Da3DepthMode.__init__).parameters
     assert params["views"].default is None
+
+
+def test_default_depth_correction_is_cross_mean():
+    # 2026-12-21 Lee 결정: cross_mean 기본 확정.
+    # 자기+인접 2대 깊이 log 평균이 기본이고,
+    # cross_median/none 명시 시에만 비교 경로다.
+    import inspect
+
+    from geo_nosem import (CROSS_NEIGHBORS, cross_correct_depths,
+                           frame_points_mode, log_mean_depth)
+    assert DEFAULT_DEPTH_CORRECTION == "cross_mean"
+    assert DEPTH_CORRECTION_CHOICES == ("cross_mean",
+                                        "cross_median", "none")
+    params = inspect.signature(Da3DepthMode.__init__).parameters
+    assert params["depth_correction"].default == \
+        DEFAULT_DEPTH_CORRECTION
+    assert inspect.signature(
+        cross_correct_depths).parameters["mode"].default == \
+        DEFAULT_DEPTH_CORRECTION
+    assert inspect.signature(
+        frame_points_mode).parameters["depth_correction"].default \
+        is None
+    assert CROSS_NEIGHBORS["front"] == ("left", "right")
+    assert CROSS_NEIGHBORS["left"] == ("front", "rear")
+    # log 평균: 4와 9의 기하평균은 6, nan은 제외한다.
+    a = np.array([[4.0, np.nan]], dtype=np.float32)
+    b = np.array([[9.0, 2.0]], dtype=np.float32)
+    c = np.array([[np.nan, 8.0]], dtype=np.float32)
+    out = log_mean_depth([a, b, c])
+    assert abs(float(out[0, 0]) - 6.0) < 1e-4
+    assert abs(float(out[0, 1]) - 4.0) < 1e-4
+    # none은 원본을 그대로 반환한다.
+    depths = {cam: a for cam in CROSS_NEIGHBORS}
+    same, frac = cross_correct_depths(depths, "none")
+    assert frac == 0.0
+    assert same["front"] is a

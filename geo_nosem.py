@@ -31,7 +31,8 @@ import time
 import numpy as np
 from PIL import Image
 
-from da3_depth import CAMERAS, GROUND_TAGS, RIG, ground_range
+from da3_depth import (CAMERAS, GROUND_TAGS, RIG, camera_axes,
+                       ground_range)
 from da3_joint import PRIMARY_LAMBDA, aligned_depth, joint_align
 import da3_multiview
 from da3_multiview import (TARGET_H, TARGET_W, VIEWS, align_depth_z,
@@ -133,6 +134,31 @@ DEFAULT_DA3_FUSED_FAST = True
 # 기존 3뷰를 비교용으로 쓸 수 있다.
 DEFAULT_DA3_VIEW_MODE = "views4_down"
 DEFAULT_DA3_VIEWS = ("center", "left", "right", "down")
+
+# 겹침 영역 교차 깊이 보정 기본값 (2026-12-21 Lee 결정:
+# cross_mean 확정). 어안 4대는 190도라 인접 카메라끼리 겹치는
+# 영역이 넓다. 각 카메라 깊이에 인접 2대 깊이 점을 이 카메라로
+# 옮겨(워핑) 같은 픽셀에서 log 평균을 내면 독립 추정치 3개가
+# 합쳐져 노이즈가 준다. 근거(2026-12-20 겹침 영역 스테레오
+# 실험, 같은 7쌍): base SSIM 0.5403·영상 0.5790·커버리지
+# 0.9908, cross_mean SSIM 0.5454·영상 0.5871·엣지 F1 0.1501·
+# 커버리지 0.9903, 보정 약 40~50ms/프레임(카메라 4대 합계).
+# cross_median은 SSIM 0.5485로 더 높지만 커버리지 0.9823으로
+# 떨어져 Lee가 균형 쪽인 cross_mean을 골랐다. 색상 일치
+# 스테레오 탐색은 전부 기준선 아래라 기본값이 아니다.
+# depth_correction="none" 명시 시 보정 없는 기존 경로,
+# "cross_median" 명시 시 중앙값 변형을 비교용으로 쓸 수 있다.
+# 보정은 GPU 연산이라 CUDA가 없으면 원본 깊이로 폴백하고
+# depth_correction_status()에 사유를 기록한다.
+# 고속·급회전·야간·비 구간 전이는 미검증이다.
+DEFAULT_DEPTH_CORRECTION = "cross_mean"
+DEPTH_CORRECTION_CHOICES = ("cross_mean", "cross_median", "none")
+CROSS_NEIGHBORS = {
+    "front": ("left", "right"),
+    "rear": ("left", "right"),
+    "left": ("front", "rear"),
+    "right": ("front", "rear"),
+}
 
 # 렌더·구성 기본값 (2026-12-20 Lee 결정: both+구성 GPU 확정).
 # both는 스플랫(점구름을 화면 픽셀에 가우시안 가중으로 번지게
@@ -430,7 +456,8 @@ class Da3DepthMode(Da3Depth):
                  preprocess=DEFAULT_DA3_PREPROCESS,
                  fused=DEFAULT_DA3_FUSED,
                  compile_model=DEFAULT_DA3_COMPILE,
-                 fused_fast=DEFAULT_DA3_FUSED_FAST):
+                 fused_fast=DEFAULT_DA3_FUSED_FAST,
+                 depth_correction=DEFAULT_DEPTH_CORRECTION):
         super().__init__(model_path, process_res=process_res)
         # 품질 교환 변형 옵션. process_res 기본값 336은
         # 2026-12-20 Lee 결정, 기존 504는 명시하면 비교용.
@@ -468,6 +495,12 @@ class Da3DepthMode(Da3Depth):
         # 실패 시 원본 폴백+사유 기록.
         self.compile_model = bool(compile_model)
         self.fused_fast = bool(fused_fast)
+        if depth_correction not in DEPTH_CORRECTION_CHOICES:
+            raise ValueError(depth_correction)
+        self.depth_correction = depth_correction
+        self._depth_correction_ms = []
+        self._depth_correction_frac = []
+        self._depth_correction_fallback = None
         self._raw_model = self.model
         self._compile_used = False
         self._compile_succeeded = False
@@ -557,6 +590,19 @@ class Da3DepthMode(Da3Depth):
                                    if self._compile_warmup
                                    else None),
                 "fused_fast": self.fused_fast}
+
+    def depth_correction_status(self):
+        """교차 깊이 보정 적용 상태 (방식·폴백·시간·비율)."""
+        ms = self._depth_correction_ms
+        frac = self._depth_correction_frac
+        return {"mode": self.depth_correction,
+                "default": DEFAULT_DEPTH_CORRECTION,
+                "fallback_reason": self._depth_correction_fallback,
+                "frames": len(ms),
+                "ms_per_frame_median": (
+                    round(float(np.median(ms)), 1) if ms else None),
+                "corrected_frac_mean": (
+                    round(float(np.mean(frac)), 4) if frac else None)}
 
     def _run(self, arr):
         # 뷰별 inference() 경로는 compile 대상이 아니다(예전
@@ -1592,14 +1638,170 @@ def draw_ego_gpu_or_default(img, zbuf, brightness=1.0):
     return out
 
 
-def frame_points_mode(da3, frame_dir, dynamic_mode, is_past):
+def log_mean_depth(depths):
+    """여러 깊이 지도의 log 평균 (numpy). 없는 값은 nan으로 둔다.
+
+    유효 범위(0.3~80m) 밖 값은 평균에서 제외한다. GPU판
+    log_mean_depth_gpu와 같은 규칙이다.
+    """
+    stack = []
+    for d in depths:
+        d = np.asarray(d, dtype=np.float32)
+        stack.append(np.where(np.isfinite(d) & (d > 0.3)
+                              & (d < 80.0), d, np.nan))
+    arr = np.stack(stack)
+    with np.errstate(invalid="ignore"):
+        mean = np.nanmean(np.log(arr), axis=0)
+    return np.exp(mean).astype(np.float32)
+
+
+def _log_reduce_depth_gpu(depths, mode):
+    """log 평균/중앙값을 GPU로 계산한다."""
+    import torch
+    stack = []
+    for d in depths:
+        t = torch.as_tensor(np.ascontiguousarray(d), device="cuda")
+        t = torch.where(torch.isfinite(t) & (t > 0.3) & (t < 80.0),
+                        torch.log(t.clamp(min=0.3)),
+                        torch.full_like(t, float("nan")))
+        stack.append(t)
+    arr = torch.stack(stack)
+    if mode == "cross_mean":
+        reduced = torch.nanmean(arr, dim=0)
+    else:
+        reduced = torch.nanmedian(arr, dim=0).values
+    return torch.exp(reduced).cpu().numpy().astype(np.float32)
+
+
+def log_mean_depth_gpu(depths):
+    """log 평균을 GPU로 계산한다 (교차 깊이 cross_mean용)."""
+    return _log_reduce_depth_gpu(depths, "cross_mean")
+
+
+def log_median_depth_gpu(depths):
+    """log 중앙값을 GPU로 계산한다 (cross_median 비교용)."""
+    return _log_reduce_depth_gpu(depths, "cross_median")
+
+
+def _project_torch(pts, cam, w=640, h=360):
+    """ego 좌표 점들을 cam 어안 픽셀로 투영한다 (GPU).
+
+    반환 px, py (float), dist, theta.
+    """
+    import torch
+    pos = torch.tensor(RIG[cam]["pos"], dtype=torch.float32,
+                       device="cuda")
+    rel = pts - pos[None, :]
+    dist = torch.linalg.norm(rel, dim=1)
+    f, r, u = camera_axes(RIG[cam]["pitch"], RIG[cam]["yaw"])
+    axes = torch.as_tensor(np.stack([f, r, u]).astype(np.float32),
+                           device="cuda")
+    local = (rel / dist[:, None].clamp(min=1e-9)) @ axes.T
+    theta = torch.acos(local[:, 0].clamp(-1, 1))
+    f_px = (h / 2.0) / math.radians(190.0 / 2.0)
+    rho = f_px * theta
+    sin_t = torch.sin(theta)
+    scale = torch.where(sin_t > 1e-9, rho / sin_t.clamp(min=1e-9),
+                        torch.zeros_like(rho))
+    px = w / 2.0 + scale * local[:, 1]
+    py = h / 2.0 - scale * local[:, 2]
+    return px, py, dist, theta
+
+
+def warp_neighbor_depth(src_depth, src_cam, dst_cam):
+    """인접 카메라 깊이 점을 dst 카메라 깊이 지도로 옮긴다.
+
+    픽셀마다 가장 가까운 거리만 남긴다(z-버퍼). 없는 픽셀은
+    nan이다.
+    """
+    import torch
+    h, w = src_depth.shape
+    depth = torch.as_tensor(np.ascontiguousarray(src_depth),
+                            device="cuda")
+    dirs = torch.as_tensor(_dirs32(src_cam, w, h), device="cuda")
+    valid = torch.isfinite(depth) & (depth > 0.3) & (depth < 80.0)
+    idx = torch.nonzero(valid.ravel()).ravel()
+    if len(idx) == 0:
+        return np.full((h, w), np.nan, dtype=np.float32)
+    pos = torch.tensor(RIG[src_cam]["pos"], dtype=torch.float32,
+                       device="cuda")
+    pts = pos[None, :] + dirs[idx] * depth.ravel()[idx, None]
+    px, py, dist, _theta = _project_torch(pts, dst_cam, w=w, h=h)
+    px = torch.round(px).long()
+    py = torch.round(py).long()
+    inside = ((px >= 0) & (px < w) & (py >= 0) & (py < h)
+              & (dist > 0.3) & (dist < 80.0))
+    buf = torch.full((h * w,), float("inf"), dtype=torch.float32,
+                     device="cuda")
+    lin = py[inside] * w + px[inside]
+    buf.scatter_reduce_(0, lin, dist[inside], reduce="amin",
+                        include_self=True)
+    out = buf.reshape(h, w).cpu().numpy()
+    out[~np.isfinite(out)] = np.nan
+    return out.astype(np.float32)
+
+
+def cross_correct_depths(depths, mode=DEFAULT_DEPTH_CORRECTION):
+    """카메라 4대 깊이를 겹침 영역 교차 깊이로 보정한다.
+
+    depths: {카메라: 깊이 지도}. 각 카메라마다 자기 깊이와
+    인접 2대 워핑 깊이의 log 평균(cross_mean, 기본) 또는 log
+    중앙값(cross_median)을 낸다. 합칠 수 없는 픽셀은 자기
+    깊이를 유지한다. 반환 (보정 깊이 dict, 보정 픽셀 비율).
+    mode="none"이면 원본을 그대로 반환한다.
+    """
+    if mode not in DEPTH_CORRECTION_CHOICES:
+        raise ValueError(mode)
+    if mode == "none":
+        return dict(depths), 0.0
+    out, fracs = {}, []
+    for cam in CAMERAS:
+        depth = depths[cam]
+        warps = [warp_neighbor_depth(depths[n], n, cam)
+                 for n in CROSS_NEIGHBORS[cam]]
+        reduced = _log_reduce_depth_gpu([depth] + warps, mode)
+        ok = np.isfinite(reduced) & np.isfinite(depth)
+        out[cam] = np.where(ok, reduced, depth).astype(np.float32)
+        fracs.append(float(ok.mean()))
+    return out, float(np.mean(fracs))
+
+
+def frame_points_mode(da3, frame_dir, dynamic_mode, is_past,
+                      depth_correction=None):
     """dynamic_mode: 'sem' | 'geo' | 'none'. geo/none은 과거 점
-    필터를 호출자가 적용하므로 여기서는 제외하지 않는다."""
+    필터를 호출자가 적용하므로 여기서는 제외하지 않는다.
+
+    깊이는 점구름으로 만들기 전에 겹침 영역 교차 깊이로
+    보정한다(기본 cross_mean, 2026-12-21 Lee 결정).
+    depth_correction을 명시하면 그 값을, 아니면
+    da3.depth_correction(Da3DepthMode 기본 cross_mean)을 쓴다.
+    CUDA가 없으면 원본 깊이로 폴백하고 사유를 da3에 기록한다.
+    """
     all_pts, all_cols, stats = [], [], {}
     if hasattr(da3, "preload_frame"):
         da3.preload_frame(frame_dir)
+    raw_depths = {}
     for name in CAMERAS:
-        depth, stats[name] = da3.fused_depth(frame_dir, name)
+        raw_depths[name], stats[name] = da3.fused_depth(
+            frame_dir, name)
+    mode = (depth_correction if depth_correction is not None
+            else getattr(da3, "depth_correction",
+                         DEFAULT_DEPTH_CORRECTION))
+    if mode not in DEPTH_CORRECTION_CHOICES:
+        raise ValueError(mode)
+    depths = raw_depths
+    if mode != "none":
+        if _cuda_available():
+            t0 = time.perf_counter()
+            depths, frac = cross_correct_depths(raw_depths, mode)
+            ms = (time.perf_counter() - t0) * 1000
+            if hasattr(da3, "_depth_correction_ms"):
+                da3._depth_correction_ms.append(ms)
+                da3._depth_correction_frac.append(frac)
+        elif hasattr(da3, "_depth_correction_fallback"):
+            da3._depth_correction_fallback = "CUDA 없음"
+    for name in CAMERAS:
+        depth = depths[name]
         h, w = depth.shape
         rgb_small = getattr(da3, "_rgb_small_cache", {}).get(
             (frame_dir, name))
