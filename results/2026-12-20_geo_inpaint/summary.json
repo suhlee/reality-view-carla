@@ -1,0 +1,46 @@
+{
+  "nearest": {
+    "ssim_mean": 0.5023,
+    "psnr_mean": 16.54,
+    "edge_f1_mean": 0.2253,
+    "hole_mae_mean": 45.7,
+    "fill_ms_median": 46.2
+  },
+  "telea3": {
+    "ssim_mean": 0.5031,
+    "psnr_mean": 16.55,
+    "edge_f1_mean": 0.2237,
+    "hole_mae_mean": 42.82,
+    "fill_ms_median": 6.1
+  },
+  "telea7": {
+    "ssim_mean": 0.5029,
+    "psnr_mean": 16.56,
+    "edge_f1_mean": 0.2239,
+    "hole_mae_mean": 43.47,
+    "fill_ms_median": 20.6
+  },
+  "ns3": {
+    "ssim_mean": 0.5033,
+    "psnr_mean": 16.56,
+    "edge_f1_mean": 0.2236,
+    "hole_mae_mean": 42.75,
+    "fill_ms_median": 5.0
+  },
+  "harmonic": {
+    "ssim_mean": 0.5038,
+    "psnr_mean": 16.61,
+    "edge_f1_mean": 0.224,
+    "hole_mae_mean": 34.54,
+    "fill_ms_median": 2633.2
+  },
+  "harmonic_fast": {
+    "ssim_mean": 0.504,
+    "psnr_mean": 16.6,
+    "edge_f1_mean": 0.2242,
+    "hole_mae_mean": 35.11,
+    "fill_ms_median": 9.8
+  },
+  "coverage_mean": 0.9843,
+  "peak_vram_mib": 1965
+}
