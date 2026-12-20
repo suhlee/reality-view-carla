@@ -38,6 +38,7 @@ from geo_da3 import (DEFAULT_PROCESS_RES, LSS_VIEWS, Da3Depth,
                      image_metrics, median_filter)
 from geo_ego import draw_ego_default
 from geo_inpaint import DEFAULT_HOLE_FILL, fill_holes
+from geo_night_tone import DEFAULT_NIGHT_TONE, apply_tone
 from geo_reproject import (DYNAMIC_TAGS, EGO_HALF, load_meta, splat,
                            transform_points)
 from geo_splat import edge_f1, splat_soft
@@ -192,7 +193,8 @@ class Da3DepthMode(Da3Depth):
 
     def __init__(self, model_path, anchor_mode, eval_gt=False,
                  unfold_w=640, unfold_h=480,
-                 process_res=DEFAULT_PROCESS_RES, views=None):
+                 process_res=DEFAULT_PROCESS_RES, views=None,
+                 night=False, night_tone=None):
         super().__init__(model_path, process_res=process_res)
         # 품질 교환 변형 옵션. process_res 기본값 336은
         # 2026-12-20 Lee 결정, 기존 504는 명시하면 비교용.
@@ -200,6 +202,15 @@ class Da3DepthMode(Da3Depth):
         self.process_res = process_res
         self.views = views or LSS_VIEWS
         self.anchor_mode = anchor_mode
+        # 야간 기본 톤 매핑 (2026-12-20 Lee 결정: 감마0.45+0.60배
+        # 확정). night=True면 깊이 입력과 점구름 색상에
+        # DEFAULT_NIGHT_TONE을 건다. 주간 적용·자동 전환은
+        # 미검증이라 기본(주간)은 무보정이고, night_tone을
+        # 명시하면 그 값으로 덮어쓴다("identity"면 야간에서도 끔).
+        self.night = night
+        self.night_tone = (night_tone if night_tone is not None
+                           else DEFAULT_NIGHT_TONE if night
+                           else "identity")
         # 정답 깊이 대조 통계는 실험용이다. 실차 경로에는 정답이
         # 없으므로 기본 끔 (2026-12-19 속도 최적화).
         self.eval_gt = eval_gt
@@ -226,7 +237,7 @@ class Da3DepthMode(Da3Depth):
                 self._img_cache[(frame_dir, name)] = img
 
     def fused_depth(self, frame_dir, name):
-        key = (self.anchor_mode, frame_dir, name)
+        key = (self.anchor_mode, self.night_tone, frame_dir, name)
         if key in self._cache:
             return self._cache[key]
         result = self._fused_depth_uncached(frame_dir, name)
@@ -238,6 +249,8 @@ class Da3DepthMode(Da3Depth):
         if img is None:
             img = np.asarray(Image.open(
                 os.path.join(frame_dir, f"{name}.png")).convert("RGB"))
+        if self.night_tone != "identity":
+            img = apply_tone(img, self.night_tone)
         # 점구름 색상용 축소본을 캐시해 frame_points_mode의 재열람·
         # 재축소를 없앤다 (640x360, 깊이 합성 해상도와 동일).
         # reduce(2)는 약 4.6배 빠르지만 같은 7쌍 SSIM이

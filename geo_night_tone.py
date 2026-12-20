@@ -48,6 +48,18 @@ from PIL import Image, ImageDraw
 
 logging.disable(logging.WARNING)
 
+# 야간 기본 톤 매핑 (2026-12-20 Lee 결정: 감마0.45+0.60배 확정).
+# 감마 0.45로 어두운 부분을 들어올린 뒤 전체 밝기를 0.60배로
+# 낮춰 GT 밝기 수준에 맞춘다. 깊이 추정 입력과 점구름 색상에
+# 같은 보정을 거는 "both"가 확정 형태다. 근거: 야간 톤 매핑
+# 튜닝 실험 같은 6프레임 SSIM 0.2336 -> 0.3683, 영상 SSIM
+# 0.2697 -> 0.4092. 야간 전용이다. 주간 입력 적용과 주간/야간
+# 자동 전환은 미검증이라 기본 경로에서는 야간 모드에서만 켠다.
+# 경계 우선 후보 gamma0.45_s0.65는 명시하면 비교용으로 쓸 수 있다.
+DEFAULT_NIGHT_TONE = "gamma0.45_s0.60"
+DEFAULT_NIGHT_TONE_GAMMA = 0.45
+DEFAULT_NIGHT_TONE_SCALE = 0.60
+
 SPECS = [("town10_night_nopost", 60),
          ("town10_night_nopost", 130),
          ("town10_night_nopost", 200),
@@ -206,6 +218,11 @@ def apply_tone(img, tone):
         y = _luminance(img.astype(np.float64))
         return _apply_luminance_map(img, _clahe_y(y, clip_limit=clip))
     return _lut(tone)[img]
+
+
+def apply_night_tone(img, tone=DEFAULT_NIGHT_TONE):
+    """야간 기본 톤 매핑 진입점 (기본 감마0.45+0.60배)."""
+    return apply_tone(img, tone)
 
 
 def variant_summary(rows):

@@ -39,6 +39,7 @@ from geo_flicker import (DEFAULT_TEMPORAL_SMOOTHING,
                          TemporalSmoother, smoothing_choice)
 from geo_ego import ego_renderer_status
 from geo_inpaint import DEFAULT_HOLE_FILL
+from geo_night_tone import DEFAULT_NIGHT_TONE
 from geo_nosem import (DEFAULT_ACCUMULATION,
                        DEFAULT_TEMPORAL_OFFSETS, Da3DepthMode,
                        collect_variant, render)
@@ -83,6 +84,8 @@ def main():
                     "town10_rain:380:438:2",
                     help="run:start:end:stride ; 구분")
     ap.add_argument("--fps", type=int, default=10)
+    ap.add_argument("--night", action="store_true",
+                    help="야간 기본 톤 매핑(감마0.45+0.60배) 적용")
     ap.add_argument("--smooth", default=None,
                     choices=STREAMING_SMOOTHING_CHOICES,
                     help="시간 평활 (기본 ema05, VIDEO_SMOOTHING으로도 지정)")
@@ -94,7 +97,7 @@ def main():
     assert torch.cuda.is_available(), "CUDA 필요"
     torch.cuda.reset_peak_memory_stats()
     t_start = time.time()
-    da3 = Da3DepthMode(args.model, "geo")
+    da3 = Da3DepthMode(args.model, "geo", night=args.night)
     da3_by_anchor = {"geo": da3, "sem": da3}
     print("DA3 loaded", round(time.time() - t_start, 1), "s",
           flush=True)
@@ -109,7 +112,10 @@ def main():
                "temporal_accumulation": DEFAULT_ACCUMULATION,
                "temporal_offsets": list(DEFAULT_TEMPORAL_OFFSETS),
                "da3_process_res": DEFAULT_PROCESS_RES,
-               "hole_fill": DEFAULT_HOLE_FILL}
+               "hole_fill": DEFAULT_HOLE_FILL,
+               "night": args.night,
+               "night_tone": da3.night_tone,
+               "default_night_tone": DEFAULT_NIGHT_TONE}
     for run, start, end, stride in segments:
         seg_dir = os.path.join(args.out, run)
         os.makedirs(seg_dir, exist_ok=True)

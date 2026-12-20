@@ -8,7 +8,11 @@ import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.dirname(
     os.path.abspath(__file__))))
 
-from geo_night_tone import VARIANTS, apply_tone, variant_summary
+from geo_night_tone import (DEFAULT_NIGHT_TONE,
+                            DEFAULT_NIGHT_TONE_GAMMA,
+                            DEFAULT_NIGHT_TONE_SCALE, VARIANTS,
+                            apply_night_tone, apply_tone,
+                            variant_summary)
 
 
 def _img(values):
@@ -91,6 +95,23 @@ def test_variant_summary_means():
     assert s["a"]["input_brightness"] == 50.0
 
 
+def test_default_night_tone_is_gamma045_s060():
+    # 2026-12-20 Lee 결정: 감마0.45+0.60배 야간 기본 확정
+    import inspect
+    assert DEFAULT_NIGHT_TONE == "gamma0.45_s0.60"
+    assert DEFAULT_NIGHT_TONE_GAMMA == 0.45
+    assert DEFAULT_NIGHT_TONE_SCALE == 0.60
+    assert inspect.signature(
+        apply_night_tone).parameters["tone"].default \
+        == DEFAULT_NIGHT_TONE
+    img = _img([[10, 100, 200]])
+    assert (apply_night_tone(img)
+            == apply_tone(img, "gamma0.45_s0.60")).all()
+    # 확정 변형이 실험 변형 목록에 both 형태로 있다
+    assert ("gamma0.45_s0.60", "gamma0.45_s0.60",
+            "gamma0.45_s0.60") in VARIANTS
+
+
 if __name__ == "__main__":
     test_identity_unchanged()
     test_gamma_lifts_dark_more_than_bright()
@@ -100,4 +121,5 @@ if __name__ == "__main__":
     test_clahe_keeps_shape_odd_size()
     test_variants_include_baseline_and_splits()
     test_variant_summary_means()
-    print("test_geo_night_tone 8/8")
+    test_default_night_tone_is_gamma045_s060()
+    print("test_geo_night_tone 9/9")

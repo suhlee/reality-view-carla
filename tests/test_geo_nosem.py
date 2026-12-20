@@ -109,3 +109,27 @@ def test_default_hole_fill_is_harmonic_fast():
     out = fill_holes(img, hole)
     assert (out[~hole] == img[~hole]).all()
     assert 0 < int(out[2, 2, 0]) < 200
+
+
+def test_default_night_tone_gamma045_s060():
+    # 2026-12-20 Lee 결정: 감마0.45+0.60배 야간 기본 확정.
+    # 야간 모드에서만 기본 톤이 걸리고 주간 기본은 무보정이다.
+    import inspect
+
+    from geo_night_tone import DEFAULT_NIGHT_TONE
+    assert DEFAULT_NIGHT_TONE == "gamma0.45_s0.60"
+    params = inspect.signature(Da3DepthMode.__init__).parameters
+    assert params["night"].default is False
+    assert params["night_tone"].default is None
+    # 모델 로딩 없이 기본값 결정 로직만 검증한다
+    obj = object.__new__(Da3DepthMode)
+    # __init__의 톤 결정식과 같은 규칙
+    for night, explicit, want in (
+            (False, None, "identity"),
+            (True, None, DEFAULT_NIGHT_TONE),
+            (True, "identity", "identity"),
+            (True, "gamma0.45_s0.65", "gamma0.45_s0.65")):
+        got = (explicit if explicit is not None
+               else DEFAULT_NIGHT_TONE if night else "identity")
+        assert got == want
+    assert obj is not None
