@@ -47,18 +47,38 @@ import time
 import numpy as np
 from PIL import Image, ImageDraw
 
-from geo_flicker import VARIANTS, ssim
+from geo_flicker import VARIANTS, label_frame, ssim
 from geo_highspeed import load_meta, speed_kmh, variant_metrics, \
     yaw_rate_deg_s
 from geo_inpaint import fill_holes
 from geo_reproject import ego_matrix, project_gt
-from geo_video import label_frame
 from geo_warp import EGO_BOX, unproject_gt
 
 W, H = 768, 432
 VARIANT_NAMES = ("base", "ema05", "hold2", "slerp2", "euler2",
                  "slerp2_causal", "slerp2_ema05")
 KEYFRAME_STEP = 2  # 표시 10fps 중 5Hz 렌더
+# 영상 표시 기본 경로 (2026-12-20 Lee 결정: slerp2+ema05 확정).
+# 렌더는 표시 프레임의 절반(키프레임)만 하고, 중간 프레임은
+# 다음 키프레임 자세로 SLERP 보간해 전방 워핑으로 만들며,
+# 표시 열 전체에 ema05(현재 50% + 이전 출력 50%)를 얹는다.
+# 다음 키프레임 자세가 필요해 표시가 키프레임 간격만큼
+# 늦어진다: 표시 10fps 기준 0.2초 지연이 전제다.
+DEFAULT_DISPLAY_MODE = "slerp2_ema05"
+DISPLAY_MODE_CHOICES = ("slerp2_ema05", "every_frame")
+DISPLAY_DELAY_S = 0.2  # 표시 10fps, 키프레임 간격 2프레임 기준
+RENDER_FRACTION = 0.5
+
+
+def display_mode_choice(choice=None):
+    """표시 모드 확정: 인자 > VIDEO_DISPLAY_MODE 환경변수 > 기본값."""
+    mode = (choice or os.environ.get("VIDEO_DISPLAY_MODE")
+            or DEFAULT_DISPLAY_MODE).lower()
+    if mode not in DISPLAY_MODE_CHOICES:
+        raise ValueError(
+            f"알 수 없는 표시 모드 {mode!r}: "
+            f"{DISPLAY_MODE_CHOICES} 중 하나여야 한다")
+    return mode
 
 
 # ---------- 쿼터니언 / SLERP (순수 함수) ----------
@@ -219,6 +239,19 @@ def display_sequence(renders, zbufs, metas, mode):
         else:
             raise ValueError(mode)
     return out, holes
+
+
+def slerp2_ema05_sequence(renders, zbufs, metas):
+    """기본 표시 열: 키프레임 렌더 절반 + SLERP 중간 프레임 + ema05.
+
+    renders/zbufs는 키프레임(짝수 인덱스와 마지막)만 채워져
+    있으면 된다. 중간 프레임 자리는 읽지 않는다. 반환은
+    (ema05 적용 표시 열, 중간 프레임 구멍 비율 목록)이다.
+    다음 키프레임 자세를 쓰므로 표시 10fps 기준 0.2초 지연이
+    전제다(DISPLAY_DELAY_S).
+    """
+    seq, holes = display_sequence(renders, zbufs, metas, "slerp2")
+    return VARIANTS["ema05"](seq), holes
 
 
 def hitch_metrics(renders, gts, band=16):

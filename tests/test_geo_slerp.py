@@ -93,3 +93,38 @@ class TestSlerp(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestSlerpDefault(unittest.TestCase):
+    def test_default_display_mode(self):
+        import inspect
+
+        from geo_slerp import (DEFAULT_DISPLAY_MODE, DISPLAY_DELAY_S,
+                               RENDER_FRACTION, display_mode_choice,
+                               slerp2_ema05_sequence)
+        from geo_video import is_keyframe
+        self.assertEqual(DEFAULT_DISPLAY_MODE, "slerp2_ema05")
+        self.assertEqual(display_mode_choice(), "slerp2_ema05")
+        self.assertEqual(display_mode_choice("every_frame"),
+                         "every_frame")
+        self.assertEqual(DISPLAY_DELAY_S, 0.2)
+        self.assertEqual(RENDER_FRACTION, 0.5)
+        self.assertTrue(callable(slerp2_ema05_sequence))
+        # 표시 50장 중 키프레임 렌더는 짝수 25장 + 마지막 1장
+        self.assertEqual(
+            sum(is_keyframe(n, 50) for n in range(50)), 26)
+        with self.assertRaises(ValueError):
+            display_mode_choice("hold2")
+
+    def test_slerp2_ema05_sequence_keyframes_only(self):
+        from geo_slerp import slerp2_ema05_sequence
+        rng = np.random.default_rng(2)
+        renders = [(rng.random((H, W, 3)) * 255).astype(np.uint8)
+                   if i % 2 == 0 else None for i in range(5)]
+        zbufs = [ground_zbuf() if i % 2 == 0 else None
+                 for i in range(5)]
+        metas = [meta(x=float(i), yaw=float(i * 2)) for i in range(5)]
+        out, holes = slerp2_ema05_sequence(renders, zbufs, metas)
+        self.assertEqual(len(out), 5)
+        self.assertEqual(len(holes), 2)
+        self.assertTrue(np.array_equal(out[0], renders[0]))

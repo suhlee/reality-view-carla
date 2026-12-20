@@ -39,7 +39,7 @@ from PIL import Image, ImageDraw
 from geo_flicker import VARIANTS
 from geo_highspeed import (load_meta, speed_kmh, variant_metrics,
                            yaw_rate_deg_s)
-from geo_video import label_frame
+from geo_flicker import label_frame
 
 VARIANT_OFFSETS = {
     "cur_only": (0,),

@@ -424,7 +424,7 @@ def collect_variant(data_root, run, index, da3_by_anchor, variant,
 
 
 def render(points, colors, modes=("soft_r2", "soft_r3", "median5"),
-           hole_fill=DEFAULT_HOLE_FILL):
+           hole_fill=DEFAULT_HOLE_FILL, return_zbuf=False):
     """최종 렌더. ego는 기본 렌더러(로컬 추출 Model3 v2,
     없으면 절차적 메시 폴백)를 쓴다. EGO_RENDERER로 강제 가능.
     구멍 채움 기본값은 harmonic_fast(2026-12-20 Lee 결정)이고,
@@ -438,15 +438,19 @@ def render(points, colors, modes=("soft_r2", "soft_r3", "median5"),
         img, hole, zbuf = splat_soft(points, colors, scale)
         img, zbuf = draw_ego_default(img, zbuf)
         hole = ~np.isfinite(zbuf)
-        out[name] = (fill_holes(img, hole, hole_fill),
-                     float((~hole).mean()))
+        filled = fill_holes(img, hole, hole_fill)
+        out[name] = ((filled, float((~hole).mean()), zbuf)
+                     if return_zbuf
+                     else (filled, float((~hole).mean())))
     if "median5" in modes:
         img, hole, zbuf = splat(points, colors)
         img, zbuf = draw_ego_default(img, zbuf)
         hole = ~np.isfinite(zbuf)
         filled = fill_holes(img, hole, hole_fill)
-        out["median5"] = (median_filter(filled, 5),
-                          float((~hole).mean()))
+        med = median_filter(filled, 5)
+        out["median5"] = ((med, float((~hole).mean()), zbuf)
+                          if return_zbuf
+                          else (med, float((~hole).mean())))
     return out
 
 

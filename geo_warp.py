@@ -54,7 +54,7 @@ from geo_highspeed import (load_meta, speed_kmh, variant_metrics,
                            yaw_rate_deg_s)
 from geo_reproject import GT_FOV, GT_PITCH, GT_POS, GT_YAW, \
     fill_holes_nearest, project_gt, transform_points
-from geo_video import label_frame
+from geo_flicker import label_frame
 
 W, H = 768, 432
 VARIANT_NAMES = ("base", "ema05", "gated96", "warp05",

@@ -92,6 +92,21 @@ class TemporalSmoother:
         return np.clip(np.round(self._prev), 0, 255).astype(np.uint8)
 
 
+def label_frame(gt_img, render_img, text,
+                smoothing=DEFAULT_TEMPORAL_SMOOTHING):
+    """GT | 렌더 나란히 + 상단 라벨 띠."""
+    canvas = Image.new("RGB", (W * 2, H + 28), (20, 20, 20))
+    canvas.paste(Image.fromarray(gt_img), (0, 28))
+    canvas.paste(Image.fromarray(render_img), (W, 28))
+    draw = ImageDraw.Draw(canvas)
+    draw.text((8, 7), f"GT (ground truth)   {text}",
+              fill=(255, 255, 255))
+    draw.text((W + 8, 7),
+              f"geometry reprojection (no semantic, {smoothing})",
+              fill=(255, 255, 255))
+    return np.asarray(canvas)
+
+
 def _box_blur(x, win=7):
     pad = win // 2
     xp = np.pad(x, pad, mode="reflect")

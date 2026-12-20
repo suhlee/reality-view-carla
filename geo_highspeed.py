@@ -35,7 +35,7 @@ import numpy as np
 from PIL import Image, ImageDraw
 
 from geo_flicker import VARIANTS, sequence_metrics, ssim
-from geo_video import label_frame
+from geo_flicker import label_frame
 
 W, H = 768, 432
 VARIANT_NAMES = ("base", "ema05", "gated96")

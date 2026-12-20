@@ -5,16 +5,24 @@
 추출 Model3 기본 ego 파이프라인을 연속 프레임에 적용해 GT(정답
 화면)와 나란히 영상으로 만들고, 시간 일관성(깜빡임)을 잰다.
 
-구성: 어안 4대, 프레임마다 현재 + 과거 4장(0/-2/-4/-6/-8,
+구성: 어안 4대, 키프레임마다 현재 + 과거 4장(0/-2/-4/-6/-8,
 시뮬레이션 0.05초 간격이라 과거 0.4초까지, short 기본값
 2026-12-20 Lee 결정) 시간 누적.
-출력 프레임 간격 stride 2 = 시뮬레이션 0.1초.
+출력 프레임 간격 stride 2 = 시뮬레이션 0.1초(표시 10fps).
 
-시간 평활 기본값은 ema05(현재 50% + 이전 출력 50%,
-2026-12-19 Lee 결정)다. 렌더 직후 프레임마다 적용하고 구간마다
-기억을 초기화한다. --smooth base로 끄거나 gated96 등으로 바꿀 수
-있고, VIDEO_SMOOTHING 환경변수도 같은 역할을 한다. 지표와 영상은
-평활 적용 후 화면 기준이다.
+표시 기본 경로는 slerp2+ema05다(2026-12-20 Lee 결정).
+렌더는 표시 프레임의 절반(키프레임 2장 간격, 5Hz)만 하고,
+중간 프레임은 키프레임 렌더를 깊이 버퍼로 3D 점으로 되돌려
+다음 키프레임 쪽으로 SLERP(Spherical Linear Interpolation,
+구면 선형 보간) 보간한 중간 자세 시점으로 전방 투영해
+만든다. 표시 열 전체에는 ema05(현재 50% + 이전 출력 50%)
+시간 평활을 얹는다. 다음 키프레임 자세가 필요하므로 표시가
+키프레임 간격만큼 늦어진다: 표시 10fps 기준 0.2초 지연이
+전제다. 근거는 SLERP 실험에서 렌더 절반으로 매 프레임
+ema05와 동급(급회전 -0.001/-0.0004, 고속 +0.008)이었다.
+--display-mode every_frame으로 매 프레임 렌더하는 기존 경로를
+비교용으로 쓸 수 있고, 그때만 --smooth/VIDEO_SMOOTHING으로
+평활을 바꿀 수 있다. 지표와 영상은 표시 열 기준이다.
 
 깜빡임 지표 (연속 출력 프레임 쌍마다):
 - temporal_mad: 프레임 간 평균 절대 픽셀 차이 (0~255). GT와 렌더
@@ -31,20 +39,27 @@ import subprocess
 import time
 
 import numpy as np
-from PIL import Image, ImageDraw
+from PIL import Image
 
 from geo_da3 import DEFAULT_PROCESS_RES, image_metrics
 from geo_flicker import (DEFAULT_TEMPORAL_SMOOTHING,
                          STREAMING_SMOOTHING_CHOICES,
-                         TemporalSmoother, smoothing_choice)
+                         TemporalSmoother, label_frame,
+                         smoothing_choice)
 from geo_ego import ego_renderer_status
 from geo_inpaint import DEFAULT_HOLE_FILL
 from geo_night_tone import DEFAULT_NIGHT_TONE
 from geo_nosem import (DEFAULT_ACCUMULATION,
                        DEFAULT_TEMPORAL_OFFSETS, Da3DepthMode,
                        collect_variant, render)
+from geo_slerp import (DEFAULT_DISPLAY_MODE, DISPLAY_DELAY_S,
+                       DISPLAY_MODE_CHOICES, KEYFRAME_STEP,
+                       RENDER_FRACTION, display_mode_choice,
+                       slerp2_ema05_sequence)
 
 W, H = 768, 432
+
+__all__ = ["label_frame", "temporal_metrics", "main"]
 
 
 def temporal_metrics(prev_render, render_img, prev_gt, gt_img):
@@ -59,19 +74,23 @@ def temporal_metrics(prev_render, render_img, prev_gt, gt_img):
     }
 
 
-def label_frame(gt_img, render_img, text,
-                smoothing=DEFAULT_TEMPORAL_SMOOTHING):
-    """GT | 렌더 나란히 + 상단 라벨 띠."""
-    canvas = Image.new("RGB", (W * 2, H + 28), (20, 20, 20))
-    canvas.paste(Image.fromarray(gt_img), (0, 28))
-    canvas.paste(Image.fromarray(render_img), (W, 28))
-    draw = ImageDraw.Draw(canvas)
-    draw.text((8, 7), f"GT (ground truth)   {text}",
-              fill=(255, 255, 255))
-    draw.text((W + 8, 7),
-              f"geometry reprojection (no semantic, {smoothing})",
-              fill=(255, 255, 255))
-    return np.asarray(canvas)
+def _load_gt(data_root, run, index):
+    path = os.path.join(data_root, run, f"frame_{index:06d}",
+                        "gt.png")
+    return np.asarray(Image.open(path).convert("RGB")
+                      .resize((W, H), Image.LANCZOS))
+
+
+def _load_meta(data_root, run, index):
+    path = os.path.join(data_root, run, f"frame_{index:06d}",
+                        "meta.json")
+    with open(path) as f:
+        return json.load(f)
+
+
+def is_keyframe(n, total):
+    """slerp2 기본 경로에서 실제로 렌더하는 표시 프레임인가."""
+    return n % KEYFRAME_STEP == 0 or n == total - 1
 
 
 def main():
@@ -86,11 +105,24 @@ def main():
     ap.add_argument("--fps", type=int, default=10)
     ap.add_argument("--night", action="store_true",
                     help="야간 기본 톤 매핑(감마0.45+0.60배) 적용")
+    ap.add_argument("--display-mode", default=None,
+                    choices=DISPLAY_MODE_CHOICES,
+                    help="표시 경로 (기본 slerp2_ema05: 렌더 절반+"
+                         "SLERP 중간 프레임+ema05, 0.2초 지연 전제; "
+                         "VIDEO_DISPLAY_MODE로도 지정)")
     ap.add_argument("--smooth", default=None,
                     choices=STREAMING_SMOOTHING_CHOICES,
-                    help="시간 평활 (기본 ema05, VIDEO_SMOOTHING으로도 지정)")
+                    help="시간 평활 (every_frame에서만 변경 가능, "
+                         "기본 ema05)")
     args = ap.parse_args()
-    smoothing = smoothing_choice(args.smooth)
+    display_mode = display_mode_choice(args.display_mode)
+    if display_mode == DEFAULT_DISPLAY_MODE:
+        if args.smooth not in (None, DEFAULT_TEMPORAL_SMOOTHING):
+            ap.error("slerp2_ema05 기본 경로는 ema05 고정이다. "
+                     "평활을 바꾸려면 --display-mode every_frame")
+        smoothing = DEFAULT_TEMPORAL_SMOOTHING
+    else:
+        smoothing = smoothing_choice(args.smooth)
     os.makedirs(args.out, exist_ok=True)
 
     import torch
@@ -108,6 +140,14 @@ def main():
         segments.append((run, int(start), int(end), int(stride)))
 
     summary = {"segments": {}, "fps": args.fps,
+               "display_mode": display_mode,
+               "render_fraction": (RENDER_FRACTION
+                                   if display_mode
+                                   == DEFAULT_DISPLAY_MODE else 1.0),
+               "display_delay_s": (DISPLAY_DELAY_S
+                                   if display_mode
+                                   == DEFAULT_DISPLAY_MODE else 0.0),
+               "keyframe_step": KEYFRAME_STEP,
                "temporal_smoothing": smoothing,
                "temporal_accumulation": DEFAULT_ACCUMULATION,
                "temporal_offsets": list(DEFAULT_TEMPORAL_OFFSETS),
@@ -120,20 +160,60 @@ def main():
         seg_dir = os.path.join(args.out, run)
         os.makedirs(seg_dir, exist_ok=True)
         indices = list(range(start, end + 1, stride))
-        rows, prev = [], None
-        smoother = TemporalSmoother(smoothing)
+        total = len(indices)
         t_seg = time.time()
+        renders = [None] * total
+        zbufs = [None] * total
+        gts = [None] * total
+        metas = [None] * total
+        coverages = [None] * total
+        elapsed = [0.0] * total
+        keyframes = 0
         for n, index in enumerate(indices):
+            metas[n] = _load_meta(args.data_root, run, index)
+            if (display_mode == DEFAULT_DISPLAY_MODE
+                    and not is_keyframe(n, total)):
+                # 중간 프레임은 렌더하지 않는다. GT는 평가용으로만
+                # 읽고, 화면은 SLERP 전방 워핑으로 만든다.
+                gts[n] = _load_gt(args.data_root, run, index)
+                continue
             t0 = time.time()
             points, colors, gt_img, used, extra = collect_variant(
                 args.data_root, run, index, da3_by_anchor, "geo_both")
-            raw_img, cov = render(points, colors,
-                                  modes=("soft_r2",))["soft_r2"]
-            img = smoother(raw_img)
+            raw_img, cov, zbuf = render(
+                points, colors, modes=("soft_r2",),
+                return_zbuf=True)["soft_r2"]
+            renders[n], zbufs[n], gts[n] = raw_img, zbuf, gt_img
+            coverages[n] = cov
+            elapsed[n] = time.time() - t0
+            keyframes += 1
+            print(run, index, "keyframe",
+                  f"{keyframes} rendered, {n + 1}/{total} display",
+                  flush=True)
+
+        if display_mode == DEFAULT_DISPLAY_MODE:
+            t0 = time.time()
+            imgs, holes = slerp2_ema05_sequence(renders, zbufs, metas)
+            warp_s = time.time() - t0
+            hole_iter = iter(holes)
+            for n in range(total):
+                if not is_keyframe(n, total):
+                    coverages[n] = 1.0 - next(hole_iter)
+                    elapsed[n] = warp_s / max(len(holes), 1)
+        else:
+            smoother = TemporalSmoother(smoothing)
+            imgs = [smoother(r) for r in renders]
+
+        rows, prev = [], None
+        for n, index in enumerate(indices):
+            img, gt_img = imgs[n], gts[n]
             m = image_metrics(img, gt_img, img)
             row = {"index": index, "ssim": m["ssim_gt"],
-                   "coverage": round(cov, 4),
-                   "elapsed_s": round(time.time() - t0, 2)}
+                   "coverage": round(coverages[n], 4),
+                   "keyframe": bool(
+                       display_mode != DEFAULT_DISPLAY_MODE
+                       or is_keyframe(n, total)),
+                   "elapsed_s": round(elapsed[n], 2)}
             if prev is not None:
                 row.update({k: round(v, 3) for k, v in
                             temporal_metrics(prev[0], img,
@@ -142,12 +222,12 @@ def main():
             rows.append(row)
             frame = label_frame(gt_img, img,
                                 f"{run} frame {index}",
-                                smoothing=smoothing)
+                                smoothing=display_mode)
             Image.fromarray(frame).save(
                 os.path.join(seg_dir, f"frame_{n:04d}.png"))
             print(run, index, "ssim", m["ssim_gt"],
                   row.get("excess_flicker", "-"),
-                  f"{n + 1}/{len(indices)}", flush=True)
+                  f"{n + 1}/{total}", flush=True)
         video = os.path.join(args.out, f"{run}_gt_vs_geo.mp4")
         subprocess.run(
             ["ffmpeg", "-y", "-framerate", str(args.fps),
@@ -160,6 +240,10 @@ def main():
             "frames": len(rows), "indices": [indices[0], indices[-1]],
             "stride": stride,
             "sim_seconds": round((indices[-1] - indices[0]) * 0.05, 2),
+            "display_mode": display_mode,
+            "keyframes_rendered": keyframes,
+            "render_fraction": round(keyframes / max(total, 1), 4),
+            "display_delay_s": summary["display_delay_s"],
             "ssim_mean": round(float(np.mean(
                 [r["ssim"] for r in rows])), 4),
             "ssim_min": round(float(np.min(
