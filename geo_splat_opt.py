@@ -17,6 +17,10 @@ SSIM/커버리지/스플랫 시간을 잰다. 이어서 새 DA3 인스턴스로
 town15 맑음 키프레임 25장을 기본 경로(PointCacheGpu 구성 +
 both 렌더, 승자 변형은 스플랫만 교체)로 돌려 DA3 수집
 단계별 병목을 재측정한다. 영상은 GT|결과 2분할 ema05다.
+
+2026-12-20 preagg_mean_cap4 기본 확정으로 사전 집계 본체는
+geo_nosem.preaggregate_points로 옮겼고 여기서는 별칭으로
+재사용한다. 변형 비교 조건은 그대로 재현한다.
 """
 import argparse
 import json
@@ -30,7 +34,8 @@ from PIL import Image, ImageDraw
 from geo_da3 import image_metrics
 from geo_fused_gpu import PAIRS, FusedDa3, stage_summary
 from geo_inpaint import fill_holes
-from geo_nosem import EgoGpu, PointCacheGpu, collect_variant
+from geo_nosem import (EgoGpu, PointCacheGpu, collect_variant,
+                       preaggregate_points as _preaggregate)
 from geo_reproject import GT_FOV, GT_PITCH, GT_POS, GT_YAW
 from geo_splat import H, W
 
@@ -45,49 +50,6 @@ VARIANTS = (
     ("preagg_mean_cap4", 4, "mean"),
     ("preagg_bin_cap4", 4, "bin"),
 )
-
-
-def _preaggregate(torch, base_u, base_v, depth, col, radius, cap, mode):
-    """중심 픽셀·반경(±깊이 구간) 단위 사전 집계.
-
-    반환 (base_u, base_v, depth, col, radius, 입력 점 수).
-    mean/bin은 색 평균·깊이 최근접, near는 최근접 점의 색·깊이.
-    """
-    lin = base_v * W + base_u
-    key = lin * (cap + 1) + radius
-    if mode == "bin":
-        depth_bin = torch.clamp((depth / 0.75).long(), 0, 127)
-        key = key * 128 + depth_bin
-    uniq, inverse = torch.unique(key, return_inverse=True)
-    n_out = len(uniq)
-    if mode == "near":
-        order_depth = torch.argsort(depth, stable=True)
-        order_key = torch.argsort(key[order_depth], stable=True)
-        order = order_depth[order_key]
-        sorted_key = key[order]
-        first = torch.ones(len(order), dtype=torch.bool,
-                           device=key.device)
-        first[1:] = sorted_key[1:] != sorted_key[:-1]
-        sel = order[first]
-        return (base_u[sel], base_v[sel], depth[sel], col[sel],
-                radius[sel], n_out)
-    counts = torch.zeros(n_out, device=key.device)
-    counts.index_add_(0, inverse,
-                      torch.ones(len(key), device=key.device))
-    col_sum = torch.zeros((n_out, 3), device=key.device)
-    col_sum.index_add_(0, inverse, col)
-    depth_min = torch.full((n_out,), float("inf"), device=key.device)
-    depth_min.scatter_reduce_(0, inverse, depth, reduce="amin",
-                              include_self=True)
-    # 대표 중심·반경은 그룹 첫 점에서 가져온다 (같은 그룹은 동일).
-    first_idx = torch.full((n_out,), len(key), dtype=torch.long,
-                           device=key.device)
-    first_idx.scatter_reduce_(
-        0, inverse,
-        torch.arange(len(key), device=key.device),
-        reduce="amin", include_self=True)
-    return (base_u[first_idx], base_v[first_idx], depth_min,
-            col_sum / counts[:, None], radius[first_idx], n_out)
 
 
 def splat_variant(points, colors, cap=6, preagg=None,

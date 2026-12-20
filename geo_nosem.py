@@ -122,6 +122,28 @@ DEFAULT_RENDER_MODE = "both"
 RENDER_MODE_CHOICES = ("both", "base", "ego_gpu", "splat_gpu")
 DEFAULT_CONSTRUCTION_MODE = "gpu_cache"
 CONSTRUCTION_MODE_CHOICES = ("gpu_cache", "cpu")
+
+# 스플랫 기본값 (2026-12-20 Lee 결정: preagg_mean_cap4 확정).
+# preagg는 점 사전 집계다: 같은 중심 픽셀·같은 반경의 점들을
+# 스플랫 전에 하나로 합치며, mean은 색 평균+최근접 깊이를 쓴다.
+# cap4는 가까운 점이 번지는 최대 반경을 4픽셀로 제한해 오프셋
+# 순회를 13x13=169회에서 9x9=81회로 줄인다. 근거: 같은 7쌍
+# both_cap6 SSIM 0.5035·커버리지 0.9859·스플랫 130.2ms,
+# preagg_mean_cap4 SSIM 0.5091(+0.0056)·커버리지 0.9858·
+# 스플랫 66.7ms·렌더 78.0ms, 영상 SSIM 0.5527(vs 0.5480).
+# 주의: 깊이와 무관하게 같은 픽셀 색을 평균하므로 전경·배경
+# 경계에서 색이 섞일 수 있고, 야간·비·고속 전이는 미검증이다.
+# splat_mode="both_cap6" 명시 시 기존 cap6·사전 집계 없음
+# 경로를 비교용으로 쓸 수 있다. soft_r3 비교 모드는 기존
+# cap6·사전 집계 없음으로 유지한다(실험은 soft_r2 기준).
+DEFAULT_SPLAT_MODE = "preagg_mean_cap4"
+SPLAT_MODE_CHOICES = ("preagg_mean_cap4", "both_cap6")
+DEFAULT_SPLAT_CAP = 4
+DEFAULT_SPLAT_PREAGG = "mean"
+_SPLAT_MODE_PARAMS = {
+    "preagg_mean_cap4": (DEFAULT_SPLAT_CAP, DEFAULT_SPLAT_PREAGG),
+    "both_cap6": (6, None),
+}
 _IMAGENET_MEAN = (0.485, 0.456, 0.406)
 _IMAGENET_STD = (0.229, 0.224, 0.225)
 
@@ -883,14 +905,65 @@ def _dirs32(name, w, h):
     return _dirs32_cache[key]
 
 
-def splat_gpu_offset(points, colors, radius_scale=2.0, cap=6,
+def preaggregate_points(torch, base_u, base_v, depth, col, radius,
+                        cap, mode):
+    """중심 픽셀·반경(±깊이 구간) 단위 점 사전 집계.
+
+    반환 (base_u, base_v, depth, col, radius, 집계 후 점 수).
+    mean/bin은 색 평균·깊이 최근접, near는 최근접 점의 색·깊이.
+    기본 경로는 mean만 쓰며 near/bin은 실험 비교용이다.
+    """
+    if mode not in ("mean", "near", "bin"):
+        raise ValueError(mode)
+    lin = base_v * W + base_u
+    key = lin * (cap + 1) + radius
+    if mode == "bin":
+        depth_bin = torch.clamp((depth / 0.75).long(), 0, 127)
+        key = key * 128 + depth_bin
+    uniq, inverse = torch.unique(key, return_inverse=True)
+    n_out = len(uniq)
+    if mode == "near":
+        order_depth = torch.argsort(depth, stable=True)
+        order_key = torch.argsort(key[order_depth], stable=True)
+        order = order_depth[order_key]
+        sorted_key = key[order]
+        first = torch.ones(len(order), dtype=torch.bool,
+                           device=key.device)
+        first[1:] = sorted_key[1:] != sorted_key[:-1]
+        sel = order[first]
+        return (base_u[sel], base_v[sel], depth[sel], col[sel],
+                radius[sel], n_out)
+    counts = torch.zeros(n_out, device=key.device)
+    counts.index_add_(0, inverse,
+                      torch.ones(len(key), device=key.device))
+    col_sum = torch.zeros((n_out, 3), device=key.device)
+    col_sum.index_add_(0, inverse, col)
+    depth_min = torch.full((n_out,), float("inf"), device=key.device)
+    depth_min.scatter_reduce_(0, inverse, depth, reduce="amin",
+                              include_self=True)
+    # 대표 중심·반경은 그룹 첫 점에서 가져온다 (같은 그룹은 동일).
+    first_idx = torch.full((n_out,), len(key), dtype=torch.long,
+                           device=key.device)
+    first_idx.scatter_reduce_(
+        0, inverse,
+        torch.arange(len(key), device=key.device),
+        reduce="amin", include_self=True)
+    return (base_u[first_idx], base_v[first_idx], depth_min,
+            col_sum / counts[:, None], radius[first_idx], n_out)
+
+
+def splat_gpu_offset(points, colors, radius_scale=2.0,
+                     cap=DEFAULT_SPLAT_CAP,
+                     preagg=DEFAULT_SPLAT_PREAGG,
                      depth_tol=0.75, sigma_div=1.5, device="cuda"):
     """GPU 투영 + 오프셋 순회 소프트 스플랫.
 
-    기존 splat_soft_torch와 같은 가중치(가우시안, sigma=
-    max(radius/1.5, 0.6))·깊이 허용오차(중심 최근접 깊이
-    +0.75m)를 쓴다. 차이는 투영을 GPU float32로 하고 기여
-    배열을 펼치지 않는 것뿐이라 픽셀 차이는 반올림 수준이다.
+    기본은 preagg_mean_cap4(2026-12-20 Lee 결정)다: 같은 중심
+    픽셀·같은 반경 점의 색 평균+최근접 깊이로 사전 집계하고
+    번짐 반경 상한을 4픽셀로 둔다. cap=6, preagg=None 명시 시
+    기존 both_cap6 경로를 비교용으로 쓸 수 있다.
+    가중치(가우시안, sigma=max(radius/1.5, 0.6))·깊이
+    허용오차(중심 최근접 깊이 +0.75m)는 기존과 같다.
     반환 (img uint8, hole bool, zbuf float32).
     """
     import torch
@@ -926,6 +999,10 @@ def splat_gpu_offset(points, colors, radius_scale=2.0, cap=6,
     radius = torch.clamp(
         torch.round(14.0 / torch.clamp(depth, min=1.0) * radius_scale),
         1, cap).long()
+    if preagg:
+        base_u, base_v, depth, col, radius, _n_out = \
+            preaggregate_points(torch, base_u, base_v, depth, col,
+                                radius, cap, preagg)
     order = torch.argsort(-radius, stable=True)
     base_u, base_v = base_u[order], base_v[order]
     depth, col, radius = depth[order], col[order], radius[order]
@@ -1433,7 +1510,8 @@ class PointCacheGpu(PointCache):
 
 def render(points, colors, modes=("soft_r2", "soft_r3", "median5"),
            hole_fill=DEFAULT_HOLE_FILL, return_zbuf=False,
-           ego_brightness=1.0, render_mode=DEFAULT_RENDER_MODE):
+           ego_brightness=1.0, render_mode=DEFAULT_RENDER_MODE,
+           splat_mode=DEFAULT_SPLAT_MODE):
     """최종 렌더. 기본은 both(2026-12-20 Lee 결정)다.
 
     both = 스플랫 GPU 투영+오프셋 순회 누적(splat_gpu_offset)
@@ -1442,6 +1520,9 @@ def render(points, colors, modes=("soft_r2", "soft_r3", "median5"),
     폴백으로 내려간다. EGO_RENDERER로 강제 가능.
     render_mode="base"(기존 스플랫+CPU ego 합성),
     "ego_gpu", "splat_gpu"는 비교용으로 명시할 수 있다.
+    스플랫 기본은 preagg_mean_cap4(2026-12-20 Lee 결정)이고
+    splat_mode="both_cap6" 명시 시 기존 경로를 비교할 수 있다.
+    soft_r3 비교 모드는 기존 cap6·사전 집계 없음으로 유지한다.
     CUDA가 없으면 both여도 기존 CPU 렌더로 간다.
     구멍 채움 기본값은 harmonic_fast(2026-12-20 Lee 결정)이고,
     hole_fill="nearest"로 기존 방식을 비교용으로 쓸 수 있다.
@@ -1449,6 +1530,9 @@ def render(points, colors, modes=("soft_r2", "soft_r3", "median5"),
     이 함수 재실행 수치는 그때와 직접 비교하면 안 된다."""
     if render_mode not in RENDER_MODE_CHOICES:
         raise ValueError(render_mode)
+    if splat_mode not in SPLAT_MODE_CHOICES:
+        raise ValueError(splat_mode)
+    splat_cap, splat_preagg = _SPLAT_MODE_PARAMS[splat_mode]
     use_splat_gpu = (render_mode in ("both", "splat_gpu")
                      and _cuda_available())
     use_ego_gpu = render_mode in ("both", "ego_gpu")
@@ -1459,7 +1543,13 @@ def render(points, colors, modes=("soft_r2", "soft_r3", "median5"),
         if name not in modes:
             continue
         if use_splat_gpu:
-            img, hole, zbuf = splat_gpu_offset(points, colors, scale)
+            if name == "soft_r2":
+                img, hole, zbuf = splat_gpu_offset(
+                    points, colors, scale, cap=splat_cap,
+                    preagg=splat_preagg)
+            else:
+                img, hole, zbuf = splat_gpu_offset(
+                    points, colors, scale, cap=6, preagg=None)
         else:
             img, hole, zbuf = splat_soft(cpu_points, cpu_colors, scale)
         if use_ego_gpu:

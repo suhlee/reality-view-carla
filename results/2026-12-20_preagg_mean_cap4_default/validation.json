@@ -1,0 +1,22 @@
+{
+  "defaults": {
+    "splat_mode": "preagg_mean_cap4",
+    "splat_cap": 4,
+    "splat_preagg": "mean",
+    "render_mode": "both",
+    "da3_collection": "batch_base336",
+    "da3_batch": true,
+    "da3_preprocess": "gpu_area",
+    "da3_fused": "gpu"
+  },
+  "da3_instance": {"batch": true, "preprocess": "gpu_area", "fused": "gpu"},
+  "pair": "town15_clear_260",
+  "used_frames": [260, 258, 256, 254, 252],
+  "n_points": 939330,
+  "collect_s": 1.95,
+  "renders": {
+    "preagg_mean_cap4": {"ssim": 0.551, "coverage": 0.99, "render_median_ms": 77.2},
+    "both_cap6": {"ssim": 0.5476, "coverage": 0.99, "render_median_ms": 105.7}
+  },
+  "peak_vram_mib": 1731
+}

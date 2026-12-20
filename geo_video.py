@@ -55,7 +55,9 @@ from geo_nosem import (CONSTRUCTION_MODE_CHOICES,
                        DEFAULT_CONSTRUCTION_MODE, DEFAULT_DA3_BATCH,
                        DEFAULT_DA3_COLLECTION, DEFAULT_DA3_FUSED,
                        DEFAULT_DA3_PREPROCESS, DEFAULT_RENDER_MODE,
-                       DEFAULT_TEMPORAL_OFFSETS, RENDER_MODE_CHOICES,
+                       DEFAULT_SPLAT_CAP, DEFAULT_SPLAT_MODE,
+                       DEFAULT_SPLAT_PREAGG, DEFAULT_TEMPORAL_OFFSETS,
+                       RENDER_MODE_CHOICES, SPLAT_MODE_CHOICES,
                        Da3DepthMode, PointCacheGpu, collect_variant,
                        render)
 from geo_slerp import (DEFAULT_DISPLAY_MODE, DISPLAY_DELAY_S,
@@ -121,6 +123,11 @@ def main():
                     choices=RENDER_MODE_CHOICES,
                     help="렌더 경로 (기본 both: 스플랫 GPU+ego GPU; "
                          "base/ego_gpu/splat_gpu는 비교용)")
+    ap.add_argument("--splat-mode", default=DEFAULT_SPLAT_MODE,
+                    choices=SPLAT_MODE_CHOICES,
+                    help="스플랫 경로 (기본 preagg_mean_cap4: 같은 "
+                         "픽셀 색 평균 사전 집계+반경 상한 4; "
+                         "both_cap6은 기존 비교용)")
     ap.add_argument("--construction-mode",
                     default=DEFAULT_CONSTRUCTION_MODE,
                     choices=CONSTRUCTION_MODE_CHOICES,
@@ -179,6 +186,10 @@ def main():
                "hole_fill": DEFAULT_HOLE_FILL,
                "render_mode": args.render_mode,
                "render_mode_default": DEFAULT_RENDER_MODE,
+               "splat_mode": args.splat_mode,
+               "splat_mode_default": DEFAULT_SPLAT_MODE,
+               "splat_cap_default": DEFAULT_SPLAT_CAP,
+               "splat_preagg_default": DEFAULT_SPLAT_PREAGG,
                "construction_mode": args.construction_mode,
                "construction_mode_default":
                    DEFAULT_CONSTRUCTION_MODE,
@@ -230,7 +241,8 @@ def main():
                 points, colors, modes=("soft_r2",),
                 return_zbuf=True,
                 ego_brightness=summary["ego_brightness"],
-                render_mode=args.render_mode)["soft_r2"]
+                render_mode=args.render_mode,
+                splat_mode=args.splat_mode)["soft_r2"]
             renders[n], zbufs[n], gts[n] = raw_img, zbuf, gt_img
             coverages[n] = cov
             elapsed[n] = time.time() - t0

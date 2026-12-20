@@ -22,7 +22,10 @@ class TestSplatGpuOffset(unittest.TestCase):
             rng.uniform(0, 4, n)], axis=1).astype(np.float32)
         colors = rng.integers(0, 256, (n, 3), dtype=np.uint8)
         img0, hole0, z0 = splat_soft(points, colors, 2.0)
-        img1, hole1, z1 = splat_gpu_offset(points, colors, 2.0)
+        # 기본은 preagg_mean_cap4라 기존 soft 스플랫 대조는
+        # both_cap6(cap=6, 사전 집계 없음)을 명시한다.
+        img1, hole1, z1 = splat_gpu_offset(
+            points, colors, 2.0, cap=6, preagg=None)
         self.assertEqual(img0.shape, img1.shape)
         self.assertLess(np.abs(img0.astype(int)
                                - img1.astype(int)).mean(), 0.15)

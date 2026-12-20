@@ -21,16 +21,35 @@ class TestSplatVariant(unittest.TestCase):
         colors = rng.integers(0, 256, (n, 3), dtype=np.uint8)
         return points, colors
 
-    def test_cap6_matches_default_splat(self):
+    def test_cap6_matches_explicit_both_cap6_splat(self):
+        # 기본은 preagg_mean_cap4라 기존 both_cap6 비교는 명시한다.
         from geo_nosem import splat_gpu_offset
         from geo_splat_opt import splat_variant
         points, colors = self._points()
-        img0, hole0, _z0 = splat_gpu_offset(points, colors, 2.0)
+        img0, hole0, _z0 = splat_gpu_offset(
+            points, colors, 2.0, cap=6, preagg=None)
         img1, hole1, _z1, stats = splat_variant(points, colors, 6, None)
         self.assertLess(np.abs(img0.astype(int)
                                - img1.astype(int)).mean(), 0.15)
         self.assertGreater((hole0 == hole1).mean(), 0.999)
         self.assertEqual(stats["n_aggregated"], stats["n_projected"])
+
+    def test_default_splat_is_preagg_mean_cap4_variant(self):
+        import geo_nosem
+        import geo_splat_opt
+        from geo_nosem import splat_gpu_offset
+        from geo_splat_opt import splat_variant
+        self.assertIs(geo_splat_opt._preaggregate,
+                      geo_nosem.preaggregate_points)
+        points, colors = self._points()
+        img0, hole0, _z0 = splat_gpu_offset(points, colors, 2.0)
+        img1, hole1, _z1, stats = splat_variant(
+            points, colors, 4, "mean")
+        self.assertLess(np.abs(img0.astype(int)
+                               - img1.astype(int)).mean(), 0.15)
+        self.assertGreater((hole0 == hole1).mean(), 0.999)
+        self.assertLessEqual(stats["n_aggregated"],
+                             stats["n_projected"])
 
     def test_preagg_reduces_points(self):
         from geo_splat_opt import splat_variant

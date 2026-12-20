@@ -11,7 +11,9 @@ from geo_nosem import (CONSTRUCTION_MODE_CHOICES, DA3_FUSED_CHOICES,
                        DEFAULT_CONSTRUCTION_MODE, DEFAULT_DA3_BATCH,
                        DEFAULT_DA3_COLLECTION, DEFAULT_DA3_FUSED,
                        DEFAULT_DA3_PREPROCESS, DEFAULT_RENDER_MODE,
-                       DEFAULT_TEMPORAL_OFFSETS, RENDER_MODE_CHOICES,
+                       DEFAULT_SPLAT_CAP, DEFAULT_SPLAT_MODE,
+                       DEFAULT_SPLAT_PREAGG, DEFAULT_TEMPORAL_OFFSETS,
+                       RENDER_MODE_CHOICES, SPLAT_MODE_CHOICES,
                        Da3DepthMode, PointCache, collect_variant,
                        geometric_anchor_mask,
                        geometric_dynamic_keep)
@@ -196,6 +198,25 @@ def test_default_render_both_construction_gpu_cache():
     assert inspect.signature(
         PointCache.__init__).parameters["prune_window"].default \
         is True
+
+
+def test_default_splat_is_preagg_mean_cap4():
+    # 2026-12-20 Lee 결정: preagg_mean_cap4 기본 확정.
+    # 같은 픽셀 색 평균 사전 집계+반경 상한 4가 기본이고,
+    # both_cap6 명시 시에만 기존 경로다.
+    import inspect
+
+    from geo_nosem import render, splat_gpu_offset
+    assert DEFAULT_SPLAT_MODE == "preagg_mean_cap4"
+    assert SPLAT_MODE_CHOICES == ("preagg_mean_cap4", "both_cap6")
+    assert DEFAULT_SPLAT_CAP == 4
+    assert DEFAULT_SPLAT_PREAGG == "mean"
+    params = inspect.signature(splat_gpu_offset).parameters
+    assert params["cap"].default == DEFAULT_SPLAT_CAP
+    assert params["preagg"].default == DEFAULT_SPLAT_PREAGG
+    assert inspect.signature(
+        render).parameters["splat_mode"].default == \
+        DEFAULT_SPLAT_MODE
 
 
 def test_point_cache_prune_to_window_evicts_old_and_other_run():

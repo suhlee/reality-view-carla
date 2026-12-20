@@ -23,7 +23,9 @@
 EgoGpu, PointCache, PointCacheGpu)는 geo_nosem.py로 옮겼고
 여기서는 별칭으로 재사용한다. 이 실험의 warm 캐시 비교를
 재현하려고 캐시는 prune_window=False로 만든다. 기본 경로는
-누적 구간 밖 프레임을 폐기한다.
+누적 구간 밖 프레임을 폐기한다. 2026-12-20
+preagg_mean_cap4 기본 확정 이후에도 이 실험의 both 변형은
+기존 both_cap6 조건(cap=6, 사전 집계 없음)을 명시해 재현한다.
 """
 import argparse
 import json
@@ -49,7 +51,8 @@ def render_variant(points, colors, variant, ego_gpu):
     stages = {}
     t0 = time.perf_counter()
     if variant in ("splat_gpu", "both"):
-        img, _hole, zbuf = splat_gpu_offset(points, colors, 2.0)
+        img, _hole, zbuf = splat_gpu_offset(
+            points, colors, 2.0, cap=6, preagg=None)
     else:
         img, _hole, zbuf = splat_soft(points, colors, 2.0)
     stages["splat_ms"] = (time.perf_counter() - t0) * 1000
