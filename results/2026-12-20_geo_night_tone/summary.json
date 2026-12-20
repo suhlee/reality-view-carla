@@ -1,0 +1,1051 @@
+{
+  "variants": {
+    "identity": {
+      "ssim": 0.2336,
+      "psnr": 15.96,
+      "edge_f1": 0.2118,
+      "coverage": 0.9822,
+      "hole_frac": 0.0178,
+      "hole_mae": 32.4933,
+      "anchor_frac_mean": 0.3262,
+      "past_kept_frac": 0.8558,
+      "input_brightness": 47.9683,
+      "town10_night_nopost": {
+        "ssim": 0.235,
+        "psnr": 15.94,
+        "edge_f1": 0.2202,
+        "coverage": 0.981,
+        "hole_mae": 31.3133
+      },
+      "town10_night_ped_nopost": {
+        "ssim": 0.2321,
+        "psnr": 15.98,
+        "edge_f1": 0.2034,
+        "coverage": 0.9835,
+        "hole_mae": 33.6733
+      }
+    },
+    "gamma0.35": {
+      "ssim": 0.2699,
+      "psnr": 11.755,
+      "edge_f1": 0.3669,
+      "coverage": 0.9807,
+      "hole_frac": 0.0193,
+      "hole_mae": 71.53,
+      "anchor_frac_mean": 0.2831,
+      "past_kept_frac": 0.8529,
+      "input_brightness": 105.3,
+      "town10_night_nopost": {
+        "ssim": 0.275,
+        "psnr": 11.7,
+        "edge_f1": 0.3676,
+        "coverage": 0.9803,
+        "hole_mae": 69.15
+      },
+      "town10_night_ped_nopost": {
+        "ssim": 0.2649,
+        "psnr": 11.81,
+        "edge_f1": 0.3662,
+        "coverage": 0.9812,
+        "hole_mae": 73.91
+      }
+    },
+    "gamma0.45": {
+      "ssim": 0.3042,
+      "psnr": 13.65,
+      "edge_f1": 0.349,
+      "coverage": 0.9814,
+      "hole_frac": 0.0186,
+      "hole_mae": 56.2967,
+      "anchor_frac_mean": 0.2879,
+      "past_kept_frac": 0.8547,
+      "input_brightness": 89.5633,
+      "town10_night_nopost": {
+        "ssim": 0.3087,
+        "psnr": 13.5667,
+        "edge_f1": 0.3446,
+        "coverage": 0.9799,
+        "hole_mae": 59.8167
+      },
+      "town10_night_ped_nopost": {
+        "ssim": 0.2997,
+        "psnr": 13.7333,
+        "edge_f1": 0.3534,
+        "coverage": 0.9828,
+        "hole_mae": 52.7767
+      }
+    },
+    "gamma0.55": {
+      "ssim": 0.3137,
+      "psnr": 15.0883,
+      "edge_f1": 0.3093,
+      "coverage": 0.9834,
+      "hole_frac": 0.0166,
+      "hole_mae": 47.7167,
+      "anchor_frac_mean": 0.2897,
+      "past_kept_frac": 0.8553,
+      "input_brightness": 77.655,
+      "town10_night_nopost": {
+        "ssim": 0.3206,
+        "psnr": 14.95,
+        "edge_f1": 0.3079,
+        "coverage": 0.9823,
+        "hole_mae": 49.9967
+      },
+      "town10_night_ped_nopost": {
+        "ssim": 0.3068,
+        "psnr": 15.2267,
+        "edge_f1": 0.3108,
+        "coverage": 0.9846,
+        "hole_mae": 45.4367
+      }
+    },
+    "gamma0.65": {
+      "ssim": 0.3083,
+      "psnr": 15.89,
+      "edge_f1": 0.2784,
+      "coverage": 0.9846,
+      "hole_frac": 0.0153,
+      "hole_mae": 42.38,
+      "anchor_frac_mean": 0.2933,
+      "past_kept_frac": 0.8586,
+      "input_brightness": 68.43,
+      "town10_night_nopost": {
+        "ssim": 0.3137,
+        "psnr": 15.7733,
+        "edge_f1": 0.2763,
+        "coverage": 0.9837,
+        "hole_mae": 43.1267
+      },
+      "town10_night_ped_nopost": {
+        "ssim": 0.3029,
+        "psnr": 16.0067,
+        "edge_f1": 0.2804,
+        "coverage": 0.9856,
+        "hole_mae": 41.6333
+      }
+    },
+    "gamma0.45_s0.60": {
+      "ssim": 0.3683,
+      "psnr": 17.685,
+      "edge_f1": 0.1941,
+      "coverage": 0.9831,
+      "hole_frac": 0.0169,
+      "hole_mae": 31.115,
+      "anchor_frac_mean": 0.2901,
+      "past_kept_frac": 0.8501,
+      "input_brightness": 53.7567,
+      "town10_night_nopost": {
+        "ssim": 0.372,
+        "psnr": 17.63,
+        "edge_f1": 0.2037,
+        "coverage": 0.9806,
+        "hole_mae": 31.45
+      },
+      "town10_night_ped_nopost": {
+        "ssim": 0.3646,
+        "psnr": 17.74,
+        "edge_f1": 0.1846,
+        "coverage": 0.9855,
+        "hole_mae": 30.78
+      }
+    },
+    "gamma0.45_s0.75": {
+      "ssim": 0.3471,
+      "psnr": 16.52,
+      "edge_f1": 0.2605,
+      "coverage": 0.9825,
+      "hole_frac": 0.0175,
+      "hole_mae": 38.86,
+      "anchor_frac_mean": 0.2891,
+      "past_kept_frac": 0.8535,
+      "input_brightness": 67.18,
+      "town10_night_nopost": {
+        "ssim": 0.352,
+        "psnr": 16.4433,
+        "edge_f1": 0.2635,
+        "coverage": 0.9796,
+        "hole_mae": 39.85
+      },
+      "town10_night_ped_nopost": {
+        "ssim": 0.3422,
+        "psnr": 16.5967,
+        "edge_f1": 0.2574,
+        "coverage": 0.9854,
+        "hole_mae": 37.87
+      }
+    },
+    "histeq": {
+      "ssim": 0.241,
+      "psnr": 9.8767,
+      "edge_f1": 0.3803,
+      "coverage": 0.9875,
+      "hole_frac": 0.0125,
+      "hole_mae": 80.065,
+      "anchor_frac_mean": 0.2714,
+      "past_kept_frac": 0.8488,
+      "input_brightness": 112.33,
+      "town10_night_nopost": {
+        "ssim": 0.2421,
+        "psnr": 9.81,
+        "edge_f1": 0.3859,
+        "coverage": 0.986,
+        "hole_mae": 83.0467
+      },
+      "town10_night_ped_nopost": {
+        "ssim": 0.2399,
+        "psnr": 9.9433,
+        "edge_f1": 0.3747,
+        "coverage": 0.989,
+        "hole_mae": 77.0833
+      }
+    },
+    "clahe": {
+      "ssim": 0.2798,
+      "psnr": 14.8417,
+      "edge_f1": 0.3493,
+      "coverage": 0.9864,
+      "hole_frac": 0.0136,
+      "hole_mae": 37.795,
+      "anchor_frac_mean": 0.2979,
+      "past_kept_frac": 0.8524,
+      "input_brightness": 65.4717,
+      "town10_night_nopost": {
+        "ssim": 0.2827,
+        "psnr": 14.6467,
+        "edge_f1": 0.352,
+        "coverage": 0.9857,
+        "hole_mae": 39.0167
+      },
+      "town10_night_ped_nopost": {
+        "ssim": 0.2769,
+        "psnr": 15.0367,
+        "edge_f1": 0.3466,
+        "coverage": 0.9872,
+        "hole_mae": 36.5733
+      }
+    },
+    "clahe4": {
+      "ssim": 0.2831,
+      "psnr": 13.2517,
+      "edge_f1": 0.4038,
+      "coverage": 0.9849,
+      "hole_frac": 0.0151,
+      "hole_mae": 48.0433,
+      "anchor_frac_mean": 0.2841,
+      "past_kept_frac": 0.8471,
+      "input_brightness": 74.5183,
+      "town10_night_nopost": {
+        "ssim": 0.2887,
+        "psnr": 13.0033,
+        "edge_f1": 0.4033,
+        "coverage": 0.9833,
+        "hole_mae": 50.3767
+      },
+      "town10_night_ped_nopost": {
+        "ssim": 0.2774,
+        "psnr": 13.5,
+        "edge_f1": 0.4043,
+        "coverage": 0.9865,
+        "hole_mae": 45.71
+      }
+    },
+    "log30": {
+      "ssim": 0.2631,
+      "psnr": 12.765,
+      "edge_f1": 0.3972,
+      "coverage": 0.9849,
+      "hole_frac": 0.0152,
+      "hole_mae": 62.96,
+      "anchor_frac_mean": 0.2747,
+      "past_kept_frac": 0.8534,
+      "input_brightness": 93.3817,
+      "town10_night_nopost": {
+        "ssim": 0.2742,
+        "psnr": 12.6667,
+        "edge_f1": 0.3919,
+        "coverage": 0.9839,
+        "hole_mae": 67.5667
+      },
+      "town10_night_ped_nopost": {
+        "ssim": 0.2521,
+        "psnr": 12.8633,
+        "edge_f1": 0.4024,
+        "coverage": 0.9858,
+        "hole_mae": 58.3533
+      }
+    },
+    "reinhard4": {
+      "ssim": 0.2605,
+      "psnr": 13.0217,
+      "edge_f1": 0.4044,
+      "coverage": 0.9873,
+      "hole_frac": 0.0127,
+      "hole_mae": 56.7533,
+      "anchor_frac_mean": 0.2808,
+      "past_kept_frac": 0.8558,
+      "input_brightness": 89.6533,
+      "town10_night_nopost": {
+        "ssim": 0.2673,
+        "psnr": 12.9833,
+        "edge_f1": 0.4049,
+        "coverage": 0.9876,
+        "hole_mae": 58.8367
+      },
+      "town10_night_ped_nopost": {
+        "ssim": 0.2537,
+        "psnr": 13.06,
+        "edge_f1": 0.4039,
+        "coverage": 0.9869,
+        "hole_mae": 54.67
+      }
+    },
+    "gamma0.45_depth_only": {
+      "ssim": 0.2399,
+      "psnr": 16.075,
+      "edge_f1": 0.2417,
+      "coverage": 0.9814,
+      "hole_frac": 0.0186,
+      "hole_mae": 32.2283,
+      "anchor_frac_mean": 0.2879,
+      "past_kept_frac": 0.8547,
+      "input_brightness": 47.9683,
+      "town10_night_nopost": {
+        "ssim": 0.2385,
+        "psnr": 15.9867,
+        "edge_f1": 0.2347,
+        "coverage": 0.9799,
+        "hole_mae": 32.8933
+      },
+      "town10_night_ped_nopost": {
+        "ssim": 0.2412,
+        "psnr": 16.1633,
+        "edge_f1": 0.2486,
+        "coverage": 0.9828,
+        "hole_mae": 31.5633
+      }
+    },
+    "gamma0.45_color_only": {
+      "ssim": 0.3096,
+      "psnr": 13.7783,
+      "edge_f1": 0.3046,
+      "coverage": 0.9822,
+      "hole_frac": 0.0178,
+      "hole_mae": 55.18,
+      "anchor_frac_mean": 0.3262,
+      "past_kept_frac": 0.8558,
+      "input_brightness": 89.5633,
+      "town10_night_nopost": {
+        "ssim": 0.315,
+        "psnr": 13.6967,
+        "edge_f1": 0.306,
+        "coverage": 0.981,
+        "hole_mae": 56.04
+      },
+      "town10_night_ped_nopost": {
+        "ssim": 0.3042,
+        "psnr": 13.86,
+        "edge_f1": 0.3032,
+        "coverage": 0.9835,
+        "hole_mae": 54.32
+      }
+    },
+    "clahe_depth_only": {
+      "ssim": 0.238,
+      "psnr": 15.9867,
+      "edge_f1": 0.217,
+      "coverage": 0.9864,
+      "hole_frac": 0.0136,
+      "hole_mae": 32.6533,
+      "anchor_frac_mean": 0.2979,
+      "past_kept_frac": 0.8524,
+      "input_brightness": 47.9683,
+      "town10_night_nopost": {
+        "ssim": 0.2399,
+        "psnr": 15.9533,
+        "edge_f1": 0.2176,
+        "coverage": 0.9857,
+        "hole_mae": 32.8367
+      },
+      "town10_night_ped_nopost": {
+        "ssim": 0.2362,
+        "psnr": 16.02,
+        "edge_f1": 0.2164,
+        "coverage": 0.9872,
+        "hole_mae": 32.47
+      }
+    },
+    "clahe_color_only": {
+      "ssim": 0.2769,
+      "psnr": 14.8767,
+      "edge_f1": 0.3346,
+      "coverage": 0.9822,
+      "hole_frac": 0.0178,
+      "hole_mae": 41.9267,
+      "anchor_frac_mean": 0.3262,
+      "past_kept_frac": 0.8558,
+      "input_brightness": 65.4717,
+      "town10_night_nopost": {
+        "ssim": 0.2804,
+        "psnr": 14.7633,
+        "edge_f1": 0.3396,
+        "coverage": 0.981,
+        "hole_mae": 42.1633
+      },
+      "town10_night_ped_nopost": {
+        "ssim": 0.2734,
+        "psnr": 14.99,
+        "edge_f1": 0.3296,
+        "coverage": 0.9835,
+        "hole_mae": 41.69
+      }
+    },
+    "gamma0.45_s0.50": {
+      "ssim": 0.3743,
+      "psnr": 17.7917,
+      "edge_f1": 0.1615,
+      "coverage": 0.982,
+      "hole_frac": 0.018,
+      "hole_mae": 25.9583,
+      "anchor_frac_mean": 0.2923,
+      "past_kept_frac": 0.8499,
+      "input_brightness": 44.8083,
+      "town10_night_nopost": {
+        "ssim": 0.3801,
+        "psnr": 17.7933,
+        "edge_f1": 0.1675,
+        "coverage": 0.9791,
+        "hole_mae": 26.46
+      },
+      "town10_night_ped_nopost": {
+        "ssim": 0.3684,
+        "psnr": 17.79,
+        "edge_f1": 0.1554,
+        "coverage": 0.9849,
+        "hole_mae": 25.4567
+      }
+    },
+    "gamma0.45_s0.55": {
+      "ssim": 0.3733,
+      "psnr": 17.83,
+      "edge_f1": 0.1799,
+      "coverage": 0.9828,
+      "hole_frac": 0.0172,
+      "hole_mae": 28.4933,
+      "anchor_frac_mean": 0.2912,
+      "past_kept_frac": 0.8492,
+      "input_brightness": 49.3367,
+      "town10_night_nopost": {
+        "ssim": 0.3786,
+        "psnr": 17.8067,
+        "edge_f1": 0.1867,
+        "coverage": 0.9804,
+        "hole_mae": 29.2333
+      },
+      "town10_night_ped_nopost": {
+        "ssim": 0.3679,
+        "psnr": 17.8533,
+        "edge_f1": 0.173,
+        "coverage": 0.9853,
+        "hole_mae": 27.7533
+      }
+    },
+    "gamma0.45_s0.65": {
+      "ssim": 0.3617,
+      "psnr": 17.3883,
+      "edge_f1": 0.2148,
+      "coverage": 0.9827,
+      "hole_frac": 0.0173,
+      "hole_mae": 33.6267,
+      "anchor_frac_mean": 0.2892,
+      "past_kept_frac": 0.8513,
+      "input_brightness": 58.255,
+      "town10_night_nopost": {
+        "ssim": 0.3667,
+        "psnr": 17.3333,
+        "edge_f1": 0.2244,
+        "coverage": 0.9803,
+        "hole_mae": 34.0133
+      },
+      "town10_night_ped_nopost": {
+        "ssim": 0.3567,
+        "psnr": 17.4433,
+        "edge_f1": 0.2052,
+        "coverage": 0.9852,
+        "hole_mae": 33.24
+      }
+    },
+    "gamma0.35_s0.50": {
+      "ssim": 0.3911,
+      "psnr": 17.9983,
+      "edge_f1": 0.1699,
+      "coverage": 0.9811,
+      "hole_frac": 0.0189,
+      "hole_mae": 32.04,
+      "anchor_frac_mean": 0.2889,
+      "past_kept_frac": 0.8449,
+      "input_brightness": 52.56,
+      "town10_night_nopost": {
+        "ssim": 0.3994,
+        "psnr": 17.9833,
+        "edge_f1": 0.1738,
+        "coverage": 0.9792,
+        "hole_mae": 31.55
+      },
+      "town10_night_ped_nopost": {
+        "ssim": 0.3828,
+        "psnr": 18.0133,
+        "edge_f1": 0.166,
+        "coverage": 0.9829,
+        "hole_mae": 32.53
+      }
+    },
+    "gamma0.55_s0.70": {
+      "ssim": 0.3412,
+      "psnr": 17.29,
+      "edge_f1": 0.2177,
+      "coverage": 0.985,
+      "hole_frac": 0.015,
+      "hole_mae": 31.3933,
+      "anchor_frac_mean": 0.2915,
+      "past_kept_frac": 0.8534,
+      "input_brightness": 54.3683,
+      "town10_night_nopost": {
+        "ssim": 0.3433,
+        "psnr": 17.2633,
+        "edge_f1": 0.2222,
+        "coverage": 0.9837,
+        "hole_mae": 31.8967
+      },
+      "town10_night_ped_nopost": {
+        "ssim": 0.339,
+        "psnr": 17.3167,
+        "edge_f1": 0.2132,
+        "coverage": 0.9862,
+        "hole_mae": 30.89
+      }
+    },
+    "gamma0.45depth_s0.60color": {
+      "ssim": 0.3697,
+      "psnr": 17.6417,
+      "edge_f1": 0.1948,
+      "coverage": 0.9814,
+      "hole_frac": 0.0186,
+      "hole_mae": 32.14,
+      "anchor_frac_mean": 0.2879,
+      "past_kept_frac": 0.8547,
+      "input_brightness": 53.7567,
+      "town10_night_nopost": {
+        "ssim": 0.3727,
+        "psnr": 17.5567,
+        "edge_f1": 0.1959,
+        "coverage": 0.9799,
+        "hole_mae": 33.6833
+      },
+      "town10_night_ped_nopost": {
+        "ssim": 0.3668,
+        "psnr": 17.7267,
+        "edge_f1": 0.1938,
+        "coverage": 0.9828,
+        "hole_mae": 30.5967
+      }
+    },
+    "gamma0.35depth_s0.60color": {
+      "ssim": 0.3671,
+      "psnr": 17.6583,
+      "edge_f1": 0.1961,
+      "coverage": 0.9807,
+      "hole_frac": 0.0193,
+      "hole_mae": 33.2083,
+      "anchor_frac_mean": 0.2831,
+      "past_kept_frac": 0.8529,
+      "input_brightness": 53.7567,
+      "town10_night_nopost": {
+        "ssim": 0.37,
+        "psnr": 17.56,
+        "edge_f1": 0.2011,
+        "coverage": 0.9803,
+        "hole_mae": 32.2467
+      },
+      "town10_night_ped_nopost": {
+        "ssim": 0.3643,
+        "psnr": 17.7567,
+        "edge_f1": 0.1911,
+        "coverage": 0.9812,
+        "hole_mae": 34.17
+      }
+    },
+    "gamma0.45_s0.60_depth_only": {
+      "ssim": 0.2366,
+      "psnr": 16.1083,
+      "edge_f1": 0.2439,
+      "coverage": 0.9831,
+      "hole_frac": 0.0169,
+      "hole_mae": 31.3167,
+      "anchor_frac_mean": 0.2901,
+      "past_kept_frac": 0.8501,
+      "input_brightness": 47.9683,
+      "town10_night_nopost": {
+        "ssim": 0.2365,
+        "psnr": 16.04,
+        "edge_f1": 0.243,
+        "coverage": 0.9806,
+        "hole_mae": 30.7167
+      },
+      "town10_night_ped_nopost": {
+        "ssim": 0.2367,
+        "psnr": 16.1767,
+        "edge_f1": 0.2447,
+        "coverage": 0.9855,
+        "hole_mae": 31.9167
+      }
+    },
+    "gamma0.25_s0.40": {
+      "ssim": 0.4209,
+      "psnr": 18.3383,
+      "edge_f1": 0.1308,
+      "coverage": 0.9788,
+      "hole_frac": 0.0212,
+      "hole_mae": 30.5317,
+      "anchor_frac_mean": 0.2872,
+      "past_kept_frac": 0.8439,
+      "input_brightness": 50.5883,
+      "town10_night_nopost": {
+        "ssim": 0.4247,
+        "psnr": 18.2933,
+        "edge_f1": 0.1337,
+        "coverage": 0.9752,
+        "hole_mae": 31.71
+      },
+      "town10_night_ped_nopost": {
+        "ssim": 0.417,
+        "psnr": 18.3833,
+        "edge_f1": 0.1279,
+        "coverage": 0.9824,
+        "hole_mae": 29.3533
+      }
+    },
+    "gamma0.30_s0.45": {
+      "ssim": 0.405,
+      "psnr": 18.1833,
+      "edge_f1": 0.1517,
+      "coverage": 0.9809,
+      "hole_frac": 0.0191,
+      "hole_mae": 29.495,
+      "anchor_frac_mean": 0.2889,
+      "past_kept_frac": 0.8479,
+      "input_brightness": 51.7517,
+      "town10_night_nopost": {
+        "ssim": 0.4105,
+        "psnr": 18.13,
+        "edge_f1": 0.1525,
+        "coverage": 0.9791,
+        "hole_mae": 30.7267
+      },
+      "town10_night_ped_nopost": {
+        "ssim": 0.3996,
+        "psnr": 18.2367,
+        "edge_f1": 0.1508,
+        "coverage": 0.9827,
+        "hole_mae": 28.2633
+      }
+    },
+    "gamma0.35_s0.45": {
+      "ssim": 0.3985,
+      "psnr": 18.125,
+      "edge_f1": 0.1518,
+      "coverage": 0.9809,
+      "hole_frac": 0.0191,
+      "hole_mae": 28.2617,
+      "anchor_frac_mean": 0.29,
+      "past_kept_frac": 0.8465,
+      "input_brightness": 47.32,
+      "town10_night_nopost": {
+        "ssim": 0.4058,
+        "psnr": 18.13,
+        "edge_f1": 0.1542,
+        "coverage": 0.9784,
+        "hole_mae": 28.4767
+      },
+      "town10_night_ped_nopost": {
+        "ssim": 0.3913,
+        "psnr": 18.12,
+        "edge_f1": 0.1495,
+        "coverage": 0.9833,
+        "hole_mae": 28.0467
+      }
+    },
+    "gamma0.35_s0.55": {
+      "ssim": 0.3795,
+      "psnr": 17.6867,
+      "edge_f1": 0.1941,
+      "coverage": 0.9812,
+      "hole_frac": 0.0188,
+      "hole_mae": 36.1083,
+      "anchor_frac_mean": 0.288,
+      "past_kept_frac": 0.8466,
+      "input_brightness": 57.9117,
+      "town10_night_nopost": {
+        "ssim": 0.3899,
+        "psnr": 17.63,
+        "edge_f1": 0.2023,
+        "coverage": 0.9793,
+        "hole_mae": 35.2167
+      },
+      "town10_night_ped_nopost": {
+        "ssim": 0.3691,
+        "psnr": 17.7433,
+        "edge_f1": 0.1859,
+        "coverage": 0.9831,
+        "hole_mae": 37.0
+      }
+    },
+    "gamma0.40_s0.55": {
+      "ssim": 0.3795,
+      "psnr": 17.81,
+      "edge_f1": 0.1873,
+      "coverage": 0.9811,
+      "hole_frac": 0.0189,
+      "hole_mae": 33.4733,
+      "anchor_frac_mean": 0.2895,
+      "past_kept_frac": 0.8472,
+      "input_brightness": 53.2467,
+      "town10_night_nopost": {
+        "ssim": 0.3856,
+        "psnr": 17.78,
+        "edge_f1": 0.196,
+        "coverage": 0.9795,
+        "hole_mae": 32.7167
+      },
+      "town10_night_ped_nopost": {
+        "ssim": 0.3733,
+        "psnr": 17.84,
+        "edge_f1": 0.1786,
+        "coverage": 0.9827,
+        "hole_mae": 34.23
+      }
+    },
+    "gamma0.35_s0.50_color_only": {
+      "ssim": 0.3952,
+      "psnr": 17.9583,
+      "edge_f1": 0.1482,
+      "coverage": 0.9822,
+      "hole_frac": 0.0178,
+      "hole_mae": 29.685,
+      "anchor_frac_mean": 0.3262,
+      "past_kept_frac": 0.8558,
+      "input_brightness": 52.56,
+      "town10_night_nopost": {
+        "ssim": 0.3995,
+        "psnr": 17.9433,
+        "edge_f1": 0.1536,
+        "coverage": 0.981,
+        "hole_mae": 29.78
+      },
+      "town10_night_ped_nopost": {
+        "ssim": 0.3909,
+        "psnr": 17.9733,
+        "edge_f1": 0.1429,
+        "coverage": 0.9835,
+        "hole_mae": 29.59
+      }
+    },
+    "gamma0.35depth_s0.50color": {
+      "ssim": 0.3909,
+      "psnr": 17.9967,
+      "edge_f1": 0.1619,
+      "coverage": 0.9807,
+      "hole_frac": 0.0193,
+      "hole_mae": 32.1533,
+      "anchor_frac_mean": 0.2831,
+      "past_kept_frac": 0.8529,
+      "input_brightness": 52.56,
+      "town10_night_nopost": {
+        "ssim": 0.3938,
+        "psnr": 17.9033,
+        "edge_f1": 0.1699,
+        "coverage": 0.9803,
+        "hole_mae": 31.4367
+      },
+      "town10_night_ped_nopost": {
+        "ssim": 0.388,
+        "psnr": 18.09,
+        "edge_f1": 0.1538,
+        "coverage": 0.9812,
+        "hole_mae": 32.87
+      }
+    },
+    "gamma0.15_s0.30": {
+      "ssim": 0.4358,
+      "psnr": 18.3783,
+      "edge_f1": 0.1173,
+      "coverage": 0.9697,
+      "hole_frac": 0.0303,
+      "hole_mae": 26.5883,
+      "anchor_frac_mean": 0.2802,
+      "past_kept_frac": 0.8494,
+      "input_brightness": 46.68,
+      "town10_night_nopost": {
+        "ssim": 0.4366,
+        "psnr": 18.32,
+        "edge_f1": 0.1197,
+        "coverage": 0.9685,
+        "hole_mae": 28.7367
+      },
+      "town10_night_ped_nopost": {
+        "ssim": 0.435,
+        "psnr": 18.4367,
+        "edge_f1": 0.115,
+        "coverage": 0.971,
+        "hole_mae": 24.44
+      }
+    },
+    "gamma0.20_s0.35": {
+      "ssim": 0.4314,
+      "psnr": 18.385,
+      "edge_f1": 0.1202,
+      "coverage": 0.9751,
+      "hole_frac": 0.0249,
+      "hole_mae": 29.475,
+      "anchor_frac_mean": 0.2839,
+      "past_kept_frac": 0.8491,
+      "input_brightness": 48.9533,
+      "town10_night_nopost": {
+        "ssim": 0.4342,
+        "psnr": 18.34,
+        "edge_f1": 0.119,
+        "coverage": 0.9713,
+        "hole_mae": 30.8867
+      },
+      "town10_night_ped_nopost": {
+        "ssim": 0.4286,
+        "psnr": 18.43,
+        "edge_f1": 0.1215,
+        "coverage": 0.9789,
+        "hole_mae": 28.0633
+      }
+    },
+    "gamma0.25_s0.35": {
+      "ssim": 0.4298,
+      "psnr": 18.405,
+      "edge_f1": 0.1209,
+      "coverage": 0.9772,
+      "hole_frac": 0.0228,
+      "hole_mae": 27.4217,
+      "anchor_frac_mean": 0.2873,
+      "past_kept_frac": 0.8428,
+      "input_brightness": 44.2383,
+      "town10_night_nopost": {
+        "ssim": 0.4333,
+        "psnr": 18.3867,
+        "edge_f1": 0.1226,
+        "coverage": 0.9747,
+        "hole_mae": 29.6367
+      },
+      "town10_night_ped_nopost": {
+        "ssim": 0.4262,
+        "psnr": 18.4233,
+        "edge_f1": 0.1193,
+        "coverage": 0.9797,
+        "hole_mae": 25.2067
+      }
+    },
+    "gamma0.25_s0.45": {
+      "ssim": 0.404,
+      "psnr": 17.9617,
+      "edge_f1": 0.142,
+      "coverage": 0.981,
+      "hole_frac": 0.019,
+      "hole_mae": 31.985,
+      "anchor_frac_mean": 0.2871,
+      "past_kept_frac": 0.8455,
+      "input_brightness": 56.9333,
+      "town10_night_nopost": {
+        "ssim": 0.4112,
+        "psnr": 17.95,
+        "edge_f1": 0.1411,
+        "coverage": 0.9791,
+        "hole_mae": 29.8567
+      },
+      "town10_night_ped_nopost": {
+        "ssim": 0.3968,
+        "psnr": 17.9733,
+        "edge_f1": 0.143,
+        "coverage": 0.9829,
+        "hole_mae": 34.1133
+      }
+    },
+    "gamma0.25_s0.40_color_only": {
+      "ssim": 0.4178,
+      "psnr": 18.2633,
+      "edge_f1": 0.1288,
+      "coverage": 0.9822,
+      "hole_frac": 0.0178,
+      "hole_mae": 27.815,
+      "anchor_frac_mean": 0.3262,
+      "past_kept_frac": 0.8558,
+      "input_brightness": 50.5883,
+      "town10_night_nopost": {
+        "ssim": 0.4221,
+        "psnr": 18.2567,
+        "edge_f1": 0.1319,
+        "coverage": 0.981,
+        "hole_mae": 28.06
+      },
+      "town10_night_ped_nopost": {
+        "ssim": 0.4135,
+        "psnr": 18.27,
+        "edge_f1": 0.1257,
+        "coverage": 0.9835,
+        "hole_mae": 27.57
+      }
+    },
+    "gamma0.20_s0.35_color_only": {
+      "ssim": 0.4282,
+      "psnr": 18.37,
+      "edge_f1": 0.1237,
+      "coverage": 0.9822,
+      "hole_frac": 0.0178,
+      "hole_mae": 26.5967,
+      "anchor_frac_mean": 0.3262,
+      "past_kept_frac": 0.8558,
+      "input_brightness": 48.9533,
+      "town10_night_nopost": {
+        "ssim": 0.4323,
+        "psnr": 18.37,
+        "edge_f1": 0.1253,
+        "coverage": 0.981,
+        "hole_mae": 26.8533
+      },
+      "town10_night_ped_nopost": {
+        "ssim": 0.424,
+        "psnr": 18.37,
+        "edge_f1": 0.122,
+        "coverage": 0.9835,
+        "hole_mae": 26.34
+      }
+    },
+    "gamma0.10_s0.25": {
+      "ssim": 0.4264,
+      "psnr": 18.25,
+      "edge_f1": 0.1181,
+      "coverage": 0.9591,
+      "hole_frac": 0.0409,
+      "hole_mae": 23.8933,
+      "anchor_frac_mean": 0.2751,
+      "past_kept_frac": 0.8371,
+      "input_brightness": 43.6667,
+      "town10_night_nopost": {
+        "ssim": 0.4273,
+        "psnr": 18.2,
+        "edge_f1": 0.1209,
+        "coverage": 0.9601,
+        "hole_mae": 24.3833
+      },
+      "town10_night_ped_nopost": {
+        "ssim": 0.4256,
+        "psnr": 18.3,
+        "edge_f1": 0.1152,
+        "coverage": 0.958,
+        "hole_mae": 23.4033
+      }
+    },
+    "gamma0.10_s0.25_color_only": {
+      "ssim": 0.4471,
+      "psnr": 18.4,
+      "edge_f1": 0.1193,
+      "coverage": 0.9822,
+      "hole_frac": 0.0178,
+      "hole_mae": 23.0833,
+      "anchor_frac_mean": 0.3262,
+      "past_kept_frac": 0.8558,
+      "input_brightness": 43.6667,
+      "town10_night_nopost": {
+        "ssim": 0.4508,
+        "psnr": 18.4133,
+        "edge_f1": 0.1215,
+        "coverage": 0.981,
+        "hole_mae": 23.2533
+      },
+      "town10_night_ped_nopost": {
+        "ssim": 0.4435,
+        "psnr": 18.3867,
+        "edge_f1": 0.1172,
+        "coverage": 0.9835,
+        "hole_mae": 22.9133
+      }
+    },
+    "gamma0.15_s0.30_color_only": {
+      "ssim": 0.4382,
+      "psnr": 18.4267,
+      "edge_f1": 0.1201,
+      "coverage": 0.9822,
+      "hole_frac": 0.0178,
+      "hole_mae": 25.0333,
+      "anchor_frac_mean": 0.3262,
+      "past_kept_frac": 0.8558,
+      "input_brightness": 46.68,
+      "town10_night_nopost": {
+        "ssim": 0.4422,
+        "psnr": 18.4333,
+        "edge_f1": 0.1217,
+        "coverage": 0.981,
+        "hole_mae": 25.26
+      },
+      "town10_night_ped_nopost": {
+        "ssim": 0.4343,
+        "psnr": 18.42,
+        "edge_f1": 0.1184,
+        "coverage": 0.9835,
+        "hole_mae": 24.8067
+      }
+    },
+    "gamma0.15_s0.25_color_only": {
+      "ssim": 0.4465,
+      "psnr": 18.2433,
+      "edge_f1": 0.1192,
+      "coverage": 0.9822,
+      "hole_frac": 0.0178,
+      "hole_mae": 20.6533,
+      "anchor_frac_mean": 0.3262,
+      "past_kept_frac": 0.8558,
+      "input_brightness": 38.95,
+      "town10_night_nopost": {
+        "ssim": 0.4498,
+        "psnr": 18.2667,
+        "edge_f1": 0.1214,
+        "coverage": 0.981,
+        "hole_mae": 20.5233
+      },
+      "town10_night_ped_nopost": {
+        "ssim": 0.4431,
+        "psnr": 18.22,
+        "edge_f1": 0.117,
+        "coverage": 0.9835,
+        "hole_mae": 20.7833
+      }
+    }
+  },
+  "best_by_ssim": "gamma0.10_s0.25_color_only",
+  "best_by_ssim_note": "degenerate: contrast crushed, edge F1 0.1193; not recommended as default",
+  "recommended_balanced": "gamma0.45_s0.60",
+  "video": {
+    "variant": "gamma0.45_s0.60",
+    "run": "town10_night_ped_nopost",
+    "frames": 36,
+    "indices": [
+      20,
+      90
+    ],
+    "stride": 2,
+    "smoothing": "ema05",
+    "ssim_mean": 0.4092,
+    "ssim_min": 0.3818,
+    "coverage_mean": 0.9908,
+    "excess_flicker_mean": 12.848,
+    "video": "town10_night_ped_nopost_gamma0.45_s0.60_gt_vs_geo.mp4"
+  },
+  "stages": 5,
+  "variant_count": 41,
+  "rows": 246
+}
