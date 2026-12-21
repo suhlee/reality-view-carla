@@ -790,9 +790,10 @@ class Da3DepthMode(Da3Depth):
         return removed
 
     def _geometry(self, name, img_shape):
-        """카메라별 기하 텐서와 겹침 쌍 (한 번만 준비)."""
-        if name in self._geom_gpu:
-            return self._geom_gpu[name]
+        """카메라별 기하 텐서와 겹침 쌍 (rig·화각별로 한 번만 준비)."""
+        geom_key = (name, rig_key(self.rig), self.fisheye_fov_deg)
+        if geom_key in self._geom_gpu:
+            return self._geom_gpu[geom_key]
         torch = self.torch
         h, w = img_shape[:2]
         geoms = []
@@ -835,7 +836,7 @@ class Da3DepthMode(Da3Depth):
                 "cos_i": cos_i[t_i], "cos_j": cos_j[t_j],
             })
         out = (geoms, pairs)
-        self._geom_gpu[name] = out
+        self._geom_gpu[geom_key] = out
         return out
 
     def _anchor_mask_gpu(self, pred, cos_axis, ground_t):

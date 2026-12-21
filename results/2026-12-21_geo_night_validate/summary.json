@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-21",
+  "peak_vram_mib": 3039,
+  "results": {
+    "rain_night:default": {"ssim_mean": 0.3796, "ssim_min": 0.3413, "coverage_mean": 0.8737, "edge_f1_key_mean": 0.1809, "excess_flicker_mean": 9.931, "keyframe_median_ms": 851.2, "accumulation_s": 0.8, "avg_speed_kmh": 28.5, "max_speed_kmh": 29.8, "brightness_mean": 33.72, "gt_brightness_mean": 20.03},
+    "rain_night:night_short04": {"ssim_mean": 0.3815, "ssim_min": 0.3392, "coverage_mean": 0.8733, "edge_f1_key_mean": 0.1813, "excess_flicker_mean": 10.061, "keyframe_median_ms": 847.0, "accumulation_s": 0.4, "avg_speed_kmh": 28.5, "max_speed_kmh": 29.8, "brightness_mean": 33.5, "gt_brightness_mean": 20.03},
+    "rain_day:default": {"ssim_mean": 0.5313, "ssim_min": 0.4776, "coverage_mean": 0.8982, "edge_f1_key_mean": 0.1228, "excess_flicker_mean": 13.852, "keyframe_median_ms": 747.1, "accumulation_s": 0.4, "avg_speed_kmh": 28.5, "max_speed_kmh": 29.8, "brightness_mean": 103.09, "gt_brightness_mean": 101.84},
+    "clear_night:default": {"ssim_mean": 0.4757, "ssim_min": 0.4208, "coverage_mean": 0.8921, "edge_f1_key_mean": 0.1047, "excess_flicker_mean": 11.42, "keyframe_median_ms": 851.6, "accumulation_s": 0.8, "avg_speed_kmh": 25.6, "max_speed_kmh": 29.6, "brightness_mean": 47.74, "gt_brightness_mean": 46.87},
+    "clear_night:night_short04": {"ssim_mean": 0.4733, "ssim_min": 0.4175, "coverage_mean": 0.8909, "edge_f1_key_mean": 0.1051, "excess_flicker_mean": 11.519, "keyframe_median_ms": 851.0, "accumulation_s": 0.4, "avg_speed_kmh": 25.6, "max_speed_kmh": 29.6, "brightness_mean": 47.5, "gt_brightness_mean": 46.87},
+    "highspeed_night:default": {"ssim_mean": 0.3694, "ssim_min": 0.2366, "coverage_mean": 0.7143, "edge_f1_key_mean": 0.0926, "excess_flicker_mean": 9.818, "keyframe_median_ms": 906.1, "accumulation_s": 0.8, "avg_speed_kmh": 48.1, "max_speed_kmh": 59.8, "brightness_mean": 40.09, "gt_brightness_mean": 27.29},
+    "highspeed_night:night_short04": {"ssim_mean": 0.3658, "ssim_min": 0.2385, "coverage_mean": 0.7168, "edge_f1_key_mean": 0.1054, "excess_flicker_mean": 9.898, "keyframe_median_ms": 933.6, "accumulation_s": 0.4, "avg_speed_kmh": 48.1, "max_speed_kmh": 59.8, "brightness_mean": 41.02, "gt_brightness_mean": 27.29}
+  },
+  "notes": "highspeed segment 50:148:2 (avg 48.1km/h, max 59.8; ego 목표 80km/h 미달). 첫 구간 182:280은 평균 32.2km/h라 제외하고 재평가."
+}

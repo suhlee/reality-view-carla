@@ -40,6 +40,32 @@ RIG = {
     "right": {"pos": (0.0, 1.0, 1.5), "pitch": -15.0, "yaw": 90.0},
 }
 FOV_DEG = 190.0
+
+
+def make_rig(height_delta=0.0, pitch_delta=0.0):
+    """기본 surface rig에서 높이/기울기만 바꾼 rig를 만든다.
+
+    height_delta는 카메라 4대 z에 같은 m를 더하고,
+    pitch_delta는 pitch에 같은 도를 더한다(음수=더 아래쪽).
+    어안 세팅 조정 실험(2026-12-21 Lee 지시)용이며 기본값
+    0/0이면 기존 RIG와 같다.
+    """
+    return {
+        name: {
+            "pos": (cam["pos"][0], cam["pos"][1],
+                    cam["pos"][2] + height_delta),
+            "pitch": cam["pitch"] + pitch_delta,
+            "yaw": cam["yaw"],
+        }
+        for name, cam in RIG.items()
+    }
+
+
+def rig_key(rig):
+    """캐시 키용 rig 튜플."""
+    return tuple(
+        (name, tuple(rig[name]["pos"]), rig[name]["pitch"],
+         rig[name]["yaw"]) for name in CAMERAS)
 # Roads, RoadLines, Ground (CARLA 1.0 태그). Town15는 도로 표면이
 # 1(Roads)이 아니라 25(Ground)로 찍혀 25를 빼면 정렬 마스크가 빈다
 # (2026-12-17 재검증에서 재현). Town10/12에서 25는 무시할 수준이다.
@@ -55,9 +81,9 @@ def camera_axes(pitch_deg, yaw_deg):
     return f, r, u
 
 
-def fisheye_rays(width, height):
+def fisheye_rays(width, height, fov_deg=FOV_DEG):
     """픽셀별 광선 방향(카메라 로컬: f/r/u 성분)과 theta."""
-    f_px = (height / 2.0) / math.radians(FOV_DEG / 2.0)
+    f_px = (height / 2.0) / math.radians(fov_deg / 2.0)
     us, vs = np.meshgrid(np.arange(width), np.arange(height))
     du, dv = us - width / 2.0, height / 2.0 - vs
     rho = np.hypot(du, dv)
@@ -73,24 +99,28 @@ def fisheye_rays(width, height):
 _ground_range_cache = {}
 
 
-def ground_range(cam_name, width, height):
+def ground_range(cam_name, width, height, rig=None,
+                 fov_deg=FOV_DEG):
     """지면(z=0)까지의 광선 거리와 theta. 지면과 안 만나면 inf.
 
-    리그 고정 기하라 (카메라, 해상도)로 캐시한다. 반환 배열은
-    읽기 전용으로 취급해야 한다.
+    리그 고정 기하라 (카메라, 해상도, rig, 화각)로 캐시한다.
+    반환 배열은 읽기 전용으로 취급해야 한다.
     """
-    key = (cam_name, width, height)
+    rig = RIG if rig is None else rig
+    key = (cam_name, width, height, rig_key(rig), float(fov_deg))
     if key in _ground_range_cache:
         return _ground_range_cache[key]
-    result = _ground_range_uncached(cam_name, width, height)
+    result = _ground_range_uncached(cam_name, width, height, rig,
+                                    fov_deg)
     _ground_range_cache[key] = result
     return result
 
 
-def _ground_range_uncached(cam_name, width, height):
-    cam = RIG[cam_name]
+def _ground_range_uncached(cam_name, width, height, rig=None,
+                           fov_deg=FOV_DEG):
+    cam = (RIG if rig is None else rig)[cam_name]
     f, r, u = camera_axes(cam["pitch"], cam["yaw"])
-    local, theta = fisheye_rays(width, height)
+    local, theta = fisheye_rays(width, height, fov_deg)
     dirs = (local[..., 0:1] * f + local[..., 1:2] * r
             + local[..., 2:3] * u)
     dz = dirs[..., 2]

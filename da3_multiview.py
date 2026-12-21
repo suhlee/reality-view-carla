@@ -35,7 +35,7 @@ import numpy as np
 from PIL import Image, ImageDraw
 
 from da3_depth import (CAMERAS, FOV_DEG, GROUND_TAGS, RIG, align_metrics,
-                       camera_axes, colorize, ground_range)
+                       camera_axes, colorize, ground_range, rig_key)
 
 # 가상 핀홀 뷰 방향 (yaw, pitch) deg — 카메라 광축 기준.
 # yaw +는 카메라 오른쪽(r), pitch +는 위(u). 하향 뷰는 근거리 지면,
@@ -56,9 +56,9 @@ VEHICLE_TAGS = (12, 13, 14, 15, 16, 18, 19)  # 보행자/라이더/차량류
 TARGET_W, TARGET_H = 640, 360  # 합성/평가 해상도 (시맨틱·깊이 GT와 동일)
 
 
-def view_axes(cam_name, yaw_deg, pitch_deg):
+def view_axes(cam_name, yaw_deg, pitch_deg, rig=None):
     """카메라 축(f,r,u)을 yaw(u축 회전)→pitch(r축 회전)로 돌린 뷰 축."""
-    cam = RIG[cam_name]
+    cam = (RIG if rig is None else rig)[cam_name]
     f, r, u = camera_axes(cam["pitch"], cam["yaw"])
     y, p = math.radians(yaw_deg), math.radians(pitch_deg)
     f1 = math.cos(y) * f + math.sin(y) * r
@@ -72,7 +72,8 @@ _unfold_geom_cache = {}
 
 
 def unfold_view(img, sem, cam_name, yaw_deg, pitch_deg,
-                out_w=640, out_h=480, fov_deg=90.0):
+                out_w=640, out_h=480, fov_deg=90.0, rig=None,
+                fisheye_fov_deg=FOV_DEG):
     """어안 이미지를 임의 방향 가상 핀홀 뷰로 전개한다.
 
     반환 dict: image, sem, ground_t(지면 광선 거리), theta(원 광축 각),
@@ -83,7 +84,9 @@ def unfold_view(img, sem, cam_name, yaw_deg, pitch_deg,
     취급해야 한다(호출자가 수정하지 않음).
     """
     h, w = img.shape[:2]
-    key = (cam_name, yaw_deg, pitch_deg, out_w, out_h, fov_deg, h, w)
+    rig = RIG if rig is None else rig
+    key = (cam_name, yaw_deg, pitch_deg, out_w, out_h, fov_deg, h, w,
+           rig_key(rig), float(fisheye_fov_deg))
     geom = _unfold_geom_cache.get(key)
     if geom is not None:
         iu, iv, rest = geom
@@ -95,8 +98,8 @@ def unfold_view(img, sem, cam_name, yaw_deg, pitch_deg,
                                  axis=0).reshape(out_h, out_w, -1),
                 "sem": None if sem is None else np.take(
                     sem.reshape(-1), flat).reshape(out_h, out_w), **rest}
-    cam = RIG[cam_name]
-    vf, vr, vu, f0 = view_axes(cam_name, yaw_deg, pitch_deg)
+    cam = rig[cam_name]
+    vf, vr, vu, f0 = view_axes(cam_name, yaw_deg, pitch_deg, rig)
     fx = (out_w / 2.0) / math.tan(math.radians(fov_deg) / 2.0)
     us, vs = np.meshgrid(np.arange(out_w), np.arange(out_h))
     du, dv = (us - out_w / 2.0) / fx, (out_h / 2.0 - vs) / fx
@@ -107,7 +110,7 @@ def unfold_view(img, sem, cam_name, yaw_deg, pitch_deg,
     theta = np.arccos(np.clip(dirs @ f0, -1, 1))
     axis_angle = np.arccos(np.clip(local[..., 0], -1, 1))
     # 광선 -> 어안 픽셀 (등거리 rho=f*theta, 방향은 광축 수직 성분)
-    f_px = (h / 2.0) / math.radians(FOV_DEG / 2.0)
+    f_px = (h / 2.0) / math.radians(fisheye_fov_deg / 2.0)
     rho = f_px * theta
     perp = dirs - (dirs @ f0)[..., None] * f0
     _, r0, u0 = camera_axes(cam["pitch"], cam["yaw"])

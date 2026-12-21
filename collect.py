@@ -227,8 +227,24 @@ class AsyncSaver:
         return drain_s
 
 
+def adjusted_rig(rig_name, height_delta=0.0, pitch_delta=0.0):
+    """기본 rig에서 어안 4대 높이/기울기만 바꾼 pose dict.
+
+    GT 관전 카메라는 평가 기준이라 바꾸지 않는다.
+    """
+    out = {}
+    for name, (x, y, z, pitch, yaw, roll) in RIGS[rig_name].items():
+        if name == "gt":
+            out[name] = (x, y, z, pitch, yaw, roll)
+        else:
+            out[name] = (x, y, z + height_delta,
+                         pitch + pitch_delta, yaw, roll)
+    return out
+
+
 def make_camera(world, ego, name, pose, width, height, mode="fisheye10",
-                face_size=512, role_name=None, fisheye_attrs=None):
+                face_size=512, role_name=None, fisheye_attrs=None,
+                fisheye_fov=190.0):
     """카메라 1대를 스폰한다. GT는 모드와 무관하게 핀홀 rgb fov 90."""
     if name == "gt":
         bp = world.get_blueprint_library().find("sensor.camera.rgb")
@@ -240,6 +256,7 @@ def make_camera(world, ego, name, pose, width, height, mode="fisheye10",
         bp = world.get_blueprint_library().find(
             DEPTH_BLUEPRINT if is_depth else SEMANTIC_BLUEPRINT)
         attrs = dict(DEPTH_ATTRS if is_depth else SEMANTIC_ATTRS)
+        attrs["fov"] = str(fisheye_fov)
         attrs["face_size"] = str(face_size)
         for key, value in attrs.items():
             bp.set_attribute(key, value)
@@ -248,6 +265,7 @@ def make_camera(world, ego, name, pose, width, height, mode="fisheye10",
         attrs = dict(FISHEYE10_ATTRS)
         if fisheye_attrs:
             attrs.update(fisheye_attrs)
+        attrs["fov"] = str(fisheye_fov)
         attrs["face_size"] = str(face_size)
         for key, value in attrs.items():
             bp.set_attribute(key, value)
@@ -290,6 +308,14 @@ def main():
                         help="surface=앞뒤 범퍼 끝 rig(기본, 2026-12-15 Lee 승인), current=기존 rig")
     parser.add_argument("--stationary", action="store_true",
                         help="autopilot 없이 정지 상태로 수집 (같은 장면 비교용)")
+    parser.add_argument("--fisheye-fov", type=float, default=190.0,
+                        help="어안 화각 도 (기본 190, 세팅 조정 실험용)")
+    parser.add_argument("--camera-height-delta", type=float,
+                        default=0.0,
+                        help="어안 4대 높이 변화 m (GT 제외)")
+    parser.add_argument("--camera-pitch-delta", type=float,
+                        default=0.0,
+                        help="어안 4대 기울기 변화 도 (음수=더 아래)")
     parser.add_argument("--face-size", type=int, default=512,
                         help="어안 큐브면 해상도. 8GiB VRAM에서는 512 유지")
     parser.add_argument("--fisheye-exposure-compensation", type=float,
@@ -389,6 +415,8 @@ def main():
     if args.save_workers < 1 or args.save_queue_frames < 1:
         parser.error("--save-workers/--save-queue-frames는 1 이상이어야 한다")
 
+    rig_poses = adjusted_rig(args.rig, args.camera_height_delta,
+                             args.camera_pitch_delta)
     client = carla.Client(args.host, args.port)
     client.set_timeout(60.0)
     world = client.get_world()
@@ -510,13 +538,14 @@ def main():
             # 단계에서 Vulkan OOM 크래시 (semantic 더미로 어안 경로는
             # 이미 워밍업됨). 본 depth 센서는 일괄 스폰에 포함된다.
             for dummy, dw, dh, dfs in dummies:
-                pose = RIGS[args.rig][dummy.replace("_semantic", "")
+                pose = rig_poses[dummy.replace("_semantic", "")
                                       .replace("_depth", "")]
                 sensor, q = make_camera(world, ego, dummy, pose,
                                         dw, dh, mode=args.camera_mode,
                                         face_size=dfs,
                                         role_name="prewarm",
-                                        fisheye_attrs=fisheye_attrs)
+                                        fisheye_attrs=fisheye_attrs,
+                                        fisheye_fov=args.fisheye_fov)
                 for _ in range(15):
                     world.tick()
                     q.get(timeout=args.sensor_timeout)
@@ -524,27 +553,30 @@ def main():
                 world.tick()
 
         queues = {}
-        for name, pose in RIGS[args.rig].items():
+        for name, pose in rig_poses.items():
             sensor, q = make_camera(world, ego, name, pose, 1280, 720,
                                     mode=args.camera_mode,
                                     face_size=args.face_size,
-                                    fisheye_attrs=fisheye_attrs)
+                                    fisheye_attrs=fisheye_attrs,
+                                    fisheye_fov=args.fisheye_fov)
             actors.append(sensor)
             queues[name] = q
         if args.semantic:
             for name in ("front", "rear", "left", "right"):
                 sensor, q = make_camera(
-                    world, ego, f"{name}_semantic", RIGS[args.rig][name],
+                    world, ego, f"{name}_semantic", rig_poses[name],
                     640, 360, mode=args.camera_mode,
-                    face_size=args.semantic_face_size)
+                    face_size=args.semantic_face_size,
+                    fisheye_fov=args.fisheye_fov)
                 actors.append(sensor)
                 queues[f"{name}_semantic"] = q
         if args.depth:
             for name in ("front", "rear", "left", "right"):
                 sensor, q = make_camera(
-                    world, ego, f"{name}_depth", RIGS[args.rig][name],
+                    world, ego, f"{name}_depth", rig_poses[name],
                     640, 360, mode=args.camera_mode,
-                    face_size=args.depth_face_size)
+                    face_size=args.depth_face_size,
+                    fisheye_fov=args.fisheye_fov)
                 actors.append(sensor)
                 queues[f"{name}_depth"] = q
 
@@ -700,6 +732,9 @@ def main():
                     "index": i,
                     "camera_mode": args.camera_mode,
                     "rig": args.rig,
+                    "fisheye_fov": args.fisheye_fov,
+                    "camera_height_delta": args.camera_height_delta,
+                    "camera_pitch_delta": args.camera_pitch_delta,
                     "save_mode": args.save_mode,
                     "semantic": bool(args.semantic),
                     "depth": bool(args.depth),
