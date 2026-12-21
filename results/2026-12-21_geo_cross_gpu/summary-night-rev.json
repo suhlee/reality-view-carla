@@ -1,0 +1,199 @@
+{
+  "run": "geo-night-ped-data/town10_night_nopost",
+  "night": true,
+  "segment": "20:118:2",
+  "variants": {
+    "gpu_resident": {
+      "cross_gpu": true,
+      "offsets": [
+        0,
+        -4,
+        -8,
+        -12,
+        -16
+      ],
+      "display_frames": 50,
+      "keyframes": 26,
+      "new_frames_processed": 34,
+      "wall_s": 28.96,
+      "keyframe_median_ms": 268.2,
+      "keyframe_steady_median_ms": 268.1,
+      "collect_steady_median_ms": 245.1,
+      "render_steady_median_ms": 21.7,
+      "metrics": {
+        "ssim_mean": 0.4741,
+        "ssim_min": 0.4154,
+        "coverage_mean": 0.8927,
+        "brightness_mean": 47.71,
+        "gt_brightness_mean": 46.87,
+        "excess_flicker_mean": 11.483,
+        "keyframe_median_ms": 268.2
+      },
+      "edge_f1_key_mean": 0.106,
+      "depth_correction_status": {
+        "mode": "cross_mean",
+        "default": "cross_mean",
+        "cross_gpu": true,
+        "fallback_reason": null,
+        "frames": 34,
+        "ms_per_frame_median": 4.6,
+        "corrected_frac_mean": 0.3238
+      },
+      "stages": {
+        "preload_frame": {
+          "calls": 34,
+          "median_ms_per_call": 198.53,
+          "mean_ms_per_call": 275.7,
+          "total_ms": 9373.8,
+          "mean_ms_per_keyframe": 360.53
+        },
+        "batch_predict": {
+          "calls": 34,
+          "median_ms_per_call": 130.04,
+          "mean_ms_per_call": 203.08,
+          "total_ms": 6904.7,
+          "mean_ms_per_keyframe": 265.57
+        },
+        "da3_forward": {
+          "calls": 34,
+          "median_ms_per_call": 124.59,
+          "mean_ms_per_call": 143.04,
+          "total_ms": 4863.5,
+          "mean_ms_per_keyframe": 187.06
+        },
+        "fused_batched_per_frame": {
+          "calls": 34,
+          "median_ms_per_call": 30.66,
+          "mean_ms_per_call": 44.39,
+          "total_ms": 1509.2,
+          "mean_ms_per_keyframe": 58.05
+        },
+        "cross_correct": null,
+        "cross_correct_gpu": {
+          "calls": 34,
+          "median_ms_per_call": 4.49,
+          "mean_ms_per_call": 11.97,
+          "total_ms": 406.9,
+          "mean_ms_per_keyframe": 15.65
+        },
+        "points_gpu": {
+          "calls": 34,
+          "median_ms_per_call": 1.07,
+          "mean_ms_per_call": 1.04,
+          "total_ms": 35.3,
+          "mean_ms_per_keyframe": 1.36
+        },
+        "frame_points_mode": null,
+        "frame_points_gpu": {
+          "calls": 34,
+          "median_ms_per_call": 233.89,
+          "mean_ms_per_call": 333.38,
+          "total_ms": 11334.9,
+          "mean_ms_per_keyframe": 435.96
+        },
+        "collect_gpu": {
+          "calls": 26,
+          "median_ms_per_call": 245.21,
+          "mean_ms_per_call": 447.38,
+          "total_ms": 11631.9,
+          "mean_ms_per_keyframe": 447.38
+        },
+        "render": null
+      }
+    },
+    "cpu_roundtrip": {
+      "cross_gpu": false,
+      "offsets": [
+        0,
+        -4,
+        -8,
+        -12,
+        -16
+      ],
+      "display_frames": 50,
+      "keyframes": 26,
+      "new_frames_processed": 34,
+      "wall_s": 21.03,
+      "keyframe_median_ms": 350.4,
+      "keyframe_steady_median_ms": 350.3,
+      "collect_steady_median_ms": 327.3,
+      "render_steady_median_ms": 20.2,
+      "metrics": {
+        "ssim_mean": 0.4741,
+        "ssim_min": 0.4154,
+        "coverage_mean": 0.8927,
+        "brightness_mean": 47.71,
+        "gt_brightness_mean": 46.87,
+        "excess_flicker_mean": 11.483,
+        "keyframe_median_ms": 350.4
+      },
+      "edge_f1_key_mean": 0.106,
+      "depth_correction_status": {
+        "mode": "cross_mean",
+        "default": "cross_mean",
+        "cross_gpu": false,
+        "fallback_reason": null,
+        "frames": 34,
+        "ms_per_frame_median": 53.0,
+        "corrected_frac_mean": 0.3238
+      },
+      "stages": {
+        "preload_frame": {
+          "calls": 34,
+          "median_ms_per_call": 202.16,
+          "mean_ms_per_call": 207.24,
+          "total_ms": 7046.3,
+          "mean_ms_per_keyframe": 271.01
+        },
+        "batch_predict": {
+          "calls": 34,
+          "median_ms_per_call": 129.56,
+          "mean_ms_per_call": 129.4,
+          "total_ms": 4399.6,
+          "mean_ms_per_keyframe": 169.21
+        },
+        "da3_forward": {
+          "calls": 34,
+          "median_ms_per_call": 124.18,
+          "mean_ms_per_call": 124.06,
+          "total_ms": 4218.0,
+          "mean_ms_per_keyframe": 162.23
+        },
+        "fused_batched_per_frame": {
+          "calls": 34,
+          "median_ms_per_call": 29.83,
+          "mean_ms_per_call": 30.81,
+          "total_ms": 1047.5,
+          "mean_ms_per_keyframe": 40.29
+        },
+        "cross_correct": {
+          "calls": 34,
+          "median_ms_per_call": 52.95,
+          "mean_ms_per_call": 49.29,
+          "total_ms": 1675.9,
+          "mean_ms_per_keyframe": 64.46
+        },
+        "cross_correct_gpu": null,
+        "points_gpu": null,
+        "frame_points_mode": {
+          "calls": 34,
+          "median_ms_per_call": 316.14,
+          "mean_ms_per_call": 320.67,
+          "total_ms": 10902.8,
+          "mean_ms_per_keyframe": 419.34
+        },
+        "frame_points_gpu": null,
+        "collect_gpu": {
+          "calls": 26,
+          "median_ms_per_call": 327.87,
+          "mean_ms_per_call": 430.53,
+          "total_ms": 11193.9,
+          "mean_ms_per_keyframe": 430.53
+        },
+        "render": null
+      }
+    }
+  },
+  "mean_abs_pixel_diff": 0.0005,
+  "max_frame_mean_abs_diff": 0.0011
+}

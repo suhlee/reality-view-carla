@@ -181,6 +181,14 @@ DEFAULT_DA3_VIEWS = ("center", "left", "right", "down")
 # 고속·급회전·야간·비 구간 전이는 미검증이다.
 DEFAULT_DEPTH_CORRECTION = "cross_mean"
 DEPTH_CORRECTION_CHOICES = ("cross_mean", "cross_median", "none")
+# 교차 보정·점구름 구성 GPU 잔류 기본값 (2026-12-21 Lee 결정).
+# 정렬·합성 배치화 뒤에도 합성 깊이·색상 축소본을 CPU로 내렸다가
+# 교차 보정에서 다시 올리고, 점구름을 CPU에서 만든 뒤 캐시로 다시
+# 올리는 왕복이 남아 있었다. 기본 경로는 합성 텐서를 GPU에 둔 채
+# 인접 카메라 워핑 8개를 한 배치로 보정하고 점구름까지 GPU에서
+# 만들어 PointCacheGpu에 바로 넣는다. cross_gpu=False 명시 시
+# 기존 CPU 왕복 경로를 비교용으로 쓸 수 있다.
+DEFAULT_CROSS_GPU = True
 CROSS_NEIGHBORS = {
     "front": ("left", "right"),
     "rear": ("left", "right"),
@@ -491,7 +499,7 @@ class Da3DepthMode(Da3Depth):
                  compile_model=DEFAULT_DA3_COMPILE,
                  fused_fast=DEFAULT_DA3_FUSED_FAST,
                  depth_correction=DEFAULT_DEPTH_CORRECTION,
-                 fused_batched=True,
+                 fused_batched=True, cross_gpu=DEFAULT_CROSS_GPU,
                  rig=None, fisheye_fov_deg=FOV_DEG):
         super().__init__(model_path, process_res=process_res)
         # 품질 교환 변형 옵션. process_res 기본값 336은
@@ -538,6 +546,7 @@ class Da3DepthMode(Da3Depth):
             raise ValueError(depth_correction)
         self.depth_correction = depth_correction
         self._depth_correction_ms = []
+        self._depth_correction_events = []
         self._depth_correction_frac = []
         self._depth_correction_fallback = None
         self._raw_model = self.model
@@ -558,6 +567,7 @@ class Da3DepthMode(Da3Depth):
         self._geom_gpu = {}
         self._geom_batched = {}
         self.fused_batched = bool(fused_batched)
+        self.cross_gpu = bool(cross_gpu)
         self._unfold_idx_gpu = {}
         self._tone_lut_gpu = {}
         self._img_gpu_cache = {}
@@ -637,10 +647,16 @@ class Da3DepthMode(Da3Depth):
 
     def depth_correction_status(self):
         """교차 깊이 보정 적용 상태 (방식·폴백·시간·비율)."""
-        ms = self._depth_correction_ms
-        frac = self._depth_correction_frac
+        ms = list(self._depth_correction_ms)
+        # GPU 잔류 경로는 동기화를 피하려고 CUDA 이벤트 쌍으로
+        # 기록한다. 상태 조회 시점에야 경과 시간을 읽는다.
+        for start, end in self._depth_correction_events:
+            end.synchronize()
+            ms.append(start.elapsed_time(end))
+        frac = [float(f) for f in self._depth_correction_frac]
         return {"mode": self.depth_correction,
                 "default": DEFAULT_DEPTH_CORRECTION,
+                "cross_gpu": self.cross_gpu,
                 "fallback_reason": self._depth_correction_fallback,
                 "frames": len(ms),
                 "ms_per_frame_median": (
@@ -1506,11 +1522,12 @@ class Da3DepthMode(Da3Depth):
                 ata, aty[:, :, None])[:, :, 0]
         return theta
 
-    def fused_depths_batched(self, frame_dir):
-        """카메라 4대 깊이 합성을 한 배치로 수행한다.
+    def fused_depths_batched_tensors(self, frame_dir):
+        """카메라 4대 깊이 합성을 한 배치로 수행해 GPU에 남긴다.
 
-        반환: {카메라: (깊이 지도, 통계)} — 기존 fused_depth와
-        같은 형식이며 캐시에도 같은 키로 넣는다.
+        반환: (합성 깊이 (4,H,W) float32, 색상 축소본
+        (4,H,W,3) uint8, 카메라별 통계 list). 교차 보정·점구름
+        구성 GPU 잔류 경로가 CPU 왕복 없이 이어받는다.
         """
         torch = self.torch
         import torch.nn.functional as F
@@ -1535,10 +1552,8 @@ class Da3DepthMode(Da3Depth):
         small = F.interpolate(
             batch_img, size=(TARGET_H, TARGET_W), mode="bilinear",
             align_corners=False, antialias=True)
-        small_np = (small.permute(0, 2, 3, 1).round()
-                    .clamp(0, 255).to(torch.uint8).cpu().numpy())
-        for i, name in enumerate(names):
-            self._rgb_small_cache[(frame_dir, name)] = small_np[i]
+        small_t = (small.permute(0, 2, 3, 1).round()
+                   .clamp(0, 255).to(torch.uint8).contiguous())
         # 깊이 예측 16뷰 (preload에서 이미 추론됨).
         todo = [n for n in names
                 if (self.night_tone, frame_dir, n)
@@ -1584,15 +1599,33 @@ class Da3DepthMode(Da3Depth):
         fused_t = torch.full_like(acc, float("nan"))
         ok = wsum > 0
         fused_t[ok] = torch.exp(acc[ok] / wsum[ok])
-        fused_np = fused_t.reshape(
-            n_cam, TARGET_H, TARGET_W).cpu().numpy()
+        fused_t = fused_t.reshape(n_cam, TARGET_H, TARGET_W)
         anchor_frac = masks.float().mean(dim=(1, 2)).reshape(
             n_cam, n_view).mean(dim=1).tolist()
+        coverage = torch.isfinite(fused_t).float().mean(
+            dim=(1, 2)).tolist()
+        stats = [{"anchor_frac_mean": float(anchor_frac[i]),
+                  "coverage": float(coverage[i])}
+                 for i in range(n_cam)]
+        return fused_t, small_t, stats
+
+    def fused_depths_batched(self, frame_dir):
+        """카메라 4대 깊이 합성 배치 (기존 CPU 반환 형식).
+
+        반환: {카메라: (깊이 지도, 통계)} — 기존 fused_depth와
+        같은 형식이며 캐시에도 같은 키로 넣는다. GPU 잔류 경로는
+        fused_depths_batched_tensors를 직접 쓴다.
+        """
+        names = list(CAMERAS)
+        fused_t, small_t, stats_list = \
+            self.fused_depths_batched_tensors(frame_dir)
+        fused_np = fused_t.cpu().numpy()
+        small_np = small_t.cpu().numpy()
         out = {}
         for i, name in enumerate(names):
+            self._rgb_small_cache[(frame_dir, name)] = small_np[i]
             fused = fused_np[i]
-            stats = {"anchor_frac_mean": float(anchor_frac[i]),
-                     "coverage": float(np.mean(np.isfinite(fused)))}
+            stats = dict(stats_list[i])
             depth_path = os.path.join(
                 frame_dir, f"{name}_depth.png")
             if self.eval_gt and os.path.exists(depth_path):
@@ -2313,6 +2346,162 @@ def cross_correct_depths(depths, mode=DEFAULT_DEPTH_CORRECTION,
     return out, float(np.mean(fracs))
 
 
+_cross_geom_cache = {}
+
+
+def _cross_geometry(h, w, rig=None, fisheye_fov_deg=FOV_DEG):
+    """교차 보정·점구름 구성용 카메라 기하 GPU 텐서 (캐시)."""
+    import torch
+    rig = RIG if rig is None else rig
+    key = (h, w, rig_key(rig), float(fisheye_fov_deg))
+    if key in _cross_geom_cache:
+        return _cross_geom_cache[key]
+    dirs = torch.stack([
+        torch.from_numpy(np.ascontiguousarray(
+            _dirs32(name, w, h, rig=rig,
+                    fisheye_fov_deg=fisheye_fov_deg))).cuda()
+        for name in CAMERAS])
+    pos = torch.tensor(
+        [rig[name]["pos"] for name in CAMERAS],
+        dtype=torch.float32, device="cuda")
+    axes = torch.stack([
+        torch.as_tensor(
+            np.stack(camera_axes(rig[name]["pitch"],
+                                 rig[name]["yaw"])).astype(
+                                     np.float32), device="cuda")
+        for name in CAMERAS])
+    geom = {"dirs": dirs, "pos": pos, "axes": axes}
+    _cross_geom_cache[key] = geom
+    return geom
+
+
+def cross_correct_depths_gpu(depth_t, mode=DEFAULT_DEPTH_CORRECTION,
+                             rig=None,
+                             fisheye_fov_deg=FOV_DEG):
+    """카메라 4대 깊이 (4,H,W)를 GPU에 둔 채 교차 보정한다.
+
+    인접 카메라 워핑 8개(목적지 4대 x 인접 2대)를 한 배치로
+    투영·z-버퍼 처리하고, 자기 깊이와 합쳐 log 평균/중앙값을
+    낸다. 수식은 cross_correct_depths와 같다. 반환 (보정 깊이
+    텐서, 보정 픽셀 비율 0차원 텐서). 비율을 텐서로 두는 이유는
+    .item() 동기화로 GPU 파이프라인을 끊지 않기 위해서다.
+    """
+    import torch
+    if mode not in DEPTH_CORRECTION_CHOICES:
+        raise ValueError(mode)
+    if mode == "none":
+        return depth_t, torch.zeros((), device=depth_t.device)
+    n_cam, h, w = depth_t.shape
+    geom = _cross_geometry(h, w, rig=rig,
+                           fisheye_fov_deg=fisheye_fov_deg)
+    cam_index = {name: i for i, name in enumerate(CAMERAS)}
+    pairs = [(cam_index[src], cam_index[dst])
+             for dst in CAMERAS for src in CROSS_NEIGHBORS[dst]]
+    src_idx = torch.tensor([p[0] for p in pairs], device="cuda")
+    dst_idx = torch.tensor([p[1] for p in pairs], device="cuda")
+    src_depth = depth_t[src_idx].reshape(len(pairs), -1)
+    pts = (geom["pos"][src_idx][:, None, :]
+           + geom["dirs"][src_idx]
+           * src_depth[:, :, None])
+    rel = pts - geom["pos"][dst_idx][:, None, :]
+    dist = torch.linalg.norm(rel, dim=2)
+    local = torch.einsum(
+        "pni,pji->pnj", rel / dist[:, :, None].clamp(min=1e-9),
+        geom["axes"][dst_idx])
+    theta = torch.acos(local[:, :, 0].clamp(-1, 1))
+    f_px = (h / 2.0) / math.radians(fisheye_fov_deg / 2.0)
+    rho = f_px * theta
+    sin_t = torch.sin(theta)
+    scale = torch.where(sin_t > 1e-9,
+                        rho / sin_t.clamp(min=1e-9),
+                        torch.zeros_like(rho))
+    px = torch.round(w / 2.0 + scale * local[:, :, 1]).long()
+    py = torch.round(h / 2.0 - scale * local[:, :, 2]).long()
+    inside = ((px >= 0) & (px < w) & (py >= 0) & (py < h)
+              & torch.isfinite(src_depth)
+              & (src_depth > 0.3) & (src_depth < 80.0)
+              & (dist > 0.3) & (dist < 80.0))
+    buf = torch.full((len(pairs) * h * w,), float("inf"),
+                     dtype=torch.float32, device="cuda")
+    pair_offset = (torch.arange(len(pairs), device="cuda")
+                   * (h * w))[:, None]
+    lin = (pair_offset + py * w + px)[inside]
+    buf.scatter_reduce_(0, lin, dist[inside], reduce="amin",
+                        include_self=True)
+    warps = buf.reshape(n_cam, 2, h, w)
+    cand = torch.cat([depth_t[:, None], warps], dim=1)
+    valid = (torch.isfinite(cand) & (cand > 0.3)
+             & (cand < 80.0))
+    log_cand = torch.where(
+        valid, torch.log(cand.clamp(min=0.3)),
+        torch.full_like(cand, float("nan")))
+    if mode == "cross_mean":
+        reduced = torch.nanmean(log_cand, dim=1)
+    else:
+        reduced = torch.nanmedian(log_cand, dim=1).values
+    reduced = torch.exp(reduced)
+    ok = torch.isfinite(reduced) & torch.isfinite(depth_t)
+    out = torch.where(ok, reduced, depth_t)
+    return out, ok.float().mean()
+
+
+def points_from_depths_gpu(depth_t, rgb_t, rig=None,
+                           fisheye_fov_deg=FOV_DEG):
+    """보정 깊이 (4,H,W)+색상 (4,H,W,3)에서 점구름을 GPU로 만든다.
+
+    유효 범위와 ego 상자 제외 규칙, 점 순서는 frame_points_mode의
+    CPU 구성과 같다(카메라 순서, 픽셀 평탄 순서).
+    """
+    import torch
+    n_cam, h, w = depth_t.shape
+    geom = _cross_geometry(h, w, rig=rig,
+                           fisheye_fov_deg=fisheye_fov_deg)
+    pts = (geom["pos"][:, None, :]
+           + geom["dirs"] * depth_t.reshape(n_cam, -1, 1))
+    valid = (torch.isfinite(depth_t) & (depth_t > 0.3)
+             & (depth_t < 80.0)).reshape(n_cam, -1)
+    ego_keep = ~((pts[:, :, 0].abs() < EGO_HALF[0] + 0.25)
+                 & (pts[:, :, 1].abs() < EGO_HALF[1] + 0.25)
+                 & (pts[:, :, 2] < EGO_HALF[2]))
+    keep = (valid & ego_keep).reshape(-1)
+    return (pts.reshape(-1, 3)[keep],
+            rgb_t.reshape(-1, 3)[keep])
+
+
+def frame_points_mode_gpu(da3, frame_dir):
+    """한 프레임 점구름을 GPU 잔류 경로로 만든다.
+
+    정렬·합성 배치 텐서 -> 교차 보정 -> 점구름 구성을 모두
+    GPU에서 수행해 PointCacheGpu가 바로 캐시할 텐서를 반환한다.
+    반환 (점 (N,3) float32, 색상 (N,3) uint8, 통계 dict).
+    """
+    import torch
+    if hasattr(da3, "preload_frame"):
+        da3.preload_frame(frame_dir)
+    depth_t, rgb_t, stats_list = \
+        da3.fused_depths_batched_tensors(frame_dir)
+    mode = getattr(da3, "depth_correction",
+                   DEFAULT_DEPTH_CORRECTION)
+    if mode != "none":
+        start = torch.cuda.Event(enable_timing=True)
+        end = torch.cuda.Event(enable_timing=True)
+        start.record()
+        depth_t, frac = cross_correct_depths_gpu(
+            depth_t, mode, rig=getattr(da3, "rig", None),
+            fisheye_fov_deg=getattr(da3, "fisheye_fov_deg",
+                                    FOV_DEG))
+        end.record()
+        if hasattr(da3, "_depth_correction_events"):
+            da3._depth_correction_events.append((start, end))
+            da3._depth_correction_frac.append(frac)
+    pts, cols = points_from_depths_gpu(
+        depth_t, rgb_t, rig=getattr(da3, "rig", None),
+        fisheye_fov_deg=getattr(da3, "fisheye_fov_deg", FOV_DEG))
+    stats = {name: stats_list[i]
+             for i, name in enumerate(CAMERAS)}
+    return pts, cols, stats
+
+
 def frame_points_mode(da3, frame_dir, dynamic_mode, is_past,
                       depth_correction=None):
     """dynamic_mode: 'sem' | 'geo' | 'none'. geo/none은 과거 점
@@ -2627,6 +2816,25 @@ class PointCacheGpu(PointCache):
     def frame_points_gpu(self, frame_dir):
         import torch
         if frame_dir not in self.gpu_cache:
+            da3 = self.da3
+            use_gpu_resident = (
+                getattr(da3, "cross_gpu", False)
+                and getattr(da3, "fused_batched", False)
+                and getattr(da3, "fused", None) == "gpu"
+                and getattr(da3, "anchor_mode", None) == "geo"
+                and not getattr(da3, "eval_gt", False)
+                and _cuda_available())
+            if use_gpu_resident:
+                # 교차 보정·점구름 구성 GPU 잔류 (2026-12-21
+                # Lee 결정): CPU 왕복 없이 텐서를 바로 캐시한다.
+                t0 = time.perf_counter()
+                pts, cols, _ = frame_points_mode_gpu(da3, frame_dir)
+                self.timers["frame_points_s"] += \
+                    time.perf_counter() - t0
+                self.misses += 1
+                self.gpu_cache[frame_dir] = (pts, cols)
+                self._note_entries()
+                return self.gpu_cache[frame_dir]
             pts, cols = self.frame_points(frame_dir)
             self.gpu_cache[frame_dir] = (
                 torch.as_tensor(np.ascontiguousarray(pts),

@@ -61,7 +61,10 @@ def install_wraps():
     wrap(gn, "unfold_view", "unfold_view")
     wrap(gn, "gpu_preprocess", "gpu_preprocess")
     wrap(gn, "cross_correct_depths", "cross_correct")
+    wrap(gn, "cross_correct_depths_gpu", "cross_correct_gpu")
+    wrap(gn, "points_from_depths_gpu", "points_gpu")
     wrap(gn, "frame_points_mode", "frame_points_mode")
+    wrap(gn, "frame_points_mode_gpu", "frame_points_gpu")
     wrap(gn.PointCacheGpu, "collect_gpu", "collect_gpu")
     wrap(gn, "splat_gpu_offset", "splat")
     wrap(gn, "draw_ego_gpu_or_default", "ego")
@@ -146,7 +149,9 @@ def main():
     labels = ["preload_frame", "batch_predict", "da3_forward",
               "unfold_view", "gpu_preprocess", "fused_gpu_per_cam",
               "anchor_mask", "align", "joint", "cross_correct",
-              "frame_points_mode", "collect_gpu", "render",
+              "cross_correct_gpu", "points_gpu",
+              "frame_points_mode", "frame_points_gpu",
+              "collect_gpu", "render",
               "splat", "ego", "hole_fill"]
     stages = {lb: summarize(lb, n_key) for lb in labels}
     result = {
