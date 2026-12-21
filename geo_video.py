@@ -52,6 +52,8 @@ from geo_inpaint import DEFAULT_HOLE_FILL
 from geo_night_tone import DEFAULT_NIGHT_TONE
 from geo_nosem import (CONSTRUCTION_MODE_CHOICES,
                        DEFAULT_ACCUMULATION,
+                       DEFAULT_NIGHT_ACCUMULATION,
+                       DEFAULT_NIGHT_TEMPORAL_OFFSETS,
                        DEFAULT_CONSTRUCTION_MODE, DEFAULT_DA3_BATCH,
                        DEFAULT_DA3_COLLECTION,
                        DEFAULT_DA3_COMPILE, DEFAULT_DA3_FUSED,
@@ -67,8 +69,9 @@ from geo_nosem import (CONSTRUCTION_MODE_CHOICES,
                        DEFAULT_SPLAT_RADIUS_SCALE,
                        DEFAULT_TEMPORAL_OFFSETS,
                        RENDER_MODE_CHOICES, SPLAT_MODE_CHOICES,
-                       Da3DepthMode, PointCacheGpu, collect_variant,
-                       render, warmup_splat_kernel)
+                       Da3DepthMode, PointCacheGpu, accumulation_for,
+                       collect_variant, render,
+                       temporal_offsets_for, warmup_splat_kernel)
 from geo_slerp import (DEFAULT_DISPLAY_MODE, DISPLAY_DELAY_S,
                        DISPLAY_MODE_CHOICES, KEYFRAME_STEP,
                        RENDER_FRACTION, display_mode_choice,
@@ -121,8 +124,9 @@ def main():
                     help="run:start:end:stride ; 구분")
     ap.add_argument("--fps", type=int, default=10)
     ap.add_argument("--night", action="store_true",
-                    help="야간 기본 톤 매핑(감마0.45+0.60배)과 "
-                         "ego 야간 밝기 0.5배 적용")
+                    help="야간 기본 조합(톤 감마0.25+0.40배, "
+                         "시간 누적 0.8초)과 ego 야간 밝기 "
+                         "0.5배 적용")
     ap.add_argument("--display-mode", default=None,
                     choices=DISPLAY_MODE_CHOICES,
                     help="표시 경로 (기본 slerp2_ema05: 렌더 절반+"
@@ -202,8 +206,18 @@ def main():
                                    == DEFAULT_DISPLAY_MODE else 0.0),
                "keyframe_step": KEYFRAME_STEP,
                "temporal_smoothing": smoothing,
-               "temporal_accumulation": DEFAULT_ACCUMULATION,
-               "temporal_offsets": list(DEFAULT_TEMPORAL_OFFSETS),
+               "temporal_accumulation": accumulation_for(
+                   args.night),
+               "temporal_offsets": list(temporal_offsets_for(
+                   args.night)),
+               "temporal_accumulation_default":
+                   DEFAULT_ACCUMULATION,
+               "temporal_offsets_default": list(
+                   DEFAULT_TEMPORAL_OFFSETS),
+               "night_temporal_accumulation_default":
+                   DEFAULT_NIGHT_ACCUMULATION,
+               "night_temporal_offsets_default": list(
+                   DEFAULT_NIGHT_TEMPORAL_OFFSETS),
                "da3_process_res": DEFAULT_PROCESS_RES,
                "da3_collection": DEFAULT_DA3_COLLECTION,
                "da3_batch": da3.batch,
@@ -280,7 +294,7 @@ def main():
                 # 구간 밖 프레임은 collect_gpu가 폐기한다.
                 points, colors = point_cache.collect_gpu(
                     args.data_root, run, index,
-                    offsets=DEFAULT_TEMPORAL_OFFSETS)
+                    offsets=temporal_offsets_for(args.night))
                 gt_img = _load_gt(args.data_root, run, index)
             else:
                 points, colors, gt_img, used, extra = \

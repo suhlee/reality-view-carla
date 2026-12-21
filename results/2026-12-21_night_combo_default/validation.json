@@ -1,0 +1,52 @@
+{
+  "date": "2026-12-21",
+  "decision": "Lee: 야간 전용 조합 기본 확정",
+  "night_default": {
+    "tone": "gamma0.25_s0.40",
+    "gamma": 0.25,
+    "brightness_scale": 0.40,
+    "accumulation": "long08",
+    "accumulation_seconds": 0.8,
+    "temporal_offsets": [0, -2, -4, -6, -8, -10, -12, -14, -16],
+    "ego_brightness": 0.5
+  },
+  "day_default_unchanged": {
+    "tone": "identity",
+    "accumulation": "short",
+    "accumulation_seconds": 0.4,
+    "temporal_offsets": [0, -2, -4, -6, -8],
+    "ego_brightness": 1.0
+  },
+  "tests": {
+    "test_geo_nosem": 20,
+    "test_geo_night_tone": 9,
+    "test_geo_night_gap": 3,
+    "test_geo_video": 4,
+    "local_server_md5_match_files": 7
+  },
+  "server_default_path": {
+    "command": "geo_video.py --night --segments town10_night_nopost:20:118:2",
+    "display_frames": 50,
+    "keyframes": 26,
+    "ssim_mean": 0.4757,
+    "ssim_min": 0.4208,
+    "coverage_mean": 0.8921,
+    "excess_flicker_mean": 11.42,
+    "segment_elapsed_s": 62.8,
+    "peak_vram_mib": 1904,
+    "reproduces_log99_combo": true
+  },
+  "evidence_log99": {
+    "base_ssim": 0.4478,
+    "combo_ssim": 0.4757,
+    "base_coverage": 0.8740,
+    "combo_coverage": 0.8921,
+    "base_edge_f1": 0.1135,
+    "combo_edge_f1": 0.1047,
+    "day_ssim_same_trajectory": 0.5780,
+    "gap_before": 0.1302,
+    "gap_after": 0.1023
+  },
+  "server_after": {"gpu_percent": 6, "gpu_mib": 295, "disk_free_gb": 50, "carla_running": false, "deletions": 0},
+  "unverified": ["rain+night", "unlit roads", "0.8s accumulation ghosting at high speed/sharp turns", "real-car night auto-exposure", "day/night auto-switch"]
+}

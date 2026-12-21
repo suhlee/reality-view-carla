@@ -31,8 +31,8 @@ import time
 import numpy as np
 from PIL import Image
 
-from da3_depth import (CAMERAS, GROUND_TAGS, RIG, camera_axes,
-                       ground_range)
+from da3_depth import (CAMERAS, FOV_DEG, GROUND_TAGS, RIG, camera_axes,
+                       ground_range, rig_key)
 from da3_joint import PRIMARY_LAMBDA, aligned_depth, joint_align
 import da3_multiview
 from da3_multiview import (TARGET_H, TARGET_W, VIEWS, align_depth_z,
@@ -61,6 +61,28 @@ VOXEL = 0.4
 # 명시하면 비교용으로 쓸 수 있다.
 DEFAULT_ACCUMULATION = "short"
 DEFAULT_TEMPORAL_OFFSETS = (0, -2, -4, -6, -8)
+
+# 야간 시간 누적 기본값 (2026-12-21 Lee 결정: long08 확정).
+# 현재 + 과거 8장, 간격 2프레임(0.1초), 총 0.8초 구간이다.
+# 야간 톤 감마0.25+밝기0.40배와 한 조합으로 확정됐다.
+# 근거: 같은 야간 표시 50프레임 SSIM 0.4478 -> 0.4757,
+# 커버리지 0.8740 -> 0.8921, 키프레임 중앙값 849.0ms ->
+# 853.0~860.8ms. 주간 기본 short(0.4초)는 불변이며,
+# temporal_offsets/offsets를 명시하면 비교용 구간을 쓸 수
+# 있다. 고속·급회전 잔상과 비+야간은 미검증이다.
+DEFAULT_NIGHT_ACCUMULATION = "long08"
+DEFAULT_NIGHT_TEMPORAL_OFFSETS = tuple(range(0, -18, -2))
+
+
+def temporal_offsets_for(night=False):
+    """주간/야간 기본 시간 누적 오프셋을 반환한다."""
+    return (DEFAULT_NIGHT_TEMPORAL_OFFSETS if night
+            else DEFAULT_TEMPORAL_OFFSETS)
+
+
+def accumulation_for(night=False):
+    """주간/야간 기본 시간 누적 이름을 반환한다."""
+    return DEFAULT_NIGHT_ACCUMULATION if night else DEFAULT_ACCUMULATION
 
 # DA3 수집 기본값 (2026-12-20 Lee 결정: batch_base336 확정).
 # DA3-BASE + process_res 336 + 어안 4대 x 가상 핀홀 3뷰=12뷰를
@@ -457,15 +479,20 @@ class Da3DepthMode(Da3Depth):
                  fused=DEFAULT_DA3_FUSED,
                  compile_model=DEFAULT_DA3_COMPILE,
                  fused_fast=DEFAULT_DA3_FUSED_FAST,
-                 depth_correction=DEFAULT_DEPTH_CORRECTION):
+                 depth_correction=DEFAULT_DEPTH_CORRECTION,
+                 rig=None, fisheye_fov_deg=FOV_DEG):
         super().__init__(model_path, process_res=process_res)
         # 품질 교환 변형 옵션. process_res 기본값 336은
         # 2026-12-20 Lee 결정, 기존 504는 명시하면 비교용.
         self.unfold_w, self.unfold_h = unfold_w, unfold_h
+        # 어안 세팅(카메라 높이·기울기 rig와 화각). 기본값은
+        # surface rig + 190도이며, 실험에서만 바꾼다.
+        self.rig = RIG if rig is None else rig
+        self.fisheye_fov_deg = float(fisheye_fov_deg)
         self.process_res = process_res
         self.views = list(views) if views else list(DEFAULT_DA3_VIEWS)
         self.anchor_mode = anchor_mode
-        # 야간 기본 톤 매핑 (2026-12-20 Lee 결정: 감마0.45+0.60배
+        # 야간 기본 톤 매핑 (2026-12-21 Lee 결정: 감마0.25+0.40배
         # 확정). night=True면 깊이 입력과 점구름 색상에
         # DEFAULT_NIGHT_TONE을 건다. 주간 적용·자동 전환은
         # 미검증이라 기본(주간)은 무보정이고, night_tone을
@@ -661,7 +688,8 @@ class Da3DepthMode(Da3Depth):
             for view_name in self.views:
                 view = unfold_view(img, None, name, *VIEWS[view_name],
                                    out_w=self.unfold_w,
-                                   out_h=self.unfold_h)
+                                   out_h=self.unfold_h, rig=self.rig,
+                                   fisheye_fov_deg=self.fisheye_fov_deg)
                 arrs.append(view["image"])
                 owners.append(name)
         if self.preprocess == "cpu_batch":
@@ -771,12 +799,15 @@ class Da3DepthMode(Da3Depth):
         for view_name in self.views:
             yaw, pitch = VIEWS[view_name]
             key = (name, yaw, pitch, self.unfold_w, self.unfold_h,
-                   90.0, h, w)
+                   90.0, h, w, rig_key(self.rig),
+                   self.fisheye_fov_deg)
             cached = da3_multiview._unfold_geom_cache.get(key)
             if cached is None:
                 dummy = np.zeros((h, w, 3), dtype=np.uint8)
                 unfold_view(dummy, None, name, yaw, pitch,
-                            out_w=self.unfold_w, out_h=self.unfold_h)
+                            out_w=self.unfold_w, out_h=self.unfold_h,
+                            rig=self.rig,
+                            fisheye_fov_deg=self.fisheye_fov_deg)
                 cached = da3_multiview._unfold_geom_cache[key]
             rest = cached[2]
             geoms.append({
@@ -1101,7 +1132,9 @@ class Da3DepthMode(Da3Depth):
         anchor_frac = []
         for view_index, view_name in enumerate(self.views):
             view = unfold_view(img, sem_full, name, *VIEWS[view_name],
-                               out_w=self.unfold_w, out_h=self.unfold_h)
+                               out_w=self.unfold_w, out_h=self.unfold_h,
+                               rig=self.rig,
+                               fisheye_fov_deg=self.fisheye_fov_deg)
             pred = self._predict_view(frame_dir, name, view_index,
                                       view["image"])
             cos_axis = view.get("cos_axis")
@@ -1145,12 +1178,14 @@ class Da3DepthMode(Da3Depth):
 _dirs32_cache = {}
 
 
-def _dirs32(name, w, h):
+def _dirs32(name, w, h, rig=None, fisheye_fov_deg=FOV_DEG):
     """광선 방향 float32 평탄본 캐시. 프레임마다 float64 방향
     배열을 astype 복사하던 비용을 없앤다."""
-    key = (name, w, h)
+    rig = RIG if rig is None else rig
+    key = (name, w, h, rig_key(rig), float(fisheye_fov_deg))
     if key not in _dirs32_cache:
-        _t, _theta, dirs = ground_range(name, w, h)
+        _t, _theta, dirs = ground_range(
+            name, w, h, rig=rig, fov_deg=fisheye_fov_deg)
         _dirs32_cache[key] = dirs.astype(np.float32).reshape(-1, 3)
     return _dirs32_cache[key]
 
@@ -1683,22 +1718,24 @@ def log_median_depth_gpu(depths):
     return _log_reduce_depth_gpu(depths, "cross_median")
 
 
-def _project_torch(pts, cam, w=640, h=360):
+def _project_torch(pts, cam, w=640, h=360, rig=None,
+                   fisheye_fov_deg=FOV_DEG):
     """ego 좌표 점들을 cam 어안 픽셀로 투영한다 (GPU).
 
     반환 px, py (float), dist, theta.
     """
     import torch
-    pos = torch.tensor(RIG[cam]["pos"], dtype=torch.float32,
+    rig = RIG if rig is None else rig
+    pos = torch.tensor(rig[cam]["pos"], dtype=torch.float32,
                        device="cuda")
     rel = pts - pos[None, :]
     dist = torch.linalg.norm(rel, dim=1)
-    f, r, u = camera_axes(RIG[cam]["pitch"], RIG[cam]["yaw"])
+    f, r, u = camera_axes(rig[cam]["pitch"], rig[cam]["yaw"])
     axes = torch.as_tensor(np.stack([f, r, u]).astype(np.float32),
                            device="cuda")
     local = (rel / dist[:, None].clamp(min=1e-9)) @ axes.T
     theta = torch.acos(local[:, 0].clamp(-1, 1))
-    f_px = (h / 2.0) / math.radians(190.0 / 2.0)
+    f_px = (h / 2.0) / math.radians(fisheye_fov_deg / 2.0)
     rho = f_px * theta
     sin_t = torch.sin(theta)
     scale = torch.where(sin_t > 1e-9, rho / sin_t.clamp(min=1e-9),
@@ -1708,7 +1745,8 @@ def _project_torch(pts, cam, w=640, h=360):
     return px, py, dist, theta
 
 
-def warp_neighbor_depth(src_depth, src_cam, dst_cam):
+def warp_neighbor_depth(src_depth, src_cam, dst_cam, rig=None,
+                        fisheye_fov_deg=FOV_DEG):
     """인접 카메라 깊이 점을 dst 카메라 깊이 지도로 옮긴다.
 
     픽셀마다 가장 가까운 거리만 남긴다(z-버퍼). 없는 픽셀은
@@ -1718,15 +1756,20 @@ def warp_neighbor_depth(src_depth, src_cam, dst_cam):
     h, w = src_depth.shape
     depth = torch.as_tensor(np.ascontiguousarray(src_depth),
                             device="cuda")
-    dirs = torch.as_tensor(_dirs32(src_cam, w, h), device="cuda")
+    dirs = torch.as_tensor(
+        _dirs32(src_cam, w, h, rig=rig,
+                fisheye_fov_deg=fisheye_fov_deg), device="cuda")
     valid = torch.isfinite(depth) & (depth > 0.3) & (depth < 80.0)
     idx = torch.nonzero(valid.ravel()).ravel()
     if len(idx) == 0:
         return np.full((h, w), np.nan, dtype=np.float32)
-    pos = torch.tensor(RIG[src_cam]["pos"], dtype=torch.float32,
+    rig = RIG if rig is None else rig
+    pos = torch.tensor(rig[src_cam]["pos"], dtype=torch.float32,
                        device="cuda")
     pts = pos[None, :] + dirs[idx] * depth.ravel()[idx, None]
-    px, py, dist, _theta = _project_torch(pts, dst_cam, w=w, h=h)
+    px, py, dist, _theta = _project_torch(
+        pts, dst_cam, w=w, h=h, rig=rig,
+        fisheye_fov_deg=fisheye_fov_deg)
     px = torch.round(px).long()
     py = torch.round(py).long()
     inside = ((px >= 0) & (px < w) & (py >= 0) & (py < h)
@@ -1741,7 +1784,8 @@ def warp_neighbor_depth(src_depth, src_cam, dst_cam):
     return out.astype(np.float32)
 
 
-def cross_correct_depths(depths, mode=DEFAULT_DEPTH_CORRECTION):
+def cross_correct_depths(depths, mode=DEFAULT_DEPTH_CORRECTION,
+                         rig=None, fisheye_fov_deg=FOV_DEG):
     """카메라 4대 깊이를 겹침 영역 교차 깊이로 보정한다.
 
     depths: {카메라: 깊이 지도}. 각 카메라마다 자기 깊이와
@@ -1757,8 +1801,10 @@ def cross_correct_depths(depths, mode=DEFAULT_DEPTH_CORRECTION):
     out, fracs = {}, []
     for cam in CAMERAS:
         depth = depths[cam]
-        warps = [warp_neighbor_depth(depths[n], n, cam)
-                 for n in CROSS_NEIGHBORS[cam]]
+        warps = [warp_neighbor_depth(
+            depths[n], n, cam, rig=rig,
+            fisheye_fov_deg=fisheye_fov_deg)
+            for n in CROSS_NEIGHBORS[cam]]
         reduced = _log_reduce_depth_gpu([depth] + warps, mode)
         ok = np.isfinite(reduced) & np.isfinite(depth)
         out[cam] = np.where(ok, reduced, depth).astype(np.float32)
@@ -1793,7 +1839,11 @@ def frame_points_mode(da3, frame_dir, dynamic_mode, is_past,
     if mode != "none":
         if _cuda_available():
             t0 = time.perf_counter()
-            depths, frac = cross_correct_depths(raw_depths, mode)
+            depths, frac = cross_correct_depths(
+                raw_depths, mode,
+                rig=getattr(da3, "rig", None),
+                fisheye_fov_deg=getattr(
+                    da3, "fisheye_fov_deg", FOV_DEG))
             ms = (time.perf_counter() - t0) * 1000
             if hasattr(da3, "_depth_correction_ms"):
                 da3._depth_correction_ms.append(ms)
@@ -1818,8 +1868,11 @@ def frame_points_mode(da3, frame_dir, dynamic_mode, is_past,
         # 유효 픽셀만 점으로 만든다 (전체 이미지 점 배열 생성 생략).
         # 결과 점·색상은 기존 방식과 비트 단위 동일하다.
         idx = np.flatnonzero(valid.ravel())
-        pts = (np.array(RIG[name]["pos"], dtype=np.float32)[None, :]
-               + _dirs32(name, w, h)[idx]
+        rig = getattr(da3, "rig", RIG)
+        pts = (np.array(rig[name]["pos"], dtype=np.float32)[None, :]
+               + _dirs32(name, w, h, rig=rig,
+                         fisheye_fov_deg=getattr(
+                             da3, "fisheye_fov_deg", FOV_DEG))[idx]
                * depth.ravel()[idx, None].astype(np.float32))
         keep = ~((np.abs(pts[:, 0]) < EGO_HALF[0] + 0.25)
                  & (np.abs(pts[:, 1]) < EGO_HALF[1] + 0.25)
@@ -1839,10 +1892,13 @@ VARIANTS = {
 
 
 def collect_variant(data_root, run, index, da3_by_anchor, variant,
-                    temporal_offsets=DEFAULT_TEMPORAL_OFFSETS,
+                    temporal_offsets=None,
                     load_gt=True):
     anchor_mode, dynamic_mode = VARIANTS[variant]
     da3 = da3_by_anchor[anchor_mode]
+    if temporal_offsets is None:
+        temporal_offsets = temporal_offsets_for(
+            getattr(da3, "night", False))
     run_dir = os.path.join(data_root, run)
     cur_dir = os.path.join(run_dir, f"frame_{index:06d}")
     cur_meta = load_meta(cur_dir)
@@ -1951,9 +2007,9 @@ class PointCache:
                         offsets=DEFAULT_TEMPORAL_OFFSETS):
         """누적 구간 밖 점구름을 폐기해 캐시 수명을 제한한다.
 
-        short 기본 오프셋(0/-2/-4/-6/-8)에서는 현재 키프레임
-        기준 과거 8프레임까지만 남으므로 캐시는 최대
-        5프레임이다. 다른 run의 프레임도 함께 버린다.
+        주간 short 기본 오프셋(0/-2/-4/-6/-8)에서는 캐시가
+        최대 5프레임, 야간 long08(0/-2/.../-16)에서는 최대
+        9프레임이다. 다른 run의 프레임도 함께 버린다.
         폐기한 프레임 수를 반환한다.
         """
         run_dir = os.path.join(data_root, run)
@@ -2001,8 +2057,10 @@ class PointCache:
             self._note_entries()
         return self.cache[frame_dir]
 
-    def collect(self, data_root, run, index,
-                offsets=DEFAULT_TEMPORAL_OFFSETS):
+    def collect(self, data_root, run, index, offsets=None):
+        if offsets is None:
+            offsets = temporal_offsets_for(
+                getattr(self.da3, "night", False))
         if self.prune_window:
             self.prune_to_window(data_root, run, index, offsets)
         run_dir = os.path.join(data_root, run)
@@ -2082,9 +2140,11 @@ class PointCacheGpu(PointCache):
             padding=1)[0, 0] > 0
         return dilated, lo, hi
 
-    def collect_gpu(self, data_root, run, index,
-                    offsets=DEFAULT_TEMPORAL_OFFSETS):
+    def collect_gpu(self, data_root, run, index, offsets=None):
         import torch
+        if offsets is None:
+            offsets = temporal_offsets_for(
+                getattr(self.da3, "night", False))
         if self.prune_window:
             self.prune_to_window(data_root, run, index, offsets)
         run_dir = os.path.join(data_root, run)

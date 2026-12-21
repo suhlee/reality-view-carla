@@ -48,17 +48,21 @@ from PIL import Image, ImageDraw
 
 logging.disable(logging.WARNING)
 
-# 야간 기본 톤 매핑 (2026-12-20 Lee 결정: 감마0.45+0.60배 확정).
-# 감마 0.45로 어두운 부분을 들어올린 뒤 전체 밝기를 0.60배로
-# 낮춰 GT 밝기 수준에 맞춘다. 깊이 추정 입력과 점구름 색상에
-# 같은 보정을 거는 "both"가 확정 형태다. 근거: 야간 톤 매핑
-# 튜닝 실험 같은 6프레임 SSIM 0.2336 -> 0.3683, 영상 SSIM
-# 0.2697 -> 0.4092. 야간 전용이다. 주간 입력 적용과 주간/야간
-# 자동 전환은 미검증이라 기본 경로에서는 야간 모드에서만 켠다.
-# 경계 우선 후보 gamma0.45_s0.65는 명시하면 비교용으로 쓸 수 있다.
-DEFAULT_NIGHT_TONE = "gamma0.45_s0.60"
-DEFAULT_NIGHT_TONE_GAMMA = 0.45
-DEFAULT_NIGHT_TONE_SCALE = 0.60
+# 야간 기본 톤 매핑 (2026-12-21 Lee 결정: 감마0.25+0.40배 확정).
+# 감마 0.25로 어두운 부분을 강하게 들어올린 뒤 전체 밝기를
+# 0.40배로 낮춰 GT 밝기 수준에 맞춘다. 깊이 추정 입력과
+# 점구름 색상에 같은 보정을 거는 "both"가 확정 형태다.
+# 근거: 야간 격차 실험 같은 표시 50프레임에서 옛 기본
+# 감마0.45+0.60배+누적0.4초 SSIM 0.4478 -> 새 조합
+# 감마0.25+0.40배+누적0.8초 0.4757, 보행자 구간
+# 0.4478 -> 0.4760. 누적 구간 기본값은 geo_nosem의
+# DEFAULT_NIGHT_TEMPORAL_OFFSETS가 단일 출처다. 야간 전용이며
+# 주간 입력 적용과 주간/야간 자동 전환은 미검증이라 기본
+# 경로에서는 야간 모드에서만 켠다. 옛 기본 gamma0.45_s0.60은
+# 명시하면 비교용으로 쓸 수 있다.
+DEFAULT_NIGHT_TONE = "gamma0.25_s0.40"
+DEFAULT_NIGHT_TONE_GAMMA = 0.25
+DEFAULT_NIGHT_TONE_SCALE = 0.40
 
 SPECS = [("town10_night_nopost", 60),
          ("town10_night_nopost", 130),

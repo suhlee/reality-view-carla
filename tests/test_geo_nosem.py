@@ -21,21 +21,36 @@ from geo_nosem import (CONSTRUCTION_MODE_CHOICES, DA3_FUSED_CHOICES,
                        DEFAULT_SPLAT_DEPTH_TOL, DEFAULT_SPLAT_KERNEL,
                        DEFAULT_SPLAT_MODE, DEFAULT_SPLAT_PREAGG,
                        DEFAULT_SPLAT_RADIUS_SCALE,
+                       DEFAULT_NIGHT_ACCUMULATION,
+                       DEFAULT_NIGHT_TEMPORAL_OFFSETS,
                        DEFAULT_TEMPORAL_OFFSETS,
                        RENDER_MODE_CHOICES, SPLAT_MODE_CHOICES,
-                       Da3DepthMode, PointCache, collect_variant,
-                       geometric_anchor_mask,
-                       geometric_dynamic_keep)
+                       Da3DepthMode, PointCache, accumulation_for,
+                       collect_variant, geometric_anchor_mask,
+                       geometric_dynamic_keep,
+                       temporal_offsets_for)
 
 
 def test_default_accumulation_is_short():
-    # 2026-12-20 Lee 결정: short(0.4초) 기본값 확정
+    # 2026-12-20 Lee 결정: 주간 short(0.4초) 기본값 확정.
+    # 2026-12-21 Lee 결정: 야간만 long08(0.8초) 기본 확정.
     import inspect
     assert DEFAULT_ACCUMULATION == "short"
     assert DEFAULT_TEMPORAL_OFFSETS == (0, -2, -4, -6, -8)
-    default = inspect.signature(
-        collect_variant).parameters["temporal_offsets"].default
-    assert default == DEFAULT_TEMPORAL_OFFSETS
+    assert DEFAULT_NIGHT_ACCUMULATION == "long08"
+    assert DEFAULT_NIGHT_TEMPORAL_OFFSETS == tuple(
+        range(0, -18, -2))
+    assert accumulation_for(False) == "short"
+    assert accumulation_for(True) == "long08"
+    assert temporal_offsets_for(False) == DEFAULT_TEMPORAL_OFFSETS
+    assert temporal_offsets_for(True) == \
+        DEFAULT_NIGHT_TEMPORAL_OFFSETS
+    # 명시하지 않으면 da3.night로 주간/야간 기본을 고른다
+    assert inspect.signature(
+        collect_variant).parameters["temporal_offsets"].default \
+        is None
+    assert inspect.signature(
+        PointCache.collect).parameters["offsets"].default is None
 
 
 def test_anchor_picks_ground_cluster():
@@ -127,13 +142,13 @@ def test_default_hole_fill_is_harmonic_fast():
     assert 0 < int(out[2, 2, 0]) < 200
 
 
-def test_default_night_tone_gamma045_s060():
-    # 2026-12-20 Lee 결정: 감마0.45+0.60배 야간 기본 확정.
+def test_default_night_tone_gamma025_s040():
+    # 2026-12-21 Lee 결정: 감마0.25+0.40배 야간 기본 확정.
     # 야간 모드에서만 기본 톤이 걸리고 주간 기본은 무보정이다.
     import inspect
 
     from geo_night_tone import DEFAULT_NIGHT_TONE
-    assert DEFAULT_NIGHT_TONE == "gamma0.45_s0.60"
+    assert DEFAULT_NIGHT_TONE == "gamma0.25_s0.40"
     params = inspect.signature(Da3DepthMode.__init__).parameters
     assert params["night"].default is False
     assert params["night_tone"].default is None
