@@ -491,6 +491,7 @@ class Da3DepthMode(Da3Depth):
                  compile_model=DEFAULT_DA3_COMPILE,
                  fused_fast=DEFAULT_DA3_FUSED_FAST,
                  depth_correction=DEFAULT_DEPTH_CORRECTION,
+                 fused_batched=True,
                  rig=None, fisheye_fov_deg=FOV_DEG):
         super().__init__(model_path, process_res=process_res)
         # 품질 교환 변형 옵션. process_res 기본값 336은
@@ -555,6 +556,8 @@ class Da3DepthMode(Da3Depth):
         self._batch_preds = {}
         self._gpu_preds = {}
         self._geom_gpu = {}
+        self._geom_batched = {}
+        self.fused_batched = bool(fused_batched)
         self._unfold_idx_gpu = {}
         self._tone_lut_gpu = {}
         self._img_gpu_cache = {}
@@ -1197,6 +1200,412 @@ class Da3DepthMode(Da3Depth):
             valid = np.isfinite(gt) & (gt > 0.5) & (gt < 25)
             stats["gt_all"] = eval_depth(fused, gt, valid)
         return fused, stats
+
+    # ---- 정렬·합성 배치화 (2026-12-21, Lee 결정) ----
+    # 카메라 4대 x 가상 핀홀 4뷰 = 16뷰를 한 배치로 처리한다.
+    # 기존 경로는 카메라마다 앵커 마스크·독립 정렬을 뷰별로
+    # 돌리고(뷰당 GPU 동기화 여러 회), 공동 정렬 설계행렬을
+    # 카메라마다 따로 만들어 풀었다. 배치 경로는 같은 수식을
+    # 16뷰 텐서 연산 + 카메라 4대 공동 정렬 정규방정식 배치
+    # 풀이로 수행해 작은 GPU 연산과 동기화를 묶는다.
+    # fused_batched=False 명시 시 기존 카메라별 경로를 쓴다.
+
+    def _batched_geometry(self, img_shape):
+        """16뷰 기하 텐서와 겹침 쌍 패딩 인덱스 (리그 고정 캐시)."""
+        key = (img_shape, rig_key(self.rig),
+               self.fisheye_fov_deg, tuple(self.views))
+        if key in self._geom_batched:
+            return self._geom_batched[key]
+        torch = self.torch
+        cos, ground_t, fuse_w, fuse_lin = [], [], [], []
+        pair_idx_i, pair_idx_j, pair_cos_i, pair_cos_j = [], [], [], []
+        pair_ij = []
+        for name in CAMERAS:
+            geoms, pairs = self._geometry(name, img_shape)
+            for g in geoms:
+                cos.append(g["cos"])
+                ground_t.append(g["ground_t"])
+                fuse_w.append(g["fuse_weight"])
+                fuse_lin.append(g["fuse_lin"])
+            for pair in pairs:
+                pair_idx_i.append(pair["idx_i"])
+                pair_idx_j.append(pair["idx_j"])
+                pair_cos_i.append(pair["cos_i"])
+                pair_cos_j.append(pair["cos_j"])
+                pair_ij.append((pair["i"], pair["j"]))
+        n_pair = len(pair_ij)
+        lmax = max(len(t) for t in pair_idx_i)
+
+        def pad(tensors, fill, dtype):
+            out = torch.full((n_pair, lmax), fill, dtype=dtype,
+                             device="cuda")
+            valid = torch.zeros((n_pair, lmax), dtype=torch.bool,
+                                device="cuda")
+            for r, t in enumerate(tensors):
+                out[r, :len(t)] = t.to(dtype)
+                valid[r, :len(t)] = True
+            return out, valid
+
+        idx_i, pair_valid = pad(pair_idx_i, 0, torch.int64)
+        idx_j, _ = pad(pair_idx_j, 0, torch.int64)
+        cos_i, _ = pad(pair_cos_i, 0.0, torch.float32)
+        cos_j, _ = pad(pair_cos_j, 0.0, torch.float32)
+        out = {
+            "cos": torch.stack(cos),
+            "ground_t": torch.stack(ground_t),
+            "fuse_weight": torch.stack(fuse_w),
+            "fuse_lin": torch.stack(fuse_lin),
+            "pair_idx_i": idx_i, "pair_idx_j": idx_j,
+            "pair_cos_i": cos_i, "pair_cos_j": cos_j,
+            "pair_valid": pair_valid,
+            "pair_ij": pair_ij,
+        }
+        self._geom_batched[key] = out
+        return out
+
+    @staticmethod
+    def _masked_median(torch, values, mask):
+        """행별 마스크 중앙값 (기존 torch.median과 같은 하위 중앙값)."""
+        flat_v = values.reshape(values.shape[0], -1)
+        flat_m = mask.reshape(mask.shape[0], -1)
+        counts = flat_m.sum(dim=1)
+        filled = torch.where(flat_m, flat_v,
+                             torch.full_like(flat_v, float("inf")))
+        ordered, _ = torch.sort(filled, dim=1)
+        pos = ((counts - 1) // 2).clamp(min=0)
+        med = ordered.gather(1, pos[:, None])[:, 0]
+        return med, counts
+
+    @staticmethod
+    def _stride_select(torch, mask, cap):
+        """행별 결정적 간격 표본 선택 (기존 idx[::stride] 재현)."""
+        flat = mask.reshape(mask.shape[0], -1)
+        counts = flat.sum(dim=1)
+        stride = torch.clamp(
+            (counts + cap - 1) // cap, min=1)
+        rank = torch.cumsum(flat.int(), dim=1) - 1
+        sel = flat & (rank % stride[:, None] == 0)
+        return sel.reshape(mask.shape), counts
+
+    def _anchor_align_batched(self, preds, geom):
+        """16뷰 앵커 마스크 + 독립 정렬을 한 배치로 계산한다."""
+        torch = self.torch
+        cos, ground_t = geom["cos"], geom["ground_t"]
+        valid = (torch.isfinite(preds) & torch.isfinite(ground_t)
+                 & (preds > 0) & (cos > 0.2)
+                 & (ground_t > 2) & (ground_t < 25))
+        ratio = ground_t * cos / preds
+        step = 4 if self.fused_fast else 2
+        sub_valid = valid[:, ::step, ::step]
+        log_sub = torch.log(ratio[:, ::step, ::step])
+        n_view = preds.shape[0]
+        bins = torch.clamp(
+            ((log_sub + 3.0) / 0.05).floor().long(), 0, 119)
+        hist = torch.zeros((n_view, 120), device="cuda")
+        hist.scatter_add_(
+            1, bins.reshape(n_view, -1),
+            sub_valid.reshape(n_view, -1).float())
+        threshold = torch.clamp(0.3 * hist.max(dim=1).values,
+                                min=5)
+        first = torch.argmax(
+            (hist >= threshold[:, None]).int(), dim=1)
+        peak_lo = -3.0 + 0.05 * first.float()
+        in_peak = (sub_valid & (log_sub >= peak_lo[:, None, None])
+                   & (log_sub < (peak_lo + 0.2)[:, None, None]))
+        center, _ = self._masked_median(torch, log_sub, in_peak)
+        enough = sub_valid.reshape(n_view, -1).sum(dim=1) >= 4
+        masks = (valid
+                 & (ratio > torch.exp(center - 0.35)[:, None, None])
+                 & (ratio < torch.exp(center + 0.35)[:, None, None])
+                 & enough[:, None, None])
+        # 독립 정렬: 표본 상한 간격 선택 후 정규방정식 배치 풀이.
+        cap = 4000 if self.fused_fast else 20000
+        sel, counts = self._stride_select(torch, masks, cap)
+        ok = (sel & torch.isfinite(preds)
+              & torch.isfinite(ground_t) & (preds > 0)
+              & (cos > 0.2))
+        med_gc, _ = self._masked_median(torch, ground_t * cos, ok)
+        med_p, _ = self._masked_median(torch, preds, ok)
+        a0 = med_gc / torch.clamp(med_p, min=1e-9)
+        resid = torch.abs(a0[:, None, None] * preds / cos
+                          - ground_t)
+        med_r, _ = self._masked_median(torch, resid, ok)
+        keep = ok & (resid < torch.clamp(
+            3.0 * med_r, min=0.5)[:, None, None])
+        x = torch.where(keep, preds / cos, torch.zeros_like(preds))
+        y = torch.where(keep, 1.0 / cos, torch.zeros_like(preds))
+        g = torch.where(keep, ground_t, torch.zeros_like(preds))
+        sxx = (x * x).sum(dim=(1, 2))
+        sxy = (x * y).sum(dim=(1, 2))
+        syy = (y * y).sum(dim=(1, 2))
+        sxg = (x * g).sum(dim=(1, 2))
+        syg = (y * g).sum(dim=(1, 2))
+        det = sxx * syy - sxy * sxy
+        safe = (counts >= 10) & (det.abs() > 1e-12)
+        det_safe = torch.where(safe, det, torch.ones_like(det))
+        a = torch.where(safe, (sxg * syy - syg * sxy) / det_safe,
+                        torch.ones_like(det))
+        b = torch.where(safe, (sxx * syg - sxy * sxg) / det_safe,
+                        torch.zeros_like(det))
+        return masks, a, b
+
+    def _joint_batched(self, preds, geom, masks, indep_a, indep_b):
+        """카메라 4대 공동 정렬을 정규방정식 배치로 푼다.
+
+        기존 설계행렬(지면 행 + 겹침 행) 최소제곱과 같은 식을
+        행렬을 만들지 않고 ata/aty 누적만으로 계산한다. IRLS
+        (반복 재가중 최소제곱) huber 가중도 표본별 잔차로
+        같은 규칙을 적용한다.
+        """
+        torch = self.torch
+        n_cam = len(CAMERAS)
+        n_view = len(self.views)
+        cos, ground_t = geom["cos"], geom["ground_t"]
+        # 지면 항 표본 (뷰별 상한 간격 선택).
+        gmask = (masks & torch.isfinite(ground_t)
+                 & (ground_t > 2) & (ground_t < 25)
+                 & (preds > 0) & (cos > 0.2))
+        cap = 1500 if self.fused_fast else 6000
+        gsel, _ = self._stride_select(torch, gmask, cap)
+        u = torch.where(gsel, preds / (cos * ground_t),
+                        torch.zeros_like(preds))
+        v = torch.where(gsel, 1.0 / (cos * ground_t),
+                        torch.zeros_like(preds))
+        n_ground = gsel.reshape(n_cam, -1).sum(dim=1).float()
+        # 겹침 항 표본 (카메라당 6쌍, 패딩 배치).
+        pred_sub = preds[:, ::4, ::4].reshape(
+            n_cam, n_view, -1)
+        cos_sub = cos[:, ::4, ::4].reshape(n_cam, n_view, -1)
+        depth_sub = ((indep_a[:, None, None] * preds[:, ::4, ::4]
+                      + indep_b[:, None, None])
+                     / torch.clamp(cos[:, ::4, ::4], min=0.05)
+                     ).reshape(n_cam, n_view, -1)
+        pairs_per_cam = len(geom["pair_ij"]) // n_cam
+        idx_i = geom["pair_idx_i"].reshape(
+            n_cam, pairs_per_cam, -1)
+        idx_j = geom["pair_idx_j"].reshape(
+            n_cam, pairs_per_cam, -1)
+        pair_cos_i = geom["pair_cos_i"].reshape(
+            n_cam, pairs_per_cam, -1)
+        pair_cos_j = geom["pair_cos_j"].reshape(
+            n_cam, pairs_per_cam, -1)
+        pair_valid = geom["pair_valid"].reshape(
+            n_cam, pairs_per_cam, -1)
+        # 쌍별 뷰 인덱스 텐서 (카메라마다 같은 순서).
+        ij = geom["pair_ij"][:pairs_per_cam]
+        vi = torch.tensor([p[0] for p in ij], device="cuda")
+        vj = torch.tensor([p[1] for p in ij], device="cuda")
+        cam_idx = torch.arange(n_cam, device="cuda")[:, None, None]
+        di = depth_sub[cam_idx, vi[None, :, None], idx_i]
+        dj = depth_sub[cam_idx, vj[None, :, None], idx_j]
+        pi = pred_sub[cam_idx, vi[None, :, None], idx_i]
+        pj = pred_sub[cam_idx, vj[None, :, None], idx_j]
+        ok = (pair_valid & (pi > 0) & (pj > 0)
+              & (pair_cos_i > 0.5) & (pair_cos_j > 0.5)
+              & torch.isfinite(di) & torch.isfinite(dj)
+              & (di > 0.5) & (di < 40) & (dj > 0.5) & (dj < 40))
+        ratio = di / dj
+        ok = ok & (ratio >= 0.5) & (ratio <= 2.0)
+        if self.fused_fast:
+            flat_ok = ok.reshape(n_cam * pairs_per_cam, -1)
+            sel, _ = self._stride_select(torch, flat_ok, 4000)
+            ok = sel.reshape(ok.shape)
+        d_ref = torch.sqrt(torch.clamp(di * dj, min=1e-9))
+        w_pair = (pair_cos_i * pair_cos_j) ** 2
+        n_ov = ok.reshape(n_cam, -1).sum(dim=1).float()
+        w_sum = (torch.where(ok, w_pair,
+                             torch.zeros_like(w_pair))
+                 .sum(dim=(1, 2)))
+        if PRIMARY_LAMBDA > 0:
+            overlap_scale = torch.where(
+                (n_ov > 0) & (w_sum > 0),
+                torch.sqrt(PRIMARY_LAMBDA * n_ground
+                           / torch.clamp(w_sum, min=1e-9)),
+                torch.zeros_like(w_sum))
+        else:
+            overlap_scale = torch.zeros_like(w_sum)
+        base_w_ov = (overlap_scale ** 2)[:, None, None] * w_pair
+        # 겹침 행 계수 4개 (i뷰 a,b / j뷰 a,b).
+        coeff = torch.stack([
+            pi / (pair_cos_i * d_ref),
+            1.0 / (pair_cos_i * d_ref),
+            -pj / (pair_cos_j * d_ref),
+            -1.0 / (pair_cos_j * d_ref),
+        ], dim=-1)
+        coeff = torch.where(ok[..., None], coeff,
+                            torch.zeros_like(coeff))
+        theta0 = torch.stack(
+            [indep_a.reshape(n_cam, n_view),
+             indep_b.reshape(n_cam, n_view)], dim=2
+            ).reshape(n_cam, 2 * n_view)
+        theta = theta0.clone()
+        scale = torch.ones_like(theta0)
+        scale[:, 0::2] = torch.clamp(theta0[:, 0::2].abs(),
+                                     min=0.1)
+        prior_weight = 50.0
+        prior_diag = prior_weight / scale ** 2
+        # 겹침 ata 산포 인덱스 (쌍마다 4x4 블록 위치).
+        cols = torch.stack([2 * vi, 2 * vi + 1,
+                            2 * vj, 2 * vj + 1], dim=1)
+        block_flat = (cols[:, :, None] * (2 * n_view)
+                      + cols[:, None, :]).reshape(-1)
+        for _ in range(2 if self.fused_fast else 4):
+            a_cur = theta[:, 0::2].reshape(-1)
+            b_cur = theta[:, 1::2].reshape(-1)
+            resid_g = (a_cur[:, None, None] * u
+                       + b_cur[:, None, None] * v - 1.0)
+            huber_g = torch.where(
+                resid_g.abs() <= 0.2, torch.ones_like(resid_g),
+                0.2 / torch.clamp(resid_g.abs(), min=1e-9))
+            w_g = torch.where(gsel, huber_g,
+                              torch.zeros_like(huber_g))
+            ata = torch.zeros(
+                (n_cam, 2 * n_view, 2 * n_view), device="cuda")
+            aty = torch.zeros((n_cam, 2 * n_view), device="cuda")
+            # 지면 블록 대각 (뷰별 2x2).
+            guu = (w_g * u * u).sum(dim=(1, 2)).reshape(
+                n_cam, n_view)
+            guv = (w_g * u * v).sum(dim=(1, 2)).reshape(
+                n_cam, n_view)
+            gvv = (w_g * v * v).sum(dim=(1, 2)).reshape(
+                n_cam, n_view)
+            for view in range(n_view):
+                ata[:, 2 * view, 2 * view] = guu[:, view]
+                ata[:, 2 * view, 2 * view + 1] = guv[:, view]
+                ata[:, 2 * view + 1, 2 * view] = guv[:, view]
+                ata[:, 2 * view + 1, 2 * view + 1] = gvv[:, view]
+            aty[:, 0::2] = (w_g * u).sum(dim=(1, 2)).reshape(
+                n_cam, n_view)
+            aty[:, 1::2] = (w_g * v).sum(dim=(1, 2)).reshape(
+                n_cam, n_view)
+            # 겹침 블록 (쌍별 4x4 외적 합).
+            theta_pair = torch.stack([
+                theta[:, 2 * vi], theta[:, 2 * vi + 1],
+                theta[:, 2 * vj], theta[:, 2 * vj + 1],
+            ], dim=-1)
+            resid_ov = (coeff * theta_pair[:, :, None, :]
+                        ).sum(dim=-1)
+            huber_ov = torch.where(
+                resid_ov.abs() <= 0.2, torch.ones_like(resid_ov),
+                0.2 / torch.clamp(resid_ov.abs(), min=1e-9))
+            w_ov = torch.where(ok, base_w_ov * huber_ov,
+                               torch.zeros_like(huber_ov))
+            outer = torch.einsum(
+                "cpl,cp la,cp lb->cpab".replace(" ", ""),
+                w_ov, coeff, coeff)
+            ata_flat = ata.reshape(n_cam, -1)
+            ata_flat.index_add_(
+                1, block_flat,
+                outer.reshape(n_cam, -1))
+            ata = ata_flat.reshape(
+                n_cam, 2 * n_view, 2 * n_view)
+            diag = torch.arange(2 * n_view, device="cuda")
+            ata[:, diag, diag] += prior_diag
+            aty = aty + prior_weight * theta0 / scale ** 2
+            theta = torch.linalg.solve(
+                ata, aty[:, :, None])[:, :, 0]
+        return theta
+
+    def fused_depths_batched(self, frame_dir):
+        """카메라 4대 깊이 합성을 한 배치로 수행한다.
+
+        반환: {카메라: (깊이 지도, 통계)} — 기존 fused_depth와
+        같은 형식이며 캐시에도 같은 키로 넣는다.
+        """
+        torch = self.torch
+        import torch.nn.functional as F
+        names = list(CAMERAS)
+        # 색상 축소본 4장 배치.
+        imgs, img_shape = [], None
+        for name in names:
+            x = self._img_gpu_cache.pop(
+                (self.night_tone, frame_dir, name), None)
+            if x is None:
+                img = self._img_cache.pop((frame_dir, name), None)
+                if img is None:
+                    img = np.asarray(Image.open(os.path.join(
+                        frame_dir, f"{name}.png")).convert("RGB"))
+                if self.night_tone != "identity":
+                    img = apply_tone(img, self.night_tone)
+                x = torch.from_numpy(
+                    np.ascontiguousarray(img)).cuda()
+            img_shape = tuple(x.shape)
+            imgs.append(x)
+        batch_img = torch.stack(imgs).permute(0, 3, 1, 2).float()
+        small = F.interpolate(
+            batch_img, size=(TARGET_H, TARGET_W), mode="bilinear",
+            align_corners=False, antialias=True)
+        small_np = (small.permute(0, 2, 3, 1).round()
+                    .clamp(0, 255).to(torch.uint8).cpu().numpy())
+        for i, name in enumerate(names):
+            self._rgb_small_cache[(frame_dir, name)] = small_np[i]
+        # 깊이 예측 16뷰 (preload에서 이미 추론됨).
+        todo = [n for n in names
+                if (self.night_tone, frame_dir, n)
+                not in self._gpu_preds]
+        if todo:
+            self._batch_predict(frame_dir, todo)
+        preds = torch.cat([
+            self._gpu_preds.pop((self.night_tone, frame_dir, n))
+            for n in names], dim=0)
+        geom = self._batched_geometry(img_shape)
+        masks, indep_a, indep_b = self._anchor_align_batched(
+            preds, geom)
+        theta = self._joint_batched(
+            preds, geom, masks, indep_a, indep_b)
+        # log 가중 합성: 16뷰를 카메라별 누적 버퍼에 한 번에.
+        n_cam, n_view = len(names), len(self.views)
+        a_all = theta[:, 0::2].reshape(-1)
+        b_all = theta[:, 1::2].reshape(-1)
+        depth = ((a_all[:, None, None] * preds
+                  + b_all[:, None, None])
+                 / torch.clamp(geom["cos"], min=0.05))
+        valid = (depth > 0.1) & (depth < 60)
+        acc_dtype = (torch.float32 if self.fused_fast
+                     else torch.float64)
+        weight = torch.where(
+            valid.reshape(n_cam * n_view, -1),
+            geom["fuse_weight"].to(acc_dtype),
+            torch.zeros_like(geom["fuse_weight"],
+                             dtype=acc_dtype))
+        log_d = torch.where(
+            valid, torch.log(torch.clamp(depth, min=1e-9)),
+            torch.zeros_like(depth)).reshape(
+                n_cam * n_view, -1).to(acc_dtype)
+        cam_offset = (torch.arange(n_cam, device="cuda")
+                      .repeat_interleave(n_view)
+                      * (TARGET_H * TARGET_W))
+        lin = (geom["fuse_lin"] + cam_offset[:, None]).reshape(-1)
+        acc = torch.zeros(n_cam * TARGET_H * TARGET_W,
+                          dtype=acc_dtype, device="cuda")
+        wsum = torch.zeros_like(acc)
+        acc.index_add_(0, lin, (weight * log_d).reshape(-1))
+        wsum.index_add_(0, lin, weight.reshape(-1))
+        fused_t = torch.full_like(acc, float("nan"))
+        ok = wsum > 0
+        fused_t[ok] = torch.exp(acc[ok] / wsum[ok])
+        fused_np = fused_t.reshape(
+            n_cam, TARGET_H, TARGET_W).cpu().numpy()
+        anchor_frac = masks.float().mean(dim=(1, 2)).reshape(
+            n_cam, n_view).mean(dim=1).tolist()
+        out = {}
+        for i, name in enumerate(names):
+            fused = fused_np[i]
+            stats = {"anchor_frac_mean": float(anchor_frac[i]),
+                     "coverage": float(np.mean(np.isfinite(fused)))}
+            depth_path = os.path.join(
+                frame_dir, f"{name}_depth.png")
+            if self.eval_gt and os.path.exists(depth_path):
+                gt = decode_carla_depth(np.asarray(
+                    Image.open(depth_path).convert("RGB")))
+                valid_gt = (np.isfinite(gt) & (gt > 0.5)
+                            & (gt < 25))
+                stats["gt_all"] = eval_depth(fused, gt, valid_gt)
+            key = (self.anchor_mode, self.night_tone,
+                   frame_dir, name)
+            self._cache[key] = (fused, stats)
+            out[name] = (fused, stats)
+        return out
 
     def _fused_depth_uncached(self, frame_dir, name):
         img = self._img_cache.pop((frame_dir, name), None)
@@ -1919,9 +2328,23 @@ def frame_points_mode(da3, frame_dir, dynamic_mode, is_past,
     if hasattr(da3, "preload_frame"):
         da3.preload_frame(frame_dir)
     raw_depths = {}
-    for name in CAMERAS:
-        raw_depths[name], stats[name] = da3.fused_depth(
-            frame_dir, name)
+    if (getattr(da3, "fused_batched", False)
+            and getattr(da3, "fused", None) == "gpu"
+            and getattr(da3, "anchor_mode", None) == "geo"):
+        # 정렬·합성 배치화 (2026-12-21): 카메라 4대·뷰 16개를
+        # 한 배치로 합성한다. 캐시에 이미 있는 카메라는 재사용.
+        missing = [n for n in CAMERAS
+                   if (da3.anchor_mode, da3.night_tone,
+                       frame_dir, n) not in da3._cache]
+        if missing:
+            da3.fused_depths_batched(frame_dir)
+        for name in CAMERAS:
+            raw_depths[name], stats[name] = da3.fused_depth(
+                frame_dir, name)
+    else:
+        for name in CAMERAS:
+            raw_depths[name], stats[name] = da3.fused_depth(
+                frame_dir, name)
     mode = (depth_correction if depth_correction is not None
             else getattr(da3, "depth_correction",
                          DEFAULT_DEPTH_CORRECTION))
