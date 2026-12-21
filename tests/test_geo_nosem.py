@@ -33,13 +33,14 @@ from geo_nosem import (CONSTRUCTION_MODE_CHOICES, DA3_FUSED_CHOICES,
 
 def test_default_accumulation_is_short():
     # 2026-12-20 Lee 결정: 주간 short(0.4초) 기본값 확정.
-    # 2026-12-21 Lee 결정: 야간만 long08(0.8초) 기본 확정.
+    # 2026-12-21 Lee 결정: 야간만 long08(0.8초) 기본 확정,
+    # 같은 날 주간·야간 모두 누적 간격4 기본 확정.
     import inspect
     assert DEFAULT_ACCUMULATION == "short"
-    assert DEFAULT_TEMPORAL_OFFSETS == (0, -2, -4, -6, -8)
+    assert DEFAULT_TEMPORAL_OFFSETS == (0, -4, -8)
     assert DEFAULT_NIGHT_ACCUMULATION == "long08"
     assert DEFAULT_NIGHT_TEMPORAL_OFFSETS == tuple(
-        range(0, -18, -2))
+        range(0, -20, -4))
     assert accumulation_for(False) == "short"
     assert accumulation_for(True) == "long08"
     assert temporal_offsets_for(False) == DEFAULT_TEMPORAL_OFFSETS
@@ -295,6 +296,7 @@ def test_da3_evict_frame_clears_frame_caches():
     obj._img_cache = {("/f1", "front"): 1}
     obj._batch_preds = {("identity", "/f1", "front"): 1}
     obj._gpu_preds = {("identity", "/f2", "front"): 2}
+    obj._img_gpu_cache = {("identity", "/f2", "front"): 2}
     assert obj.evict_frame("/f1") == 4
     assert list(obj._cache) == [("geo", "identity", "/f2", "front")]
     assert obj._rgb_small_cache == {}

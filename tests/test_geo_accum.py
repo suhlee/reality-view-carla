@@ -10,8 +10,12 @@ from geo_nosem import DEFAULT_TEMPORAL_OFFSETS
 def test_offsets():
     assert VARIANT_OFFSETS["cur_only"] == (0,)
     assert VARIANT_OFFSETS["accum1s"] == (0, -5, -10, -15, -20)
-    # short가 코드 기본값과 같다 (2026-12-20 Lee 결정)
-    assert VARIANT_OFFSETS["short"] == DEFAULT_TEMPORAL_OFFSETS
+    # short는 2026-12-20 확정 당시 간격2 정의(역사 기록)이고,
+    # 2026-12-21 간격4 확정으로 코드 기본값은 구간 길이만 같다
+    assert VARIANT_OFFSETS["short"] == (0, -2, -4, -6, -8)
+    assert DEFAULT_TEMPORAL_OFFSETS == (0, -4, -8)
+    assert VARIANT_OFFSETS["short"][-1] == \
+        DEFAULT_TEMPORAL_OFFSETS[-1]
     for offsets in VARIANT_OFFSETS.values():
         assert offsets[0] == 0
         assert all(o <= 0 for o in offsets)
