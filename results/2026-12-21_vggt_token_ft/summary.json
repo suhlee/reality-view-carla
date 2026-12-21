@@ -1,0 +1,45 @@
+{
+  "run": "geo-night-ped-data/town10_day",
+  "segment": "20:118:2",
+  "input_size": [
+    392,
+    224
+  ],
+  "use_fisheye3r": true,
+  "offsets": [
+    0,
+    -4,
+    -8
+  ],
+  "display_frames": 50,
+  "keyframes": 26,
+  "model_load_s": 15.7,
+  "warmup_infer_ms": 657.7,
+  "infer_ms_median": 423.7,
+  "infer_ms_mean": 423.5,
+  "new_frames_processed": 30,
+  "scale_median": 8.371,
+  "scale_min": 7.9389,
+  "scale_max": 8.7284,
+  "peak_vram_mib": 5951,
+  "keyframe_median_ms": 757.8,
+  "keyframe_steady_median_ms": 757.8,
+  "collect_steady_median_ms": 746.4,
+  "render_steady_median_ms": 11.4,
+  "metrics": {
+    "ssim_mean": 0.4053,
+    "ssim_min": 0.3176,
+    "coverage_mean": 0.7907,
+    "brightness_mean": 109.34,
+    "gt_brightness_mean": 103.1,
+    "excess_flicker_mean": 16.664,
+    "keyframe_median_ms": 757.8
+  },
+  "edge_f1_key_mean": 0.3581,
+  "depth_correction_status": {
+    "mode": "cross_mean",
+    "fallback_reason": null,
+    "frames": 30,
+    "ms_per_frame_median": 33.8
+  }
+}

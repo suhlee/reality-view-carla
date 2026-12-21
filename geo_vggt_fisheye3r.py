@@ -71,7 +71,7 @@ class VggtFisheye3rDepth:
 
     def __init__(self, fisheye3r_dir, model_dir, width=518,
                  height=294, depth_correction="cross_mean",
-                 use_fisheye3r=True):
+                 use_fisheye3r=True, calib_file=None):
         self.anchor_mode = "geo"
         self.night = False
         self.night_tone = "identity"
@@ -108,6 +108,10 @@ class VggtFisheye3rDepth:
         # 래퍼 내부 autocast(bf16)는 가중치 사본 캐시 약1.8GB를
         # 만들어 8GiB에서 OOM이라 fp32로 둔다.
         self.model.dtype = torch.float32
+        if calib_file:
+            import torch as _t
+            ckpt=_t.load(calib_file,map_location='cuda',weights_only=True)
+            self.model.calib_tokens.load_state_dict({k.removeprefix('calib_tokens.'):v for k,v in ckpt.items()},strict=True)
         if not use_fisheye3r:
             # 토큰을 끈 대조: 카메라 모델을 핀홀로 넘긴다.
             self.model.calib_tokens = None
@@ -205,6 +209,7 @@ def main():
     ap.add_argument("--height", type=int, default=294)
     ap.add_argument("--media", type=int, default=1)
     ap.add_argument("--no-fisheye3r", type=int, default=0)
+    ap.add_argument("--calib-file", default=None)
     args = ap.parse_args()
     os.makedirs(args.out, exist_ok=True)
     start, end, stride = (int(v) for v in args.segment.split(":"))
@@ -215,7 +220,7 @@ def main():
     print("splat warmup", warmup_splat_kernel(), flush=True)
     depth_src = VggtFisheye3rDepth(
         args.fisheye3r_dir, args.model_dir, args.width,
-        args.height, use_fisheye3r=not args.no_fisheye3r)
+        args.height, use_fisheye3r=not args.no_fisheye3r, calib_file=args.calib_file)
     print("model load s", depth_src.load_s, flush=True)
     # 첫 프레임은 워밍업으로 따로 재고 본 구간에서 제외한다.
     warm_dir = os.path.join(args.data_root, args.run,
