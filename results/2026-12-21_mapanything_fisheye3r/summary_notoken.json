@@ -1,0 +1,48 @@
+{
+  "run": "geo-night-ped-data/town10_day",
+  "segment": "20:118:2",
+  "input_size": [
+    392,
+    224
+  ],
+  "use_fisheye3r": false,
+  "ground_scale_correct": false,
+  "offsets": [
+    0,
+    -4,
+    -8
+  ],
+  "display_frames": 50,
+  "keyframes": 26,
+  "model_load_s": 24.3,
+  "warmup_infer_ms": 739.7,
+  "infer_ms_median": 351.1,
+  "infer_ms_mean": 351.8,
+  "new_frames_processed": 30,
+  "ground_scale_diag_median": 0.1948,
+  "ground_scale_diag_min": 0.1754,
+  "ground_scale_diag_max": 0.2651,
+  "depth_ground_log_mae_median": 1.1495,
+  "depth_ground_within25_median": 0.0407,
+  "peak_vram_mib": 6011,
+  "keyframe_median_ms": 704.0,
+  "keyframe_steady_median_ms": 703.9,
+  "collect_steady_median_ms": 690.8,
+  "render_steady_median_ms": 12.9,
+  "metrics": {
+    "ssim_mean": 0.3761,
+    "ssim_min": 0.2971,
+    "coverage_mean": 0.8448,
+    "brightness_mean": 100.82,
+    "gt_brightness_mean": 103.1,
+    "excess_flicker_mean": 17.961,
+    "keyframe_median_ms": 704.0
+  },
+  "edge_f1_key_mean": 0.2397,
+  "depth_correction_status": {
+    "mode": "cross_mean",
+    "fallback_reason": null,
+    "frames": 30,
+    "ms_per_frame_median": 33.9
+  }
+}
