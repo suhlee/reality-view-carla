@@ -1,0 +1,56 @@
+{
+  "run": "geo-night-ped-data/town10_day",
+  "segment": "20:118:2",
+  "display_frames": 50,
+  "keyframes": 26,
+  "hole_frac_key_mean": 0.0067,
+  "variants": {
+    "base": {
+      "key_ssim_mean": 0.5603,
+      "key_edge_f1_mean": 0.1776,
+      "hole_mae_mean": 25.11,
+      "display_metrics": {
+        "ssim_mean": 0.5745,
+        "ssim_min": 0.5515,
+        "coverage_mean": 0.9109,
+        "brightness_mean": 95.76,
+        "gt_brightness_mean": 103.1,
+        "excess_flicker_mean": 12.943
+      }
+    },
+    "strong": {
+      "key_ssim_mean": 0.5601,
+      "key_edge_f1_mean": 0.1781,
+      "hole_mae_mean": 23.9,
+      "display_metrics": {
+        "ssim_mean": 0.5744,
+        "ssim_min": 0.5514,
+        "coverage_mean": 0.9109,
+        "brightness_mean": 95.79,
+        "gt_brightness_mean": 103.1,
+        "excess_flicker_mean": 12.944
+      },
+      "cond": 1.2,
+      "strength": 0.35,
+      "repair_ms_median": 13790.8,
+      "repair_ms_mean": 14005.8
+    },
+    "mild": {
+      "key_ssim_mean": 0.5602,
+      "key_edge_f1_mean": 0.1781,
+      "hole_mae_mean": 24.14,
+      "display_metrics": {
+        "ssim_mean": 0.5744,
+        "ssim_min": 0.5515,
+        "coverage_mean": 0.9109,
+        "brightness_mean": 95.78,
+        "gt_brightness_mean": 103.1,
+        "excess_flicker_mean": 12.945
+      },
+      "cond": 0.8,
+      "strength": 0.25,
+      "repair_ms_median": 10478.0,
+      "repair_ms_mean": 10555.9
+    }
+  }
+}
