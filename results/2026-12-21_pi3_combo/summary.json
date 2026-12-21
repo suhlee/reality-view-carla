@@ -1,0 +1,131 @@
+{
+  "variants": {
+    "pi3_orig_repro": {
+      "ssim_mean": 0.4634,
+      "ssim_min": 0.3817,
+      "coverage_mean": 0.7562,
+      "brightness_mean": 112.67,
+      "gt_brightness_mean": 103.1,
+      "excess_flicker_mean": 15.26,
+      "keyframe_median_ms": 308.1,
+      "edge_f1": 0.1998,
+      "post": "base",
+      "splat": "scale30_tol15",
+      "offsets": [
+        0,
+        -4,
+        -8
+      ],
+      "ema_alpha": null
+    },
+    "combo_nosmooth": {
+      "ssim_mean": 0.5558,
+      "ssim_min": 0.4975,
+      "coverage_mean": 0.7377,
+      "brightness_mean": 103.83,
+      "gt_brightness_mean": 103.1,
+      "excess_flicker_mean": 12.51,
+      "keyframe_median_ms": 284.9,
+      "edge_f1": 0.0031,
+      "post": "base",
+      "splat": "scale80_tol70",
+      "offsets": [
+        0,
+        -4,
+        -8,
+        -12,
+        -16,
+        -20,
+        -24
+      ],
+      "ema_alpha": 0.2
+    },
+    "combo_scale60": {
+      "ssim_mean": 0.5545,
+      "ssim_min": 0.4915,
+      "coverage_mean": 0.7385,
+      "brightness_mean": 104.15,
+      "gt_brightness_mean": 103.1,
+      "excess_flicker_mean": 12.515,
+      "keyframe_median_ms": 286.0,
+      "edge_f1": 0.0054,
+      "post": "smooth5",
+      "splat": "scale60_tol50",
+      "offsets": [
+        0,
+        -4,
+        -8,
+        -12,
+        -16,
+        -20,
+        -24
+      ],
+      "ema_alpha": 0.2
+    },
+    "combo_scale70": {
+      "ssim_mean": 0.5553,
+      "ssim_min": 0.4945,
+      "coverage_mean": 0.7385,
+      "brightness_mean": 103.96,
+      "gt_brightness_mean": 103.1,
+      "excess_flicker_mean": 12.514,
+      "keyframe_median_ms": 284.7,
+      "edge_f1": 0.0043,
+      "post": "smooth5",
+      "splat": "scale70_tol60",
+      "offsets": [
+        0,
+        -4,
+        -8,
+        -12,
+        -16,
+        -20,
+        -24
+      ],
+      "ema_alpha": 0.2
+    },
+    "combo_scale80": {
+      "ssim_mean": 0.5558,
+      "ssim_min": 0.4965,
+      "coverage_mean": 0.7385,
+      "brightness_mean": 103.85,
+      "gt_brightness_mean": 103.1,
+      "excess_flicker_mean": 12.512,
+      "keyframe_median_ms": 288.7,
+      "edge_f1": 0.0034,
+      "post": "smooth5",
+      "splat": "scale80_tol70",
+      "offsets": [
+        0,
+        -4,
+        -8,
+        -12,
+        -16,
+        -20,
+        -24
+      ],
+      "ema_alpha": 0.2
+    }
+  },
+  "da3_base": {
+    "ssim": 0.5745,
+    "coverage": 0.9109,
+    "edge_f1": 0.1776
+  },
+  "camera3r_combo": {
+    "ssim": 0.5511,
+    "coverage": 0.7974,
+    "edge_f1": 0.1017
+  },
+  "pi3_orig_recorded": {
+    "ssim": 0.4634,
+    "coverage": 0.7562,
+    "edge_f1": 0.1998
+  },
+  "infer_ms_median": 407.1,
+  "peak_vram_mib": 3787,
+  "depth_ground_log_mae_median": 0.5032,
+  "ground_scale_min": 2.891,
+  "ground_scale_max": 6.215,
+  "display_frames": 50
+}
