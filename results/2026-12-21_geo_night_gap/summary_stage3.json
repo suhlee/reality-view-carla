@@ -1,0 +1,44 @@
+[Reading 42 lines from start (total: 42 lines, 0 remaining)]
+
+{
+  "segment": "town10_night_nopost:20:118:2",
+  "frames": 50,
+  "base_ssim": null,
+  "ranked": [
+    {
+      "variant": "tone_g015s030",
+      "ssim_mean": 0.4764,
+      "ssim_min": 0.4232,
+      "coverage_mean": 0.858,
+      "edge_f1_key_mean": 0.1037,
+      "brightness_mean": 46.16,
+      "gt_brightness_mean": 46.87,
+      "excess_flicker_mean": 11.399,
+      "keyframe_median_ms": 848.5
+    },
+    {
+      "variant": "tone_g020s035",
+      "ssim_mean": 0.4763,
+      "ssim_min": 0.4221,
+      "coverage_mean": 0.8857,
+      "edge_f1_key_mean": 0.1039,
+      "brightness_mean": 47.23,
+      "gt_brightness_mean": 46.87,
+      "excess_flicker_mean": 11.428,
+      "keyframe_median_ms": 847.1
+    },
+    {
+      "variant": "combo_g025_long08",
+      "ssim_mean": 0.4757,
+      "ssim_min": 0.4208,
+      "coverage_mean": 0.8921,
+      "edge_f1_key_mean": 0.1047,
+      "brightness_mean": 47.74,
+      "gt_brightness_mean": 46.87,
+      "excess_flicker_mean": 11.42,
+      "keyframe_median_ms": 860.8
+    }
+  ],
+  "elapsed_s": 130.8,
+  "peak_vram_mib": 2972
+}

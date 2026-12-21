@@ -1,0 +1,66 @@
+[Reading 64 lines from start (total: 64 lines, 0 remaining)]
+
+{
+  "segment": "town10_night_nopost:20:118:2",
+  "frames": 50,
+  "base_ssim": null,
+  "ranked": [
+    {
+      "variant": "tone_g025s040",
+      "ssim_mean": 0.4733,
+      "ssim_min": 0.4175,
+      "coverage_mean": 0.8909,
+      "edge_f1_key_mean": 0.1051,
+      "brightness_mean": 47.5,
+      "gt_brightness_mean": 46.87,
+      "excess_flicker_mean": 11.519,
+      "keyframe_median_ms": 846.5
+    },
+    {
+      "variant": "tone_g030s045",
+      "ssim_mean": 0.4686,
+      "ssim_min": 0.4071,
+      "coverage_mean": 0.8882,
+      "edge_f1_key_mean": 0.1057,
+      "brightness_mean": 47.15,
+      "gt_brightness_mean": 46.87,
+      "excess_flicker_mean": 11.633,
+      "keyframe_median_ms": 844.3
+    },
+    {
+      "variant": "combo_g035_long08",
+      "ssim_mean": 0.4675,
+      "ssim_min": 0.404,
+      "coverage_mean": 0.8864,
+      "edge_f1_key_mean": 0.1065,
+      "brightness_mean": 46.67,
+      "gt_brightness_mean": 46.87,
+      "excess_flicker_mean": 11.58,
+      "keyframe_median_ms": 848.4
+    },
+    {
+      "variant": "tone_g035s045",
+      "ssim_mean": 0.4641,
+      "ssim_min": 0.4063,
+      "coverage_mean": 0.8893,
+      "edge_f1_key_mean": 0.1094,
+      "brightness_mean": 41.93,
+      "gt_brightness_mean": 46.87,
+      "excess_flicker_mean": 11.628,
+      "keyframe_median_ms": 844.3
+    },
+    {
+      "variant": "tone_g035s055",
+      "ssim_mean": 0.4591,
+      "ssim_min": 0.3936,
+      "coverage_mean": 0.8822,
+      "edge_f1_key_mean": 0.1093,
+      "brightness_mean": 50.99,
+      "gt_brightness_mean": 46.87,
+      "excess_flicker_mean": 11.845,
+      "keyframe_median_ms": 848.3
+    }
+  ],
+  "elapsed_s": 194.6,
+  "peak_vram_mib": 2995
+}
