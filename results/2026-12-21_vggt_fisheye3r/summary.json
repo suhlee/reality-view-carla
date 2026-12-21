@@ -1,0 +1,8 @@
+{
+  "segment": "town10_day 20:118:2, display 50, keyframes 26",
+  "base_da3": {"ssim": 0.5745, "coverage": 0.9109, "edge_f1": 0.1776, "keyframe_ms": 266.0},
+  "vggt_fisheye3r_392x224": {"ssim": 0.4533, "coverage": 0.7687, "edge_f1": 0.1986, "infer_ms_median": 419.3, "keyframe_steady_ms": 727.5, "peak_vram_mib": 5822, "scale_min": 3.713, "scale_max": 6.5856},
+  "vggt_fisheye3r_518x294": {"ssim": 0.4511, "coverage": 0.6527, "edge_f1": 0.1877, "infer_ms_median": 760.6, "keyframe_steady_ms": 1073.9, "peak_vram_mib": 6394},
+  "vggt_no_token_392x224": {"ssim": 0.4977, "coverage": 0.5214, "edge_f1": 0.0096},
+  "weights_sha256": "d15bf50a8615c8225ed48b51ea5cac673d82442ec0309036df555a053253afe0"
+}
