@@ -1,0 +1,37 @@
+{
+  "steps": 1000,
+  "lr": 0.0007,
+  "rank": 8,
+  "lora_modules": 192,
+  "lora_params": 6291456,
+  "train_frames": 140,
+  "eval_frames": 20,
+  "history": [
+    {
+      "step": 0,
+      "eval_log_mae": 1.3095
+    },
+    {
+      "step": 250,
+      "train_loss": 0.1079,
+      "eval_log_mae": 0.205
+    },
+    {
+      "step": 500,
+      "train_loss": 0.0765,
+      "eval_log_mae": 0.1984
+    },
+    {
+      "step": 750,
+      "train_loss": 0.0665,
+      "eval_log_mae": 0.1894
+    },
+    {
+      "step": 1000,
+      "train_loss": 0.0623,
+      "eval_log_mae": 0.1838
+    }
+  ],
+  "peak_vram_mib": 6235,
+  "train_s": 1649.6
+}

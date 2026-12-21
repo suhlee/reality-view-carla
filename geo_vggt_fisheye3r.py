@@ -37,6 +37,34 @@ from geo_nosem import (DEFAULT_TEMPORAL_OFFSETS, PointCacheGpu,
 from geo_video import _load_gt, _load_meta, is_keyframe
 
 
+class LoRALinear:
+    pass
+
+def inject_lora(model, rank=8, alpha=16.0):
+    """Camera3R 방식 재현: 동결 본체 aggregator Linear에
+    어안 전문가 LoRA를 붙인다. 공식 저장소가 비공개(404)라
+    논문 방식(rank 적응 전문가)을 우리 구현으로 재현한다."""
+    import torch
+    import torch.nn as nn
+    class LoRA(nn.Module):
+        def __init__(self, base):
+            super().__init__(); self.base=base
+            self.A=nn.Parameter(torch.randn(rank, base.in_features)*0.01)
+            self.B=nn.Parameter(torch.zeros(base.out_features, rank))
+            self.scale=alpha/rank
+        def forward(self,x):
+            return self.base(x)+(x@self.A.t()@self.B.t())*self.scale
+    targets=[]
+    for name,mod in list(model.named_modules()):
+        if 'aggregator' in name and ('frame_blocks' in name or 'global_blocks' in name):
+            for child_name,child in list(mod.named_children()):
+                if isinstance(child,nn.Linear) and child_name in ('qkv','proj','fc1','fc2'):
+                    targets.append((mod,child_name,child))
+    for parent,name,child in targets:
+        lora=LoRA(child).to(child.weight.device, child.weight.dtype)
+        setattr(parent,name,lora)
+    return len(targets)
+
 def ground_scale(preds, ground_ts):
     """지면 앵커로 프레임 공통 배율을 추정한다.
 
@@ -71,7 +99,7 @@ class VggtFisheye3rDepth:
 
     def __init__(self, fisheye3r_dir, model_dir, width=518,
                  height=294, depth_correction="cross_mean",
-                 use_fisheye3r=True, calib_file=None):
+                 use_fisheye3r=True, calib_file=None, lora_file=None):
         self.anchor_mode = "geo"
         self.night = False
         self.night_tone = "identity"
@@ -112,6 +140,11 @@ class VggtFisheye3rDepth:
             import torch as _t
             ckpt=_t.load(calib_file,map_location='cuda',weights_only=True)
             self.model.calib_tokens.load_state_dict({k.removeprefix('calib_tokens.'):v for k,v in ckpt.items()},strict=True)
+        if lora_file:
+            inject_lora(self.model)
+            ckpt=torch.load(lora_file,map_location='cuda',weights_only=True)
+            missing=self.model.load_state_dict(ckpt,strict=False)
+            print('lora loaded',len(ckpt),'missing',len(missing.missing_keys),'unexpected',missing.unexpected_keys,flush=True)
         if not use_fisheye3r:
             # 토큰을 끈 대조: 카메라 모델을 핀홀로 넘긴다.
             self.model.calib_tokens = None
@@ -210,6 +243,7 @@ def main():
     ap.add_argument("--media", type=int, default=1)
     ap.add_argument("--no-fisheye3r", type=int, default=0)
     ap.add_argument("--calib-file", default=None)
+    ap.add_argument("--lora-file", default=None)
     args = ap.parse_args()
     os.makedirs(args.out, exist_ok=True)
     start, end, stride = (int(v) for v in args.segment.split(":"))
@@ -220,7 +254,7 @@ def main():
     print("splat warmup", warmup_splat_kernel(), flush=True)
     depth_src = VggtFisheye3rDepth(
         args.fisheye3r_dir, args.model_dir, args.width,
-        args.height, use_fisheye3r=not args.no_fisheye3r, calib_file=args.calib_file)
+        args.height, use_fisheye3r=not args.no_fisheye3r, calib_file=args.calib_file, lora_file=args.lora_file)
     print("model load s", depth_src.load_s, flush=True)
     # 첫 프레임은 워밍업으로 따로 재고 본 구간에서 제외한다.
     warm_dir = os.path.join(args.data_root, args.run,
@@ -287,13 +321,13 @@ def main():
         os.makedirs(seg_dir, exist_ok=True)
         for n, (img, gt) in enumerate(zip(imgs, gts)):
             Image.fromarray(label_frame(
-                gt, img, f"vggt-fisheye3r frame {indices[n]}",
+                gt, img, f"camera3r-lora frame {indices[n]}",
                 smoothing="slerp2_ema05")).save(
                 os.path.join(seg_dir, f"frame_{n:04d}.png"))
         mid = len(indices) // 2
         Image.fromarray(label_frame(
             gts[mid], imgs[mid],
-            f"vggt-fisheye3r SSIM {metrics['ssim_mean']}",
+            f"camera3r-lora SSIM {metrics['ssim_mean']}",
             smoothing="slerp2_ema05")).save(
             os.path.join(args.out, "contact_sheet.jpg"),
             quality=88)
