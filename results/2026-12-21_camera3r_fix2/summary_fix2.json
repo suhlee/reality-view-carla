@@ -1,0 +1,194 @@
+{
+  "variants": {
+    "combo_repro": {
+      "ssim_mean": 0.4892,
+      "ssim_min": 0.4168,
+      "coverage_mean": 0.801,
+      "brightness_mean": 93.17,
+      "gt_brightness_mean": 103.1,
+      "excess_flicker_mean": 14.568,
+      "keyframe_median_ms": 319.2,
+      "edge_f1": 0.2027,
+      "post": "smooth5",
+      "splat": "scale40_tol30",
+      "offsets": [
+        0,
+        -4,
+        -8,
+        -12,
+        -16
+      ],
+      "ema_alpha": null
+    },
+    "smooth9": {
+      "ssim_mean": 0.4917,
+      "ssim_min": 0.4201,
+      "coverage_mean": 0.7958,
+      "brightness_mean": 93.26,
+      "gt_brightness_mean": 103.1,
+      "excess_flicker_mean": 14.475,
+      "keyframe_median_ms": 321.0,
+      "edge_f1": 0.1934,
+      "post": "smooth9",
+      "splat": "scale40_tol30",
+      "offsets": [
+        0,
+        -4,
+        -8,
+        -12,
+        -16
+      ],
+      "ema_alpha": null
+    },
+    "scale50": {
+      "ssim_mean": 0.5055,
+      "ssim_min": 0.4419,
+      "coverage_mean": 0.8011,
+      "brightness_mean": 93.26,
+      "gt_brightness_mean": 103.1,
+      "excess_flicker_mean": 14.316,
+      "keyframe_median_ms": 409.8,
+      "edge_f1": 0.1863,
+      "post": "smooth5",
+      "splat": "scale50_tol40",
+      "offsets": [
+        0,
+        -4,
+        -8,
+        -12,
+        -16
+      ],
+      "ema_alpha": null
+    },
+    "scale60": {
+      "ssim_mean": 0.5152,
+      "ssim_min": 0.4579,
+      "coverage_mean": 0.8011,
+      "brightness_mean": 93.38,
+      "gt_brightness_mean": 103.1,
+      "excess_flicker_mean": 14.163,
+      "keyframe_median_ms": 406.9,
+      "edge_f1": 0.1597,
+      "post": "smooth5",
+      "splat": "scale60_tol50",
+      "offsets": [
+        0,
+        -4,
+        -8,
+        -12,
+        -16
+      ],
+      "ema_alpha": null
+    },
+    "accum_1p2s": {
+      "ssim_mean": 0.498,
+      "ssim_min": 0.4233,
+      "coverage_mean": 0.7973,
+      "brightness_mean": 93.27,
+      "gt_brightness_mean": 103.1,
+      "excess_flicker_mean": 14.389,
+      "keyframe_median_ms": 471.7,
+      "edge_f1": 0.1818,
+      "post": "smooth5",
+      "splat": "scale40_tol30",
+      "offsets": [
+        0,
+        -4,
+        -8,
+        -12,
+        -16,
+        -20,
+        -24
+      ],
+      "ema_alpha": null
+    },
+    "accum_dense": {
+      "ssim_mean": 0.5053,
+      "ssim_min": 0.4476,
+      "coverage_mean": 0.7915,
+      "brightness_mean": 92.92,
+      "gt_brightness_mean": 103.1,
+      "excess_flicker_mean": 14.211,
+      "keyframe_median_ms": 920.8,
+      "edge_f1": 0.1646,
+      "post": "smooth5",
+      "splat": "scale40_tol30",
+      "offsets": [
+        0,
+        -2,
+        -4,
+        -6,
+        -8,
+        -10,
+        -12,
+        -14,
+        -16
+      ],
+      "ema_alpha": null
+    },
+    "ema03": {
+      "ssim_mean": 0.5183,
+      "ssim_min": 0.4168,
+      "coverage_mean": 0.801,
+      "brightness_mean": 92.85,
+      "gt_brightness_mean": 103.1,
+      "excess_flicker_mean": 12.759,
+      "keyframe_median_ms": 462.0,
+      "edge_f1": 0.2027,
+      "post": "smooth5",
+      "splat": "scale40_tol30",
+      "offsets": [
+        0,
+        -4,
+        -8,
+        -12,
+        -16
+      ],
+      "ema_alpha": 0.3
+    },
+    "ema02": {
+      "ssim_mean": 0.5221,
+      "ssim_min": 0.4163,
+      "coverage_mean": 0.801,
+      "brightness_mean": 93.03,
+      "gt_brightness_mean": 103.1,
+      "excess_flicker_mean": 12.597,
+      "keyframe_median_ms": 316.4,
+      "edge_f1": 0.2027,
+      "post": "smooth5",
+      "splat": "scale40_tol30",
+      "offsets": [
+        0,
+        -4,
+        -8,
+        -12,
+        -16
+      ],
+      "ema_alpha": 0.2
+    },
+    "combo_all": {
+      "ssim_mean": 0.5362,
+      "ssim_min": 0.4492,
+      "coverage_mean": 0.7974,
+      "brightness_mean": 93.01,
+      "gt_brightness_mean": 103.1,
+      "excess_flicker_mean": 12.669,
+      "keyframe_median_ms": 348.9,
+      "edge_f1": 0.1621,
+      "post": "smooth5",
+      "splat": "scale50_tol40",
+      "offsets": [
+        0,
+        -4,
+        -8,
+        -12,
+        -16,
+        -20,
+        -24
+      ],
+      "ema_alpha": 0.3
+    }
+  },
+  "best": "combo_all",
+  "da3_base_ssim": 0.5745
+}
