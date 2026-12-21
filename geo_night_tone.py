@@ -144,6 +144,18 @@ def _lut(tone):
     return np.clip(np.rint(y * 255.0), 0, 255).astype(np.uint8)
 
 
+def tone_lut(tone):
+    """점별 톤이면 256단계 룩업 테이블, 아니면 None.
+
+    GPU 경로가 CPU apply_tone과 비트 동일하게 톤을 걸 수
+    있게 공개한다 (2026-12-21 실시간 속도 최적화).
+    """
+    if tone == "identity" or tone == "histeq" \
+            or tone.startswith("clahe"):
+        return None
+    return _lut(tone)
+
+
 def _luminance(img):
     return (0.299 * img[:, :, 0] + 0.587 * img[:, :, 1]
             + 0.114 * img[:, :, 2])

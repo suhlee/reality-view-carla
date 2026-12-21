@@ -11,7 +11,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(
 from geo_night_tone import (DEFAULT_NIGHT_TONE,
                             DEFAULT_NIGHT_TONE_GAMMA,
                             DEFAULT_NIGHT_TONE_SCALE, VARIANTS,
-                            apply_night_tone, apply_tone,
+                            apply_night_tone, apply_tone, tone_lut,
                             variant_summary)
 
 
@@ -115,6 +115,18 @@ def test_default_night_tone_is_gamma025_s040():
             "gamma0.45_s0.60") in VARIANTS
 
 
+def test_tone_lut_matches_apply_tone():
+    # GPU 경로가 쓰는 룩업 테이블은 CPU apply_tone과 비트 동일
+    img = _img([[0, 10, 100], [200, 255, 37]])
+    for tone in ("gamma0.25_s0.40", "gamma0.45", "log30"):
+        lut = tone_lut(tone)
+        assert lut.shape == (256,)
+        assert (lut[img] == apply_tone(img, tone)).all()
+    assert tone_lut("identity") is None
+    assert tone_lut("histeq") is None
+    assert tone_lut("clahe") is None
+
+
 if __name__ == "__main__":
     test_identity_unchanged()
     test_gamma_lifts_dark_more_than_bright()
@@ -125,4 +137,5 @@ if __name__ == "__main__":
     test_variants_include_baseline_and_splits()
     test_variant_summary_means()
     test_default_night_tone_is_gamma025_s040()
-    print("test_geo_night_tone 9/9")
+    test_tone_lut_matches_apply_tone()
+    print("test_geo_night_tone 10/10")

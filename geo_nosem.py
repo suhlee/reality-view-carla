@@ -42,7 +42,7 @@ from geo_da3 import (DEFAULT_PROCESS_RES, LSS_VIEWS, Da3Depth,
                      image_metrics, median_filter)
 from geo_ego import draw_ego_default
 from geo_inpaint import DEFAULT_HOLE_FILL, fill_holes
-from geo_night_tone import DEFAULT_NIGHT_TONE, apply_tone
+from geo_night_tone import DEFAULT_NIGHT_TONE, apply_tone, tone_lut
 from geo_reproject import (DYNAMIC_TAGS, EGO_HALF, GT_FOV, GT_PITCH,
                            GT_POS, GT_YAW, ego_matrix, load_meta,
                            splat, transform_points)
@@ -281,17 +281,13 @@ def da3_target_size(w, h, process_res, patch=14):
     return max(patch, nearest(w)), max(patch, nearest(h))
 
 
-def gpu_preprocess(torch, arrs, process_res, mode="gpu_area"):
-    """뷰 uint8 배열 목록 -> (B,1,3,H,W) 정규화 GPU 텐서.
-
-    gpu_area가 기본값이다. gpu_bilinear는 비교용이다.
-    """
+def gpu_preprocess_tensor(torch, x, process_res, mode="gpu_area"):
+    """GPU uint8 뷰 텐서 (B,H,W,3) -> (B,1,3,H,W) 정규화 텐서."""
     import torch.nn.functional as F
     if mode not in ("gpu_area", "gpu_bilinear"):
         raise ValueError(mode)
-    h, w = arrs[0].shape[:2]
+    h, w = x.shape[1], x.shape[2]
     tw, th = da3_target_size(w, h, process_res)
-    x = torch.from_numpy(np.stack(arrs)).cuda()
     x = x.permute(0, 3, 1, 2).float() / 255.0
     if (tw, th) != (w, h):
         if mode == "gpu_area":
@@ -303,6 +299,15 @@ def gpu_preprocess(torch, arrs, process_res, mode="gpu_area"):
     std = torch.tensor(_IMAGENET_STD, device="cuda").view(1, 3, 1, 1)
     x = (x - mean) / std
     return x[:, None].contiguous()
+
+
+def gpu_preprocess(torch, arrs, process_res, mode="gpu_area"):
+    """뷰 uint8 배열 목록 -> (B,1,3,H,W) 정규화 GPU 텐서.
+
+    gpu_area가 기본값이다. gpu_bilinear는 비교용이다.
+    """
+    x = torch.from_numpy(np.stack(arrs)).cuda()
+    return gpu_preprocess_tensor(torch, x, process_res, mode)
 
 
 def stride_step(n, max_n):
@@ -544,6 +549,9 @@ class Da3DepthMode(Da3Depth):
         self._batch_preds = {}
         self._gpu_preds = {}
         self._geom_gpu = {}
+        self._unfold_idx_gpu = {}
+        self._tone_lut_gpu = {}
+        self._img_gpu_cache = {}
         self._cache = {}
         self._rgb_small_cache = {}
         self._img_cache = {}
@@ -669,6 +677,53 @@ class Da3DepthMode(Da3Depth):
             if todo:
                 self._batch_predict(frame_dir, todo)
 
+    def _unfold_indices(self, name, img_shape):
+        """뷰별 어안 평탄 인덱스 GPU 텐서 (리그 고정, 캐시)."""
+        h, w = img_shape[:2]
+        key = (name, h, w, self.unfold_w, self.unfold_h,
+               rig_key(self.rig), self.fisheye_fov_deg,
+               tuple(self.views))
+        if key in self._unfold_idx_gpu:
+            return self._unfold_idx_gpu[key]
+        idxs = []
+        for view_name in self.views:
+            yaw, pitch = VIEWS[view_name]
+            gkey = (name, yaw, pitch, self.unfold_w,
+                    self.unfold_h, 90.0, h, w, rig_key(self.rig),
+                    self.fisheye_fov_deg)
+            cached = da3_multiview._unfold_geom_cache.get(gkey)
+            if cached is None:
+                dummy = np.zeros((h, w, 3), dtype=np.uint8)
+                unfold_view(dummy, None, name, yaw, pitch,
+                            out_w=self.unfold_w,
+                            out_h=self.unfold_h, rig=self.rig,
+                            fisheye_fov_deg=self.fisheye_fov_deg)
+                cached = da3_multiview._unfold_geom_cache[gkey]
+            idxs.append(self.torch.from_numpy(
+                np.ascontiguousarray(cached[2]["_flat_idx"])).cuda())
+        self._unfold_idx_gpu[key] = idxs
+        return idxs
+
+    def _toned_gpu_img(self, frame_dir, name, img):
+        """톤 적용된 어안 이미지를 GPU에 올린다 (LUT 비트 동일).
+
+        점별 톤이 아니면 None을 반환해 CPU 경로로 폴백한다.
+        결과는 _fused_gpu의 색상 축소본이 재사용한다.
+        """
+        torch = self.torch
+        x = torch.from_numpy(np.ascontiguousarray(img)).cuda()
+        if self.night_tone != "identity":
+            lut = self._tone_lut_gpu.get(self.night_tone)
+            if lut is None:
+                lut_np = tone_lut(self.night_tone)
+                if lut_np is None:
+                    return None
+                lut = torch.from_numpy(lut_np).cuda()
+                self._tone_lut_gpu[self.night_tone] = lut
+            x = lut[x.long()]
+        self._img_gpu_cache[(self.night_tone, frame_dir, name)] = x
+        return x
+
     def _batch_predict(self, frame_dir, names):
         """names 카메라들의 가상 핀홀 뷰를 B 차원 배치로 추론한다.
 
@@ -677,12 +732,31 @@ class Da3DepthMode(Da3Depth):
         키로 뷰 순서대로 보관한다.
         """
         arrs, owners = [], []
+        view_tensors = []
+        # GPU 전개 (2026-12-21): 어안 이미지를 한 번만 올려
+        # 캐시된 평탄 인덱스로 뷰를 모은다. CPU np.take와
+        # 같은 최근접 샘플링이라 입력이 비트 동일하고, 뷰
+        # 배열의 호스트 복사·스택이 사라진다.
+        use_gpu_unfold = (self.preprocess != "cpu_batch"
+                          and _cuda_available()
+                          and (self.night_tone == "identity"
+                               or tone_lut(self.night_tone)
+                               is not None))
         for name in names:
             img = self._img_cache.get((frame_dir, name))
             if img is None:
                 img = np.asarray(Image.open(
                     os.path.join(frame_dir, f"{name}.png")).convert("RGB"))
                 self._img_cache[(frame_dir, name)] = img
+            if use_gpu_unfold:
+                x = self._toned_gpu_img(frame_dir, name, img)
+                flat = x.reshape(-1, 3)
+                for idx in self._unfold_indices(name, img.shape):
+                    view_tensors.append(
+                        flat.index_select(0, idx).reshape(
+                            self.unfold_h, self.unfold_w, 3))
+                    owners.append(name)
+                continue
             if self.night_tone != "identity":
                 img = apply_tone(img, self.night_tone)
             for view_name in self.views:
@@ -692,7 +766,12 @@ class Da3DepthMode(Da3Depth):
                                    fisheye_fov_deg=self.fisheye_fov_deg)
                 arrs.append(view["image"])
                 owners.append(name)
-        if self.preprocess == "cpu_batch":
+        n_views_total = len(owners)
+        if use_gpu_unfold and view_tensors:
+            batch = gpu_preprocess_tensor(
+                self.torch, self.torch.stack(view_tensors),
+                self.process_res, self.preprocess)
+        elif self.preprocess == "cpu_batch":
             # 비교용: 뷰별 CPU 전처리 (gpu_area 확정 전 기본).
             tensors = []
             for arr in arrs:
@@ -710,8 +789,8 @@ class Da3DepthMode(Da3Depth):
         t0 = time.time()
         out = self._forward(batch)
         self.torch.cuda.synchronize()
-        per_view_ms = (time.time() - t0) * 1000 / len(arrs)
-        self.infer_ms.extend([per_view_ms] * len(arrs))
+        per_view_ms = (time.time() - t0) * 1000 / n_views_total
+        self.infer_ms.extend([per_view_ms] * n_views_total)
         depth_t = out["depth"][:, 0].float()
         if self.fused == "gpu":
             # 깊이를 GPU에 둔 채 전개 해상도로 확대한다
@@ -732,10 +811,10 @@ class Da3DepthMode(Da3Depth):
             return
         depth = depth_t.cpu().numpy()
         grouped = {name: [] for name in names}
-        for name, arr, d in zip(owners, arrs, depth):
-            if d.shape != arr.shape[:2]:
+        for name, d in zip(owners, depth):
+            if d.shape != (self.unfold_h, self.unfold_w):
                 d = np.asarray(Image.fromarray(d).resize(
-                    (arr.shape[1], arr.shape[0]), Image.BILINEAR))
+                    (self.unfold_w, self.unfold_h), Image.BILINEAR))
             grouped[name].append(d.astype(np.float32))
         for name, preds in grouped.items():
             self._batch_preds[(self.night_tone, frame_dir, name)] = preds
@@ -782,7 +861,7 @@ class Da3DepthMode(Da3Depth):
         removed = 0
         for cache in (self._cache, self._rgb_small_cache,
                       self._img_cache, self._batch_preds,
-                      self._gpu_preds):
+                      self._gpu_preds, self._img_gpu_cache):
             for key in list(cache):
                 if frame_dir in key:
                     del cache[key]
@@ -845,25 +924,22 @@ class Da3DepthMode(Da3Depth):
                  & (pred > 0) & (cos_axis > 0.2)
                  & (ground_t > 2) & (ground_t < 25))
         mask = torch.zeros_like(valid)
-        if int(valid.sum()) < 50:
-            return mask
         # fused_fast는 앵커 표본을 ::4로 줄인다 (combo 기본값).
         step = 4 if self.fused_fast else 2
         sub = torch.zeros_like(valid)
         sub[::step, ::step] = valid[::step, ::step]
         log_sub = torch.log(ground_t[sub] * cos_axis[sub] / pred[sub])
-        lo = float(torch.quantile(log_sub, 0.01))
-        hi = float(torch.quantile(log_sub, 0.99))
-        edges = np.arange(lo, hi + 0.05, 0.05)
-        if len(edges) < 2:
+        if len(log_sub) < 4:
             return mask
-        hist = torch.histc(log_sub, bins=len(edges) - 1,
-                           min=float(edges[0]),
-                           max=float(edges[-1]))
-        threshold = max(0.3 * float(hist.max()), 5)
+        # 고정 구간 히스토그램 (2026-12-21): 분위수 2회와
+        # 유효 개수 동기화를 없앤다. 구간 폭 0.05는 기존과
+        # 같고, 지면 클러스터(log 비율 약 0 근처)는 구간
+        # 안에 충분히 들어간다.
+        hist = torch.histc(log_sub, bins=120, min=-3.0, max=3.0)
+        threshold = torch.clamp(0.3 * hist.max(), min=5)
         first = int(torch.argmax((hist >= threshold).int()))
-        in_peak = (log_sub >= float(edges[first])) & \
-            (log_sub < float(edges[first]) + 0.2)
+        peak_lo = -3.0 + 0.05 * first
+        in_peak = (log_sub >= peak_lo) & (log_sub < peak_lo + 0.2)
         center = float(torch.median(log_sub[in_peak]))
         ratio = ground_t * cos_axis / pred
         keep = valid & (ratio > math.exp(center - 0.35)) \
@@ -1014,10 +1090,9 @@ class Da3DepthMode(Da3Depth):
             [v for pair in indep_params for v in pair],
             dtype=dtype, device="cuda")
         theta = theta0.clone()
-        scale = torch.tensor(
-            [max(abs(a), 0.1) if k % 2 == 0 else 1.0
-             for k, a in enumerate(theta0.tolist())],
-            dtype=dtype, device="cuda")
+        # tolist 동기화 없이 텐서로 계산 (2026-12-21).
+        scale = torch.ones_like(theta0)
+        scale[0::2] = torch.clamp(theta0[0::2].abs(), min=0.1)
         prior_weight = 50.0
         prior_diag = prior_weight / scale ** 2
         # fused_fast는 IRLS 2회, 기존 경로는 4회다.
@@ -1031,11 +1106,10 @@ class Da3DepthMode(Da3Depth):
             aty = design.T @ (w * rhs)
             ata[range(len(theta)), range(len(theta))] += prior_diag
             aty = aty + prior_weight * theta0 / scale ** 2
-            theta_new = torch.linalg.solve(ata, aty)
-            if float((theta_new - theta).abs().max()) < 1e-10:
-                theta = theta_new
-                break
-            theta = theta_new
+            # 수렴 조기 종료 동기화를 없앤다. 반복 횟수는
+            # 고정이라 결과는 조기 종료 시와 같다 (수렴 뒤
+            # 추가 반복은 theta를 바꾸지 않는다).
+            theta = torch.linalg.solve(ata, aty)
         vals = theta.tolist()
         return [(float(vals[2 * v]), float(vals[2 * v + 1]))
                 for v in range(n_view)]
@@ -1044,13 +1118,22 @@ class Da3DepthMode(Da3Depth):
         torch = self.torch
         import torch.nn.functional as F
         img = self._img_cache.pop((frame_dir, name), None)
-        if img is None:
-            img = np.asarray(Image.open(
-                os.path.join(frame_dir, f"{name}.png")).convert("RGB"))
-        if self.night_tone != "identity":
-            img = apply_tone(img, self.night_tone)
+        # GPU 전개가 올려 둔 톤 적용 이미지가 있으면 재사용한다
+        # (CPU 톤 LUT 재적용 + 재업로드 제거, 2026-12-21).
+        x = self._img_gpu_cache.pop(
+            (self.night_tone, frame_dir, name), None)
+        if x is not None:
+            img_shape = tuple(x.shape)
+        else:
+            if img is None:
+                img = np.asarray(Image.open(
+                    os.path.join(frame_dir, f"{name}.png"))
+                    .convert("RGB"))
+            if self.night_tone != "identity":
+                img = apply_tone(img, self.night_tone)
+            img_shape = img.shape
+            x = torch.from_numpy(np.ascontiguousarray(img)).cuda()
         # 색상 축소본도 GPU에서 만든다 (PIL 리사이즈 제거).
-        x = torch.from_numpy(np.ascontiguousarray(img)).cuda()
         x = x.permute(2, 0, 1)[None].float()
         small = F.interpolate(x, size=(TARGET_H, TARGET_W),
                               mode="bilinear", align_corners=False,
@@ -1063,17 +1146,19 @@ class Da3DepthMode(Da3Depth):
         if key not in self._gpu_preds:
             self._batch_predict(frame_dir, [name])
         preds_t = self._gpu_preds[key]
-        geoms, pairs = self._geometry(name, img.shape)
+        geoms, pairs = self._geometry(name, img_shape)
         preds = [preds_t[v] for v in range(len(self.views))]
-        masks, indep_params, anchor_frac = [], [], []
+        masks, indep_params = [], []
         for v in range(len(self.views)):
             mask = self._anchor_mask_gpu(
                 preds[v], geoms[v]["cos"], geoms[v]["ground_t"])
             masks.append(mask)
-            anchor_frac.append(float(mask.float().mean()))
             indep_params.append(self._align_gpu(
                 preds[v], geoms[v]["cos"], geoms[v]["ground_t"],
                 mask))
+        # 뷰별 동기화 4회 -> 카메라당 1회 (2026-12-21).
+        anchor_frac = torch.stack(masks).float().mean(
+            dim=(1, 2)).tolist()
         params = self._joint_gpu(preds, geoms, masks, indep_params,
                                  pairs)
         # fused_fast는 log 가중 누적도 float32다.
