@@ -1,0 +1,326 @@
+{
+  "variants": {
+    "head_best": {
+      "ssim_mean": 0.6041,
+      "ssim_min": 0.5776,
+      "coverage_mean": 0.9041,
+      "brightness_mean": 93.83,
+      "gt_brightness_mean": 103.1,
+      "excess_flicker_mean": 12.683,
+      "keyframe_median_ms": 269.0,
+      "edge_f1": 0.1186,
+      "edge_f1_key": 0.149,
+      "edge_retention_disp": 1.1147,
+      "edge_retention_key": 0.8361,
+      "delta_vs_main_base": 0.0288,
+      "delta_vs_main_no2": 0.0138,
+      "delta_vs_main_no4": 0.0127,
+      "sidecar_diag": {
+        "n": 10876.02,
+        "gt_lum": 50.13,
+        "res_lum": 75.04,
+        "mae": 25.89
+      },
+      "render_median_ms": 148.0
+    },
+    "sam_pin_only_s08_o05": {
+      "ssim_mean": 0.6026,
+      "ssim_min": 0.5764,
+      "coverage_mean": 0.9036,
+      "brightness_mean": 93.88,
+      "gt_brightness_mean": 103.1,
+      "excess_flicker_mean": 12.714,
+      "keyframe_median_ms": 271.5,
+      "edge_f1": 0.1186,
+      "edge_f1_key": 0.149,
+      "edge_retention_disp": 1.1147,
+      "edge_retention_key": 0.8361,
+      "delta_vs_main_base": 0.0273,
+      "delta_vs_main_no2": 0.0123,
+      "delta_vs_main_no4": 0.0112,
+      "sidecar_diag": {
+        "n": 10876.02,
+        "gt_lum": 50.13,
+        "res_lum": 75.17,
+        "mae": 26.02
+      },
+      "render_median_ms": 150.5
+    },
+    "sam_pin_only_s06_o10": {
+      "ssim_mean": 0.6004,
+      "ssim_min": 0.5741,
+      "coverage_mean": 0.9021,
+      "brightness_mean": 93.92,
+      "gt_brightness_mean": 103.1,
+      "excess_flicker_mean": 12.738,
+      "keyframe_median_ms": 273.2,
+      "edge_f1": 0.1186,
+      "edge_f1_key": 0.1496,
+      "edge_retention_disp": 1.1147,
+      "edge_retention_key": 0.8395,
+      "delta_vs_main_base": 0.0251,
+      "delta_vs_main_no2": 0.0101,
+      "delta_vs_main_no4": 0.009,
+      "sidecar_diag": {
+        "n": 10876.02,
+        "gt_lum": 50.13,
+        "res_lum": 75.24,
+        "mae": 26.11
+      },
+      "render_median_ms": 152.2
+    },
+    "sam_pin_only_s08_o10_off15": {
+      "ssim_mean": 0.6018,
+      "ssim_min": 0.5743,
+      "coverage_mean": 0.9038,
+      "brightness_mean": 93.96,
+      "gt_brightness_mean": 103.1,
+      "excess_flicker_mean": 12.76,
+      "keyframe_median_ms": 271.7,
+      "edge_f1": 0.1186,
+      "edge_f1_key": 0.149,
+      "edge_retention_disp": 1.1147,
+      "edge_retention_key": 0.8361,
+      "delta_vs_main_base": 0.0265,
+      "delta_vs_main_no2": 0.0115,
+      "delta_vs_main_no4": 0.0104,
+      "sidecar_diag": {
+        "n": 10876.02,
+        "gt_lum": 50.13,
+        "res_lum": 75.45,
+        "mae": 26.31
+      },
+      "render_median_ms": 150.7
+    },
+    "sam_pin_only_s12_o05": {
+      "ssim_mean": 0.604,
+      "ssim_min": 0.5769,
+      "coverage_mean": 0.9049,
+      "brightness_mean": 93.93,
+      "gt_brightness_mean": 103.1,
+      "excess_flicker_mean": 12.732,
+      "keyframe_median_ms": 272.3,
+      "edge_f1": 0.1186,
+      "edge_f1_key": 0.149,
+      "edge_retention_disp": 1.1147,
+      "edge_retention_key": 0.8361,
+      "delta_vs_main_base": 0.0287,
+      "delta_vs_main_no2": 0.0137,
+      "delta_vs_main_no4": 0.0126,
+      "sidecar_diag": {
+        "n": 10876.02,
+        "gt_lum": 50.13,
+        "res_lum": 75.29,
+        "mae": 26.13
+      },
+      "render_median_ms": 151.3
+    },
+    "geom_and_sam_pin_s08_o05": {
+      "ssim_mean": 0.6041,
+      "ssim_min": 0.5774,
+      "coverage_mean": 0.9041,
+      "brightness_mean": 93.83,
+      "gt_brightness_mean": 103.1,
+      "excess_flicker_mean": 12.683,
+      "keyframe_median_ms": 272.9,
+      "edge_f1": 0.1186,
+      "edge_f1_key": 0.149,
+      "edge_retention_disp": 1.1147,
+      "edge_retention_key": 0.8361,
+      "delta_vs_main_base": 0.0288,
+      "delta_vs_main_no2": 0.0138,
+      "delta_vs_main_no4": 0.0127,
+      "sidecar_diag": {
+        "n": 10876.02,
+        "gt_lum": 50.13,
+        "res_lum": 75.04,
+        "mae": 25.89
+      },
+      "render_median_ms": 151.9
+    },
+    "geom_and_sam_pin_s06_o10": {
+      "ssim_mean": 0.604,
+      "ssim_min": 0.5772,
+      "coverage_mean": 0.9041,
+      "brightness_mean": 93.84,
+      "gt_brightness_mean": 103.1,
+      "excess_flicker_mean": 12.684,
+      "keyframe_median_ms": 273.4,
+      "edge_f1": 0.1186,
+      "edge_f1_key": 0.149,
+      "edge_retention_disp": 1.1147,
+      "edge_retention_key": 0.8361,
+      "delta_vs_main_base": 0.0287,
+      "delta_vs_main_no2": 0.0137,
+      "delta_vs_main_no4": 0.0126,
+      "sidecar_diag": {
+        "n": 10876.02,
+        "gt_lum": 50.13,
+        "res_lum": 75.04,
+        "mae": 25.89
+      },
+      "render_median_ms": 152.4
+    },
+    "geom_and_sam_pin_s08_o10_off15": {
+      "ssim_mean": 0.6041,
+      "ssim_min": 0.5773,
+      "coverage_mean": 0.9041,
+      "brightness_mean": 93.84,
+      "gt_brightness_mean": 103.1,
+      "excess_flicker_mean": 12.683,
+      "keyframe_median_ms": 273.4,
+      "edge_f1": 0.1186,
+      "edge_f1_key": 0.149,
+      "edge_retention_disp": 1.1147,
+      "edge_retention_key": 0.8361,
+      "delta_vs_main_base": 0.0288,
+      "delta_vs_main_no2": 0.0138,
+      "delta_vs_main_no4": 0.0127,
+      "sidecar_diag": {
+        "n": 10876.02,
+        "gt_lum": 50.13,
+        "res_lum": 75.05,
+        "mae": 25.9
+      },
+      "render_median_ms": 152.4
+    },
+    "geom_and_sam_pin_s12_o05": {
+      "ssim_mean": 0.6041,
+      "ssim_min": 0.5775,
+      "coverage_mean": 0.9042,
+      "brightness_mean": 93.83,
+      "gt_brightness_mean": 103.1,
+      "excess_flicker_mean": 12.685,
+      "keyframe_median_ms": 273.6,
+      "edge_f1": 0.1186,
+      "edge_f1_key": 0.149,
+      "edge_retention_disp": 1.1147,
+      "edge_retention_key": 0.8361,
+      "delta_vs_main_base": 0.0288,
+      "delta_vs_main_no2": 0.0138,
+      "delta_vs_main_no4": 0.0127,
+      "sidecar_diag": {
+        "n": 10876.02,
+        "gt_lum": 50.13,
+        "res_lum": 75.04,
+        "mae": 25.89
+      },
+      "render_median_ms": 152.6
+    },
+    "sam_pin_nonground_s08_o05": {
+      "ssim_mean": 0.6033,
+      "ssim_min": 0.5768,
+      "coverage_mean": 0.9038,
+      "brightness_mean": 93.86,
+      "gt_brightness_mean": 103.1,
+      "excess_flicker_mean": 12.695,
+      "keyframe_median_ms": 273.7,
+      "edge_f1": 0.1186,
+      "edge_f1_key": 0.149,
+      "edge_retention_disp": 1.1147,
+      "edge_retention_key": 0.8361,
+      "delta_vs_main_base": 0.028,
+      "delta_vs_main_no2": 0.013,
+      "delta_vs_main_no4": 0.0119,
+      "sidecar_diag": {
+        "n": 10876.02,
+        "gt_lum": 50.13,
+        "res_lum": 75.12,
+        "mae": 25.97
+      },
+      "render_median_ms": 152.7
+    },
+    "sam_pin_nonground_s06_o10": {
+      "ssim_mean": 0.6023,
+      "ssim_min": 0.5756,
+      "coverage_mean": 0.9029,
+      "brightness_mean": 93.89,
+      "gt_brightness_mean": 103.1,
+      "excess_flicker_mean": 12.703,
+      "keyframe_median_ms": 273.9,
+      "edge_f1": 0.1186,
+      "edge_f1_key": 0.1495,
+      "edge_retention_disp": 1.1147,
+      "edge_retention_key": 0.8389,
+      "delta_vs_main_base": 0.027,
+      "delta_vs_main_no2": 0.012,
+      "delta_vs_main_no4": 0.0109,
+      "sidecar_diag": {
+        "n": 10876.02,
+        "gt_lum": 50.13,
+        "res_lum": 75.12,
+        "mae": 25.98
+      },
+      "render_median_ms": 152.9
+    },
+    "sam_pin_nonground_s08_o10_off15": {
+      "ssim_mean": 0.6032,
+      "ssim_min": 0.5759,
+      "coverage_mean": 0.904,
+      "brightness_mean": 93.89,
+      "gt_brightness_mean": 103.1,
+      "excess_flicker_mean": 12.705,
+      "keyframe_median_ms": 273.5,
+      "edge_f1": 0.1186,
+      "edge_f1_key": 0.149,
+      "edge_retention_disp": 1.1147,
+      "edge_retention_key": 0.8361,
+      "delta_vs_main_base": 0.0279,
+      "delta_vs_main_no2": 0.0129,
+      "delta_vs_main_no4": 0.0118,
+      "sidecar_diag": {
+        "n": 10876.02,
+        "gt_lum": 50.13,
+        "res_lum": 75.37,
+        "mae": 26.21
+      },
+      "render_median_ms": 152.5
+    },
+    "sam_pin_nonground_s12_o05": {
+      "ssim_mean": 0.6041,
+      "ssim_min": 0.5773,
+      "coverage_mean": 0.9047,
+      "brightness_mean": 93.81,
+      "gt_brightness_mean": 103.1,
+      "excess_flicker_mean": 12.706,
+      "keyframe_median_ms": 273.7,
+      "edge_f1": 0.1186,
+      "edge_f1_key": 0.149,
+      "edge_retention_disp": 1.1147,
+      "edge_retention_key": 0.8361,
+      "delta_vs_main_base": 0.0288,
+      "delta_vs_main_no2": 0.0138,
+      "delta_vs_main_no4": 0.0127,
+      "sidecar_diag": {
+        "n": 10876.02,
+        "gt_lum": 50.13,
+        "res_lum": 75.14,
+        "mae": 25.97
+      },
+      "render_median_ms": 152.7
+    }
+  },
+  "quality": {
+    "sam_pinhole_object": {
+      "pred_frac": 0.275,
+      "gt_frac": 0.0098,
+      "precision": 0.0149,
+      "recall": 0.4191,
+      "iou": 0.0145
+    },
+    "geom_and_sam_pinhole": {
+      "pred_frac": 0.0038,
+      "gt_frac": 0.0098,
+      "precision": 0.0769,
+      "recall": 0.0141,
+      "iou": 0.0099
+    },
+    "sam_pinhole_nonground": {
+      "pred_frac": 0.054,
+      "gt_frac": 0.0098,
+      "precision": 0.0664,
+      "recall": 0.391,
+      "iou": 0.0594
+    }
+  }
+}
