@@ -1,0 +1,164 @@
+{
+  "base": {
+    "subset": {
+      "ssim": 0.5259,
+      "edge_f1": 0.1805,
+      "hole_mae": 71.9376
+    },
+    "full": {
+      "ssim": 0.5286,
+      "edge_f1": 0.1831,
+      "hole_mae": 69.4596
+    },
+    "display": {
+      "ssim_mean": 0.5706,
+      "ssim_min": 0.5149,
+      "coverage_mean": 0.878,
+      "brightness_mean": 99.07,
+      "gt_brightness_mean": 103.1,
+      "excess_flicker_mean": 12.64,
+      "edge_f1": 0.1064
+    }
+  },
+  "dil15_mild": {
+    "subset": {
+      "ssim": 0.5262,
+      "edge_f1": 0.1774,
+      "hole_mae": 69.6673
+    },
+    "full": {
+      "ssim": 0.5289,
+      "edge_f1": 0.1783,
+      "hole_mae": 67.4978
+    },
+    "mask_frac": 0.0744,
+    "hole_frac": 0.0248,
+    "raw_observed_mae": 2.143,
+    "raw_observed_changed_frac": 0.9558,
+    "observed_deform_frac": 0.0,
+    "repair_ms_median": 10267.8,
+    "n_repaired": 26,
+    "display": {
+      "ssim_mean": 0.5711,
+      "ssim_min": 0.5152,
+      "coverage_mean": 0.878,
+      "brightness_mean": 99.02,
+      "gt_brightness_mean": 103.1,
+      "excess_flicker_mean": 12.636,
+      "edge_f1": 0.1053
+    },
+    "delta_ssim_vs_no7": 0.0005,
+    "delta_ssim_vs_base": -0.0042,
+    "edge_retention": 0.9897,
+    "edge_retention_vs_base": 0.9897,
+    "gate_pass": false
+  },
+  "dil31_mild": {
+    "subset": {
+      "ssim": 0.5267,
+      "edge_f1": 0.1754,
+      "hole_mae": 69.4501
+    },
+    "full": {
+      "ssim": 0.5294,
+      "edge_f1": 0.1751,
+      "hole_mae": 67.3875
+    },
+    "mask_frac": 0.1334,
+    "hole_frac": 0.0248,
+    "raw_observed_mae": 2.145,
+    "raw_observed_changed_frac": 0.9546,
+    "observed_deform_frac": 0.0,
+    "repair_ms_median": 10259.6,
+    "n_repaired": 26,
+    "display": {
+      "ssim_mean": 0.5714,
+      "ssim_min": 0.5155,
+      "coverage_mean": 0.878,
+      "brightness_mean": 98.99,
+      "gt_brightness_mean": 103.1,
+      "excess_flicker_mean": 12.635,
+      "edge_f1": 0.105
+    },
+    "delta_ssim_vs_no7": 0.0008,
+    "delta_ssim_vs_base": -0.0039,
+    "edge_retention": 0.9868,
+    "edge_retention_vs_base": 0.9868,
+    "gate_pass": false
+  },
+  "edge1_mild": {
+    "subset": {
+      "ssim": 0.5194,
+      "edge_f1": 0.1963,
+      "hole_mae": 70.3165
+    },
+    "mask_frac": 0.1819,
+    "hole_frac": 0.0243,
+    "raw_observed_mae": 3.722,
+    "raw_observed_changed_frac": 0.9651,
+    "observed_deform_frac": 0.0,
+    "repair_ms_median": 10144.5,
+    "n_repaired": 5
+  },
+  "hole_mild": {
+    "subset": {
+      "ssim": 0.526,
+      "edge_f1": 0.1809,
+      "hole_mae": 70.3725
+    },
+    "mask_frac": 0.0243,
+    "hole_frac": 0.0243,
+    "raw_observed_mae": 2.151,
+    "raw_observed_changed_frac": 0.957,
+    "observed_deform_frac": 0.0,
+    "repair_ms_median": 10647.0,
+    "n_repaired": 5
+  },
+  "hole_mild_s8": {
+    "subset": {
+      "ssim": 0.526,
+      "edge_f1": 0.1809,
+      "hole_mae": 70.701
+    },
+    "full": {
+      "ssim": 0.5285,
+      "edge_f1": 0.1837,
+      "hole_mae": 68.1839
+    },
+    "mask_frac": 0.0248,
+    "hole_frac": 0.0248,
+    "raw_observed_mae": 2.172,
+    "raw_observed_changed_frac": 0.9555,
+    "observed_deform_frac": 0.0,
+    "repair_ms_median": 5225.5,
+    "n_repaired": 26,
+    "display": {
+      "ssim_mean": 0.5706,
+      "ssim_min": 0.5149,
+      "coverage_mean": 0.878,
+      "brightness_mean": 99.03,
+      "gt_brightness_mean": 103.1,
+      "excess_flicker_mean": 12.639,
+      "edge_f1": 0.1065
+    },
+    "delta_ssim_vs_no7": 0.0,
+    "delta_ssim_vs_base": -0.0047,
+    "edge_retention": 1.0009,
+    "edge_retention_vs_base": 1.0009,
+    "gate_pass": false
+  },
+  "hole_strong": {
+    "subset": {
+      "ssim": 0.5259,
+      "edge_f1": 0.1806,
+      "hole_mae": 70.3918
+    },
+    "mask_frac": 0.0243,
+    "hole_frac": 0.0243,
+    "raw_observed_mae": 2.179,
+    "raw_observed_changed_frac": 0.9571,
+    "observed_deform_frac": 0.0,
+    "repair_ms_median": 14105.2,
+    "n_repaired": 5
+  }
+}
