@@ -1,0 +1,4 @@
+{"track":"sub","depth_log_mae":{"ft1000":0.132,"plain2000":0.1064,"smooth2000":0.1076},
+"screen_conf065":{"ft1000":{"ssim":0.5884,"coverage":0.8372,"edge_key":0.1728},
+"plain":{"ssim":0.5902,"coverage":0.8333,"edge_key":0.1647},
+"smooth":{"ssim":0.5926,"coverage":0.8242,"edge_key":0.1466}}}
