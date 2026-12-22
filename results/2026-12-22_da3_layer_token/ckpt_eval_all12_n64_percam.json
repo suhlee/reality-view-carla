@@ -1,0 +1,40 @@
+{
+  "all12_n64_percam_s200": {
+    "ssim_mean": 0.4364,
+    "ssim_min": 0.3315,
+    "coverage_mean": 0.8232,
+    "brightness_mean": 99.28,
+    "gt_brightness_mean": 103.1,
+    "excess_flicker_mean": 15.636,
+    "keyframe_median_ms": 364.6,
+    "edge_f1": 0.1879,
+    "edge_f1_key": 0.3654,
+    "edge_retention_disp": 1.766,
+    "edge_retention_key": 2.0505,
+    "delta_ssim_vs_base": -0.1389,
+    "gate_pass": false,
+    "infer_ms": 239.9,
+    "keyframe_ms_median": 364.6,
+    "scale_median": 9.171,
+    "scale_iqr": 0.2669
+  },
+  "all12_n64_percam_s500": {
+    "ssim_mean": 0.4402,
+    "ssim_min": 0.341,
+    "coverage_mean": 0.8334,
+    "brightness_mean": 100.65,
+    "gt_brightness_mean": 103.1,
+    "excess_flicker_mean": 15.526,
+    "keyframe_median_ms": 374.4,
+    "edge_f1": 0.1567,
+    "edge_f1_key": 0.3587,
+    "edge_retention_disp": 1.4727,
+    "edge_retention_key": 2.0129,
+    "delta_ssim_vs_base": -0.1351,
+    "gate_pass": false,
+    "infer_ms": 241.6,
+    "keyframe_ms_median": 374.4,
+    "scale_median": 8.1606,
+    "scale_iqr": 0.3362
+  }
+}
