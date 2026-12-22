@@ -1,0 +1,59 @@
+{
+  "old": {
+    "base_da3_pointcloud": 0.5745,
+    "no2_da3_3dgs_best": 0.5891,
+    "no4_vggt_pointcloud_best": 0.5848
+  },
+  "ego_separated": {
+    "base_da3_pointcloud": {
+      "ssim_mean": 0.5753,
+      "ssim_min": 0.553,
+      "coverage_mean": 0.9025,
+      "brightness_mean": 96.0,
+      "gt_brightness_mean": 103.1,
+      "excess_flicker_mean": 12.915,
+      "keyframe_median_ms": 253.3,
+      "edge_f1": 0.1064,
+      "edge_f1_key": 0.1782,
+      "render_median_ms": 39.2,
+      "old_ssim": 0.5745,
+      "delta_vs_old": 0.0008
+    },
+    "no2_da3_3dgs_best": {
+      "ssim_mean": 0.5903,
+      "ssim_min": 0.569,
+      "coverage_mean": 0.8896,
+      "brightness_mean": 97.63,
+      "gt_brightness_mean": 103.1,
+      "excess_flicker_mean": 12.92,
+      "keyframe_median_ms": 369.1,
+      "edge_f1": 0.1126,
+      "edge_f1_key": 0.1438,
+      "render_median_ms": 159.1,
+      "gaussians_median": 268744,
+      "build_ms_median": 27.9,
+      "gs_render_ms_median": 40.3,
+      "edge_retention_disp": 1.0613,
+      "edge_retention_key": 0.8097,
+      "delta_ssim_vs_base": 0.0158,
+      "gate_pass": true,
+      "old_ssim": 0.5891,
+      "delta_vs_old": 0.0012
+    },
+    "no4_vggt_pointcloud_best": {
+      "ssim_mean": 0.5914,
+      "ssim_min": 0.5563,
+      "coverage_mean": 0.8377,
+      "brightness_mean": 98.35,
+      "gt_brightness_mean": 103.1,
+      "excess_flicker_mean": 12.685,
+      "keyframe_median_ms": 179.4,
+      "edge_f1": 0.1157,
+      "edge_f1_key": 0.1713,
+      "render_median_ms": 149.0,
+      "old_ssim": 0.5848,
+      "delta_vs_old": 0.0066
+    }
+  },
+  "peak_vram_mib": 6110
+}

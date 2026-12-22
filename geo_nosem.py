@@ -2920,7 +2920,9 @@ class PointCacheGpu(PointCache):
 def render(points, colors, modes=("soft_r2", "soft_r3", "median5"),
            hole_fill=DEFAULT_HOLE_FILL, return_zbuf=False,
            ego_brightness=1.0, render_mode=DEFAULT_RENDER_MODE,
-           splat_mode=DEFAULT_SPLAT_MODE):
+           splat_mode=DEFAULT_SPLAT_MODE, ego=True):
+    # ego=False: 자차 분리 합성(2026-12-22 Lee 지시) — 주변 장면만
+    # 그리고, 자차는 평활 이후 geo_ego_separated로 불투명 합성한다.
     """최종 렌더. 기본은 both(2026-12-20 Lee 결정)다.
 
     both = 스플랫 GPU 투영+오프셋 순회 누적(splat_gpu_offset)
@@ -2970,10 +2972,10 @@ def render(points, colors, modes=("soft_r2", "soft_r3", "median5"),
                     kernel="base_loop")
         else:
             img, hole, zbuf = splat_soft(cpu_points, cpu_colors, scale)
-        if use_ego_gpu:
+        if ego and use_ego_gpu:
             img, zbuf = draw_ego_gpu_or_default(
                 img, zbuf, brightness=ego_brightness)
-        else:
+        elif ego:
             img, zbuf = draw_ego_default(img, zbuf,
                                          brightness=ego_brightness)
         hole = ~np.isfinite(zbuf)
@@ -2984,10 +2986,10 @@ def render(points, colors, modes=("soft_r2", "soft_r3", "median5"),
     if "median5" in modes:
         cpu_points, cpu_colors = _to_numpy(points, colors)
         img, hole, zbuf = splat(cpu_points, cpu_colors)
-        if use_ego_gpu:
+        if ego and use_ego_gpu:
             img, zbuf = draw_ego_gpu_or_default(
                 img, zbuf, brightness=ego_brightness)
-        else:
+        elif ego:
             img, zbuf = draw_ego_default(img, zbuf,
                                          brightness=ego_brightness)
         hole = ~np.isfinite(zbuf)
