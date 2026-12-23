@@ -24,7 +24,7 @@ from PIL import Image
 ROOT = os.path.expanduser("~/carla-work")
 sys.path.insert(0, ROOT)
 
-from da3_depth import CAMERAS, RIG
+from da3_depth import CAMERAS, RIG, camera_axes
 from geo_3dgs_render import build_gaussians, gt_camera
 from geo_ego_separated import ego_pixel_mask, filter_ego_points
 from geo_flicker import label_frame
@@ -99,25 +99,20 @@ def geom_features(pts):
                            local_density(pts)], axis=1).astype(np.float32)
 
 
-def project_fisheye(pts, cam_name, width=1280, height=720, fov_deg=190.0):
+def project_fisheye(pts, cam_name, width=1280, height=720, fov_deg=190.0,
+                    mirror=False):
     """ego 좌표 점 -> 어안 등거리 투영 픽셀. 반환 (uv, valid, angle).
 
-    카메라 광축은 yaw/pitch 회전. CARLA pitch 음수가 아래쪽이라
-    광축 z 성분은 sin(pitch)다. 등거리: r = f * theta,
-    f = (height/2) / (fov/2 rad)."""
+    등거리: r = f * theta, f = (height/2) / (fov/2 rad).
+    오른쪽/위 벡터는 펼치기 규약(camera_axes의 r/u)과 같아야 한다.
+    2026-12-23 발견: 기존 right=cross(axis, up_world)는 r과 반대라
+    좌우 거울상이었다(카메라 오른쪽 점이 이미지 왼쪽에 찍힘).
+    mirror=True는 그 거울상 재현용(대조군 전용, 신규 사용 금지)."""
     cam = RIG[cam_name]
     pos = np.array(cam["pos"], np.float64)
-    yaw, pitch = math.radians(cam["yaw"]), math.radians(cam["pitch"])
-    axis = np.array([math.cos(pitch) * math.cos(yaw),
-                     math.cos(pitch) * math.sin(yaw),
-                     math.sin(pitch)])
-    # 카메라 오른쪽/위 벡터 (광축과 직교)
-    up_world = np.array([0.0, 0.0, 1.0])
-    right = np.cross(axis, up_world)
-    if np.linalg.norm(right) < 1e-6:
-        right = np.array([0.0, 1.0, 0.0])
-    right /= np.linalg.norm(right)
-    up = np.cross(right, axis)
+    axis, right, up = camera_axes(cam["pitch"], cam["yaw"])
+    if mirror:
+        right = -right
     d = pts.astype(np.float64) - pos
     dist = np.maximum(np.linalg.norm(d, axis=1), 1e-9)
     dn = d / dist[:, None]
@@ -156,13 +151,14 @@ class DinoFeaturizer:
             imgs.append(np.asarray(Image.open(path).convert("RGB")))
         return dino_features(self.model, imgs)  # cam별 (27,36,384)
 
-    def point_features_raw(self, run, index, pts):
-        """점별 384차원 원특징. 가장 중심에 가까운 카메라를 쓴다."""
+    def point_features_raw(self, run, index, pts, mirror=False):
+        """점별 384차원 원특징. 가장 중심에 가까운 카메라를 쓴다.
+        mirror=True는 거울상 투영 재현(대조군 전용)."""
         maps = self.patch_maps(run, index)
         best_theta = np.full(len(pts), 1e9)
         best = np.zeros((len(pts), maps[0].shape[2]), np.float32)
         for cam, fmap in zip(CAMERAS, maps):
-            uv, valid, theta = project_fisheye(pts, cam)
+            uv, valid, theta = project_fisheye(pts, cam, mirror=mirror)
             gh, gw = fmap.shape[:2]
             gx = np.clip((uv[:, 0] / 1280.0 * gw).astype(int), 0, gw - 1)
             gy = np.clip((uv[:, 1] / 720.0 * gh).astype(int), 0, gh - 1)
@@ -221,7 +217,7 @@ class Head2:
         return d
 
 
-def collect(cache, run, indices, dino):
+def collect(cache, run, indices, dino, mirror=False):
     out, skipped = [], 0
     for i in indices:
         if not os.path.isdir(os.path.join(ROOT, run, f"frame_{i:06d}")):
@@ -237,7 +233,8 @@ def collect(cache, run, indices, dino):
                             dist_coef=0.009, max_gaussians=1500000)
         base = base_features(g["means"], g["colors"] * 255, g["scales"])
         geom = geom_features(g["means"])
-        raw = (dino.transform(dino.point_features_raw(run, i, g["means"]))
+        raw = (dino.transform(dino.point_features_raw(
+                   run, i, g["means"], mirror=mirror))
                if dino.ok else None)
         out.append({"g": g, "gt": _load_gt(ROOT, run, i),
                     "base": base, "geom": geom, "dino_raw": raw})
