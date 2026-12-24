@@ -1,0 +1,61 @@
+{
+  "variants": {
+    "post_snap_bilateral": {
+      "ssim_mean": 0.6058,
+      "ssim_min": 0.5779,
+      "coverage_mean": 0.9049,
+      "brightness_mean": 94.98,
+      "gt_brightness_mean": 103.1,
+      "excess_flicker_mean": 12.674,
+      "keyframe_median_ms": 144.5,
+      "edge_f1": 0.1212,
+      "edge_f1_key": 0.1576,
+      "edge_retention_disp": 1.1391,
+      "edge_retention_key": 0.8844,
+      "delta_vs_main_base": 0.0305,
+      "delta_vs_main_no2": 0.0155,
+      "delta_vs_main_no4": 0.0144,
+      "sidecar": {
+        "n": 10876.02,
+        "gt_lum": 50.13,
+        "res_lum": 73.95,
+        "mae": 24.95
+      },
+      "collect_train_s": 835.0,
+      "train_s": 182.3,
+      "loss_first100": 0.18136,
+      "loss_last100": 0.16626
+    },
+    "post_bilateral_snap": {
+      "ssim_mean": 0.6052,
+      "ssim_min": 0.578,
+      "coverage_mean": 0.9043,
+      "brightness_mean": 94.59,
+      "gt_brightness_mean": 103.1,
+      "excess_flicker_mean": 12.699,
+      "keyframe_median_ms": 145.7,
+      "edge_f1": 0.1215,
+      "edge_f1_key": 0.1571,
+      "edge_retention_disp": 1.1419,
+      "edge_retention_key": 0.8816,
+      "delta_vs_main_base": 0.0299,
+      "delta_vs_main_no2": 0.0149,
+      "delta_vs_main_no4": 0.0138,
+      "sidecar": {
+        "n": 10876.02,
+        "gt_lum": 50.13,
+        "res_lum": 74.3,
+        "mae": 25.32
+      },
+      "collect_train_s": 798.5,
+      "train_s": 185.0,
+      "loss_first100": 0.18167,
+      "loss_last100": 0.16663
+    }
+  },
+  "steps": 2400,
+  "train_runs": [
+    "geo-nosem-data/town15_clear",
+    "geo-nosem-data/town12_clear"
+  ]
+}

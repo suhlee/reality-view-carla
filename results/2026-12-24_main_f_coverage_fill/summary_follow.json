@@ -1,0 +1,303 @@
+{
+  "variants": {
+    "base_harmonic": {
+      "ssim_mean": 0.6061,
+      "ssim_min": 0.5788,
+      "coverage_mean": 0.8927,
+      "brightness_mean": 94.48,
+      "gt_brightness_mean": 103.1,
+      "excess_flicker_mean": 12.631,
+      "edge_f1": 0.1202,
+      "edge_f1_key": 0.1515,
+      "sidecar": {
+        "n": 10876.02,
+        "gt_lum": 50.13,
+        "res_lum": 73.97,
+        "mae": 24.98
+      },
+      "ssim_pre_ema_key": 0.6055,
+      "ssim_pre_ema_mid": 0.6005,
+      "ssim_post_ema_key": 0.607,
+      "ssim_post_ema_mid": 0.6051,
+      "delta_ssim_vs_base": 0.0
+    },
+    "oracle_key_only": {
+      "ssim_mean": 0.6071,
+      "ssim_min": 0.5796,
+      "coverage_mean": 0.8927,
+      "brightness_mean": 94.52,
+      "gt_brightness_mean": 103.1,
+      "excess_flicker_mean": 12.631,
+      "edge_f1": 0.1255,
+      "edge_f1_key": 0.1701,
+      "sidecar": {
+        "n": 10876.02,
+        "gt_lum": 50.13,
+        "res_lum": 73.9,
+        "mae": 24.9
+      },
+      "ssim_pre_ema_key": 0.6073,
+      "ssim_pre_ema_mid": 0.6005,
+      "ssim_post_ema_key": 0.6089,
+      "ssim_post_ema_mid": 0.6052,
+      "delta_ssim_vs_base": 0.001
+    },
+    "oracle_warp_only": {
+      "ssim_mean": 0.6018,
+      "ssim_min": 0.5712,
+      "coverage_mean": 0.8927,
+      "brightness_mean": 94.98,
+      "gt_brightness_mean": 103.1,
+      "excess_flicker_mean": 12.602,
+      "edge_f1": 0.2059,
+      "edge_f1_key": 0.1515,
+      "sidecar": {
+        "n": 10876.02,
+        "gt_lum": 50.13,
+        "res_lum": 73.17,
+        "mae": 24.08
+      },
+      "ssim_pre_ema_key": 0.6055,
+      "ssim_pre_ema_mid": 0.577,
+      "ssim_post_ema_key": 0.5974,
+      "ssim_post_ema_mid": 0.6065,
+      "delta_ssim_vs_base": -0.0043
+    },
+    "oracle_all": {
+      "ssim_mean": 0.6027,
+      "ssim_min": 0.5747,
+      "coverage_mean": 0.8927,
+      "brightness_mean": 95.03,
+      "gt_brightness_mean": 103.1,
+      "excess_flicker_mean": 12.59,
+      "edge_f1": 0.2122,
+      "edge_f1_key": 0.1701,
+      "sidecar": {
+        "n": 10876.02,
+        "gt_lum": 50.13,
+        "res_lum": 73.1,
+        "mae": 24.0
+      },
+      "ssim_pre_ema_key": 0.6073,
+      "ssim_pre_ema_mid": 0.577,
+      "ssim_post_ema_key": 0.5992,
+      "ssim_post_ema_mid": 0.6066,
+      "delta_ssim_vs_base": -0.0034
+    },
+    "oracle_alpha08_key": {
+      "ssim_mean": 0.6091,
+      "ssim_min": 0.5791,
+      "coverage_mean": 0.8927,
+      "brightness_mean": 94.56,
+      "gt_brightness_mean": 103.1,
+      "excess_flicker_mean": 12.619,
+      "edge_f1": 0.1365,
+      "edge_f1_key": 0.2003,
+      "sidecar": {
+        "n": 10876.02,
+        "gt_lum": 50.13,
+        "res_lum": 73.76,
+        "mae": 24.75
+      },
+      "ssim_pre_ema_key": 0.612,
+      "ssim_pre_ema_mid": 0.6005,
+      "ssim_post_ema_key": 0.6126,
+      "ssim_post_ema_mid": 0.6052,
+      "delta_ssim_vs_base": 0.003
+    },
+    "learned_key_only": {
+      "ssim_mean": 0.6052,
+      "ssim_min": 0.5778,
+      "coverage_mean": 0.8927,
+      "brightness_mean": 94.52,
+      "gt_brightness_mean": 103.1,
+      "excess_flicker_mean": 12.649,
+      "edge_f1": 0.1217,
+      "edge_f1_key": 0.1592,
+      "sidecar": {
+        "n": 10876.02,
+        "gt_lum": 50.13,
+        "res_lum": 73.98,
+        "mae": 24.99
+      },
+      "ssim_pre_ema_key": 0.6033,
+      "ssim_pre_ema_mid": 0.6005,
+      "ssim_post_ema_key": 0.6058,
+      "ssim_post_ema_mid": 0.6046,
+      "delta_ssim_vs_base": -0.0009
+    },
+    "learned_seed1_key": {
+      "ssim_mean": 0.6053,
+      "ssim_min": 0.5781,
+      "coverage_mean": 0.8927,
+      "brightness_mean": 94.53,
+      "gt_brightness_mean": 103.1,
+      "excess_flicker_mean": 12.65,
+      "edge_f1": 0.1211,
+      "edge_f1_key": 0.1591,
+      "sidecar": {
+        "n": 10876.02,
+        "gt_lum": 50.13,
+        "res_lum": 74.0,
+        "mae": 25.0
+      },
+      "ssim_pre_ema_key": 0.6032,
+      "ssim_pre_ema_mid": 0.6005,
+      "ssim_post_ema_key": 0.6058,
+      "ssim_post_ema_mid": 0.6047,
+      "delta_ssim_vs_base": -0.0008
+    },
+    "learned_raw_key": {
+      "ssim_mean": 0.6052,
+      "ssim_min": 0.5774,
+      "coverage_mean": 0.8927,
+      "brightness_mean": 94.53,
+      "gt_brightness_mean": 103.1,
+      "excess_flicker_mean": 12.65,
+      "edge_f1": 0.1213,
+      "edge_f1_key": 0.1585,
+      "sidecar": {
+        "n": 10876.02,
+        "gt_lum": 50.13,
+        "res_lum": 73.99,
+        "mae": 24.99
+      },
+      "ssim_pre_ema_key": 0.6032,
+      "ssim_pre_ema_mid": 0.6005,
+      "ssim_post_ema_key": 0.6058,
+      "ssim_post_ema_mid": 0.6046,
+      "delta_ssim_vs_base": -0.0009
+    },
+    "learned_alpha08_key": {
+      "ssim_mean": 0.6047,
+      "ssim_min": 0.5764,
+      "coverage_mean": 0.8927,
+      "brightness_mean": 94.58,
+      "gt_brightness_mean": 103.1,
+      "excess_flicker_mean": 12.661,
+      "edge_f1": 0.1254,
+      "edge_f1_key": 0.1691,
+      "sidecar": {
+        "n": 10876.02,
+        "gt_lum": 50.13,
+        "res_lum": 74.05,
+        "mae": 25.04
+      },
+      "ssim_pre_ema_key": 0.6016,
+      "ssim_pre_ema_mid": 0.6005,
+      "ssim_post_ema_key": 0.605,
+      "ssim_post_ema_mid": 0.6043,
+      "delta_ssim_vs_base": -0.0014
+    },
+    "learned_dilate3_key": {
+      "ssim_mean": 0.6052,
+      "ssim_min": 0.578,
+      "coverage_mean": 0.8927,
+      "brightness_mean": 94.57,
+      "gt_brightness_mean": 103.1,
+      "excess_flicker_mean": 12.658,
+      "edge_f1": 0.1233,
+      "edge_f1_key": 0.1603,
+      "sidecar": {
+        "n": 10876.02,
+        "gt_lum": 50.13,
+        "res_lum": 74.01,
+        "mae": 25.01
+      },
+      "ssim_pre_ema_key": 0.603,
+      "ssim_pre_ema_mid": 0.6005,
+      "ssim_post_ema_key": 0.6058,
+      "ssim_post_ema_mid": 0.6047,
+      "delta_ssim_vs_base": -0.0009
+    },
+    "learned_warp_only": {
+      "ssim_mean": 0.5787,
+      "ssim_min": 0.5311,
+      "coverage_mean": 0.8927,
+      "brightness_mean": 94.97,
+      "gt_brightness_mean": 103.1,
+      "excess_flicker_mean": 12.836,
+      "edge_f1": 0.1203,
+      "edge_f1_key": 0.1515,
+      "sidecar": {
+        "n": 10876.02,
+        "gt_lum": 50.13,
+        "res_lum": 74.64,
+        "mae": 25.41
+      },
+      "ssim_pre_ema_key": 0.6055,
+      "ssim_pre_ema_mid": 0.4979,
+      "ssim_post_ema_key": 0.5949,
+      "ssim_post_ema_mid": 0.5611,
+      "delta_ssim_vs_base": -0.0274
+    },
+    "learned_all": {
+      "ssim_mean": 0.5779,
+      "ssim_min": 0.5306,
+      "coverage_mean": 0.8927,
+      "brightness_mean": 95.01,
+      "gt_brightness_mean": 103.1,
+      "excess_flicker_mean": 12.85,
+      "edge_f1": 0.1218,
+      "edge_f1_key": 0.1592,
+      "sidecar": {
+        "n": 10876.02,
+        "gt_lum": 50.13,
+        "res_lum": 74.66,
+        "mae": 25.43
+      },
+      "ssim_pre_ema_key": 0.6033,
+      "ssim_pre_ema_mid": 0.4979,
+      "ssim_post_ema_key": 0.5938,
+      "ssim_post_ema_mid": 0.5606,
+      "delta_ssim_vs_base": -0.0282
+    },
+    "temporal_key_only": {
+      "ssim_mean": 0.6052,
+      "ssim_min": 0.5778,
+      "coverage_mean": 0.8927,
+      "brightness_mean": 94.49,
+      "gt_brightness_mean": 103.1,
+      "excess_flicker_mean": 12.635,
+      "edge_f1": 0.1204,
+      "edge_f1_key": 0.1567,
+      "sidecar": {
+        "n": 10876.02,
+        "gt_lum": 50.13,
+        "res_lum": 73.96,
+        "mae": 24.97
+      },
+      "ssim_pre_ema_key": 0.6032,
+      "ssim_pre_ema_mid": 0.6005,
+      "ssim_post_ema_key": 0.6057,
+      "ssim_post_ema_mid": 0.6045,
+      "delta_ssim_vs_base": -0.0009
+    },
+    "temporal_learned_key": {
+      "ssim_mean": 0.6051,
+      "ssim_min": 0.5776,
+      "coverage_mean": 0.8927,
+      "brightness_mean": 94.49,
+      "gt_brightness_mean": 103.1,
+      "excess_flicker_mean": 12.635,
+      "edge_f1": 0.1204,
+      "edge_f1_key": 0.1575,
+      "sidecar": {
+        "n": 10876.02,
+        "gt_lum": 50.13,
+        "res_lum": 73.96,
+        "mae": 24.97
+      },
+      "ssim_pre_ema_key": 0.603,
+      "ssim_pre_ema_mid": 0.6005,
+      "ssim_post_ema_key": 0.6056,
+      "ssim_post_ema_mid": 0.6045,
+      "delta_ssim_vs_base": -0.001
+    }
+  },
+  "warp_hole_mae": {
+    "harmonic": 15.63,
+    "learned": 16.6,
+    "hole_frac": 0.1589
+  }
+}

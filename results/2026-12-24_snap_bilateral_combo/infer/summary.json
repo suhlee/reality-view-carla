@@ -1,0 +1,276 @@
+{
+  "variants": {
+    "base_best": {
+      "ssim_mean": 0.6041,
+      "ssim_min": 0.5776,
+      "coverage_mean": 0.9041,
+      "brightness_mean": 93.83,
+      "gt_brightness_mean": 103.1,
+      "excess_flicker_mean": 12.683,
+      "keyframe_median_ms": 2154.7,
+      "edge_f1": 0.1184,
+      "edge_f1_key": 0.1489,
+      "edge_retention_disp": 1.1128,
+      "edge_retention_key": 0.8356,
+      "delta_vs_main_base": 0.0288,
+      "delta_vs_main_no2": 0.0138,
+      "delta_vs_main_no4": 0.0127,
+      "depth_median_ms": 214.2,
+      "npts_median": 268744,
+      "cross_frac_mean": 0.3233,
+      "sidecar": {
+        "n": 10876.02,
+        "gt_lum": 50.13,
+        "res_lum": 75.04,
+        "mae": 25.89
+      },
+      "delta_vs_base_best": 0.0
+    },
+    "post_snap_far": {
+      "ssim_mean": 0.6041,
+      "ssim_min": 0.5758,
+      "coverage_mean": 0.9041,
+      "brightness_mean": 94.23,
+      "gt_brightness_mean": 103.1,
+      "excess_flicker_mean": 12.681,
+      "keyframe_median_ms": 2193.9,
+      "edge_f1": 0.1193,
+      "edge_f1_key": 0.1491,
+      "edge_retention_disp": 1.1212,
+      "edge_retention_key": 0.8367,
+      "delta_vs_main_base": 0.0288,
+      "delta_vs_main_no2": 0.0138,
+      "delta_vs_main_no4": 0.0127,
+      "depth_median_ms": 167.8,
+      "npts_median": 268886,
+      "cross_frac_mean": 0.3233,
+      "sidecar": {
+        "n": 10876.02,
+        "gt_lum": 50.13,
+        "res_lum": 74.12,
+        "mae": 25.17
+      },
+      "delta_vs_base_best": 0.0
+    },
+    "post_bilateral": {
+      "ssim_mean": 0.6038,
+      "ssim_min": 0.5768,
+      "coverage_mean": 0.9038,
+      "brightness_mean": 94.1,
+      "gt_brightness_mean": 103.1,
+      "excess_flicker_mean": 12.729,
+      "keyframe_median_ms": 2125.7,
+      "edge_f1": 0.1213,
+      "edge_f1_key": 0.1586,
+      "edge_retention_disp": 1.14,
+      "edge_retention_key": 0.89,
+      "delta_vs_main_base": 0.0285,
+      "delta_vs_main_no2": 0.0135,
+      "delta_vs_main_no4": 0.0124,
+      "depth_median_ms": 177.0,
+      "npts_median": 268756,
+      "cross_frac_mean": 0.3233,
+      "sidecar": {
+        "n": 10876.02,
+        "gt_lum": 50.13,
+        "res_lum": 75.02,
+        "mae": 25.86
+      },
+      "delta_vs_base_best": -0.0003
+    },
+    "post_snap_bilateral": {
+      "ssim_mean": 0.6038,
+      "ssim_min": 0.5752,
+      "coverage_mean": 0.9039,
+      "brightness_mean": 94.5,
+      "gt_brightness_mean": 103.1,
+      "excess_flicker_mean": 12.717,
+      "keyframe_median_ms": 2180.7,
+      "edge_f1": 0.1221,
+      "edge_f1_key": 0.1587,
+      "edge_retention_disp": 1.1476,
+      "edge_retention_key": 0.8906,
+      "delta_vs_main_base": 0.0285,
+      "delta_vs_main_no2": 0.0135,
+      "delta_vs_main_no4": 0.0124,
+      "depth_median_ms": 177.7,
+      "npts_median": 268900,
+      "cross_frac_mean": 0.3233,
+      "sidecar": {
+        "n": 10876.02,
+        "gt_lum": 50.13,
+        "res_lum": 74.04,
+        "mae": 25.1
+      },
+      "delta_vs_base_best": -0.0003
+    },
+    "post_bilateral_snap": {
+      "ssim_mean": 0.6041,
+      "ssim_min": 0.5773,
+      "coverage_mean": 0.9037,
+      "brightness_mean": 94.38,
+      "gt_brightness_mean": 103.1,
+      "excess_flicker_mean": 12.714,
+      "keyframe_median_ms": 2154.8,
+      "edge_f1": 0.1219,
+      "edge_f1_key": 0.159,
+      "edge_retention_disp": 1.1457,
+      "edge_retention_key": 0.8923,
+      "delta_vs_main_base": 0.0288,
+      "delta_vs_main_no2": 0.0138,
+      "delta_vs_main_no4": 0.0127,
+      "depth_median_ms": 176.0,
+      "npts_median": 268877,
+      "cross_frac_mean": 0.3233,
+      "sidecar": {
+        "n": 10876.02,
+        "gt_lum": 50.13,
+        "res_lum": 74.33,
+        "mae": 25.36
+      },
+      "delta_vs_base_best": 0.0
+    }
+  },
+  "depth_diag": {
+    "base_best": {
+      "all": {
+        "log_mae": 0.1593,
+        "abs_rel": 0.1646,
+        "n": 2763150
+      },
+      "boundary": {
+        "log_mae": 0.3363,
+        "abs_rel": 0.3081,
+        "n": 273192
+      },
+      "interior": {
+        "log_mae": 0.1399,
+        "abs_rel": 0.1489,
+        "n": 2489958
+      },
+      "vehicle": {
+        "log_mae": 0.4166,
+        "abs_rel": 0.5849,
+        "n": 171483
+      },
+      "veh_boundary": {
+        "log_mae": 0.3636,
+        "abs_rel": 0.4516,
+        "n": 49891
+      }
+    },
+    "post_snap_far": {
+      "all": {
+        "log_mae": 0.1541,
+        "abs_rel": 0.1652,
+        "n": 2763150
+      },
+      "boundary": {
+        "log_mae": 0.3209,
+        "abs_rel": 0.3251,
+        "n": 273192
+      },
+      "interior": {
+        "log_mae": 0.1358,
+        "abs_rel": 0.1476,
+        "n": 2489958
+      },
+      "vehicle": {
+        "log_mae": 0.429,
+        "abs_rel": 0.622,
+        "n": 171483
+      },
+      "veh_boundary": {
+        "log_mae": 0.3828,
+        "abs_rel": 0.5234,
+        "n": 49891
+      }
+    },
+    "post_bilateral": {
+      "all": {
+        "log_mae": 0.1581,
+        "abs_rel": 0.1635,
+        "n": 2763150
+      },
+      "boundary": {
+        "log_mae": 0.3358,
+        "abs_rel": 0.3077,
+        "n": 273192
+      },
+      "interior": {
+        "log_mae": 0.1386,
+        "abs_rel": 0.1477,
+        "n": 2489958
+      },
+      "vehicle": {
+        "log_mae": 0.4162,
+        "abs_rel": 0.5846,
+        "n": 171483
+      },
+      "veh_boundary": {
+        "log_mae": 0.363,
+        "abs_rel": 0.4506,
+        "n": 49891
+      }
+    },
+    "post_snap_bilateral": {
+      "all": {
+        "log_mae": 0.1532,
+        "abs_rel": 0.1643,
+        "n": 2763150
+      },
+      "boundary": {
+        "log_mae": 0.3209,
+        "abs_rel": 0.3253,
+        "n": 273192
+      },
+      "interior": {
+        "log_mae": 0.1348,
+        "abs_rel": 0.1467,
+        "n": 2489958
+      },
+      "vehicle": {
+        "log_mae": 0.4288,
+        "abs_rel": 0.6219,
+        "n": 171483
+      },
+      "veh_boundary": {
+        "log_mae": 0.3827,
+        "abs_rel": 0.5233,
+        "n": 49891
+      }
+    },
+    "post_bilateral_snap": {
+      "all": {
+        "log_mae": 0.1545,
+        "abs_rel": 0.165,
+        "n": 2763150
+      },
+      "boundary": {
+        "log_mae": 0.3246,
+        "abs_rel": 0.3266,
+        "n": 273192
+      },
+      "interior": {
+        "log_mae": 0.1358,
+        "abs_rel": 0.1472,
+        "n": 2489958
+      },
+      "vehicle": {
+        "log_mae": 0.4286,
+        "abs_rel": 0.6209,
+        "n": 171483
+      },
+      "veh_boundary": {
+        "log_mae": 0.3825,
+        "abs_rel": 0.5219,
+        "n": 49891
+      }
+    }
+  },
+  "video_variants": [
+    "base_best",
+    "post_snap_far",
+    "post_bilateral_snap"
+  ]
+}

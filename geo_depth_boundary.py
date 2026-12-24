@@ -30,6 +30,8 @@
  post_bilateral     색+깊이 경계 보존 양방향 필터 5x5
  post_snap_near     깊이 기울기 큰 픽셀을 3x3 최소(전경)로
  post_snap_far      깊이 기울기 큰 픽셀을 3x3 최대(배경)로
+ post_snap_bilateral  먼 쪽 스냅 후 양방향 필터 (2026-12-24 조합)
+ post_bilateral_snap  양방향 필터 후 먼 쪽 스냅 (순서 대조)
 
 진단: town15_clear 정답 깊이로 전체/경계 띠/내부/차량 픽셀
 log MAE·AbsRel을 변형별로 잰다(화면 평가 town10_day와 분리).
@@ -86,6 +88,9 @@ VARIANTS = {
                                      "bilateral", True),
     "post_median3_cross_gate010": ("mean", "gate010",
                                    "median3", True),
+    # 2026-12-24 조합 분리 검증: 단일과 같은 파라미터, 순서만 변수
+    "post_snap_bilateral": ("mean", "mean", "snap_bilateral", True),
+    "post_bilateral_snap": ("mean", "mean", "bilateral_snap", True),
 }
 
 
@@ -259,9 +264,21 @@ def cross_variant(torch, depth_t, mode):
 
 
 def post_variant(torch, depth_t, rgb_t, mode):
-    """합성+교차 후 깊이 지도 후처리 (4,H,W)."""
+    """합성+교차 후 깊이 지도 후처리 (4,H,W).
+
+    조합 모드는 단일 모드를 같은 파라미터로 순서만 바꿔 적용한다.
+    snap_bilateral: 경계 픽셀을 먼저 배경 쪽으로 붙인 뒤, 색·깊이
+    경계를 보존하며 다듬는다. bilateral_snap: 먼저 다듬으면 경계
+    기울기가 줄어 스냅 대상 자체가 줄 수 있어 순서 대조로 둔다.
+    """
     if mode == "none":
         return depth_t
+    if mode == "snap_bilateral":
+        return post_variant(torch, post_variant(
+            torch, depth_t, rgb_t, "snap_far"), rgb_t, "bilateral")
+    if mode == "bilateral_snap":
+        return post_variant(torch, post_variant(
+            torch, depth_t, rgb_t, "bilateral"), rgb_t, "snap_far")
     import torch.nn.functional as F
     valid = torch.isfinite(depth_t) & (depth_t > 0.3) & (depth_t < 80)
     log_d = torch.where(valid, torch.log(depth_t.clamp(min=0.3)),
