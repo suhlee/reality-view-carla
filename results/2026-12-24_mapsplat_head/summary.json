@@ -1,0 +1,121 @@
+{
+  "variants": {
+    "control_rgb": {
+      "ssim_mean": 0.6061,
+      "ssim_min": 0.5785,
+      "coverage_mean": 0.9043,
+      "brightness_mean": 94.53,
+      "gt_brightness_mean": 103.1,
+      "excess_flicker_mean": 12.628,
+      "keyframe_median_ms": 147.3,
+      "edge_f1": 0.1201,
+      "edge_f1_key": 0.152,
+      "edge_retention_disp": 1.1288,
+      "edge_retention_key": 0.853,
+      "delta_vs_main_base": 0.0308,
+      "delta_vs_main_no2": 0.0158,
+      "delta_vs_main_no4": 0.0147,
+      "sidecar": {
+        "n": 10876.02,
+        "gt_lum": 50.13,
+        "res_lum": 74.03,
+        "mae": 25.05
+      },
+      "render_median_ms": 147.3,
+      "train_s": 179.8,
+      "loss_first100": 0.1807,
+      "loss_last100": 0.16582
+    },
+    "depth_only": {
+      "ssim_mean": 0.5809,
+      "ssim_min": 0.5539,
+      "coverage_mean": 0.8774,
+      "brightness_mean": 97.65,
+      "gt_brightness_mean": 103.1,
+      "excess_flicker_mean": 13.158,
+      "keyframe_median_ms": 178.7,
+      "edge_f1": 0.1045,
+      "edge_f1_key": 0.1268,
+      "edge_retention_disp": 0.9821,
+      "edge_retention_key": 0.7116,
+      "delta_vs_main_base": 0.0056,
+      "delta_vs_main_no2": -0.0094,
+      "delta_vs_main_no4": -0.0105,
+      "sidecar": {
+        "n": 10876.02,
+        "gt_lum": 50.13,
+        "res_lum": 75.23,
+        "mae": 26.24
+      },
+      "render_median_ms": 178.7,
+      "train_s": 169.1,
+      "loss_first100": 0.17242,
+      "loss_last100": 0.1468,
+      "logdepth_first100": 0.15803,
+      "logdepth_last100": 0.13246
+    },
+    "rgb_depth_w05": {
+      "ssim_mean": 0.5997,
+      "ssim_min": 0.5711,
+      "coverage_mean": 0.9037,
+      "brightness_mean": 93.72,
+      "gt_brightness_mean": 103.1,
+      "excess_flicker_mean": 12.681,
+      "keyframe_median_ms": 150.6,
+      "edge_f1": 0.112,
+      "edge_f1_key": 0.1357,
+      "edge_retention_disp": 1.0526,
+      "edge_retention_key": 0.7615,
+      "delta_vs_main_base": 0.0244,
+      "delta_vs_main_no2": 0.0094,
+      "delta_vs_main_no4": 0.0083,
+      "sidecar": {
+        "n": 10876.02,
+        "gt_lum": 50.13,
+        "res_lum": 74.34,
+        "mae": 25.42
+      },
+      "render_median_ms": 150.6,
+      "train_s": 207.4,
+      "loss_first100": 0.27063,
+      "loss_last100": 0.24766,
+      "logdepth_first100": 0.1644,
+      "logdepth_last100": 0.14489
+    },
+    "rgb_depth_w2": {
+      "ssim_mean": 0.5943,
+      "ssim_min": 0.558,
+      "coverage_mean": 0.898,
+      "brightness_mean": 95.23,
+      "gt_brightness_mean": 103.1,
+      "excess_flicker_mean": 12.708,
+      "keyframe_median_ms": 156.7,
+      "edge_f1": 0.1029,
+      "edge_f1_key": 0.1209,
+      "edge_retention_disp": 0.9671,
+      "edge_retention_key": 0.6785,
+      "delta_vs_main_base": 0.019,
+      "delta_vs_main_no2": 0.004,
+      "delta_vs_main_no4": 0.0029,
+      "sidecar": {
+        "n": 10876.02,
+        "gt_lum": 50.13,
+        "res_lum": 76.06,
+        "mae": 26.89
+      },
+      "render_median_ms": 156.7,
+      "train_s": 207.1,
+      "loss_first100": 0.53102,
+      "loss_last100": 0.46899,
+      "logdepth_first100": 0.15949,
+      "logdepth_last100": 0.13441
+    }
+  },
+  "steps": 2400,
+  "recipe": "MapSplat novel-view log-depth loss transplant",
+  "ref": {
+    "snap_far": 0.6061,
+    "mainline": 0.6041
+  },
+  "depth_cov_mean": 0.7615
+}
