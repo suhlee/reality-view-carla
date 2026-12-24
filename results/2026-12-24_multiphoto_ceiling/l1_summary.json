@@ -1,0 +1,46 @@
+{
+  "arms": {
+    "past_l1_gentle300": {
+      "ssim_mean": 0.5948,
+      "ssim_min": 0.5663,
+      "coverage_mean": 0.8734,
+      "brightness_mean": 94.4,
+      "gt_brightness_mean": 103.1,
+      "excess_flicker_mean": 12.593,
+      "keyframe_median_ms": 5242.4,
+      "edge_f1": 0.1315,
+      "edge_f1_key": 0.1799,
+      "edge_retention_disp": 1.2359,
+      "edge_retention_key": 1.0095,
+      "delta_vs_main_base": 0.0195,
+      "delta_vs_main_no2": 0.0045,
+      "delta_vs_main_no4": 0.0034,
+      "opt_median_ms_per_key": 5242.4,
+      "gaussians_median": 268744,
+      "photos_per_key": 80,
+      "steps": 300
+    },
+    "both_l1_gentle600": {
+      "ssim_mean": 0.5979,
+      "ssim_min": 0.5668,
+      "coverage_mean": 0.8624,
+      "brightness_mean": 93.81,
+      "gt_brightness_mean": 103.1,
+      "excess_flicker_mean": 12.523,
+      "keyframe_median_ms": 9939.5,
+      "edge_f1": 0.1529,
+      "edge_f1_key": 0.2042,
+      "edge_retention_disp": 1.437,
+      "edge_retention_key": 1.1459,
+      "delta_vs_main_base": 0.0226,
+      "delta_vs_main_no2": 0.0076,
+      "delta_vs_main_no4": 0.0065,
+      "opt_median_ms_per_key": 9939.5,
+      "gaussians_median": 268744,
+      "photos_per_key": 144,
+      "steps": 600
+    }
+  },
+  "probe": {},
+  "collect_median_ms": 888.1
+}

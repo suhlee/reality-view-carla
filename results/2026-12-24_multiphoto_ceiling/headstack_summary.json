@@ -1,0 +1,72 @@
+{
+  "arms": {
+    "head": {
+      "ssim_mean": 0.6047,
+      "ssim_min": 0.58,
+      "coverage_mean": 0.9052,
+      "brightness_mean": 94.38,
+      "gt_brightness_mean": 103.1,
+      "excess_flicker_mean": 12.617,
+      "keyframe_median_ms": 0.0,
+      "edge_f1": 0.1132,
+      "edge_f1_key": 0.1447,
+      "edge_retention_disp": 1.0639,
+      "edge_retention_key": 0.812,
+      "delta_vs_main_base": 0.0294,
+      "delta_vs_main_no2": 0.0144,
+      "delta_vs_main_no4": 0.0133,
+      "opt_median_ms_per_key": 0.0
+    },
+    "head_past_gentle100": {
+      "ssim_mean": 0.6066,
+      "ssim_min": 0.5798,
+      "coverage_mean": 0.9055,
+      "brightness_mean": 93.5,
+      "gt_brightness_mean": 103.1,
+      "excess_flicker_mean": 12.447,
+      "keyframe_median_ms": 3028.3,
+      "edge_f1": 0.1194,
+      "edge_f1_key": 0.156,
+      "edge_retention_disp": 1.1222,
+      "edge_retention_key": 0.8754,
+      "delta_vs_main_base": 0.0313,
+      "delta_vs_main_no2": 0.0163,
+      "delta_vs_main_no4": 0.0152,
+      "opt_median_ms_per_key": 3028.3
+    },
+    "head_both_gentle100": {
+      "ssim_mean": 0.607,
+      "ssim_min": 0.5814,
+      "coverage_mean": 0.9055,
+      "brightness_mean": 93.53,
+      "gt_brightness_mean": 103.1,
+      "excess_flicker_mean": 12.474,
+      "keyframe_median_ms": 4198.4,
+      "edge_f1": 0.1175,
+      "edge_f1_key": 0.1533,
+      "edge_retention_disp": 1.1043,
+      "edge_retention_key": 0.8603,
+      "delta_vs_main_base": 0.0317,
+      "delta_vs_main_no2": 0.0167,
+      "delta_vs_main_no4": 0.0156,
+      "opt_median_ms_per_key": 4198.4
+    },
+    "head_both_gentle50": {
+      "ssim_mean": 0.6064,
+      "ssim_min": 0.5815,
+      "coverage_mean": 0.9053,
+      "brightness_mean": 93.92,
+      "gt_brightness_mean": 103.1,
+      "excess_flicker_mean": 12.525,
+      "keyframe_median_ms": 3476.7,
+      "edge_f1": 0.1156,
+      "edge_f1_key": 0.1491,
+      "edge_retention_disp": 1.0865,
+      "edge_retention_key": 0.8367,
+      "delta_vs_main_base": 0.0311,
+      "delta_vs_main_no2": 0.0161,
+      "delta_vs_main_no4": 0.015,
+      "opt_median_ms_per_key": 3476.7
+    }
+  }
+}
