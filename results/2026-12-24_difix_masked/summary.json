@@ -1,0 +1,221 @@
+[Reading 219 lines from start (total: 219 lines, 0 remaining)]
+
+{
+  "variants": {
+    "base": {
+      "ssim_mean": 0.6061,
+      "ssim_min": 0.5785,
+      "coverage_mean": 0.9043,
+      "brightness_mean": 94.53,
+      "gt_brightness_mean": 103.1,
+      "excess_flicker_mean": 12.628,
+      "keyframe_median_ms": 148.6,
+      "edge_f1": 0.12,
+      "edge_f1_key": 0.152,
+      "edge_retention_disp": 1.1278,
+      "edge_retention_key": 0.853,
+      "delta_vs_main_base": 0.0308,
+      "delta_vs_main_no2": 0.0158,
+      "delta_vs_main_no4": 0.0147,
+      "sidecar": {
+        "n": 10876.02,
+        "gt_lum": 50.13,
+        "res_lum": 74.03,
+        "mae": 25.05
+      },
+      "difix_ms_median": 0
+    },
+    "raw": {
+      "ssim_mean": 0.5174,
+      "ssim_min": 0.4572,
+      "coverage_mean": 0.9043,
+      "brightness_mean": 95.08,
+      "gt_brightness_mean": 103.1,
+      "excess_flicker_mean": 14.246,
+      "keyframe_median_ms": 259.2,
+      "edge_f1": 0.4297,
+      "edge_f1_key": 0.5437,
+      "edge_retention_disp": 4.0385,
+      "edge_retention_key": 3.0511,
+      "delta_vs_main_base": -0.0579,
+      "delta_vs_main_no2": -0.0729,
+      "delta_vs_main_no4": -0.074,
+      "sidecar": {
+        "n": 10876.02,
+        "gt_lum": 50.13,
+        "res_lum": 73.08,
+        "mae": 24.6
+      },
+      "difix_ms_median": 110.3
+    },
+    "masked": {
+      "ssim_mean": 0.5918,
+      "ssim_min": 0.5647,
+      "coverage_mean": 0.9043,
+      "brightness_mean": 94.72,
+      "gt_brightness_mean": 103.1,
+      "excess_flicker_mean": 12.955,
+      "keyframe_median_ms": 259.2,
+      "edge_f1": 0.1783,
+      "edge_f1_key": 0.3107,
+      "edge_retention_disp": 1.6758,
+      "edge_retention_key": 1.7435,
+      "delta_vs_main_base": 0.0165,
+      "delta_vs_main_no2": 0.0015,
+      "delta_vs_main_no4": 0.0004,
+      "sidecar": {
+        "n": 10876.02,
+        "gt_lum": 50.13,
+        "res_lum": 73.85,
+        "mae": 24.96
+      },
+      "difix_ms_median": 110.3
+    },
+    "raw_t49": {
+      "ssim_mean": 0.5907,
+      "ssim_min": 0.5645,
+      "coverage_mean": 0.9043,
+      "brightness_mean": 99.19,
+      "gt_brightness_mean": 103.1,
+      "excess_flicker_mean": 12.908,
+      "keyframe_median_ms": 259.4,
+      "edge_f1": 0.1823,
+      "edge_f1_key": 0.2803,
+      "edge_retention_disp": 1.7133,
+      "edge_retention_key": 1.573,
+      "delta_vs_main_base": 0.0154,
+      "delta_vs_main_no2": 0.0004,
+      "delta_vs_main_no4": -0.0007,
+      "sidecar": {
+        "n": 10876.02,
+        "gt_lum": 50.13,
+        "res_lum": 79.64,
+        "mae": 29.81
+      },
+      "difix_ms_median": 110.4
+    },
+    "masked_t49": {
+      "ssim_mean": 0.6032,
+      "ssim_min": 0.5758,
+      "coverage_mean": 0.9043,
+      "brightness_mean": 95.08,
+      "gt_brightness_mean": 103.1,
+      "excess_flicker_mean": 12.703,
+      "keyframe_median_ms": 259.4,
+      "edge_f1": 0.1217,
+      "edge_f1_key": 0.1635,
+      "edge_retention_disp": 1.1438,
+      "edge_retention_key": 0.9175,
+      "delta_vs_main_base": 0.0279,
+      "delta_vs_main_no2": 0.0129,
+      "delta_vs_main_no4": 0.0118,
+      "sidecar": {
+        "n": 10876.02,
+        "gt_lum": 50.13,
+        "res_lum": 74.64,
+        "mae": 25.62
+      },
+      "difix_ms_median": 110.4
+    },
+    "raw_native": {
+      "ssim_mean": 0.4839,
+      "ssim_min": 0.3978,
+      "coverage_mean": 0.9043,
+      "brightness_mean": 95.15,
+      "gt_brightness_mean": 103.1,
+      "excess_flicker_mean": 14.583,
+      "keyframe_median_ms": 332.3,
+      "edge_f1": 0.4535,
+      "edge_f1_key": 0.5175,
+      "edge_retention_disp": 4.2622,
+      "edge_retention_key": 2.904,
+      "delta_vs_main_base": -0.0914,
+      "delta_vs_main_no2": -0.1064,
+      "delta_vs_main_no4": -0.1075,
+      "sidecar": {
+        "n": 10876.02,
+        "gt_lum": 50.13,
+        "res_lum": 73.77,
+        "mae": 25.35
+      },
+      "difix_ms_median": 184.1
+    },
+    "masked_native": {
+      "ssim_mean": 0.59,
+      "ssim_min": 0.5634,
+      "coverage_mean": 0.9043,
+      "brightness_mean": 94.78,
+      "gt_brightness_mean": 103.1,
+      "excess_flicker_mean": 12.982,
+      "keyframe_median_ms": 332.3,
+      "edge_f1": 0.1906,
+      "edge_f1_key": 0.3245,
+      "edge_retention_disp": 1.7914,
+      "edge_retention_key": 1.821,
+      "delta_vs_main_base": 0.0147,
+      "delta_vs_main_no2": -0.0003,
+      "delta_vs_main_no4": -0.0014,
+      "sidecar": {
+        "n": 10876.02,
+        "gt_lum": 50.13,
+        "res_lum": 74.0,
+        "mae": 25.11
+      },
+      "difix_ms_median": 184.1
+    },
+    "ref": {
+      "ssim_mean": 0.5689,
+      "ssim_min": 0.5364,
+      "coverage_mean": 0.9043,
+      "brightness_mean": 96.05,
+      "gt_brightness_mean": 103.1,
+      "excess_flicker_mean": 13.676,
+      "keyframe_median_ms": 350.3,
+      "edge_f1": 0.1908,
+      "edge_f1_key": 0.4257,
+      "edge_retention_disp": 1.7932,
+      "edge_retention_key": 2.3889,
+      "delta_vs_main_base": -0.0064,
+      "delta_vs_main_no2": -0.0214,
+      "delta_vs_main_no4": -0.0225,
+      "sidecar": {
+        "n": 10876.02,
+        "gt_lum": 50.13,
+        "res_lum": 74.64,
+        "mae": 25.23
+      },
+      "difix_ms_median": 201.9
+    },
+    "ref_t49": {
+      "ssim_mean": 0.5985,
+      "ssim_min": 0.5708,
+      "coverage_mean": 0.9043,
+      "brightness_mean": 99.07,
+      "gt_brightness_mean": 103.1,
+      "excess_flicker_mean": 12.77,
+      "keyframe_median_ms": 351.1,
+      "edge_f1": 0.1493,
+      "edge_f1_key": 0.2089,
+      "edge_retention_disp": 1.4032,
+      "edge_retention_key": 1.1723,
+      "delta_vs_main_base": 0.0232,
+      "delta_vs_main_no2": 0.0082,
+      "delta_vs_main_no4": 0.0071,
+      "sidecar": {
+        "n": 10876.02,
+        "gt_lum": 50.13,
+        "res_lum": 79.25,
+        "mae": 29.37
+      },
+      "difix_ms_median": 202.2
+    }
+  },
+  "ref": {
+    "snap_far": 0.6061,
+    "mainline": 0.6041
+  },
+  "license": "NVIDIA License non-commercial, research-only isolation",
+  "remote_code": "reviewed as text, not executed; weights only, own implementation",
+  "mask_frac_mean": 0.1135,
+  "raw_outside_mask_mae": 10.0
+}
