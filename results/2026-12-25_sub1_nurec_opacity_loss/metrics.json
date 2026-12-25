@@ -1,0 +1,256 @@
+{
+ "date": "2026-12-25",
+ "host": "sub1",
+ "account": "suhlee",
+ "experiment": "NuRec 3cam opacity/coverage loss (background weight) arms, init phase1-expand100 last, train100+val4, stage2 400step paired vs expand_stage2 background=0",
+ "loss_mechanism": "instant_nurec/training/losses.py background: masked MSE(rendered opacity, foreground=not-sky). No semantic aux => no SKY flag => target=1 on all valid supervision pixels incl sky. Official render_phase background=2.0; adapted baseline had 0.0.",
+ "arms": {
+  "bg025": {
+   "background": 0.25,
+   "status": "completed 400step",
+   "val_psnr_final": 20.021
+  },
+  "bg05": {
+   "background": 0.5,
+   "status": "completed 400step",
+   "val_psnr_final": 16.332
+  },
+  "bg075": {
+   "background": 0.75,
+   "status": "collapsed step~35 (train/background=1.0 alpha=0), stopped at step99"
+  },
+  "bg10": {
+   "background": 1.0,
+   "status": "collapsed step~35, stopped step79, no checkpoint"
+  },
+  "bg20": {
+   "background": 2.0,
+   "status": "collapsed step~25, stopped step149, 100step PLY 0 gaussians"
+  }
+ },
+ "gate": {
+  "peak_arm": "expand_bg05_200",
+  "dssim_vs_zeroshot": 0.0804,
+  "dssim_vs_baseline400": 0.0759,
+  "dssim_gate": 0.01,
+  "edge_retention_vs_zeroshot": 0.2777,
+  "edge_gate": 0.8,
+  "coverage_peak": 0.9609,
+  "coverage_gate": 0.85,
+  "baseline_ref_mainline": 0.6061,
+  "gap_to_mainline": 0.1057,
+  "adopt": "no (SSIM and coverage pass, edge retention 27.8% fails badly; scale saturated at 0.3 clamp, blur-bought SSIM)"
+ },
+ "eval_val4_mean": {
+  "zeroshot": {
+   "ssim": 0.419976247543538,
+   "ssim_ego_box_filled_gt": 0.48088603701304505,
+   "edge": 0.2602349188592699,
+   "coverage": 0.920242317105517,
+   "alpha_mean": 0.8963318690657616,
+   "opacity_median": 0.41702602803707123,
+   "scale_median": 0.09390578605234623
+  },
+  "expand_stage2_100": {
+   "ssim": 0.41940622528394067,
+   "ssim_ego_box_filled_gt": 0.476005402152185,
+   "edge": 0.2967450426270565,
+   "coverage": 0.7903137056327161,
+   "alpha_mean": 0.7255402741332849,
+   "opacity_median": 0.20805873349308968,
+   "scale_median": 0.03367887623608112
+  },
+  "expand_stage2_200": {
+   "ssim": 0.4159111588917397,
+   "ssim_ego_box_filled_gt": 0.4715826107120072,
+   "edge": 0.27227997158964473,
+   "coverage": 0.7776364926938657,
+   "alpha_mean": 0.702110391938024,
+   "opacity_median": 0.13357824087142944,
+   "scale_median": 0.058985333889722824
+  },
+  "expand_stage2_300": {
+   "ssim": 0.4211566083961063,
+   "ssim_ego_box_filled_gt": 0.4771805172441182,
+   "edge": 0.2449965671532684,
+   "coverage": 0.7640354636863426,
+   "alpha_mean": 0.6857199329468939,
+   "opacity_median": 0.10442036762833595,
+   "scale_median": 0.06468466389924288
+  },
+  "expand_stage2_400": {
+   "ssim": 0.42447142634126883,
+   "ssim_ego_box_filled_gt": 0.48105497754834314,
+   "edge": 0.24055461895962557,
+   "coverage": 0.7651472529658565,
+   "alpha_mean": 0.6854588037563695,
+   "opacity_median": 0.09595093317329884,
+   "scale_median": 0.06869514100253582
+  },
+  "expand_bg05_100": {
+   "ssim": 0.49301705412842606,
+   "ssim_ego_box_filled_gt": 0.5453268619323218,
+   "edge": 0.08137158516587484,
+   "coverage": 0.9608768566743826,
+   "alpha_mean": 0.9606548324227333,
+   "opacity_median": 0.9994125664234161,
+   "scale_median": 0.3000015318393707
+  },
+  "expand_bg05_200": {
+   "ssim": 0.5004175223962024,
+   "ssim_ego_box_filled_gt": 0.5517388193143739,
+   "edge": 0.07227594415760702,
+   "coverage": 0.9608556978202161,
+   "alpha_mean": 0.9605933485759629,
+   "opacity_median": 0.9999990463256836,
+   "scale_median": 0.3000015318393707
+  },
+  "expand_bg05_300": {
+   "ssim": 0.49641157755697213,
+   "ssim_ego_box_filled_gt": 0.5471700649294589,
+   "edge": 0.07218204314510028,
+   "coverage": 0.9608033432195215,
+   "alpha_mean": 0.960523439778222,
+   "opacity_median": 0.9999990463256836,
+   "scale_median": 0.3000015318393707
+  },
+  "expand_bg05_400": {
+   "ssim": 0.49945038901986893,
+   "ssim_ego_box_filled_gt": 0.5499444824677926,
+   "edge": 0.06764645222574472,
+   "coverage": 0.9607947078751928,
+   "alpha_mean": 0.9605333324935701,
+   "opacity_median": 0.9999990463256836,
+   "scale_median": 0.3000015318393707
+  },
+  "expand_bg025_100": {
+   "ssim": 0.19251475202057647,
+   "ssim_ego_box_filled_gt": 0.2764404199465557,
+   "edge": 0.91077302230729,
+   "coverage": 0.6444863703221451,
+   "alpha_mean": 0.6315615942908658,
+   "opacity_median": 0.9999983310699463,
+   "scale_median": 0.0010029030963778496
+  },
+  "expand_bg025_200": {
+   "ssim": 0.2027115805281533,
+   "ssim_ego_box_filled_gt": 0.28549206767369195,
+   "edge": 0.8741663222511611,
+   "coverage": 0.6391907793209877,
+   "alpha_mean": 0.6265673219329781,
+   "opacity_median": 0.9999986886978149,
+   "scale_median": 0.001002714765490964
+  },
+  "expand_bg025_300": {
+   "ssim": 0.20374742950554248,
+   "ssim_ego_box_filled_gt": 0.28671600579939505,
+   "edge": 0.860697934197055,
+   "coverage": 0.6383096577208718,
+   "alpha_mean": 0.6259562580121888,
+   "opacity_median": 0.999998927116394,
+   "scale_median": 0.0010020461631938815
+  },
+  "expand_bg025_400": {
+   "ssim": 0.20163378961108347,
+   "ssim_ego_box_filled_gt": 0.28492886593772304,
+   "edge": 0.8637951943609449,
+   "coverage": 0.6394399233217593,
+   "alpha_mean": 0.6269937070707481,
+   "opacity_median": 0.9999988377094269,
+   "scale_median": 0.0010030334233306348
+  }
+ },
+ "per_clip_ssim": {
+  "zeroshot": {
+   "val01": 0.5103605930451994,
+   "val02": 0.43133607065236124,
+   "val03": 0.32828652858734125,
+   "val04": 0.4099217978892503
+  },
+  "expand_stage2_100": {
+   "val01": 0.5038794577121735,
+   "val02": 0.46109605001078713,
+   "val03": 0.3351499681119566,
+   "val04": 0.3774994253008454
+  },
+  "expand_stage2_200": {
+   "val01": 0.5024094559528209,
+   "val02": 0.45098690247094186,
+   "val03": 0.3357196389525025,
+   "val04": 0.3745286381906934
+  },
+  "expand_stage2_300": {
+   "val01": 0.5089552672924819,
+   "val02": 0.460546843431614,
+   "val03": 0.3324438808140931,
+   "val04": 0.38268044204623614
+  },
+  "expand_stage2_400": {
+   "val01": 0.513184279203415,
+   "val02": 0.46415188908576965,
+   "val03": 0.3372145731140066,
+   "val04": 0.3833349639618839
+  },
+  "expand_bg05_100": {
+   "val01": 0.5741589212859117,
+   "val02": 0.5561604759207479,
+   "val03": 0.3928932321292382,
+   "val04": 0.44885558717780644
+  },
+  "expand_bg05_200": {
+   "val01": 0.5760345447946479,
+   "val02": 0.5608943380691387,
+   "val03": 0.40439674423800576,
+   "val04": 0.4603444624830175
+  },
+  "expand_bg05_300": {
+   "val01": 0.5697414875030518,
+   "val02": 0.5589309527918145,
+   "val03": 0.4026590260090651,
+   "val04": 0.45431484392395727
+  },
+  "expand_bg05_400": {
+   "val01": 0.5719820525911119,
+   "val02": 0.5600755468562797,
+   "val03": 0.40509865736519846,
+   "val04": 0.46064529926688574
+  },
+  "expand_bg025_100": {
+   "val01": 0.25150792314498516,
+   "val02": 0.21351498448186448,
+   "val03": 0.14138449362858577,
+   "val04": 0.16365160682687052
+  },
+  "expand_bg025_200": {
+   "val01": 0.25899759900790675,
+   "val02": 0.22346336974038017,
+   "val03": 0.15164487132871593,
+   "val04": 0.17674048203561038
+  },
+  "expand_bg025_300": {
+   "val01": 0.260750602102942,
+   "val02": 0.22165554375560195,
+   "val03": 0.15610179401658197,
+   "val04": 0.176481778147044
+  },
+  "expand_bg025_400": {
+   "val01": 0.2553456610551587,
+   "val02": 0.22281813428357797,
+   "val03": 0.15381077442456173,
+   "val04": 0.17456058868103558
+  }
+ },
+ "train": {
+  "gpu_contention": "none observed; start GPU 0% 182MiB, own process only at every check; jk vscode only, untouched",
+  "bg05_wall_kst": "18:53-19:22",
+  "bg025_wall_kst": "19:47-20:16",
+  "eval_done_kst": "20:49",
+  "checkpoints": "~/carla-work/nurec-stage2-3cam/runs/phase2-expand100-{bg025,bg05,bg075,bg10,bg20}-20261225/ ; HDD copy /mnt/data/suhlee/nurec-opacity-3cam/{bg025,bg05}/{200,last}.ckpt"
+ },
+ "notes": [
+  "zeroshot and expand_stage2 baseline reused, not re-inferred",
+  "ego Model3 asset absent on sub1: ego-box GT-fill diagnostic only (bg05_200 0.5517), expected ego gain 0.010-0.013 unmeasured, no procedural mesh substitute",
+  "nvdiffrast non-commercial research isolation",
+  "media md5: compare ef78933e3878cb7e7361171925330677, video cf8e5ff85ab310c1d6214180a0006909, aggregate 55074a0f7654cd77b37b62c656ce9475 (server/local match)"
+ ]
+}
