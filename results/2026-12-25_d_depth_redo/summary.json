@@ -1,0 +1,240 @@
+{
+ "condition": "fisheye4 RGB setup + CARLA depth_fisheye sensor; GT semantic used ONLY as D ceiling diagnostic (explicit exception), not a mainline candidate",
+ "cond_channels": 68,
+ "cond_detail": "GT semantic code64 (sensor-depth projection vote + nearest fill) + height + log-range + coverage + GT semantic outline canny",
+ "data": {
+  "train_pairs": 303,
+  "train_source": "semantic recollect own GT (clear53+sunset89+town12_clear96+cloudy65)",
+  "eval_pairs": 117,
+  "disp_frames": 110,
+  "eval_disp_gt": "identical to B pairs (trajectory exact)",
+  "label_coverage_raw": 0.3867,
+  "label_coverage_filled": 0.7749,
+  "height_depth_coverage": 0.7833
+ },
+ "trajectory_verify": {
+  "by_run": {
+   "town10_clear": {
+    "total": 53,
+    "matched": 53,
+    "exact_0.1m": 53,
+    "missing": 0
+   },
+   "town10_sunset": {
+    "total": 91,
+    "matched": 88,
+    "exact_0.1m": 3,
+    "missing": 3
+   },
+   "town12_clear": {
+    "total": 96,
+    "matched": 96,
+    "exact_0.1m": 96,
+    "missing": 0
+   },
+   "town12_cloudy": {
+    "total": 63,
+    "matched": 63,
+    "exact_0.1m": 0,
+    "missing": 0
+   },
+   "town15_clear": {
+    "total": 70,
+    "matched": 70,
+    "exact_0.1m": 70,
+    "missing": 0
+   },
+   "town10_rain": {
+    "total": 47,
+    "matched": 47,
+    "exact_0.1m": 47,
+    "missing": 0
+   },
+   "town10_disp": {
+    "total": 110,
+    "matched": 110,
+    "exact_0.1m": 110,
+    "missing": 0
+   }
+  },
+  "within_0.1m": 379,
+  "pairs_total": 530,
+  "note": "eval/disp exact; train sunset/cloudy diverged, hence train GT from recollect; eval15 common14 excludes cloudy train pair"
+ },
+ "train": {
+  "steps": 2424,
+  "lr_lora": 0.0002,
+  "lr_enc": 0.0005,
+  "warmup": 100,
+  "rank": 16,
+  "alpha": 16,
+  "res": [
+   512,
+   288
+  ],
+  "seed": 0,
+  "encoder_params": 20564480,
+  "loss_first100": 0.1489,
+  "loss_last100": 0.1157,
+  "elapsed_s": 3045.6,
+  "peak_vram_mib": 5898
+ },
+ "eval15": {
+  "cond0": {
+   "n": 15,
+   "ssim": 0.4144,
+   "psnr": 15.9453,
+   "edge_f1": 0.3158,
+   "hist_corr": 0.6379,
+   "infer_s": 4.2853,
+   "groups_ssim": {
+    "town15": 0.4026,
+    "rain": 0.4284,
+    "train3": 0.4098
+   }
+  },
+  "cond0.15": {
+   "n": 15,
+   "ssim": 0.4145,
+   "psnr": 15.9873,
+   "edge_f1": 0.3103,
+   "hist_corr": 0.6337,
+   "infer_s": 4.2227,
+   "groups_ssim": {
+    "town15": 0.4028,
+    "rain": 0.4282,
+    "train3": 0.4104
+   }
+  },
+  "cond0.3": {
+   "n": 15,
+   "ssim": 0.4141,
+   "psnr": 15.9973,
+   "edge_f1": 0.3058,
+   "hist_corr": 0.6245,
+   "infer_s": 4.21,
+   "groups_ssim": {
+    "town15": 0.401,
+    "rain": 0.4284,
+    "train3": 0.4118
+   }
+  },
+  "cond0.6": {
+   "n": 15,
+   "ssim": 0.4143,
+   "psnr": 16.0613,
+   "edge_f1": 0.3031,
+   "hist_corr": 0.6092,
+   "infer_s": 4.1653,
+   "groups_ssim": {
+    "town15": 0.4028,
+    "rain": 0.4289,
+    "train3": 0.4084
+   }
+  },
+  "cond1.0": {
+   "n": 15,
+   "ssim": 0.4161,
+   "psnr": 16.1053,
+   "edge_f1": 0.3033,
+   "hist_corr": 0.6091,
+   "infer_s": 4.178,
+   "groups_ssim": {
+    "town15": 0.4098,
+    "rain": 0.4281,
+    "train3": 0.405
+   }
+  },
+  "cond1.4": {
+   "n": 15,
+   "ssim": 0.4176,
+   "psnr": 16.216,
+   "edge_f1": 0.3084,
+   "hist_corr": 0.6027,
+   "infer_s": 4.1873,
+   "groups_ssim": {
+    "town15": 0.4133,
+    "rain": 0.4256,
+    "train3": 0.41
+   }
+  },
+  "b_depth_cond0.6": {
+   "n": 15,
+   "ssim": 0.4283,
+   "psnr": 15.6313,
+   "edge_f1": 0.3528,
+   "hist_corr": 0.4821,
+   "infer_s": 48.7,
+   "groups_ssim": {
+    "town15": 0.4232,
+    "rain": 0.4426,
+    "train3": 0.4096
+   }
+  },
+  "c_depth_cond0.6": {
+   "n": 15,
+   "ssim": 0.3998,
+   "psnr": 16.212,
+   "edge_f1": 0.334,
+   "hist_corr": 0.5038,
+   "infer_s": 4.1587,
+   "groups_ssim": {
+    "town15": 0.3976,
+    "rain": 0.4049,
+    "train3": 0.3941
+   }
+  },
+  "c_depth_cond0": {
+   "n": 15,
+   "ssim": 0.4016,
+   "psnr": 16.138,
+   "edge_f1": 0.3302,
+   "hist_corr": 0.5093,
+   "infer_s": 4.326,
+   "groups_ssim": {
+    "town15": 0.4022,
+    "rain": 0.4049,
+    "train3": 0.3937
+   }
+  },
+  "pairs_d_wins_vs_b_cond0.6": "3/15",
+  "pairs_d_wins_vs_c_cond0.6": "11/15",
+  "common14_ssim": {
+   "d_cond0.6": 0.4141,
+   "b_depth": 0.4311,
+   "c_cond0.6": 0.4028,
+   "d_wins_vs_b": "2/14",
+   "d_wins_vs_c": "10/14"
+  }
+ },
+ "disp50_cond0.6": {
+  "d": {
+   "n": 50,
+   "ssim": 0.3629,
+   "psnr": 15.2236,
+   "edge_f1": 0.3957,
+   "hist_corr": 0.6988,
+   "infer_s": 4.1276,
+   "groups_ssim": {}
+  },
+  "b": {
+   "n": 50,
+   "ssim": 0.3717,
+   "psnr": 14.2672,
+   "edge_f1": 0.436,
+   "hist_corr": 0.4354,
+   "infer_s": 48.702,
+   "groups_ssim": {}
+  },
+  "c": {
+   "n": 50,
+   "ssim": 0.3494,
+   "psnr": 14.7232,
+   "edge_f1": 0.4378,
+   "hist_corr": 0.4869,
+   "infer_s": 4.1722,
+   "groups_ssim": {}
+  }
+ },
+ "verdict": "ceiling below B (0.414 vs 0.428 cond0.6; common14 0.414 vs 0.431), above C (+0.015); cond0==cond0.6 so encoder does not consume condition; bottleneck is encoder training scale/consumption, not condition information. Diagnostic only, do not promote."
+}

@@ -1,0 +1,402 @@
+{
+ "condition": "fisheye4 RGB + CARLA depth-fisheye sensor input",
+ "frames": [
+  "frame_000030",
+  "frame_000040",
+  "frame_000050",
+  "frame_000060",
+  "frame_000070",
+  "frame_000080",
+  "frame_000090",
+  "frame_000100",
+  "frame_000110"
+ ],
+ "gate_threshold": 0.05,
+ "candidates": {
+  "old_da3_sigma010_fill": {
+   "depth_key": "da3_depth",
+   "mode": "da3_gauss",
+   "sigma_log": 0.1,
+   "fill": true
+  },
+  "sensor_point_nofill": {
+   "depth_key": "sensor_depth",
+   "mode": "gt_point",
+   "sigma_log": null,
+   "fill": false
+  },
+  "sensor_point_fill": {
+   "depth_key": "sensor_depth",
+   "mode": "gt_point",
+   "sigma_log": null,
+   "fill": true
+  },
+  "sensor_sigma003_fill": {
+   "depth_key": "sensor_depth",
+   "mode": "da3_gauss",
+   "sigma_log": 0.03,
+   "fill": true
+  },
+  "sensor_sigma005_fill": {
+   "depth_key": "sensor_depth",
+   "mode": "da3_gauss",
+   "sigma_log": 0.05,
+   "fill": true
+  },
+  "sensor_sigma010_fill": {
+   "depth_key": "sensor_depth",
+   "mode": "da3_gauss",
+   "sigma_log": 0.1,
+   "fill": true
+  }
+ },
+ "sam": {
+  "checkpoint": "/home/suhyung/carla-work/sam2.1-weights/sam2.1_hiera_small.pt",
+  "converted_tensors": 521,
+  "model_tensors": 357,
+  "unexpected_video_tensors": 164
+ },
+ "pca64_var_ratio": 0.8608434200286865,
+ "vram_peak_mib": 3804.50244140625,
+ "label_vehicle_cells_total": 1749,
+ "results": {
+  "old_da3_sigma010_fill": {
+   "probe": {
+    "balanced_acc_mean": 0.7355281376117401,
+    "vehicle_recall_mean": 0.9609731789769103,
+    "vehicle_precision_mean": 0.257394179318448,
+    "vehicle_iou_mean": 0.2548255949215263,
+    "mean_iou": 0.18803879945161006
+   },
+   "coverage_mean": {
+    "bev_coverage_pct": 92.72222222222223,
+    "labeled_cell_coverage_pct": 97.0,
+    "vehicle_cell_coverage_pct": 90.97777777777777
+   },
+   "counts": {
+    "all_baseline": {
+     "tp": 1549,
+     "fp": 4476,
+     "fn": 200,
+     "recall": 0.8856489422527158,
+     "precision": 0.2570954356846473,
+     "iou": 0.24883534136546184
+    },
+    "all_gated@0.05": {
+     "tp": 1497,
+     "fp": 1871,
+     "fn": 252,
+     "recall": 0.855917667238422,
+     "precision": 0.4444774346793349,
+     "iou": 0.4135359116022099
+    },
+    "common_gated@0.05": {
+     "tp": 616,
+     "fp": 530,
+     "fn": 27,
+     "recall": 0.9580093312597201,
+     "precision": 0.537521815008726,
+     "iou": 0.525149190110827
+    },
+    "own_baseline": {
+     "tp": 1527,
+     "fp": 4462,
+     "fn": 64,
+     "recall": 0.9597737272155877,
+     "precision": 0.2549674403072299,
+     "iou": 0.2522716008590781
+    },
+    "own_gated@0.05": {
+     "tp": 1476,
+     "fp": 1860,
+     "fn": 115,
+     "recall": 0.9277184160905091,
+     "precision": 0.44244604316546765,
+     "iou": 0.4277021153288902
+    }
+   }
+  },
+  "sensor_point_nofill": {
+   "probe": {
+    "balanced_acc_mean": 0.8127488409052597,
+    "vehicle_recall_mean": 0.9967948717948718,
+    "vehicle_precision_mean": 0.2707983898020798,
+    "vehicle_iou_mean": 0.2705426564247494,
+    "mean_iou": 0.18624196796052508
+   },
+   "coverage_mean": {
+    "bev_coverage_pct": 18.977777777777774,
+    "labeled_cell_coverage_pct": 35.84444444444445,
+    "vehicle_cell_coverage_pct": 36.53333333333334
+   },
+   "counts": {
+    "all_baseline": {
+     "tp": 662,
+     "fp": 1793,
+     "fn": 1087,
+     "recall": 0.37850200114351057,
+     "precision": 0.26965376782077394,
+     "iou": 0.18690005646527386
+    },
+    "all_gated@0.05": {
+     "tp": 621,
+     "fp": 293,
+     "fn": 1128,
+     "recall": 0.35506003430531735,
+     "precision": 0.6794310722100656,
+     "iou": 0.30411361410381976
+    },
+    "common_gated@0.05": {
+     "tp": 600,
+     "fp": 293,
+     "fn": 43,
+     "recall": 0.9331259720062208,
+     "precision": 0.671892497200448,
+     "iou": 0.6410256410256411
+    },
+    "own_baseline": {
+     "tp": 662,
+     "fp": 1793,
+     "fn": 2,
+     "recall": 0.9969879518072289,
+     "precision": 0.26965376782077394,
+     "iou": 0.26943426943426946
+    },
+    "own_gated@0.05": {
+     "tp": 621,
+     "fp": 293,
+     "fn": 43,
+     "recall": 0.9352409638554217,
+     "precision": 0.6794310722100656,
+     "iou": 0.6489028213166145
+    }
+   }
+  },
+  "sensor_point_fill": {
+   "probe": {
+    "balanced_acc_mean": 0.8217771794761244,
+    "vehicle_recall_mean": 0.9972183588317107,
+    "vehicle_precision_mean": 0.3002931681531486,
+    "vehicle_iou_mean": 0.3000134405960524,
+    "mean_iou": 0.19963469431994266
+   },
+   "coverage_mean": {
+    "bev_coverage_pct": 57.37777777777777,
+    "labeled_cell_coverage_pct": 82.78888888888888,
+    "vehicle_cell_coverage_pct": 85.51111111111112
+   },
+   "counts": {
+    "all_baseline": {
+     "tp": 1507,
+     "fp": 3540,
+     "fn": 242,
+     "recall": 0.8616352201257862,
+     "precision": 0.2985932236972459,
+     "iou": 0.2849309888447722
+    },
+    "all_gated@0.05": {
+     "tp": 1451,
+     "fp": 957,
+     "fn": 298,
+     "recall": 0.8296169239565466,
+     "precision": 0.6025747508305648,
+     "iou": 0.5362158167036216
+    },
+    "common_gated@0.05": {
+     "tp": 600,
+     "fp": 291,
+     "fn": 43,
+     "recall": 0.9331259720062208,
+     "precision": 0.6734006734006734,
+     "iou": 0.6423982869379015
+    },
+    "own_baseline": {
+     "tp": 1507,
+     "fp": 3540,
+     "fn": 4,
+     "recall": 0.9973527465254798,
+     "precision": 0.2985932236972459,
+     "iou": 0.2983567610374183
+    },
+    "own_gated@0.05": {
+     "tp": 1451,
+     "fp": 957,
+     "fn": 60,
+     "recall": 0.9602911978821972,
+     "precision": 0.6025747508305648,
+     "iou": 0.5879254457050244
+    }
+   }
+  },
+  "sensor_sigma003_fill": {
+   "probe": {
+    "balanced_acc_mean": 0.8255557257182746,
+    "vehicle_recall_mean": 0.9980154881325685,
+    "vehicle_precision_mean": 0.2892601760176018,
+    "vehicle_iou_mean": 0.28908859597532277,
+    "mean_iou": 0.20878318743860302
+   },
+   "coverage_mean": {
+    "bev_coverage_pct": 63.5,
+    "labeled_cell_coverage_pct": 86.67777777777778,
+    "vehicle_cell_coverage_pct": 87.48888888888888
+   },
+   "counts": {
+    "all_baseline": {
+     "tp": 1545,
+     "fp": 3837,
+     "fn": 204,
+     "recall": 0.8833619210977701,
+     "precision": 0.2870680044593088,
+     "iou": 0.2765843179377014
+    },
+    "all_gated@0.05": {
+     "tp": 1474,
+     "fp": 1021,
+     "fn": 275,
+     "recall": 0.8427672955974843,
+     "precision": 0.5907815631262525,
+     "iou": 0.532129963898917
+    },
+    "common_gated@0.05": {
+     "tp": 603,
+     "fp": 300,
+     "fn": 40,
+     "recall": 0.937791601866252,
+     "precision": 0.6677740863787376,
+     "iou": 0.6394485683987274
+    },
+    "own_baseline": {
+     "tp": 1539,
+     "fp": 3801,
+     "fn": 3,
+     "recall": 0.9980544747081712,
+     "precision": 0.28820224719101123,
+     "iou": 0.2880404267265581
+    },
+    "own_gated@0.05": {
+     "tp": 1468,
+     "fp": 1011,
+     "fn": 74,
+     "recall": 0.9520103761348897,
+     "precision": 0.5921742638160549,
+     "iou": 0.5750097924010967
+    }
+   }
+  },
+  "sensor_sigma005_fill": {
+   "probe": {
+    "balanced_acc_mean": 0.8272418283770218,
+    "vehicle_recall_mean": 0.9973810650925684,
+    "vehicle_precision_mean": 0.2865901704549746,
+    "vehicle_iou_mean": 0.28636018478341396,
+    "mean_iou": 0.21373956060498533
+   },
+   "coverage_mean": {
+    "bev_coverage_pct": 71.27777777777777,
+    "labeled_cell_coverage_pct": 90.9888888888889,
+    "vehicle_cell_coverage_pct": 89.36666666666666
+   },
+   "counts": {
+    "all_baseline": {
+     "tp": 1589,
+     "fp": 3990,
+     "fn": 160,
+     "recall": 0.9085191538021726,
+     "precision": 0.2848180677540778,
+     "iou": 0.2768775047917756
+    },
+    "all_gated@0.05": {
+     "tp": 1522,
+     "fp": 1193,
+     "fn": 227,
+     "recall": 0.8702115494568324,
+     "precision": 0.5605893186003683,
+     "iou": 0.5173351461590755
+    },
+    "common_gated@0.05": {
+     "tp": 608,
+     "fp": 339,
+     "fn": 35,
+     "recall": 0.9455676516329704,
+     "precision": 0.6420274551214361,
+     "iou": 0.6191446028513238
+    },
+    "own_baseline": {
+     "tp": 1575,
+     "fp": 3959,
+     "fn": 4,
+     "recall": 0.9974667511082964,
+     "precision": 0.28460426454644017,
+     "iou": 0.2843986998916576
+    },
+    "own_gated@0.05": {
+     "tp": 1512,
+     "fp": 1186,
+     "fn": 67,
+     "recall": 0.9575680810639645,
+     "precision": 0.5604151223128243,
+     "iou": 0.5468354430379747
+    }
+   }
+  },
+  "sensor_sigma010_fill": {
+   "probe": {
+    "balanced_acc_mean": 0.8038143652051593,
+    "vehicle_recall_mean": 0.9951717664726863,
+    "vehicle_precision_mean": 0.28381989690681453,
+    "vehicle_iou_mean": 0.2834357532429326,
+    "mean_iou": 0.20749551414184428
+   },
+   "coverage_mean": {
+    "bev_coverage_pct": 82.63333333333333,
+    "labeled_cell_coverage_pct": 95.37777777777778,
+    "vehicle_cell_coverage_pct": 92.57777777777778
+   },
+   "counts": {
+    "all_baseline": {
+     "tp": 1633,
+     "fp": 4159,
+     "fn": 116,
+     "recall": 0.9336763865065751,
+     "precision": 0.2819406077348066,
+     "iou": 0.276404874746107
+    },
+    "all_gated@0.05": {
+     "tp": 1562,
+     "fp": 1527,
+     "fn": 187,
+     "recall": 0.8930817610062893,
+     "precision": 0.5056652638394302,
+     "iou": 0.47680097680097683
+    },
+    "common_gated@0.05": {
+     "tp": 625,
+     "fp": 470,
+     "fn": 18,
+     "recall": 0.9720062208398134,
+     "precision": 0.5707762557077626,
+     "iou": 0.5615453728661276
+    },
+    "own_baseline": {
+     "tp": 1628,
+     "fp": 4142,
+     "fn": 8,
+     "recall": 0.9951100244498777,
+     "precision": 0.28214904679376085,
+     "iou": 0.2817583939079266
+    },
+    "own_gated@0.05": {
+     "tp": 1557,
+     "fp": 1522,
+     "fn": 79,
+     "recall": 0.9517114914425427,
+     "precision": 0.5056836635271192,
+     "iou": 0.4930335655478151
+    }
+   }
+  }
+ },
+ "best_sensor_by_all_gated_iou": "sensor_point_fill",
+ "elapsed_s": 317.8
+}
