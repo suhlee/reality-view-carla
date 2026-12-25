@@ -1,0 +1,24 @@
+{
+ "note": "팔별 18프레임 평균 요약. 프레임별 전체본: 서브2 /mnt/hdd/suhlee/nurec-5cam-reval-20261225/metrics.json",
+ "clip": "town10_clear/clip00 18f, 후방 GT 뒤8m 위5m, 자체 PyTorch 렌더러, 자차 절차 메시 폴백",
+ "arms": {
+  "3cam_cap8": {"n":5345803,"ssim":0.4545,"edge":0.2017,"coverage":0.948,"ego_ssim":0.4551,"ego_edge":0.2376,"ego_coverage":0.9527},
+  "5cam_cap8": {"n":7760536,"ssim":0.4454,"edge":0.1742,"coverage":0.9909,"ego_ssim":0.4459,"ego_edge":0.2099,"ego_coverage":0.9929},
+  "5cam_cap2": {"n":1878301,"ssim":0.4430,"edge":0.1154,"coverage":0.8417,"ego_ssim":0.4441,"ego_edge":0.1473,"ego_coverage":0.8563},
+  "5cam_cap20": {"n":9042671,"ssim":0.4396,"edge":0.1796,"coverage":0.9914,"ego_ssim":0.4403,"ego_edge":0.2149,"ego_coverage":0.9934},
+  "5cam_rearF252": {"n":7488373,"ssim":0.4375,"edge":0.2098,"coverage":0.9975,"ego_ssim":0.4391,"ego_edge":0.2429,"ego_coverage":0.9976},
+  "5cam_rearF600": {"n":7695351,"ssim":0.4509,"edge":0.1524,"coverage":0.9753,"ego_ssim":0.4510,"ego_edge":0.1885,"ego_coverage":0.9803},
+  "5cam_rearPPy195": {"n":7648768,"ssim":0.4544,"edge":0.1608,"coverage":0.9956,"ego_ssim":0.4549,"ego_edge":0.1971,"ego_coverage":0.9958},
+  "5cam_rearPPy240": {"n":7325411,"ssim":0.4561,"edge":0.1545,"coverage":0.9842,"ego_ssim":0.4566,"ego_edge":0.1906,"ego_coverage":0.9866},
+  "5cam_rearPPy260": {"n":7671645,"ssim":0.4466,"edge":0.1640,"coverage":0.9712,"ego_ssim":0.4472,"ego_edge":0.1995,"ego_coverage":0.9746},
+  "5cam_rearPPy195F600": {"n":7562820,"ssim":0.4559,"edge":0.1464,"coverage":0.9712,"ego_ssim":0.4559,"ego_edge":0.1826,"ego_coverage":0.9763},
+  "5cam_rearPPy195F252": {"n":7325990,"ssim":0.4302,"edge":0.2059,"coverage":0.9951,"ego_ssim":0.4316,"ego_edge":0.2397,"ego_coverage":0.9953},
+  "5cam_rearPPy240F600": {"n":7432757,"ssim":0.4480,"edge":0.1506,"coverage":0.9624,"ego_ssim":0.4480,"ego_edge":0.1866,"ego_coverage":0.9676},
+  "5cam_rearDecl085": {"n":7788916,"ssim":0.4427,"edge":0.1674,"coverage":0.9953,"ego_ssim":0.4434,"ego_edge":0.2027,"ego_coverage":0.9964},
+  "5cam_rearBlack": {"n":5093265,"ssim":0.4463,"edge":0.1862,"coverage":0.9392,"ego_ssim":0.4465,"ego_edge":0.2229,"ego_coverage":0.9445},
+  "5cam_cap8_scale05": {"n":7760536,"ssim":0.3374,"edge":0.2767,"coverage":0.9284,"ego_ssim":0.3403,"ego_edge":0.3011,"ego_coverage":0.9364},
+  "5cam_cap8_scale07": {"n":7760536,"ssim":0.4078,"edge":0.2125,"coverage":0.9788,"ego_ssim":0.4091,"ego_edge":0.2448,"ego_coverage":0.9828},
+  "5cam_cap8_pruneBig": {"n":7760536,"ssim":0.4454,"edge":0.1742,"coverage":0.9909,"ego_ssim":0.4459,"ego_edge":0.2099,"ego_coverage":0.9929},
+  "5cam_cap8_pruneOp": {"n":5059235,"ssim":0.4206,"edge":0.2158,"coverage":0.9766,"ego_ssim":0.4212,"ego_edge":0.2507,"ego_coverage":0.9808}
+ }
+}
