@@ -1,0 +1,159 @@
+# 서브1 Instant NuRec phase2 render, CARLA 3-camera 504x280. 공식 경로: encoder freeze, gaussian head reinit, RGB+LPIPS+inverse-depth render loss. sky/semantic/normal/velocity/background=0 (라벨 없음, sky 디코더 랜덤).
+# [PILOT800 ADJUST 2026-12-25] Sampler probe: 18-frame clips give exactly ONE
+# context window (2000/2000 draws = frames 0..17; same-clip dataset items 0/1
+# context tensors 93/93 identical). Supervision frames vary but are unused in
+# context phase (render gate 1e6, sky/render losses 0). So n_samples 10 was
+# 10 identical repeats/clip/epoch (8000 steps, 400 repeats/clip). Adjusted:
+# n_samples_per_sequence 10->1 (epoch=20 steps, 40 epochs=800 steps,
+# 40 repeats/clip), warmup 100->10 and post_processing start 1000->100 to
+# preserve their fractions of total steps (1.25% / 12.5%), and
+# save_every_n_train_steps=100 to retain an overfit-curve checkpoint set
+# (val/psnr is a placeholder, so top-k selection is meaningless).
+# fixed set, depth-only supervision. Adapted 2026-12-25 from
+# configs/training/full_model_front_context.yaml (clone 20a3678).
+# Changes vs the front-camera reference are marked [ADAPT] with rationale in
+# config-adaptation-notes.md beside this file. Unmarked values keep the
+# reference training contract (40 epochs, BF16, lr 1e-4, 18 frames @0.5s).
+seed: 38
+# [ADAPT] outputs on the HDD share, inside the 300GB experiment footprint.
+out_dir: /home/suhlee/carla-work/nurec-stage2-3cam/runs
+phase: render
+# [ADAPT] not the front reference profile; label the actual recipe so
+# checkpoints never claim reference-recipe provenance.
+reference_profile: carla-3cam504-render-stage2-v1
+
+logger:
+  # [ADAPT] csv instead of wandb: no W&B account/auth on sub2, and an
+  # unauthenticated wandb logger can block or fail at startup.
+  name: csv
+  project: instant-nurec
+  entity: ""
+  run_name: carla-3cam504-render-expand100-bg05-cap020
+  group: carla-3cam504-stage2
+  tags: [instant-nurec, training, context, carla, depthonly]
+  job_type: render
+  offline: true
+  log_model: false
+
+dataset:
+  train: &train_ncore
+    # Manifests are produced by the data stage (one NCore JSON path per line,
+    # whole-sequence train/val split). They do not exist yet.
+    ncore_json_list_path: /home/suhlee/carla-work/nurec-stage2-3cam/manifests-expand/train100.lst
+    open_consolidated: true
+    camera_max_fov_deg: 190.0
+    n_camera_mask_dilation_iterations: 10
+    # [ADAPT] native pa-multiview resolution; the converter already writes
+    # 504x280 FTheta, so no subsampling rescale is applied.
+    camera_subsampler: {frame_width: 504, frame_height: 280}
+    # [ADAPT] fixed 5-camera set (the only multiview training mode the
+    # standalone trainer supports; no random 1/3/5 curriculum). IDs match
+    # carla_to_ncore.py MOUNTS exactly.
+    context_camera_ids:
+      - camera_front_wide_120fov
+      - camera_cross_left_120fov
+      - camera_cross_right_120fov
+    supervision_camera_ids:
+      - camera_front_wide_120fov
+      - camera_cross_left_120fov
+      - camera_cross_right_120fov
+    frame_batch_sampler:
+      name: uniform
+      n_frames_per_sample: 18
+      n_samples_per_sequence: 1  # [PILOT800] was 10 identical repeats, see header
+      frame_gap_timestamp_us: 500000
+    supervision_frame_batch:
+      n_frames_per_camera: 6
+      prepend_timestamps_us: 100000
+      append_timestamps_us: 100000
+      sample_strategy: random
+      # [ADAPT] supervision at native resolution (reference: 1296x720 for a
+      # front camera whose source is larger; our source is 504x280).
+      camera_subsampler: {frame_width: 504, frame_height: 280}
+      include_context_frames: false
+    # [ADAPT] depth-only aux: semantic sidecar is neither produced nor
+    # required once primitive_semantics=0 (losses.py gates on weight > 0).
+    # egomask stays off: the converter writes the ego mask in the main
+    # store, not as an aux egomask group (loader checks has_egomask()).
+    aux_data: {enabled: true, enabled_context: true, semantic_segmentation: false, depth: true, egomask: false}
+  val:
+    <<: *train_ncore
+    ncore_json_list_path: /home/suhlee/carla-work/nurec-stage2-3cam/manifests-expand/val.lst
+
+model:
+  freeze_encoder: true
+  # [ADAPT] fine-tune from the released pa-multiview inference checkpoint
+  # instead of DAv3-base retraining. Verified 2026-12-25: raw state_dict,
+  # 574 keys, 0 unexpected, 0 shape mismatches vs the training model.
+  # Known gaps the loader tolerates (strict=False): sky decoder (109 keys,
+  # absent from the inference checkpoint; sky loss is 0 below) and
+  # decoder.gaussians_head (62 keys, stripped by initialize_weights() by
+  # design in either phase; unused in context phase, reinitialized for
+  # render phase per the reference recipe).
+  init_weights_paths:
+    full: /home/suhlee/carla-work/nurec-stage2-3cam/runs/phase1-expand100-20261225/checkpoints/last.ckpt
+  activations:
+    scale_max: 0.03  # [SIZECAP 2026-12-25] effective cap 0.03/0.15 m, shift compensated so x=0 scale unchanged
+    scale_shift_log_ratio: -2.49455
+  post_processing:
+    enabled: true
+    optimization_start_global_step: 100  # [PILOT800] was 1000, scaled with total steps
+  decoder:
+    name: dpt-decoder
+
+system:
+  max_epochs: 4  # arm A same-steps: 100 clips x 4 epochs = 400 render steps
+  # [ADAPT] batch 1 (reference: 2). Context pixels per sample are
+  # 5 cams x 18 x 504x280 = 12.7M, ~2.0x the front reference sample
+  # (18 x 784x448 = 6.3M), so batch 1 matches the reference pixel batch
+  # that already needs ~80GB. This is a hardware-fit choice, to be
+  # re-measured in the smoke step; raise only if VRAM headroom is proven.
+  train_batch_size: 1
+  val_batch_size: 1
+  train_num_workers: 6
+  val_num_workers: 4
+  precision: bf16-mixed
+  accelerator: gpu
+  # [ADAPT] explicit single GPU (reference: auto) so a shared host never
+  # silently grabs more devices than the 50% GPU/VRAM rule was checked for.
+  devices: 1
+  num_nodes: 1
+  strategy: ddp_find_unused_parameters_true
+  enable_render_global_step: 0
+  log_every_n_steps: 10
+  save_every_n_train_steps: 100  # [PILOT800] retain curve checkpoints
+  checkpoint_monitor: val/psnr
+  checkpoint_mode: max
+  save_top_k: 2
+  optimizer:
+    lr: 0.0001
+    eps: 1.0e-15
+    betas: [0.9, 0.99]
+    weight_decay: 0.0
+    implementation: auto
+  scheduler:
+    warmup_factor: 0.01
+    warmup_steps: 10  # [PILOT800] was 100, scaled with total steps
+    cosine_factor: 0.0333
+    cosine_factor_progress: 1.0
+
+loss:
+  # [ADAPT] depth-only profile (Lee direction: depth only). Zero-weighted
+  # losses are not required by losses.py, so no semantic/sky/velocity/
+  # normal labels are needed. Context RGB 0.1 is kept from the reference
+  # so appearance does not drift while geometry adapts.
+  primitive_sky_cubemap: 0.0
+  primitive_rgb: 0.01
+  primitive_distance: 1.0
+  primitive_distance_gradient: 0.01
+  primitive_semantics: 0.0
+  primitive_normal: 0.0
+  primitive_velocity: 0.0
+  rgb: 1.0
+  lpips: 0.2
+  distance: 0.1
+  background: 0.5  # [OPACITY-LOSS 2026-12-25] coverage direct supervision, official render_phase=2.0
+  distance_min_m: 0.1
+  primitive_distance_max_m: 300.0
+  primitive_distance_gradient_max_m: 50.0
+  render_distance_max_m: 50.0
