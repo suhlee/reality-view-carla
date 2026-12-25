@@ -1,0 +1,1 @@
+{"arm_input_ssim":0.5035,"arm_input_edge":0.4286,"arm_input_coverage":0.9105,"arm_offset_ssim_vs_input_gt":0.3083,"arm_yaw10_ssim_vs_input_gt":0.3014,"n_gaussians":1883525,"inference_sec":16.8,"frames":18,"profile":"pa-front 784x448 front camera only"}
