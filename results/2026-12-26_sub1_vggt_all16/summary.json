@@ -1,0 +1,4534 @@
+{
+ "model": "vggt_all16_unfold",
+ "license": "non-commercial, research-isolated",
+ "head_ref_ssim": 0.624,
+ "rule_ref_ssim": 0.6026,
+ "conf_keep_primary": 0.65,
+ "known_pose_input": false,
+ "known_pose_use": "post-hoc pointmap alignment + ray placement + sensor scale only",
+ "eval15": {
+  "n": 15,
+  "arms": {
+   "rule": {
+    "ssim_gt": 0.6026,
+    "psnr_gt": 19.086,
+    "edge_f1_gt": 0.1871,
+    "hist_corr_gt": 0.7122,
+    "coverage": 0.912,
+    "wins_vs_rule": 0
+   },
+   "vggt_depth_ground": {
+    "ssim_gt": 0.4904,
+    "psnr_gt": 15.9587,
+    "edge_f1_gt": 0.1537,
+    "hist_corr_gt": 0.6625,
+    "coverage": 0.9546,
+    "wins_vs_rule": 0
+   },
+   "vggt_depth_sensor": {
+    "ssim_gt": 0.5059,
+    "psnr_gt": 16.5987,
+    "edge_f1_gt": 0.1555,
+    "hist_corr_gt": 0.6893,
+    "coverage": 0.9546,
+    "wins_vs_rule": 0
+   },
+   "vggt_pointmap": {
+    "ssim_gt": 0.5096,
+    "psnr_gt": 15.588,
+    "edge_f1_gt": 0.1268,
+    "hist_corr_gt": 0.5026,
+    "coverage": 0.638,
+    "wins_vs_rule": 0
+   },
+   "union_sensor_vggt": {
+    "ssim_gt": 0.5438,
+    "psnr_gt": 17.3253,
+    "edge_f1_gt": 0.1618,
+    "hist_corr_gt": 0.6705,
+    "coverage": 0.9689,
+    "wins_vs_rule": 0
+   }
+  },
+  "groups_ssim": {
+   "town15": {
+    "rule": 0.628,
+    "vggt_depth_ground": 0.5024,
+    "vggt_depth_sensor": 0.5201,
+    "vggt_pointmap": 0.511,
+    "union_sensor_vggt": 0.5584
+   },
+   "rain": {
+    "rule": 0.5614,
+    "vggt_depth_ground": 0.468,
+    "vggt_depth_sensor": 0.4821,
+    "vggt_pointmap": 0.5075,
+    "union_sensor_vggt": 0.5159
+   },
+   "train3": {
+    "rule": 0.6344,
+    "vggt_depth_ground": 0.5114,
+    "vggt_depth_sensor": 0.5253,
+    "vggt_pointmap": 0.5111,
+    "union_sensor_vggt": 0.5704
+   }
+  },
+  "delta_vs_rule": {
+   "rule": 0.0,
+   "vggt_depth_ground": -0.1122,
+   "vggt_depth_sensor": -0.0967,
+   "vggt_pointmap": -0.093,
+   "union_sensor_vggt": -0.0588
+  },
+  "gate": {
+   "rule": {
+    "delta_ssim": 0.0,
+    "edge_retention": 1.0,
+    "coverage": 0.912,
+    "pass": false
+   },
+   "vggt_depth_ground": {
+    "delta_ssim": -0.1122,
+    "edge_retention": 0.8215,
+    "coverage": 0.9546,
+    "pass": false
+   },
+   "vggt_depth_sensor": {
+    "delta_ssim": -0.0967,
+    "edge_retention": 0.8311,
+    "coverage": 0.9546,
+    "pass": false
+   },
+   "vggt_pointmap": {
+    "delta_ssim": -0.093,
+    "edge_retention": 0.6777,
+    "coverage": 0.638,
+    "pass": false
+   },
+   "union_sensor_vggt": {
+    "delta_ssim": -0.0588,
+    "edge_retention": 0.8648,
+    "coverage": 0.9689,
+    "pass": false
+   }
+  },
+  "per_pair": {
+   "town15_clear_frame_000010": {
+    "rule": 0.5713,
+    "vggt_depth_ground": 0.4336,
+    "vggt_depth_sensor": 0.4282,
+    "vggt_pointmap": 0.437,
+    "union_sensor_vggt": 0.4939
+   },
+   "town15_clear_frame_000082": {
+    "rule": 0.6324,
+    "vggt_depth_ground": 0.5107,
+    "vggt_depth_sensor": 0.5285,
+    "vggt_pointmap": 0.5326,
+    "union_sensor_vggt": 0.5638
+   },
+   "town15_clear_frame_000124": {
+    "rule": 0.651,
+    "vggt_depth_ground": 0.535,
+    "vggt_depth_sensor": 0.5513,
+    "vggt_pointmap": 0.5557,
+    "union_sensor_vggt": 0.5877
+   },
+   "town15_clear_frame_000163": {
+    "rule": 0.6289,
+    "vggt_depth_ground": 0.5164,
+    "vggt_depth_sensor": 0.5373,
+    "vggt_pointmap": 0.4665,
+    "union_sensor_vggt": 0.5647
+   },
+   "town15_clear_frame_000205": {
+    "rule": 0.6335,
+    "vggt_depth_ground": 0.5018,
+    "vggt_depth_sensor": 0.5198,
+    "vggt_pointmap": 0.5213,
+    "union_sensor_vggt": 0.555
+   },
+   "town15_clear_frame_000247": {
+    "rule": 0.651,
+    "vggt_depth_ground": 0.5167,
+    "vggt_depth_sensor": 0.5557,
+    "vggt_pointmap": 0.5526,
+    "union_sensor_vggt": 0.5853
+   },
+   "town10_rain_frame_000010": {
+    "rule": 0.5548,
+    "vggt_depth_ground": 0.4716,
+    "vggt_depth_sensor": 0.4681,
+    "vggt_pointmap": 0.4682,
+    "union_sensor_vggt": 0.5104
+   },
+   "town10_rain_frame_000037": {
+    "rule": 0.5265,
+    "vggt_depth_ground": 0.433,
+    "vggt_depth_sensor": 0.4467,
+    "vggt_pointmap": 0.4671,
+    "union_sensor_vggt": 0.4728
+   },
+   "town10_rain_frame_000064": {
+    "rule": 0.5862,
+    "vggt_depth_ground": 0.4973,
+    "vggt_depth_sensor": 0.5113,
+    "vggt_pointmap": 0.5711,
+    "union_sensor_vggt": 0.5424
+   },
+   "town10_rain_frame_000094": {
+    "rule": 0.565,
+    "vggt_depth_ground": 0.473,
+    "vggt_depth_sensor": 0.4916,
+    "vggt_pointmap": 0.533,
+    "union_sensor_vggt": 0.527
+   },
+   "town10_rain_frame_000121": {
+    "rule": 0.5695,
+    "vggt_depth_ground": 0.4574,
+    "vggt_depth_sensor": 0.4771,
+    "vggt_pointmap": 0.4615,
+    "union_sensor_vggt": 0.5101
+   },
+   "town10_rain_frame_000154": {
+    "rule": 0.5661,
+    "vggt_depth_ground": 0.4759,
+    "vggt_depth_sensor": 0.4977,
+    "vggt_pointmap": 0.5441,
+    "union_sensor_vggt": 0.5325
+   },
+   "town10_clear_frame_000010": {
+    "rule": 0.6141,
+    "vggt_depth_ground": 0.46,
+    "vggt_depth_sensor": 0.4891,
+    "vggt_pointmap": 0.4934,
+    "union_sensor_vggt": 0.5408
+   },
+   "town12_clear_frame_000034": {
+    "rule": 0.6547,
+    "vggt_depth_ground": 0.5508,
+    "vggt_depth_sensor": 0.5519,
+    "vggt_pointmap": 0.5542,
+    "union_sensor_vggt": 0.597
+   },
+   "town12_cloudy_frame_000199": {
+    "rule": 0.6345,
+    "vggt_depth_ground": 0.5235,
+    "vggt_depth_sensor": 0.5348,
+    "vggt_pointmap": 0.4858,
+    "union_sensor_vggt": 0.5733
+   }
+  }
+ },
+ "eval15_rows": [
+  {
+   "id": "town15_clear_frame_000010",
+   "run": "town15_clear",
+   "index": 10,
+   "arms": {
+    "rule": {
+     "ssim_gt": 0.5713,
+     "psnr_gt": 19.42,
+     "edge_f1_gt": 0.1918,
+     "hist_corr_gt": 0.9446
+    },
+    "vggt_depth_ground": {
+     "ssim_gt": 0.4336,
+     "psnr_gt": 16.7,
+     "edge_f1_gt": 0.1871,
+     "hist_corr_gt": 0.9567
+    },
+    "vggt_depth_sensor": {
+     "ssim_gt": 0.4282,
+     "psnr_gt": 16.77,
+     "edge_f1_gt": 0.1756,
+     "hist_corr_gt": 0.9638
+    },
+    "vggt_pointmap": {
+     "ssim_gt": 0.437,
+     "psnr_gt": 14.02,
+     "edge_f1_gt": 0.0923,
+     "hist_corr_gt": 0.6172
+    },
+    "union_sensor_vggt": {
+     "ssim_gt": 0.4939,
+     "psnr_gt": 17.59,
+     "edge_f1_gt": 0.169,
+     "hist_corr_gt": 0.9484
+    }
+   },
+   "coverage": {
+    "rule": 0.8296060437037621,
+    "vggt_depth_ground": 0.9335414800515281,
+    "vggt_depth_sensor": 0.9316812138825614,
+    "vggt_pointmap": 0.632549245770685,
+    "union_sensor_vggt": 0.9540744964314423
+   },
+   "render_ms": {
+    "rule": 2516.4,
+    "vggt_depth_ground": 131.5,
+    "vggt_depth_sensor": 128.8,
+    "vggt_pointmap": 542.5,
+    "union_sensor_vggt": 267.2
+   },
+   "n_points": {
+    "rule": 386334,
+    "vggt_depth_ground": 265262,
+    "vggt_depth_sensor": 266356,
+    "vggt_pointmap": 1100982,
+    "union_sensor_vggt": 652690
+   }
+  },
+  {
+   "id": "town15_clear_frame_000082",
+   "run": "town15_clear",
+   "index": 82,
+   "arms": {
+    "rule": {
+     "ssim_gt": 0.6324,
+     "psnr_gt": 20.37,
+     "edge_f1_gt": 0.1205,
+     "hist_corr_gt": 0.8173
+    },
+    "vggt_depth_ground": {
+     "ssim_gt": 0.5107,
+     "psnr_gt": 16.77,
+     "edge_f1_gt": 0.1081,
+     "hist_corr_gt": 0.8187
+    },
+    "vggt_depth_sensor": {
+     "ssim_gt": 0.5285,
+     "psnr_gt": 17.31,
+     "edge_f1_gt": 0.107,
+     "hist_corr_gt": 0.815
+    },
+    "vggt_pointmap": {
+     "ssim_gt": 0.5326,
+     "psnr_gt": 17.11,
+     "edge_f1_gt": 0.0938,
+     "hist_corr_gt": 0.4628
+    },
+    "union_sensor_vggt": {
+     "ssim_gt": 0.5638,
+     "psnr_gt": 18.33,
+     "edge_f1_gt": 0.1064,
+     "hist_corr_gt": 0.8212
+    }
+   },
+   "coverage": {
+    "rule": 0.898018281182907,
+    "vggt_depth_ground": 0.9563961786988341,
+    "vggt_depth_sensor": 0.9601459145873009,
+    "vggt_pointmap": 0.7135365321094389,
+    "union_sensor_vggt": 0.9721427331463518
+   },
+   "render_ms": {
+    "rule": 255.8,
+    "vggt_depth_ground": 118.7,
+    "vggt_depth_sensor": 117.7,
+    "vggt_pointmap": 455.8,
+    "union_sensor_vggt": 255.9
+   },
+   "n_points": {
+    "rule": 384327,
+    "vggt_depth_ground": 253812,
+    "vggt_depth_sensor": 257159,
+    "vggt_pointmap": 1152238,
+    "union_sensor_vggt": 641486
+   }
+  },
+  {
+   "id": "town15_clear_frame_000124",
+   "run": "town15_clear",
+   "index": 124,
+   "arms": {
+    "rule": {
+     "ssim_gt": 0.651,
+     "psnr_gt": 20.56,
+     "edge_f1_gt": 0.1495,
+     "hist_corr_gt": 0.48
+    },
+    "vggt_depth_ground": {
+     "ssim_gt": 0.535,
+     "psnr_gt": 16.82,
+     "edge_f1_gt": 0.1339,
+     "hist_corr_gt": 0.4124
+    },
+    "vggt_depth_sensor": {
+     "ssim_gt": 0.5513,
+     "psnr_gt": 17.65,
+     "edge_f1_gt": 0.1295,
+     "hist_corr_gt": 0.4322
+    },
+    "vggt_pointmap": {
+     "ssim_gt": 0.5557,
+     "psnr_gt": 16.66,
+     "edge_f1_gt": 0.114,
+     "hist_corr_gt": 0.2371
+    },
+    "union_sensor_vggt": {
+     "ssim_gt": 0.5877,
+     "psnr_gt": 18.49,
+     "edge_f1_gt": 0.1289,
+     "hist_corr_gt": 0.4069
+    }
+   },
+   "coverage": {
+    "rule": 0.8750642904637882,
+    "vggt_depth_ground": 0.9532918412771517,
+    "vggt_depth_sensor": 0.9587353830965458,
+    "vggt_pointmap": 0.6335538479090282,
+    "union_sensor_vggt": 0.9696691924161872
+   },
+   "render_ms": {
+    "rule": 272.5,
+    "vggt_depth_ground": 120.9,
+    "vggt_depth_sensor": 118.3,
+    "vggt_pointmap": 511.9,
+    "union_sensor_vggt": 259.0
+   },
+   "n_points": {
+    "rule": 410973,
+    "vggt_depth_ground": 253544,
+    "vggt_depth_sensor": 259255,
+    "vggt_pointmap": 1171411,
+    "union_sensor_vggt": 670228
+   }
+  },
+  {
+   "id": "town15_clear_frame_000163",
+   "run": "town15_clear",
+   "index": 163,
+   "arms": {
+    "rule": {
+     "ssim_gt": 0.6289,
+     "psnr_gt": 20.05,
+     "edge_f1_gt": 0.2132,
+     "hist_corr_gt": 0.4856
+    },
+    "vggt_depth_ground": {
+     "ssim_gt": 0.5164,
+     "psnr_gt": 15.93,
+     "edge_f1_gt": 0.1652,
+     "hist_corr_gt": 0.3884
+    },
+    "vggt_depth_sensor": {
+     "ssim_gt": 0.5373,
+     "psnr_gt": 16.9,
+     "edge_f1_gt": 0.154,
+     "hist_corr_gt": 0.4117
+    },
+    "vggt_pointmap": {
+     "ssim_gt": 0.4665,
+     "psnr_gt": 14.95,
+     "edge_f1_gt": 0.1421,
+     "hist_corr_gt": 0.4171
+    },
+    "union_sensor_vggt": {
+     "ssim_gt": 0.5647,
+     "psnr_gt": 17.46,
+     "edge_f1_gt": 0.1596,
+     "hist_corr_gt": 0.4152
+    }
+   },
+   "coverage": {
+    "rule": 0.8559242834443092,
+    "vggt_depth_ground": 0.9299114787202477,
+    "vggt_depth_sensor": 0.9333312144876889,
+    "vggt_pointmap": 0.9257003267333559,
+    "union_sensor_vggt": 0.9556164438995969
+   },
+   "render_ms": {
+    "rule": 282.0,
+    "vggt_depth_ground": 131.1,
+    "vggt_depth_sensor": 131.3,
+    "vggt_pointmap": 285.7,
+    "union_sensor_vggt": 268.3
+   },
+   "n_points": {
+    "rule": 419169,
+    "vggt_depth_ground": 263468,
+    "vggt_depth_sensor": 265394,
+    "vggt_pointmap": 962571,
+    "union_sensor_vggt": 684563
+   }
+  },
+  {
+   "id": "town15_clear_frame_000205",
+   "run": "town15_clear",
+   "index": 205,
+   "arms": {
+    "rule": {
+     "ssim_gt": 0.6335,
+     "psnr_gt": 19.94,
+     "edge_f1_gt": 0.2158,
+     "hist_corr_gt": 0.6301
+    },
+    "vggt_depth_ground": {
+     "ssim_gt": 0.5018,
+     "psnr_gt": 14.65,
+     "edge_f1_gt": 0.1641,
+     "hist_corr_gt": 0.42
+    },
+    "vggt_depth_sensor": {
+     "ssim_gt": 0.5198,
+     "psnr_gt": 15.73,
+     "edge_f1_gt": 0.17,
+     "hist_corr_gt": 0.5194
+    },
+    "vggt_pointmap": {
+     "ssim_gt": 0.5213,
+     "psnr_gt": 15.55,
+     "edge_f1_gt": 0.1089,
+     "hist_corr_gt": 0.3649
+    },
+    "union_sensor_vggt": {
+     "ssim_gt": 0.555,
+     "psnr_gt": 16.47,
+     "edge_f1_gt": 0.1921,
+     "hist_corr_gt": 0.5361
+    }
+   },
+   "coverage": {
+    "rule": 0.8991192550380098,
+    "vggt_depth_ground": 0.9572635241496711,
+    "vggt_depth_sensor": 0.9588521972986788,
+    "vggt_pointmap": 0.5874940080080177,
+    "union_sensor_vggt": 0.9643775090595659
+   },
+   "render_ms": {
+    "rule": 258.6,
+    "vggt_depth_ground": 121.2,
+    "vggt_depth_sensor": 119.3,
+    "vggt_pointmap": 572.8,
+    "union_sensor_vggt": 260.5
+   },
+   "n_points": {
+    "rule": 401314,
+    "vggt_depth_ground": 261265,
+    "vggt_depth_sensor": 264891,
+    "vggt_pointmap": 891625,
+    "union_sensor_vggt": 666205
+   }
+  },
+  {
+   "id": "town15_clear_frame_000247",
+   "run": "town15_clear",
+   "index": 247,
+   "arms": {
+    "rule": {
+     "ssim_gt": 0.651,
+     "psnr_gt": 19.86,
+     "edge_f1_gt": 0.3233,
+     "hist_corr_gt": 0.5399
+    },
+    "vggt_depth_ground": {
+     "ssim_gt": 0.5167,
+     "psnr_gt": 14.94,
+     "edge_f1_gt": 0.226,
+     "hist_corr_gt": 0.311
+    },
+    "vggt_depth_sensor": {
+     "ssim_gt": 0.5557,
+     "psnr_gt": 16.21,
+     "edge_f1_gt": 0.2511,
+     "hist_corr_gt": 0.4343
+    },
+    "vggt_pointmap": {
+     "ssim_gt": 0.5526,
+     "psnr_gt": 16.47,
+     "edge_f1_gt": 0.1526,
+     "hist_corr_gt": 0.4843
+    },
+    "union_sensor_vggt": {
+     "ssim_gt": 0.5853,
+     "psnr_gt": 16.87,
+     "edge_f1_gt": 0.2416,
+     "hist_corr_gt": 0.4338
+    }
+   },
+   "coverage": {
+    "rule": 0.8995602286510616,
+    "vggt_depth_ground": 0.9560048511216889,
+    "vggt_depth_sensor": 0.9551258242506385,
+    "vggt_pointmap": 0.622865348413866,
+    "union_sensor_vggt": 0.966775120558344
+   },
+   "render_ms": {
+    "rule": 259.3,
+    "vggt_depth_ground": 120.9,
+    "vggt_depth_sensor": 120.9,
+    "vggt_pointmap": 530.4,
+    "union_sensor_vggt": 256.8
+   },
+   "n_points": {
+    "rule": 382860,
+    "vggt_depth_ground": 259804,
+    "vggt_depth_sensor": 265576,
+    "vggt_pointmap": 1054356,
+    "union_sensor_vggt": 648436
+   }
+  },
+  {
+   "id": "town10_rain_frame_000010",
+   "run": "town10_rain",
+   "index": 10,
+   "arms": {
+    "rule": {
+     "ssim_gt": 0.5548,
+     "psnr_gt": 17.66,
+     "edge_f1_gt": 0.1521,
+     "hist_corr_gt": 0.865
+    },
+    "vggt_depth_ground": {
+     "ssim_gt": 0.4716,
+     "psnr_gt": 15.67,
+     "edge_f1_gt": 0.1789,
+     "hist_corr_gt": 0.8631
+    },
+    "vggt_depth_sensor": {
+     "ssim_gt": 0.4681,
+     "psnr_gt": 16.0,
+     "edge_f1_gt": 0.1761,
+     "hist_corr_gt": 0.876
+    },
+    "vggt_pointmap": {
+     "ssim_gt": 0.4682,
+     "psnr_gt": 14.3,
+     "edge_f1_gt": 0.1781,
+     "hist_corr_gt": 0.7808
+    },
+    "union_sensor_vggt": {
+     "ssim_gt": 0.5104,
+     "psnr_gt": 16.7,
+     "edge_f1_gt": 0.1515,
+     "hist_corr_gt": 0.8711
+    }
+   },
+   "coverage": {
+    "rule": 0.9423580319575103,
+    "vggt_depth_ground": 0.9616236142442822,
+    "vggt_depth_sensor": 0.959938569378515,
+    "vggt_pointmap": 0.8347020632718107,
+    "union_sensor_vggt": 0.9715323789402073
+   },
+   "render_ms": {
+    "rule": 240.8,
+    "vggt_depth_ground": 117.2,
+    "vggt_depth_sensor": 116.0,
+    "vggt_pointmap": 293.6,
+    "union_sensor_vggt": 255.9
+   },
+   "n_points": {
+    "rule": 394819,
+    "vggt_depth_ground": 233458,
+    "vggt_depth_sensor": 233684,
+    "vggt_pointmap": 517915,
+    "union_sensor_vggt": 628503
+   }
+  },
+  {
+   "id": "town10_rain_frame_000037",
+   "run": "town10_rain",
+   "index": 37,
+   "arms": {
+    "rule": {
+     "ssim_gt": 0.5265,
+     "psnr_gt": 17.17,
+     "edge_f1_gt": 0.1413,
+     "hist_corr_gt": 0.8367
+    },
+    "vggt_depth_ground": {
+     "ssim_gt": 0.433,
+     "psnr_gt": 14.63,
+     "edge_f1_gt": 0.1393,
+     "hist_corr_gt": 0.8673
+    },
+    "vggt_depth_sensor": {
+     "ssim_gt": 0.4467,
+     "psnr_gt": 15.15,
+     "edge_f1_gt": 0.1468,
+     "hist_corr_gt": 0.8635
+    },
+    "vggt_pointmap": {
+     "ssim_gt": 0.4671,
+     "psnr_gt": 13.13,
+     "edge_f1_gt": 0.1087,
+     "hist_corr_gt": 0.5965
+    },
+    "union_sensor_vggt": {
+     "ssim_gt": 0.4728,
+     "psnr_gt": 16.15,
+     "edge_f1_gt": 0.1252,
+     "hist_corr_gt": 0.8328
+    }
+   },
+   "coverage": {
+    "rule": 0.9549622843676525,
+    "vggt_depth_ground": 0.9549155586867993,
+    "vggt_depth_sensor": 0.9508387430323604,
+    "vggt_pointmap": 0.6486754463751349,
+    "union_sensor_vggt": 0.97265963599079
+   },
+   "render_ms": {
+    "rule": 231.9,
+    "vggt_depth_ground": 114.7,
+    "vggt_depth_sensor": 116.7,
+    "vggt_pointmap": 502.9,
+    "union_sensor_vggt": 253.0
+   },
+   "n_points": {
+    "rule": 398548,
+    "vggt_depth_ground": 216066,
+    "vggt_depth_sensor": 216032,
+    "vggt_pointmap": 736434,
+    "union_sensor_vggt": 614580
+   }
+  },
+  {
+   "id": "town10_rain_frame_000064",
+   "run": "town10_rain",
+   "index": 64,
+   "arms": {
+    "rule": {
+     "ssim_gt": 0.5862,
+     "psnr_gt": 17.8,
+     "edge_f1_gt": 0.1762,
+     "hist_corr_gt": 0.8241
+    },
+    "vggt_depth_ground": {
+     "ssim_gt": 0.4973,
+     "psnr_gt": 15.81,
+     "edge_f1_gt": 0.1387,
+     "hist_corr_gt": 0.8481
+    },
+    "vggt_depth_sensor": {
+     "ssim_gt": 0.5113,
+     "psnr_gt": 16.23,
+     "edge_f1_gt": 0.1553,
+     "hist_corr_gt": 0.8653
+    },
+    "vggt_pointmap": {
+     "ssim_gt": 0.5711,
+     "psnr_gt": 16.59,
+     "edge_f1_gt": 0.1405,
+     "hist_corr_gt": 0.6692
+    },
+    "union_sensor_vggt": {
+     "ssim_gt": 0.5424,
+     "psnr_gt": 16.88,
+     "edge_f1_gt": 0.156,
+     "hist_corr_gt": 0.8066
+    }
+   },
+   "coverage": {
+    "rule": 0.9511074156972661,
+    "vggt_depth_ground": 0.9578125508996957,
+    "vggt_depth_sensor": 0.955266001293198,
+    "vggt_pointmap": 0.364285430572433,
+    "union_sensor_vggt": 0.9724990164628572
+   },
+   "render_ms": {
+    "rule": 239.8,
+    "vggt_depth_ground": 116.0,
+    "vggt_depth_sensor": 116.1,
+    "vggt_pointmap": 734.6,
+    "union_sensor_vggt": 256.2
+   },
+   "n_points": {
+    "rule": 426755,
+    "vggt_depth_ground": 221682,
+    "vggt_depth_sensor": 221453,
+    "vggt_pointmap": 524050,
+    "union_sensor_vggt": 648208
+   }
+  },
+  {
+   "id": "town10_rain_frame_000094",
+   "run": "town10_rain",
+   "index": 94,
+   "arms": {
+    "rule": {
+     "ssim_gt": 0.565,
+     "psnr_gt": 17.42,
+     "edge_f1_gt": 0.135,
+     "hist_corr_gt": 0.8529
+    },
+    "vggt_depth_ground": {
+     "ssim_gt": 0.473,
+     "psnr_gt": 15.78,
+     "edge_f1_gt": 0.1332,
+     "hist_corr_gt": 0.8428
+    },
+    "vggt_depth_sensor": {
+     "ssim_gt": 0.4916,
+     "psnr_gt": 16.34,
+     "edge_f1_gt": 0.1424,
+     "hist_corr_gt": 0.8597
+    },
+    "vggt_pointmap": {
+     "ssim_gt": 0.533,
+     "psnr_gt": 17.11,
+     "edge_f1_gt": 0.113,
+     "hist_corr_gt": 0.6687
+    },
+    "union_sensor_vggt": {
+     "ssim_gt": 0.527,
+     "psnr_gt": 16.87,
+     "edge_f1_gt": 0.1384,
+     "hist_corr_gt": 0.8286
+    }
+   },
+   "coverage": {
+    "rule": 0.9433655544509068,
+    "vggt_depth_ground": 0.9577950287693757,
+    "vggt_depth_sensor": 0.9599181268931417,
+    "vggt_pointmap": 0.44785139042327105,
+    "union_sensor_vggt": 0.9723500783551378
+   },
+   "render_ms": {
+    "rule": 244.5,
+    "vggt_depth_ground": 118.2,
+    "vggt_depth_sensor": 117.2,
+    "vggt_pointmap": 693.0,
+    "union_sensor_vggt": 260.8
+   },
+   "n_points": {
+    "rule": 442506,
+    "vggt_depth_ground": 250738,
+    "vggt_depth_sensor": 254762,
+    "vggt_pointmap": 963867,
+    "union_sensor_vggt": 697268
+   }
+  },
+  {
+   "id": "town10_rain_frame_000121",
+   "run": "town10_rain",
+   "index": 121,
+   "arms": {
+    "rule": {
+     "ssim_gt": 0.5695,
+     "psnr_gt": 17.93,
+     "edge_f1_gt": 0.1464,
+     "hist_corr_gt": 0.8896
+    },
+    "vggt_depth_ground": {
+     "ssim_gt": 0.4574,
+     "psnr_gt": 15.84,
+     "edge_f1_gt": 0.124,
+     "hist_corr_gt": 0.8907
+    },
+    "vggt_depth_sensor": {
+     "ssim_gt": 0.4771,
+     "psnr_gt": 16.16,
+     "edge_f1_gt": 0.1363,
+     "hist_corr_gt": 0.8783
+    },
+    "vggt_pointmap": {
+     "ssim_gt": 0.4615,
+     "psnr_gt": 14.52,
+     "edge_f1_gt": 0.1198,
+     "hist_corr_gt": 0.8378
+    },
+    "union_sensor_vggt": {
+     "ssim_gt": 0.5101,
+     "psnr_gt": 16.97,
+     "edge_f1_gt": 0.1372,
+     "hist_corr_gt": 0.8569
+    }
+   },
+   "coverage": {
+    "rule": 0.9523777701454617,
+    "vggt_depth_ground": 0.9691114046010025,
+    "vggt_depth_sensor": 0.9704080422446779,
+    "vggt_pointmap": 0.8829025234269071,
+    "union_sensor_vggt": 0.975959637201045
+   },
+   "render_ms": {
+    "rule": 238.8,
+    "vggt_depth_ground": 110.6,
+    "vggt_depth_sensor": 112.2,
+    "vggt_pointmap": 294.5,
+    "union_sensor_vggt": 260.5
+   },
+   "n_points": {
+    "rule": 440306,
+    "vggt_depth_ground": 238454,
+    "vggt_depth_sensor": 244034,
+    "vggt_pointmap": 712830,
+    "union_sensor_vggt": 684340
+   }
+  },
+  {
+   "id": "town10_rain_frame_000154",
+   "run": "town10_rain",
+   "index": 154,
+   "arms": {
+    "rule": {
+     "ssim_gt": 0.5661,
+     "psnr_gt": 17.43,
+     "edge_f1_gt": 0.1381,
+     "hist_corr_gt": 0.8693
+    },
+    "vggt_depth_ground": {
+     "ssim_gt": 0.4759,
+     "psnr_gt": 15.68,
+     "edge_f1_gt": 0.1277,
+     "hist_corr_gt": 0.8322
+    },
+    "vggt_depth_sensor": {
+     "ssim_gt": 0.4977,
+     "psnr_gt": 15.95,
+     "edge_f1_gt": 0.1264,
+     "hist_corr_gt": 0.858
+    },
+    "vggt_pointmap": {
+     "ssim_gt": 0.5441,
+     "psnr_gt": 15.32,
+     "edge_f1_gt": 0.1435,
+     "hist_corr_gt": 0.3726
+    },
+    "union_sensor_vggt": {
+     "ssim_gt": 0.5325,
+     "psnr_gt": 16.78,
+     "edge_f1_gt": 0.1338,
+     "hist_corr_gt": 0.8526
+    }
+   },
+   "coverage": {
+    "rule": 0.9584521086563734,
+    "vggt_depth_ground": 0.9582330820273742,
+    "vggt_depth_sensor": 0.9496267956852313,
+    "vggt_pointmap": 0.6241298621519548,
+    "union_sensor_vggt": 0.9725895474695102
+   },
+   "render_ms": {
+    "rule": 235.4,
+    "vggt_depth_ground": 112.6,
+    "vggt_depth_sensor": 116.3,
+    "vggt_pointmap": 539.3,
+    "union_sensor_vggt": 253.4
+   },
+   "n_points": {
+    "rule": 425603,
+    "vggt_depth_ground": 205666,
+    "vggt_depth_sensor": 207040,
+    "vggt_pointmap": 871876,
+    "union_sensor_vggt": 632643
+   }
+  },
+  {
+   "id": "town10_clear_frame_000010",
+   "run": "town10_clear",
+   "index": 10,
+   "arms": {
+    "rule": {
+     "ssim_gt": 0.6141,
+     "psnr_gt": 20.2,
+     "edge_f1_gt": 0.2185,
+     "hist_corr_gt": 0.8317
+    },
+    "vggt_depth_ground": {
+     "ssim_gt": 0.46,
+     "psnr_gt": 17.75,
+     "edge_f1_gt": 0.1203,
+     "hist_corr_gt": 0.7385
+    },
+    "vggt_depth_sensor": {
+     "ssim_gt": 0.4891,
+     "psnr_gt": 18.74,
+     "edge_f1_gt": 0.1151,
+     "hist_corr_gt": 0.7997
+    },
+    "vggt_pointmap": {
+     "ssim_gt": 0.4934,
+     "psnr_gt": 15.88,
+     "edge_f1_gt": 0.1117,
+     "hist_corr_gt": 0.1957
+    },
+    "union_sensor_vggt": {
+     "ssim_gt": 0.5408,
+     "psnr_gt": 19.18,
+     "edge_f1_gt": 0.1544,
+     "hist_corr_gt": 0.7114
+    }
+   },
+   "coverage": {
+    "rule": 0.9543636115817212,
+    "vggt_depth_ground": 0.9671868906208626,
+    "vggt_depth_sensor": 0.9650375093016169,
+    "vggt_pointmap": 0.41758191029557806,
+    "union_sensor_vggt": 0.9748761854762622
+   },
+   "render_ms": {
+    "rule": 232.3,
+    "vggt_depth_ground": 117.2,
+    "vggt_depth_sensor": 118.1,
+    "vggt_pointmap": 751.8,
+    "union_sensor_vggt": 254.7
+   },
+   "n_points": {
+    "rule": 363707,
+    "vggt_depth_ground": 258186,
+    "vggt_depth_sensor": 268182,
+    "vggt_pointmap": 721216,
+    "union_sensor_vggt": 631889
+   }
+  },
+  {
+   "id": "town12_clear_frame_000034",
+   "run": "town12_clear",
+   "index": 34,
+   "arms": {
+    "rule": {
+     "ssim_gt": 0.6547,
+     "psnr_gt": 18.93,
+     "edge_f1_gt": 0.3053,
+     "hist_corr_gt": 0.1087
+    },
+    "vggt_depth_ground": {
+     "ssim_gt": 0.5508,
+     "psnr_gt": 13.75,
+     "edge_f1_gt": 0.1914,
+     "hist_corr_gt": 0.0233
+    },
+    "vggt_depth_sensor": {
+     "ssim_gt": 0.5519,
+     "psnr_gt": 14.72,
+     "edge_f1_gt": 0.1842,
+     "hist_corr_gt": 0.0481
+    },
+    "vggt_pointmap": {
+     "ssim_gt": 0.5542,
+     "psnr_gt": 14.53,
+     "edge_f1_gt": 0.1491,
+     "hist_corr_gt": 0.0378
+    },
+    "union_sensor_vggt": {
+     "ssim_gt": 0.597,
+     "psnr_gt": 15.23,
+     "edge_f1_gt": 0.2703,
+     "hist_corr_gt": 0.0229
+    }
+   },
+   "coverage": {
+    "rule": 0.8390592330113686,
+    "vggt_depth_ground": 0.950754052735814,
+    "vggt_depth_sensor": 0.951638920316971,
+    "vggt_pointmap": 0.3274539126399232,
+    "union_sensor_vggt": 0.969531935728681
+   },
+   "render_ms": {
+    "rule": 295.0,
+    "vggt_depth_ground": 120.1,
+    "vggt_depth_sensor": 122.9,
+    "vggt_pointmap": 879.3,
+    "union_sensor_vggt": 253.5
+   },
+   "n_points": {
+    "rule": 324690,
+    "vggt_depth_ground": 259188,
+    "vggt_depth_sensor": 261081,
+    "vggt_pointmap": 1108046,
+    "union_sensor_vggt": 585771
+   }
+  },
+  {
+   "id": "town12_cloudy_frame_000199",
+   "run": "town12_cloudy",
+   "index": 199,
+   "arms": {
+    "rule": {
+     "ssim_gt": 0.6345,
+     "psnr_gt": 21.55,
+     "edge_f1_gt": 0.1798,
+     "hist_corr_gt": 0.7071
+    },
+    "vggt_depth_ground": {
+     "ssim_gt": 0.5235,
+     "psnr_gt": 18.66,
+     "edge_f1_gt": 0.1678,
+     "hist_corr_gt": 0.7247
+    },
+    "vggt_depth_sensor": {
+     "ssim_gt": 0.5348,
+     "psnr_gt": 19.12,
+     "edge_f1_gt": 0.1621,
+     "hist_corr_gt": 0.714
+    },
+    "vggt_pointmap": {
+     "ssim_gt": 0.4858,
+     "psnr_gt": 17.68,
+     "edge_f1_gt": 0.1345,
+     "hist_corr_gt": 0.7971
+    },
+    "union_sensor_vggt": {
+     "ssim_gt": 0.5733,
+     "psnr_gt": 19.91,
+     "edge_f1_gt": 0.162,
+     "hist_corr_gt": 0.7131
+    }
+   },
+   "coverage": {
+    "rule": 0.9262756366788606,
+    "vggt_depth_ground": 0.9544921072040674,
+    "vggt_depth_sensor": 0.9579293651018287,
+    "vggt_pointmap": 0.9063763373455175,
+    "union_sensor_vggt": 0.969531935728681
+   },
+   "render_ms": {
+    "rule": 261.6,
+    "vggt_depth_ground": 120.9,
+    "vggt_depth_sensor": 118.7,
+    "vggt_pointmap": 258.2,
+    "union_sensor_vggt": 274.7
+   },
+   "n_points": {
+    "rule": 570633,
+    "vggt_depth_ground": 263350,
+    "vggt_depth_sensor": 267269,
+    "vggt_pointmap": 625019,
+    "union_sensor_vggt": 837902
+   }
+  }
+ ],
+ "eval15_diag": {
+  "ground_scale_median": 7.8582,
+  "sensor_scale_median": 9.483,
+  "scale_ratio_sensor_over_ground_median": 1.1915,
+  "cam_resid_m_median": 1.6024,
+  "fx_pred_median": 211.46,
+  "fx_known": 196.0
+ },
+ "disp50": {
+  "n": 50,
+  "arms": {
+   "rule": {
+    "ssim_gt": 0.5689,
+    "psnr_gt": 18.9006,
+    "edge_f1_gt": 0.1553,
+    "hist_corr_gt": 0.7141,
+    "coverage": 0.9425,
+    "wins_vs_rule": 0
+   },
+   "vggt_depth_ground": {
+    "ssim_gt": 0.461,
+    "psnr_gt": 16.479,
+    "edge_f1_gt": 0.1227,
+    "hist_corr_gt": 0.714,
+    "coverage": 0.9391,
+    "wins_vs_rule": 0
+   },
+   "vggt_depth_sensor": {
+    "ssim_gt": 0.4803,
+    "psnr_gt": 17.3984,
+    "edge_f1_gt": 0.1201,
+    "hist_corr_gt": 0.7079,
+    "coverage": 0.9542,
+    "wins_vs_rule": 0
+   },
+   "vggt_pointmap": {
+    "ssim_gt": 0.4461,
+    "psnr_gt": 14.6446,
+    "edge_f1_gt": 0.0905,
+    "hist_corr_gt": 0.5958,
+    "coverage": 0.7146,
+    "wins_vs_rule": 0
+   },
+   "union_sensor_vggt": {
+    "ssim_gt": 0.5188,
+    "psnr_gt": 17.8212,
+    "edge_f1_gt": 0.1237,
+    "hist_corr_gt": 0.6977,
+    "coverage": 0.9704,
+    "wins_vs_rule": 0
+   }
+  },
+  "groups_ssim": {},
+  "delta_vs_rule": {
+   "rule": 0.0,
+   "vggt_depth_ground": -0.1079,
+   "vggt_depth_sensor": -0.0886,
+   "vggt_pointmap": -0.1228,
+   "union_sensor_vggt": -0.0501
+  },
+  "gate": {
+   "rule": {
+    "delta_ssim": 0.0,
+    "edge_retention": 1.0,
+    "coverage": 0.9425,
+    "pass": false
+   },
+   "vggt_depth_ground": {
+    "delta_ssim": -0.1079,
+    "edge_retention": 0.7901,
+    "coverage": 0.9391,
+    "pass": false
+   },
+   "vggt_depth_sensor": {
+    "delta_ssim": -0.0886,
+    "edge_retention": 0.7733,
+    "coverage": 0.9542,
+    "pass": false
+   },
+   "vggt_pointmap": {
+    "delta_ssim": -0.1228,
+    "edge_retention": 0.5827,
+    "coverage": 0.7146,
+    "pass": false
+   },
+   "union_sensor_vggt": {
+    "delta_ssim": -0.0501,
+    "edge_retention": 0.7965,
+    "coverage": 0.9704,
+    "pass": false
+   }
+  },
+  "per_pair": {
+   "town10_disp_frame_000030": {
+    "rule": 0.5717,
+    "vggt_depth_ground": 0.4709,
+    "vggt_depth_sensor": 0.4875,
+    "vggt_pointmap": 0.4029,
+    "union_sensor_vggt": 0.5186
+   },
+   "town10_disp_frame_000031": {
+    "rule": 0.575,
+    "vggt_depth_ground": 0.4789,
+    "vggt_depth_sensor": 0.4856,
+    "vggt_pointmap": 0.4722,
+    "union_sensor_vggt": 0.5197
+   },
+   "town10_disp_frame_000032": {
+    "rule": 0.5753,
+    "vggt_depth_ground": 0.4809,
+    "vggt_depth_sensor": 0.4863,
+    "vggt_pointmap": 0.4703,
+    "union_sensor_vggt": 0.5195
+   },
+   "town10_disp_frame_000033": {
+    "rule": 0.5779,
+    "vggt_depth_ground": 0.4757,
+    "vggt_depth_sensor": 0.4974,
+    "vggt_pointmap": 0.4826,
+    "union_sensor_vggt": 0.5295
+   },
+   "town10_disp_frame_000034": {
+    "rule": 0.576,
+    "vggt_depth_ground": 0.4756,
+    "vggt_depth_sensor": 0.4828,
+    "vggt_pointmap": 0.4893,
+    "union_sensor_vggt": 0.5225
+   },
+   "town10_disp_frame_000035": {
+    "rule": 0.5801,
+    "vggt_depth_ground": 0.4793,
+    "vggt_depth_sensor": 0.4974,
+    "vggt_pointmap": 0.5076,
+    "union_sensor_vggt": 0.5296
+   },
+   "town10_disp_frame_000036": {
+    "rule": 0.582,
+    "vggt_depth_ground": 0.4846,
+    "vggt_depth_sensor": 0.4963,
+    "vggt_pointmap": 0.4829,
+    "union_sensor_vggt": 0.5291
+   },
+   "town10_disp_frame_000037": {
+    "rule": 0.5821,
+    "vggt_depth_ground": 0.4819,
+    "vggt_depth_sensor": 0.4977,
+    "vggt_pointmap": 0.4957,
+    "union_sensor_vggt": 0.5293
+   },
+   "town10_disp_frame_000038": {
+    "rule": 0.5846,
+    "vggt_depth_ground": 0.4727,
+    "vggt_depth_sensor": 0.4935,
+    "vggt_pointmap": 0.4912,
+    "union_sensor_vggt": 0.5319
+   },
+   "town10_disp_frame_000039": {
+    "rule": 0.5839,
+    "vggt_depth_ground": 0.4711,
+    "vggt_depth_sensor": 0.4958,
+    "vggt_pointmap": 0.4702,
+    "union_sensor_vggt": 0.5352
+   },
+   "town10_disp_frame_000040": {
+    "rule": 0.5831,
+    "vggt_depth_ground": 0.4784,
+    "vggt_depth_sensor": 0.5035,
+    "vggt_pointmap": 0.4985,
+    "union_sensor_vggt": 0.5395
+   },
+   "town10_disp_frame_000041": {
+    "rule": 0.5831,
+    "vggt_depth_ground": 0.4678,
+    "vggt_depth_sensor": 0.496,
+    "vggt_pointmap": 0.4531,
+    "union_sensor_vggt": 0.5329
+   },
+   "town10_disp_frame_000042": {
+    "rule": 0.5844,
+    "vggt_depth_ground": 0.4767,
+    "vggt_depth_sensor": 0.5,
+    "vggt_pointmap": 0.4836,
+    "union_sensor_vggt": 0.5354
+   },
+   "town10_disp_frame_000043": {
+    "rule": 0.5837,
+    "vggt_depth_ground": 0.4568,
+    "vggt_depth_sensor": 0.4996,
+    "vggt_pointmap": 0.503,
+    "union_sensor_vggt": 0.5349
+   },
+   "town10_disp_frame_000044": {
+    "rule": 0.5832,
+    "vggt_depth_ground": 0.4691,
+    "vggt_depth_sensor": 0.5017,
+    "vggt_pointmap": 0.4886,
+    "union_sensor_vggt": 0.5383
+   },
+   "town10_disp_frame_000045": {
+    "rule": 0.5812,
+    "vggt_depth_ground": 0.4825,
+    "vggt_depth_sensor": 0.4859,
+    "vggt_pointmap": 0.4717,
+    "union_sensor_vggt": 0.5297
+   },
+   "town10_disp_frame_000046": {
+    "rule": 0.5791,
+    "vggt_depth_ground": 0.4682,
+    "vggt_depth_sensor": 0.4924,
+    "vggt_pointmap": 0.4694,
+    "union_sensor_vggt": 0.5301
+   },
+   "town10_disp_frame_000047": {
+    "rule": 0.5785,
+    "vggt_depth_ground": 0.4553,
+    "vggt_depth_sensor": 0.4917,
+    "vggt_pointmap": 0.469,
+    "union_sensor_vggt": 0.5319
+   },
+   "town10_disp_frame_000048": {
+    "rule": 0.5741,
+    "vggt_depth_ground": 0.4586,
+    "vggt_depth_sensor": 0.4934,
+    "vggt_pointmap": 0.4651,
+    "union_sensor_vggt": 0.5297
+   },
+   "town10_disp_frame_000049": {
+    "rule": 0.5726,
+    "vggt_depth_ground": 0.4597,
+    "vggt_depth_sensor": 0.4857,
+    "vggt_pointmap": 0.4757,
+    "union_sensor_vggt": 0.5257
+   },
+   "town10_disp_frame_000050": {
+    "rule": 0.5727,
+    "vggt_depth_ground": 0.4586,
+    "vggt_depth_sensor": 0.4831,
+    "vggt_pointmap": 0.4576,
+    "union_sensor_vggt": 0.5191
+   },
+   "town10_disp_frame_000051": {
+    "rule": 0.5712,
+    "vggt_depth_ground": 0.4576,
+    "vggt_depth_sensor": 0.4809,
+    "vggt_pointmap": 0.4688,
+    "union_sensor_vggt": 0.5194
+   },
+   "town10_disp_frame_000052": {
+    "rule": 0.5717,
+    "vggt_depth_ground": 0.4532,
+    "vggt_depth_sensor": 0.4834,
+    "vggt_pointmap": 0.4532,
+    "union_sensor_vggt": 0.5211
+   },
+   "town10_disp_frame_000053": {
+    "rule": 0.5699,
+    "vggt_depth_ground": 0.4588,
+    "vggt_depth_sensor": 0.4779,
+    "vggt_pointmap": 0.4632,
+    "union_sensor_vggt": 0.5162
+   },
+   "town10_disp_frame_000054": {
+    "rule": 0.5704,
+    "vggt_depth_ground": 0.4647,
+    "vggt_depth_sensor": 0.4854,
+    "vggt_pointmap": 0.4771,
+    "union_sensor_vggt": 0.5204
+   },
+   "town10_disp_frame_000055": {
+    "rule": 0.5699,
+    "vggt_depth_ground": 0.4591,
+    "vggt_depth_sensor": 0.474,
+    "vggt_pointmap": 0.4546,
+    "union_sensor_vggt": 0.5177
+   },
+   "town10_disp_frame_000056": {
+    "rule": 0.5683,
+    "vggt_depth_ground": 0.4544,
+    "vggt_depth_sensor": 0.4785,
+    "vggt_pointmap": 0.463,
+    "union_sensor_vggt": 0.5174
+   },
+   "town10_disp_frame_000057": {
+    "rule": 0.5667,
+    "vggt_depth_ground": 0.4517,
+    "vggt_depth_sensor": 0.479,
+    "vggt_pointmap": 0.4519,
+    "union_sensor_vggt": 0.5152
+   },
+   "town10_disp_frame_000058": {
+    "rule": 0.567,
+    "vggt_depth_ground": 0.4546,
+    "vggt_depth_sensor": 0.4796,
+    "vggt_pointmap": 0.4481,
+    "union_sensor_vggt": 0.5143
+   },
+   "town10_disp_frame_000059": {
+    "rule": 0.5663,
+    "vggt_depth_ground": 0.4574,
+    "vggt_depth_sensor": 0.4722,
+    "vggt_pointmap": 0.4576,
+    "union_sensor_vggt": 0.5139
+   },
+   "town10_disp_frame_000060": {
+    "rule": 0.567,
+    "vggt_depth_ground": 0.4543,
+    "vggt_depth_sensor": 0.4696,
+    "vggt_pointmap": 0.3901,
+    "union_sensor_vggt": 0.5108
+   },
+   "town10_disp_frame_000061": {
+    "rule": 0.5636,
+    "vggt_depth_ground": 0.448,
+    "vggt_depth_sensor": 0.4693,
+    "vggt_pointmap": 0.3952,
+    "union_sensor_vggt": 0.5126
+   },
+   "town10_disp_frame_000062": {
+    "rule": 0.5632,
+    "vggt_depth_ground": 0.4467,
+    "vggt_depth_sensor": 0.4754,
+    "vggt_pointmap": 0.4652,
+    "union_sensor_vggt": 0.5135
+   },
+   "town10_disp_frame_000063": {
+    "rule": 0.5644,
+    "vggt_depth_ground": 0.4596,
+    "vggt_depth_sensor": 0.4748,
+    "vggt_pointmap": 0.3786,
+    "union_sensor_vggt": 0.515
+   },
+   "town10_disp_frame_000064": {
+    "rule": 0.5622,
+    "vggt_depth_ground": 0.4538,
+    "vggt_depth_sensor": 0.4687,
+    "vggt_pointmap": 0.4097,
+    "union_sensor_vggt": 0.5108
+   },
+   "town10_disp_frame_000065": {
+    "rule": 0.56,
+    "vggt_depth_ground": 0.4504,
+    "vggt_depth_sensor": 0.4705,
+    "vggt_pointmap": 0.4522,
+    "union_sensor_vggt": 0.5131
+   },
+   "town10_disp_frame_000066": {
+    "rule": 0.5584,
+    "vggt_depth_ground": 0.4522,
+    "vggt_depth_sensor": 0.4747,
+    "vggt_pointmap": 0.4462,
+    "union_sensor_vggt": 0.5131
+   },
+   "town10_disp_frame_000067": {
+    "rule": 0.5561,
+    "vggt_depth_ground": 0.4534,
+    "vggt_depth_sensor": 0.4626,
+    "vggt_pointmap": 0.3803,
+    "union_sensor_vggt": 0.5082
+   },
+   "town10_disp_frame_000068": {
+    "rule": 0.5555,
+    "vggt_depth_ground": 0.4506,
+    "vggt_depth_sensor": 0.4684,
+    "vggt_pointmap": 0.4139,
+    "union_sensor_vggt": 0.5061
+   },
+   "town10_disp_frame_000069": {
+    "rule": 0.5529,
+    "vggt_depth_ground": 0.451,
+    "vggt_depth_sensor": 0.4658,
+    "vggt_pointmap": 0.4356,
+    "union_sensor_vggt": 0.5046
+   },
+   "town10_disp_frame_000070": {
+    "rule": 0.5518,
+    "vggt_depth_ground": 0.453,
+    "vggt_depth_sensor": 0.4622,
+    "vggt_pointmap": 0.4031,
+    "union_sensor_vggt": 0.5061
+   },
+   "town10_disp_frame_000071": {
+    "rule": 0.5529,
+    "vggt_depth_ground": 0.4393,
+    "vggt_depth_sensor": 0.4671,
+    "vggt_pointmap": 0.4269,
+    "union_sensor_vggt": 0.5065
+   },
+   "town10_disp_frame_000072": {
+    "rule": 0.5537,
+    "vggt_depth_ground": 0.4408,
+    "vggt_depth_sensor": 0.4682,
+    "vggt_pointmap": 0.3983,
+    "union_sensor_vggt": 0.5059
+   },
+   "town10_disp_frame_000073": {
+    "rule": 0.5547,
+    "vggt_depth_ground": 0.4503,
+    "vggt_depth_sensor": 0.4627,
+    "vggt_pointmap": 0.4743,
+    "union_sensor_vggt": 0.5037
+   },
+   "town10_disp_frame_000074": {
+    "rule": 0.5552,
+    "vggt_depth_ground": 0.4502,
+    "vggt_depth_sensor": 0.4655,
+    "vggt_pointmap": 0.4027,
+    "union_sensor_vggt": 0.5069
+   },
+   "town10_disp_frame_000075": {
+    "rule": 0.556,
+    "vggt_depth_ground": 0.4493,
+    "vggt_depth_sensor": 0.464,
+    "vggt_pointmap": 0.3708,
+    "union_sensor_vggt": 0.5073
+   },
+   "town10_disp_frame_000076": {
+    "rule": 0.559,
+    "vggt_depth_ground": 0.4466,
+    "vggt_depth_sensor": 0.4612,
+    "vggt_pointmap": 0.3887,
+    "union_sensor_vggt": 0.5043
+   },
+   "town10_disp_frame_000077": {
+    "rule": 0.5587,
+    "vggt_depth_ground": 0.4581,
+    "vggt_depth_sensor": 0.4657,
+    "vggt_pointmap": 0.3994,
+    "union_sensor_vggt": 0.509
+   },
+   "town10_disp_frame_000078": {
+    "rule": 0.5586,
+    "vggt_depth_ground": 0.4605,
+    "vggt_depth_sensor": 0.4681,
+    "vggt_pointmap": 0.361,
+    "union_sensor_vggt": 0.5098
+   },
+   "town10_disp_frame_000079": {
+    "rule": 0.5578,
+    "vggt_depth_ground": 0.4665,
+    "vggt_depth_sensor": 0.4681,
+    "vggt_pointmap": 0.3771,
+    "union_sensor_vggt": 0.5063
+   }
+  }
+ },
+ "disp50_rows": [
+  {
+   "id": "town10_disp_frame_000030",
+   "run": "town10_disp",
+   "index": 30,
+   "arms": {
+    "rule": {
+     "ssim_gt": 0.5717,
+     "psnr_gt": 18.95,
+     "edge_f1_gt": 0.1436,
+     "hist_corr_gt": 0.7037
+    },
+    "vggt_depth_ground": {
+     "ssim_gt": 0.4709,
+     "psnr_gt": 17.07,
+     "edge_f1_gt": 0.1136,
+     "hist_corr_gt": 0.7128
+    },
+    "vggt_depth_sensor": {
+     "ssim_gt": 0.4875,
+     "psnr_gt": 17.84,
+     "edge_f1_gt": 0.127,
+     "hist_corr_gt": 0.7223
+    },
+    "vggt_pointmap": {
+     "ssim_gt": 0.4029,
+     "psnr_gt": 10.47,
+     "edge_f1_gt": 0.099,
+     "hist_corr_gt": 0.5733
+    },
+    "union_sensor_vggt": {
+     "ssim_gt": 0.5186,
+     "psnr_gt": 18.04,
+     "edge_f1_gt": 0.1225,
+     "hist_corr_gt": 0.6903
+    }
+   },
+   "coverage": {
+    "rule": 0.9474832550760922,
+    "vggt_depth_ground": 0.9556193642546502,
+    "vggt_depth_sensor": 0.9618484815833881,
+    "vggt_pointmap": 0.9158441284283907,
+    "union_sensor_vggt": 0.9731239724442683
+   },
+   "render_ms": {
+    "rule": 289.0,
+    "vggt_depth_ground": 149.1,
+    "vggt_depth_sensor": 117.1,
+    "vggt_pointmap": 272.5,
+    "union_sensor_vggt": 322.2
+   },
+   "n_points": {
+    "rule": 562459,
+    "vggt_depth_ground": 265931,
+    "vggt_depth_sensor": 268479,
+    "vggt_pointmap": 579242,
+    "union_sensor_vggt": 830938
+   }
+  },
+  {
+   "id": "town10_disp_frame_000031",
+   "run": "town10_disp",
+   "index": 31,
+   "arms": {
+    "rule": {
+     "ssim_gt": 0.575,
+     "psnr_gt": 19.02,
+     "edge_f1_gt": 0.1458,
+     "hist_corr_gt": 0.7062
+    },
+    "vggt_depth_ground": {
+     "ssim_gt": 0.4789,
+     "psnr_gt": 17.49,
+     "edge_f1_gt": 0.1211,
+     "hist_corr_gt": 0.7121
+    },
+    "vggt_depth_sensor": {
+     "ssim_gt": 0.4856,
+     "psnr_gt": 17.97,
+     "edge_f1_gt": 0.121,
+     "hist_corr_gt": 0.729
+    },
+    "vggt_pointmap": {
+     "ssim_gt": 0.4722,
+     "psnr_gt": 17.54,
+     "edge_f1_gt": 0.1003,
+     "hist_corr_gt": 0.7473
+    },
+    "union_sensor_vggt": {
+     "ssim_gt": 0.5197,
+     "psnr_gt": 18.12,
+     "edge_f1_gt": 0.1224,
+     "hist_corr_gt": 0.7055
+    }
+   },
+   "coverage": {
+    "rule": 0.946992635427134,
+    "vggt_depth_ground": 0.9559990104115821,
+    "vggt_depth_sensor": 0.9612118441817636,
+    "vggt_pointmap": 0.6468181005612214,
+    "union_sensor_vggt": 0.9730392821477218
+   },
+   "render_ms": {
+    "rule": 303.5,
+    "vggt_depth_ground": 144.3,
+    "vggt_depth_sensor": 118.0,
+    "vggt_pointmap": 593.0,
+    "union_sensor_vggt": 332.1
+   },
+   "n_points": {
+    "rule": 562400,
+    "vggt_depth_ground": 265685,
+    "vggt_depth_sensor": 268088,
+    "vggt_pointmap": 1133023,
+    "union_sensor_vggt": 830488
+   }
+  },
+  {
+   "id": "town10_disp_frame_000032",
+   "run": "town10_disp",
+   "index": 32,
+   "arms": {
+    "rule": {
+     "ssim_gt": 0.5753,
+     "psnr_gt": 19.07,
+     "edge_f1_gt": 0.1441,
+     "hist_corr_gt": 0.7055
+    },
+    "vggt_depth_ground": {
+     "ssim_gt": 0.4809,
+     "psnr_gt": 17.59,
+     "edge_f1_gt": 0.115,
+     "hist_corr_gt": 0.7241
+    },
+    "vggt_depth_sensor": {
+     "ssim_gt": 0.4863,
+     "psnr_gt": 17.73,
+     "edge_f1_gt": 0.1273,
+     "hist_corr_gt": 0.7278
+    },
+    "vggt_pointmap": {
+     "ssim_gt": 0.4703,
+     "psnr_gt": 17.31,
+     "edge_f1_gt": 0.0956,
+     "hist_corr_gt": 0.784
+    },
+    "union_sensor_vggt": {
+     "ssim_gt": 0.5195,
+     "psnr_gt": 18.04,
+     "edge_f1_gt": 0.1259,
+     "hist_corr_gt": 0.7031
+    }
+   },
+   "coverage": {
+    "rule": 0.9460055554191108,
+    "vggt_depth_ground": 0.9535517528768975,
+    "vggt_depth_sensor": 0.9588054716178256,
+    "vggt_pointmap": 0.6158010095398776,
+    "union_sensor_vggt": 0.9721660959867784
+   },
+   "render_ms": {
+    "rule": 259.9,
+    "vggt_depth_ground": 124.9,
+    "vggt_depth_sensor": 120.7,
+    "vggt_pointmap": 591.9,
+    "union_sensor_vggt": 290.7
+   },
+   "n_points": {
+    "rule": 562122,
+    "vggt_depth_ground": 265694,
+    "vggt_depth_sensor": 267764,
+    "vggt_pointmap": 1017414,
+    "union_sensor_vggt": 829886
+   }
+  },
+  {
+   "id": "town10_disp_frame_000033",
+   "run": "town10_disp",
+   "index": 33,
+   "arms": {
+    "rule": {
+     "ssim_gt": 0.5779,
+     "psnr_gt": 19.09,
+     "edge_f1_gt": 0.1533,
+     "hist_corr_gt": 0.702
+    },
+    "vggt_depth_ground": {
+     "ssim_gt": 0.4757,
+     "psnr_gt": 17.26,
+     "edge_f1_gt": 0.1181,
+     "hist_corr_gt": 0.7336
+    },
+    "vggt_depth_sensor": {
+     "ssim_gt": 0.4974,
+     "psnr_gt": 17.9,
+     "edge_f1_gt": 0.1294,
+     "hist_corr_gt": 0.7306
+    },
+    "vggt_pointmap": {
+     "ssim_gt": 0.4826,
+     "psnr_gt": 17.95,
+     "edge_f1_gt": 0.0958,
+     "hist_corr_gt": 0.7807
+    },
+    "union_sensor_vggt": {
+     "ssim_gt": 0.5295,
+     "psnr_gt": 18.15,
+     "edge_f1_gt": 0.1242,
+     "hist_corr_gt": 0.709
+    }
+   },
+   "coverage": {
+    "rule": 0.9455149357701524,
+    "vggt_depth_ground": 0.9510898935669462,
+    "vggt_depth_sensor": 0.9576519313717631,
+    "vggt_pointmap": 0.6121126011075306,
+    "union_sensor_vggt": 0.9727326448671231
+   },
+   "render_ms": {
+    "rule": 260.6,
+    "vggt_depth_ground": 132.1,
+    "vggt_depth_sensor": 122.9,
+    "vggt_pointmap": 650.5,
+    "union_sensor_vggt": 287.3
+   },
+   "n_points": {
+    "rule": 561311,
+    "vggt_depth_ground": 265461,
+    "vggt_depth_sensor": 268722,
+    "vggt_pointmap": 995087,
+    "union_sensor_vggt": 830033
+   }
+  },
+  {
+   "id": "town10_disp_frame_000034",
+   "run": "town10_disp",
+   "index": 34,
+   "arms": {
+    "rule": {
+     "ssim_gt": 0.576,
+     "psnr_gt": 19.11,
+     "edge_f1_gt": 0.1582,
+     "hist_corr_gt": 0.7004
+    },
+    "vggt_depth_ground": {
+     "ssim_gt": 0.4756,
+     "psnr_gt": 17.33,
+     "edge_f1_gt": 0.12,
+     "hist_corr_gt": 0.7112
+    },
+    "vggt_depth_sensor": {
+     "ssim_gt": 0.4828,
+     "psnr_gt": 17.55,
+     "edge_f1_gt": 0.1371,
+     "hist_corr_gt": 0.7154
+    },
+    "vggt_pointmap": {
+     "ssim_gt": 0.4893,
+     "psnr_gt": 18.0,
+     "edge_f1_gt": 0.0974,
+     "hist_corr_gt": 0.776
+    },
+    "union_sensor_vggt": {
+     "ssim_gt": 0.5225,
+     "psnr_gt": 17.99,
+     "edge_f1_gt": 0.1286,
+     "hist_corr_gt": 0.6962
+    }
+   },
+   "coverage": {
+    "rule": 0.9444052008498899,
+    "vggt_depth_ground": 0.9441248467647708,
+    "vggt_depth_sensor": 0.9533502483782182,
+    "vggt_pointmap": 0.6151789739135198,
+    "union_sensor_vggt": 0.9710622017766222
+   },
+   "render_ms": {
+    "rule": 262.1,
+    "vggt_depth_ground": 137.0,
+    "vggt_depth_sensor": 125.3,
+    "vggt_pointmap": 737.5,
+    "union_sensor_vggt": 343.8
+   },
+   "n_points": {
+    "rule": 560894,
+    "vggt_depth_ground": 264913,
+    "vggt_depth_sensor": 268169,
+    "vggt_pointmap": 1101065,
+    "union_sensor_vggt": 829063
+   }
+  },
+  {
+   "id": "town10_disp_frame_000035",
+   "run": "town10_disp",
+   "index": 35,
+   "arms": {
+    "rule": {
+     "ssim_gt": 0.5801,
+     "psnr_gt": 19.1,
+     "edge_f1_gt": 0.1629,
+     "hist_corr_gt": 0.7028
+    },
+    "vggt_depth_ground": {
+     "ssim_gt": 0.4793,
+     "psnr_gt": 17.32,
+     "edge_f1_gt": 0.1218,
+     "hist_corr_gt": 0.7233
+    },
+    "vggt_depth_sensor": {
+     "ssim_gt": 0.4974,
+     "psnr_gt": 17.82,
+     "edge_f1_gt": 0.1331,
+     "hist_corr_gt": 0.7229
+    },
+    "vggt_pointmap": {
+     "ssim_gt": 0.5076,
+     "psnr_gt": 17.91,
+     "edge_f1_gt": 0.0718,
+     "hist_corr_gt": 0.3714
+    },
+    "union_sensor_vggt": {
+     "ssim_gt": 0.5296,
+     "psnr_gt": 18.12,
+     "edge_f1_gt": 0.1279,
+     "hist_corr_gt": 0.7091
+    }
+   },
+   "coverage": {
+    "rule": 0.9438795369402916,
+    "vggt_depth_ground": 0.9491332556812198,
+    "vggt_depth_sensor": 0.9548162666149863,
+    "vggt_pointmap": 0.5895645397408237,
+    "union_sensor_vggt": 0.972487335042644
+   },
+   "render_ms": {
+    "rule": 294.2,
+    "vggt_depth_ground": 129.9,
+    "vggt_depth_sensor": 130.2,
+    "vggt_pointmap": 676.9,
+    "union_sensor_vggt": 314.3
+   },
+   "n_points": {
+    "rule": 560678,
+    "vggt_depth_ground": 265212,
+    "vggt_depth_sensor": 268775,
+    "vggt_pointmap": 883312,
+    "union_sensor_vggt": 829453
+   }
+  },
+  {
+   "id": "town10_disp_frame_000036",
+   "run": "town10_disp",
+   "index": 36,
+   "arms": {
+    "rule": {
+     "ssim_gt": 0.582,
+     "psnr_gt": 19.13,
+     "edge_f1_gt": 0.1622,
+     "hist_corr_gt": 0.7093
+    },
+    "vggt_depth_ground": {
+     "ssim_gt": 0.4846,
+     "psnr_gt": 17.28,
+     "edge_f1_gt": 0.1292,
+     "hist_corr_gt": 0.7195
+    },
+    "vggt_depth_sensor": {
+     "ssim_gt": 0.4963,
+     "psnr_gt": 17.72,
+     "edge_f1_gt": 0.1244,
+     "hist_corr_gt": 0.7244
+    },
+    "vggt_pointmap": {
+     "ssim_gt": 0.4829,
+     "psnr_gt": 13.49,
+     "edge_f1_gt": 0.0759,
+     "hist_corr_gt": 0.3571
+    },
+    "union_sensor_vggt": {
+     "ssim_gt": 0.5291,
+     "psnr_gt": 18.07,
+     "edge_f1_gt": 0.1247,
+     "hist_corr_gt": 0.7155
+    }
+   },
+   "coverage": {
+    "rule": 0.9432575013139338,
+    "vggt_depth_ground": 0.9497582116626309,
+    "vggt_depth_sensor": 0.9560720192879152,
+    "vggt_pointmap": 0.904834389877363,
+    "union_sensor_vggt": 0.9720668039149654
+   },
+   "render_ms": {
+    "rule": 308.4,
+    "vggt_depth_ground": 130.6,
+    "vggt_depth_sensor": 130.9,
+    "vggt_pointmap": 298.2,
+    "union_sensor_vggt": 311.2
+   },
+   "n_points": {
+    "rule": 560130,
+    "vggt_depth_ground": 264565,
+    "vggt_depth_sensor": 267604,
+    "vggt_pointmap": 682683,
+    "union_sensor_vggt": 827734
+   }
+  },
+  {
+   "id": "town10_disp_frame_000037",
+   "run": "town10_disp",
+   "index": 37,
+   "arms": {
+    "rule": {
+     "ssim_gt": 0.5821,
+     "psnr_gt": 19.11,
+     "edge_f1_gt": 0.1546,
+     "hist_corr_gt": 0.708
+    },
+    "vggt_depth_ground": {
+     "ssim_gt": 0.4819,
+     "psnr_gt": 17.2,
+     "edge_f1_gt": 0.1241,
+     "hist_corr_gt": 0.7223
+    },
+    "vggt_depth_sensor": {
+     "ssim_gt": 0.4977,
+     "psnr_gt": 17.69,
+     "edge_f1_gt": 0.1244,
+     "hist_corr_gt": 0.7219
+    },
+    "vggt_pointmap": {
+     "ssim_gt": 0.4957,
+     "psnr_gt": 16.78,
+     "edge_f1_gt": 0.0762,
+     "hist_corr_gt": 0.6493
+    },
+    "union_sensor_vggt": {
+     "ssim_gt": 0.5293,
+     "psnr_gt": 18.04,
+     "edge_f1_gt": 0.1255,
+     "hist_corr_gt": 0.7158
+    }
+   },
+   "coverage": {
+    "rule": 0.9422324566902175,
+    "vggt_depth_ground": 0.9469809540069207,
+    "vggt_depth_sensor": 0.9553302491043711,
+    "vggt_pointmap": 0.5578640856370023,
+    "union_sensor_vggt": 0.9724990164628572
+   },
+   "render_ms": {
+    "rule": 284.1,
+    "vggt_depth_ground": 132.9,
+    "vggt_depth_sensor": 126.8,
+    "vggt_pointmap": 686.6,
+    "union_sensor_vggt": 291.3
+   },
+   "n_points": {
+    "rule": 559843,
+    "vggt_depth_ground": 264107,
+    "vggt_depth_sensor": 267941,
+    "vggt_pointmap": 681878,
+    "union_sensor_vggt": 827784
+   }
+  },
+  {
+   "id": "town10_disp_frame_000038",
+   "run": "town10_disp",
+   "index": 38,
+   "arms": {
+    "rule": {
+     "ssim_gt": 0.5846,
+     "psnr_gt": 19.13,
+     "edge_f1_gt": 0.1542,
+     "hist_corr_gt": 0.7091
+    },
+    "vggt_depth_ground": {
+     "ssim_gt": 0.4727,
+     "psnr_gt": 16.85,
+     "edge_f1_gt": 0.127,
+     "hist_corr_gt": 0.7053
+    },
+    "vggt_depth_sensor": {
+     "ssim_gt": 0.4935,
+     "psnr_gt": 17.56,
+     "edge_f1_gt": 0.1269,
+     "hist_corr_gt": 0.7177
+    },
+    "vggt_pointmap": {
+     "ssim_gt": 0.4912,
+     "psnr_gt": 15.04,
+     "edge_f1_gt": 0.0721,
+     "hist_corr_gt": 0.1816
+    },
+    "union_sensor_vggt": {
+     "ssim_gt": 0.5319,
+     "psnr_gt": 18.03,
+     "edge_f1_gt": 0.1298,
+     "hist_corr_gt": 0.7207
+    }
+   },
+   "coverage": {
+    "rule": 0.9415140493470999,
+    "vggt_depth_ground": 0.936984578659396,
+    "vggt_depth_sensor": 0.9515892742810643,
+    "vggt_pointmap": 0.7778077061229718,
+    "union_sensor_vggt": 0.9736846806145063
+   },
+   "render_ms": {
+    "rule": 283.2,
+    "vggt_depth_ground": 136.7,
+    "vggt_depth_sensor": 127.3,
+    "vggt_pointmap": 474.8,
+    "union_sensor_vggt": 353.7
+   },
+   "n_points": {
+    "rule": 559444,
+    "vggt_depth_ground": 264142,
+    "vggt_depth_sensor": 268838,
+    "vggt_pointmap": 848319,
+    "union_sensor_vggt": 828282
+   }
+  },
+  {
+   "id": "town10_disp_frame_000039",
+   "run": "town10_disp",
+   "index": 39,
+   "arms": {
+    "rule": {
+     "ssim_gt": 0.5839,
+     "psnr_gt": 19.12,
+     "edge_f1_gt": 0.1622,
+     "hist_corr_gt": 0.7133
+    },
+    "vggt_depth_ground": {
+     "ssim_gt": 0.4711,
+     "psnr_gt": 16.61,
+     "edge_f1_gt": 0.1269,
+     "hist_corr_gt": 0.7133
+    },
+    "vggt_depth_sensor": {
+     "ssim_gt": 0.4958,
+     "psnr_gt": 17.61,
+     "edge_f1_gt": 0.1264,
+     "hist_corr_gt": 0.7273
+    },
+    "vggt_pointmap": {
+     "ssim_gt": 0.4702,
+     "psnr_gt": 12.89,
+     "edge_f1_gt": 0.0813,
+     "hist_corr_gt": 0.644
+    },
+    "union_sensor_vggt": {
+     "ssim_gt": 0.5352,
+     "psnr_gt": 18.06,
+     "edge_f1_gt": 0.1302,
+     "hist_corr_gt": 0.7285
+    }
+   },
+   "coverage": {
+    "rule": 0.9407722791635559,
+    "vggt_depth_ground": 0.9411986510013411,
+    "vggt_depth_sensor": 0.9557215766815165,
+    "vggt_pointmap": 0.35402622327010924,
+    "union_sensor_vggt": 0.9729662732713888
+   },
+   "render_ms": {
+    "rule": 300.6,
+    "vggt_depth_ground": 137.4,
+    "vggt_depth_sensor": 123.4,
+    "vggt_pointmap": 791.9,
+    "union_sensor_vggt": 345.6
+   },
+   "n_points": {
+    "rule": 559556,
+    "vggt_depth_ground": 263850,
+    "vggt_depth_sensor": 268831,
+    "vggt_pointmap": 444222,
+    "union_sensor_vggt": 828387
+   }
+  },
+  {
+   "id": "town10_disp_frame_000040",
+   "run": "town10_disp",
+   "index": 40,
+   "arms": {
+    "rule": {
+     "ssim_gt": 0.5831,
+     "psnr_gt": 19.09,
+     "edge_f1_gt": 0.1676,
+     "hist_corr_gt": 0.7127
+    },
+    "vggt_depth_ground": {
+     "ssim_gt": 0.4784,
+     "psnr_gt": 17.15,
+     "edge_f1_gt": 0.1332,
+     "hist_corr_gt": 0.7316
+    },
+    "vggt_depth_sensor": {
+     "ssim_gt": 0.5035,
+     "psnr_gt": 17.84,
+     "edge_f1_gt": 0.1273,
+     "hist_corr_gt": 0.7093
+    },
+    "vggt_pointmap": {
+     "ssim_gt": 0.4985,
+     "psnr_gt": 17.41,
+     "edge_f1_gt": 0.0766,
+     "hist_corr_gt": 0.7777
+    },
+    "union_sensor_vggt": {
+     "ssim_gt": 0.5395,
+     "psnr_gt": 18.18,
+     "edge_f1_gt": 0.133,
+     "hist_corr_gt": 0.6992
+    }
+   },
+   "coverage": {
+    "rule": 0.9401298010518249,
+    "vggt_depth_ground": 0.9405912171502498,
+    "vggt_depth_sensor": 0.9539898061348959,
+    "vggt_pointmap": 0.5755877204556197,
+    "union_sensor_vggt": 0.9728640608445226
+   },
+   "render_ms": {
+    "rule": 306.3,
+    "vggt_depth_ground": 131.6,
+    "vggt_depth_sensor": 124.9,
+    "vggt_pointmap": 665.0,
+    "union_sensor_vggt": 301.8
+   },
+   "n_points": {
+    "rule": 559275,
+    "vggt_depth_ground": 264321,
+    "vggt_depth_sensor": 268652,
+    "vggt_pointmap": 773177,
+    "union_sensor_vggt": 827927
+   }
+  },
+  {
+   "id": "town10_disp_frame_000041",
+   "run": "town10_disp",
+   "index": 41,
+   "arms": {
+    "rule": {
+     "ssim_gt": 0.5831,
+     "psnr_gt": 19.09,
+     "edge_f1_gt": 0.1649,
+     "hist_corr_gt": 0.7101
+    },
+    "vggt_depth_ground": {
+     "ssim_gt": 0.4678,
+     "psnr_gt": 16.51,
+     "edge_f1_gt": 0.1303,
+     "hist_corr_gt": 0.7251
+    },
+    "vggt_depth_sensor": {
+     "ssim_gt": 0.496,
+     "psnr_gt": 17.59,
+     "edge_f1_gt": 0.1307,
+     "hist_corr_gt": 0.727
+    },
+    "vggt_pointmap": {
+     "ssim_gt": 0.4531,
+     "psnr_gt": 14.48,
+     "edge_f1_gt": 0.0813,
+     "hist_corr_gt": 0.399
+    },
+    "union_sensor_vggt": {
+     "ssim_gt": 0.5329,
+     "psnr_gt": 18.04,
+     "edge_f1_gt": 0.1407,
+     "hist_corr_gt": 0.725
+    }
+   },
+   "coverage": {
+    "rule": 0.9391806856594949,
+    "vggt_depth_ground": 0.9366107732125706,
+    "vggt_depth_sensor": 0.956288125561861,
+    "vggt_pointmap": 0.9900240671378486,
+    "union_sensor_vggt": 0.9724639722022173
+   },
+   "render_ms": {
+    "rule": 314.8,
+    "vggt_depth_ground": 136.4,
+    "vggt_depth_sensor": 123.4,
+    "vggt_pointmap": 232.6,
+    "union_sensor_vggt": 305.6
+   },
+   "n_points": {
+    "rule": 559085,
+    "vggt_depth_ground": 262845,
+    "vggt_depth_sensor": 268174,
+    "vggt_pointmap": 643660,
+    "union_sensor_vggt": 827259
+   }
+  },
+  {
+   "id": "town10_disp_frame_000042",
+   "run": "town10_disp",
+   "index": 42,
+   "arms": {
+    "rule": {
+     "ssim_gt": 0.5844,
+     "psnr_gt": 19.11,
+     "edge_f1_gt": 0.1654,
+     "hist_corr_gt": 0.7105
+    },
+    "vggt_depth_ground": {
+     "ssim_gt": 0.4767,
+     "psnr_gt": 16.56,
+     "edge_f1_gt": 0.1326,
+     "hist_corr_gt": 0.7235
+    },
+    "vggt_depth_sensor": {
+     "ssim_gt": 0.5,
+     "psnr_gt": 17.17,
+     "edge_f1_gt": 0.1255,
+     "hist_corr_gt": 0.7115
+    },
+    "vggt_pointmap": {
+     "ssim_gt": 0.4836,
+     "psnr_gt": 17.31,
+     "edge_f1_gt": 0.1043,
+     "hist_corr_gt": 0.8743
+    },
+    "union_sensor_vggt": {
+     "ssim_gt": 0.5354,
+     "psnr_gt": 17.81,
+     "edge_f1_gt": 0.1323,
+     "hist_corr_gt": 0.7137
+    }
+   },
+   "coverage": {
+    "rule": 0.9378373223349663,
+    "vggt_depth_ground": 0.9447293602608086,
+    "vggt_depth_sensor": 0.9578271526749623,
+    "vggt_pointmap": 0.6182132228139224,
+    "union_sensor_vggt": 0.9718565383511261
+   },
+   "render_ms": {
+    "rule": 319.5,
+    "vggt_depth_ground": 129.7,
+    "vggt_depth_sensor": 125.6,
+    "vggt_pointmap": 621.5,
+    "union_sensor_vggt": 326.7
+   },
+   "n_points": {
+    "rule": 558975,
+    "vggt_depth_ground": 265325,
+    "vggt_depth_sensor": 268761,
+    "vggt_pointmap": 1004832,
+    "union_sensor_vggt": 827736
+   }
+  },
+  {
+   "id": "town10_disp_frame_000043",
+   "run": "town10_disp",
+   "index": 43,
+   "arms": {
+    "rule": {
+     "ssim_gt": 0.5837,
+     "psnr_gt": 19.09,
+     "edge_f1_gt": 0.1704,
+     "hist_corr_gt": 0.7119
+    },
+    "vggt_depth_ground": {
+     "ssim_gt": 0.4568,
+     "psnr_gt": 16.3,
+     "edge_f1_gt": 0.1291,
+     "hist_corr_gt": 0.7361
+    },
+    "vggt_depth_sensor": {
+     "ssim_gt": 0.4996,
+     "psnr_gt": 17.79,
+     "edge_f1_gt": 0.1269,
+     "hist_corr_gt": 0.6796
+    },
+    "vggt_pointmap": {
+     "ssim_gt": 0.503,
+     "psnr_gt": 17.2,
+     "edge_f1_gt": 0.0807,
+     "hist_corr_gt": 0.6441
+    },
+    "union_sensor_vggt": {
+     "ssim_gt": 0.5349,
+     "psnr_gt": 18.12,
+     "edge_f1_gt": 0.1355,
+     "hist_corr_gt": 0.6741
+    }
+   },
+   "coverage": {
+    "rule": 0.9371685610277554,
+    "vggt_depth_ground": 0.9314008597974424,
+    "vggt_depth_sensor": 0.9548921958463727,
+    "vggt_pointmap": 0.5690373640710161,
+    "union_sensor_vggt": 0.9717572462793131
+   },
+   "render_ms": {
+    "rule": 339.7,
+    "vggt_depth_ground": 137.5,
+    "vggt_depth_sensor": 121.7,
+    "vggt_pointmap": 669.3,
+    "union_sensor_vggt": 312.3
+   },
+   "n_points": {
+    "rule": 559116,
+    "vggt_depth_ground": 260386,
+    "vggt_depth_sensor": 268139,
+    "vggt_pointmap": 664478,
+    "union_sensor_vggt": 827255
+   }
+  },
+  {
+   "id": "town10_disp_frame_000044",
+   "run": "town10_disp",
+   "index": 44,
+   "arms": {
+    "rule": {
+     "ssim_gt": 0.5832,
+     "psnr_gt": 18.97,
+     "edge_f1_gt": 0.1619,
+     "hist_corr_gt": 0.7058
+    },
+    "vggt_depth_ground": {
+     "ssim_gt": 0.4691,
+     "psnr_gt": 16.48,
+     "edge_f1_gt": 0.1294,
+     "hist_corr_gt": 0.7351
+    },
+    "vggt_depth_sensor": {
+     "ssim_gt": 0.5017,
+     "psnr_gt": 17.64,
+     "edge_f1_gt": 0.1277,
+     "hist_corr_gt": 0.7022
+    },
+    "vggt_pointmap": {
+     "ssim_gt": 0.4886,
+     "psnr_gt": 17.7,
+     "edge_f1_gt": 0.0948,
+     "hist_corr_gt": 0.904
+    },
+    "union_sensor_vggt": {
+     "ssim_gt": 0.5383,
+     "psnr_gt": 18.08,
+     "edge_f1_gt": 0.1314,
+     "hist_corr_gt": 0.6958
+    }
+   },
+   "coverage": {
+    "rule": 0.9357989145077469,
+    "vggt_depth_ground": 0.9363975872936781,
+    "vggt_depth_sensor": 0.9506606013741077,
+    "vggt_pointmap": 0.5975312683262888,
+    "union_sensor_vggt": 0.9692866259042018
+   },
+   "render_ms": {
+    "rule": 374.9,
+    "vggt_depth_ground": 135.6,
+    "vggt_depth_sensor": 126.8,
+    "vggt_pointmap": 728.2,
+    "union_sensor_vggt": 325.2
+   },
+   "n_points": {
+    "rule": 559267,
+    "vggt_depth_ground": 263302,
+    "vggt_depth_sensor": 268558,
+    "vggt_pointmap": 938301,
+    "union_sensor_vggt": 827825
+   }
+  },
+  {
+   "id": "town10_disp_frame_000045",
+   "run": "town10_disp",
+   "index": 45,
+   "arms": {
+    "rule": {
+     "ssim_gt": 0.5812,
+     "psnr_gt": 18.92,
+     "edge_f1_gt": 0.1562,
+     "hist_corr_gt": 0.7113
+    },
+    "vggt_depth_ground": {
+     "ssim_gt": 0.4825,
+     "psnr_gt": 17.28,
+     "edge_f1_gt": 0.1297,
+     "hist_corr_gt": 0.699
+    },
+    "vggt_depth_sensor": {
+     "ssim_gt": 0.4859,
+     "psnr_gt": 17.41,
+     "edge_f1_gt": 0.1343,
+     "hist_corr_gt": 0.6754
+    },
+    "vggt_pointmap": {
+     "ssim_gt": 0.4717,
+     "psnr_gt": 16.06,
+     "edge_f1_gt": 0.0799,
+     "hist_corr_gt": 0.6498
+    },
+    "union_sensor_vggt": {
+     "ssim_gt": 0.5297,
+     "psnr_gt": 17.84,
+     "edge_f1_gt": 0.1322,
+     "hist_corr_gt": 0.6751
+    }
+   },
+   "coverage": {
+    "rule": 0.9348760823108968,
+    "vggt_depth_ground": 0.9449659090201278,
+    "vggt_depth_sensor": 0.949533344323525,
+    "vggt_pointmap": 0.6479190744163241,
+    "union_sensor_vggt": 0.9709687504149159
+   },
+   "render_ms": {
+    "rule": 311.3,
+    "vggt_depth_ground": 128.6,
+    "vggt_depth_sensor": 127.4,
+    "vggt_pointmap": 677.3,
+    "union_sensor_vggt": 312.1
+   },
+   "n_points": {
+    "rule": 558739,
+    "vggt_depth_ground": 267582,
+    "vggt_depth_sensor": 268602,
+    "vggt_pointmap": 865203,
+    "union_sensor_vggt": 827341
+   }
+  },
+  {
+   "id": "town10_disp_frame_000046",
+   "run": "town10_disp",
+   "index": 46,
+   "arms": {
+    "rule": {
+     "ssim_gt": 0.5791,
+     "psnr_gt": 18.87,
+     "edge_f1_gt": 0.1606,
+     "hist_corr_gt": 0.71
+    },
+    "vggt_depth_ground": {
+     "ssim_gt": 0.4682,
+     "psnr_gt": 16.15,
+     "edge_f1_gt": 0.1274,
+     "hist_corr_gt": 0.7273
+    },
+    "vggt_depth_sensor": {
+     "ssim_gt": 0.4924,
+     "psnr_gt": 17.42,
+     "edge_f1_gt": 0.1339,
+     "hist_corr_gt": 0.7083
+    },
+    "vggt_pointmap": {
+     "ssim_gt": 0.4694,
+     "psnr_gt": 16.91,
+     "edge_f1_gt": 0.0886,
+     "hist_corr_gt": 0.8327
+    },
+    "union_sensor_vggt": {
+     "ssim_gt": 0.5301,
+     "psnr_gt": 17.93,
+     "edge_f1_gt": 0.1374,
+     "hist_corr_gt": 0.7067
+    }
+   },
+   "coverage": {
+    "rule": 0.9335268782762616,
+    "vggt_depth_ground": 0.9372678530995683,
+    "vggt_depth_sensor": 0.9530640535829925,
+    "vggt_pointmap": 0.6275262350789695,
+    "union_sensor_vggt": 0.9708139715970897
+   },
+   "render_ms": {
+    "rule": 324.8,
+    "vggt_depth_ground": 136.1,
+    "vggt_depth_sensor": 123.4,
+    "vggt_pointmap": 619.2,
+    "union_sensor_vggt": 307.0
+   },
+   "n_points": {
+    "rule": 558862,
+    "vggt_depth_ground": 264318,
+    "vggt_depth_sensor": 268752,
+    "vggt_pointmap": 1010880,
+    "union_sensor_vggt": 827614
+   }
+  },
+  {
+   "id": "town10_disp_frame_000047",
+   "run": "town10_disp",
+   "index": 47,
+   "arms": {
+    "rule": {
+     "ssim_gt": 0.5785,
+     "psnr_gt": 18.85,
+     "edge_f1_gt": 0.1581,
+     "hist_corr_gt": 0.7082
+    },
+    "vggt_depth_ground": {
+     "ssim_gt": 0.4553,
+     "psnr_gt": 15.76,
+     "edge_f1_gt": 0.1326,
+     "hist_corr_gt": 0.7171
+    },
+    "vggt_depth_sensor": {
+     "ssim_gt": 0.4917,
+     "psnr_gt": 17.52,
+     "edge_f1_gt": 0.1353,
+     "hist_corr_gt": 0.6832
+    },
+    "vggt_pointmap": {
+     "ssim_gt": 0.469,
+     "psnr_gt": 16.76,
+     "edge_f1_gt": 0.0899,
+     "hist_corr_gt": 0.7431
+    },
+    "union_sensor_vggt": {
+     "ssim_gt": 0.5319,
+     "psnr_gt": 17.98,
+     "edge_f1_gt": 0.1334,
+     "hist_corr_gt": 0.683
+    }
+   },
+   "coverage": {
+    "rule": 0.9326478514052113,
+    "vggt_depth_ground": 0.9289536022627578,
+    "vggt_depth_sensor": 0.9511833449286525,
+    "vggt_pointmap": 0.602098703629686,
+    "union_sensor_vggt": 0.9680513157166462
+   },
+   "render_ms": {
+    "rule": 322.8,
+    "vggt_depth_ground": 139.9,
+    "vggt_depth_sensor": 126.5,
+    "vggt_pointmap": 599.7,
+    "union_sensor_vggt": 324.9
+   },
+   "n_points": {
+    "rule": 558622,
+    "vggt_depth_ground": 261935,
+    "vggt_depth_sensor": 268603,
+    "vggt_pointmap": 892994,
+    "union_sensor_vggt": 827225
+   }
+  },
+  {
+   "id": "town10_disp_frame_000048",
+   "run": "town10_disp",
+   "index": 48,
+   "arms": {
+    "rule": {
+     "ssim_gt": 0.5741,
+     "psnr_gt": 18.86,
+     "edge_f1_gt": 0.1625,
+     "hist_corr_gt": 0.7087
+    },
+    "vggt_depth_ground": {
+     "ssim_gt": 0.4586,
+     "psnr_gt": 16.37,
+     "edge_f1_gt": 0.1343,
+     "hist_corr_gt": 0.709
+    },
+    "vggt_depth_sensor": {
+     "ssim_gt": 0.4934,
+     "psnr_gt": 17.62,
+     "edge_f1_gt": 0.1275,
+     "hist_corr_gt": 0.6533
+    },
+    "vggt_pointmap": {
+     "ssim_gt": 0.4651,
+     "psnr_gt": 16.7,
+     "edge_f1_gt": 0.0838,
+     "hist_corr_gt": 0.8406
+    },
+    "union_sensor_vggt": {
+     "ssim_gt": 0.5297,
+     "psnr_gt": 17.91,
+     "edge_f1_gt": 0.1372,
+     "hist_corr_gt": 0.6563
+    }
+   },
+   "coverage": {
+    "rule": 0.9331297099890096,
+    "vggt_depth_ground": 0.9307233374250714,
+    "vggt_depth_sensor": 0.9504561765203751,
+    "vggt_pointmap": 0.6025659604382178,
+    "union_sensor_vggt": 0.967379634054382
+   },
+   "render_ms": {
+    "rule": 299.8,
+    "vggt_depth_ground": 139.1,
+    "vggt_depth_sensor": 125.6,
+    "vggt_pointmap": 651.3,
+    "union_sensor_vggt": 311.2
+   },
+   "n_points": {
+    "rule": 557700,
+    "vggt_depth_ground": 262363,
+    "vggt_depth_sensor": 268513,
+    "vggt_pointmap": 915960,
+    "union_sensor_vggt": 826213
+   }
+  },
+  {
+   "id": "town10_disp_frame_000049",
+   "run": "town10_disp",
+   "index": 49,
+   "arms": {
+    "rule": {
+     "ssim_gt": 0.5726,
+     "psnr_gt": 18.83,
+     "edge_f1_gt": 0.1668,
+     "hist_corr_gt": 0.7004
+    },
+    "vggt_depth_ground": {
+     "ssim_gt": 0.4597,
+     "psnr_gt": 16.11,
+     "edge_f1_gt": 0.1418,
+     "hist_corr_gt": 0.7044
+    },
+    "vggt_depth_sensor": {
+     "ssim_gt": 0.4857,
+     "psnr_gt": 17.27,
+     "edge_f1_gt": 0.1383,
+     "hist_corr_gt": 0.6741
+    },
+    "vggt_pointmap": {
+     "ssim_gt": 0.4757,
+     "psnr_gt": 17.43,
+     "edge_f1_gt": 0.0877,
+     "hist_corr_gt": 0.7863
+    },
+    "union_sensor_vggt": {
+     "ssim_gt": 0.5257,
+     "psnr_gt": 17.88,
+     "edge_f1_gt": 0.1361,
+     "hist_corr_gt": 0.6765
+    }
+   },
+   "coverage": {
+    "rule": 0.9326916567310112,
+    "vggt_depth_ground": 0.9318476741206008,
+    "vggt_depth_sensor": 0.9494311318966587,
+    "vggt_pointmap": 0.6054687933612208,
+    "union_sensor_vggt": 0.9664159168867853
+   },
+   "render_ms": {
+    "rule": 313.3,
+    "vggt_depth_ground": 136.5,
+    "vggt_depth_sensor": 126.4,
+    "vggt_pointmap": 619.6,
+    "union_sensor_vggt": 376.5
+   },
+   "n_points": {
+    "rule": 557239,
+    "vggt_depth_ground": 262960,
+    "vggt_depth_sensor": 268282,
+    "vggt_pointmap": 981103,
+    "union_sensor_vggt": 825521
+   }
+  },
+  {
+   "id": "town10_disp_frame_000050",
+   "run": "town10_disp",
+   "index": 50,
+   "arms": {
+    "rule": {
+     "ssim_gt": 0.5727,
+     "psnr_gt": 18.79,
+     "edge_f1_gt": 0.1558,
+     "hist_corr_gt": 0.6977
+    },
+    "vggt_depth_ground": {
+     "ssim_gt": 0.4586,
+     "psnr_gt": 15.87,
+     "edge_f1_gt": 0.124,
+     "hist_corr_gt": 0.7044
+    },
+    "vggt_depth_sensor": {
+     "ssim_gt": 0.4831,
+     "psnr_gt": 16.97,
+     "edge_f1_gt": 0.1379,
+     "hist_corr_gt": 0.6936
+    },
+    "vggt_pointmap": {
+     "ssim_gt": 0.4576,
+     "psnr_gt": 16.86,
+     "edge_f1_gt": 0.0933,
+     "hist_corr_gt": 0.9171
+    },
+    "union_sensor_vggt": {
+     "ssim_gt": 0.5191,
+     "psnr_gt": 17.79,
+     "edge_f1_gt": 0.1318,
+     "hist_corr_gt": 0.704
+    }
+   },
+   "coverage": {
+    "rule": 0.9323178512841859,
+    "vggt_depth_ground": 0.9298881158798211,
+    "vggt_depth_sensor": 0.9468057327037213,
+    "vggt_pointmap": 0.6264486240642934,
+    "union_sensor_vggt": 0.9646520224345783
+   },
+   "render_ms": {
+    "rule": 288.9,
+    "vggt_depth_ground": 139.7,
+    "vggt_depth_sensor": 130.5,
+    "vggt_pointmap": 766.9,
+    "union_sensor_vggt": 304.5
+   },
+   "n_points": {
+    "rule": 557246,
+    "vggt_depth_ground": 263040,
+    "vggt_depth_sensor": 268133,
+    "vggt_pointmap": 996559,
+    "union_sensor_vggt": 825379
+   }
+  },
+  {
+   "id": "town10_disp_frame_000051",
+   "run": "town10_disp",
+   "index": 51,
+   "arms": {
+    "rule": {
+     "ssim_gt": 0.5712,
+     "psnr_gt": 18.82,
+     "edge_f1_gt": 0.1585,
+     "hist_corr_gt": 0.6912
+    },
+    "vggt_depth_ground": {
+     "ssim_gt": 0.4576,
+     "psnr_gt": 16.17,
+     "edge_f1_gt": 0.1212,
+     "hist_corr_gt": 0.712
+    },
+    "vggt_depth_sensor": {
+     "ssim_gt": 0.4809,
+     "psnr_gt": 17.23,
+     "edge_f1_gt": 0.1312,
+     "hist_corr_gt": 0.6953
+    },
+    "vggt_pointmap": {
+     "ssim_gt": 0.4688,
+     "psnr_gt": 17.48,
+     "edge_f1_gt": 0.0872,
+     "hist_corr_gt": 0.903
+    },
+    "union_sensor_vggt": {
+     "ssim_gt": 0.5194,
+     "psnr_gt": 17.86,
+     "edge_f1_gt": 0.1243,
+     "hist_corr_gt": 0.6931
+    }
+   },
+   "coverage": {
+    "rule": 0.9311117446471634,
+    "vggt_depth_ground": 0.9299348415606742,
+    "vggt_depth_sensor": 0.9450184754110876,
+    "vggt_pointmap": 0.6148986198284008,
+    "union_sensor_vggt": 0.9669678639918634
+   },
+   "render_ms": {
+    "rule": 300.1,
+    "vggt_depth_ground": 139.4,
+    "vggt_depth_sensor": 126.6,
+    "vggt_pointmap": 595.1,
+    "union_sensor_vggt": 300.4
+   },
+   "n_points": {
+    "rule": 556349,
+    "vggt_depth_ground": 263708,
+    "vggt_depth_sensor": 268702,
+    "vggt_pointmap": 1005604,
+    "union_sensor_vggt": 825051
+   }
+  },
+  {
+   "id": "town10_disp_frame_000052",
+   "run": "town10_disp",
+   "index": 52,
+   "arms": {
+    "rule": {
+     "ssim_gt": 0.5717,
+     "psnr_gt": 18.82,
+     "edge_f1_gt": 0.1608,
+     "hist_corr_gt": 0.6956
+    },
+    "vggt_depth_ground": {
+     "ssim_gt": 0.4532,
+     "psnr_gt": 15.81,
+     "edge_f1_gt": 0.1214,
+     "hist_corr_gt": 0.7035
+    },
+    "vggt_depth_sensor": {
+     "ssim_gt": 0.4834,
+     "psnr_gt": 17.36,
+     "edge_f1_gt": 0.1307,
+     "hist_corr_gt": 0.6845
+    },
+    "vggt_pointmap": {
+     "ssim_gt": 0.4532,
+     "psnr_gt": 16.32,
+     "edge_f1_gt": 0.0947,
+     "hist_corr_gt": 0.7831
+    },
+    "union_sensor_vggt": {
+     "ssim_gt": 0.5211,
+     "psnr_gt": 17.88,
+     "edge_f1_gt": 0.1308,
+     "hist_corr_gt": 0.6756
+    }
+   },
+   "coverage": {
+    "rule": 0.9306678506790583,
+    "vggt_depth_ground": 0.9256419196322895,
+    "vggt_depth_sensor": 0.9402787391595443,
+    "vggt_pointmap": 0.6129887076235275,
+    "union_sensor_vggt": 0.966223173453266
+   },
+   "render_ms": {
+    "rule": 317.5,
+    "vggt_depth_ground": 143.3,
+    "vggt_depth_sensor": 136.4,
+    "vggt_pointmap": 626.8,
+    "union_sensor_vggt": 350.8
+   },
+   "n_points": {
+    "rule": 554990,
+    "vggt_depth_ground": 263291,
+    "vggt_depth_sensor": 269273,
+    "vggt_pointmap": 965165,
+    "union_sensor_vggt": 824263
+   }
+  },
+  {
+   "id": "town10_disp_frame_000053",
+   "run": "town10_disp",
+   "index": 53,
+   "arms": {
+    "rule": {
+     "ssim_gt": 0.5699,
+     "psnr_gt": 18.88,
+     "edge_f1_gt": 0.1531,
+     "hist_corr_gt": 0.7082
+    },
+    "vggt_depth_ground": {
+     "ssim_gt": 0.4588,
+     "psnr_gt": 16.08,
+     "edge_f1_gt": 0.1339,
+     "hist_corr_gt": 0.7
+    },
+    "vggt_depth_sensor": {
+     "ssim_gt": 0.4779,
+     "psnr_gt": 16.93,
+     "edge_f1_gt": 0.1333,
+     "hist_corr_gt": 0.6885
+    },
+    "vggt_pointmap": {
+     "ssim_gt": 0.4632,
+     "psnr_gt": 17.01,
+     "edge_f1_gt": 0.1003,
+     "hist_corr_gt": 0.787
+    },
+    "union_sensor_vggt": {
+     "ssim_gt": 0.5162,
+     "psnr_gt": 17.79,
+     "edge_f1_gt": 0.1292,
+     "hist_corr_gt": 0.703
+    }
+   },
+   "coverage": {
+    "rule": 0.930755461330658,
+    "vggt_depth_ground": 0.9337196217097808,
+    "vggt_depth_sensor": 0.9468904230002676,
+    "vggt_pointmap": 0.5774275441392132,
+    "union_sensor_vggt": 0.966167686707253
+   },
+   "render_ms": {
+    "rule": 346.5,
+    "vggt_depth_ground": 138.7,
+    "vggt_depth_sensor": 126.9,
+    "vggt_pointmap": 645.0,
+    "union_sensor_vggt": 319.7
+   },
+   "n_points": {
+    "rule": 554561,
+    "vggt_depth_ground": 265171,
+    "vggt_depth_sensor": 269643,
+    "vggt_pointmap": 768472,
+    "union_sensor_vggt": 824204
+   }
+  },
+  {
+   "id": "town10_disp_frame_000054",
+   "run": "town10_disp",
+   "index": 54,
+   "arms": {
+    "rule": {
+     "ssim_gt": 0.5704,
+     "psnr_gt": 18.9,
+     "edge_f1_gt": 0.1539,
+     "hist_corr_gt": 0.7173
+    },
+    "vggt_depth_ground": {
+     "ssim_gt": 0.4647,
+     "psnr_gt": 16.32,
+     "edge_f1_gt": 0.1293,
+     "hist_corr_gt": 0.7
+    },
+    "vggt_depth_sensor": {
+     "ssim_gt": 0.4854,
+     "psnr_gt": 17.56,
+     "edge_f1_gt": 0.125,
+     "hist_corr_gt": 0.6624
+    },
+    "vggt_pointmap": {
+     "ssim_gt": 0.4771,
+     "psnr_gt": 17.2,
+     "edge_f1_gt": 0.0798,
+     "hist_corr_gt": 0.5771
+    },
+    "union_sensor_vggt": {
+     "ssim_gt": 0.5204,
+     "psnr_gt": 17.82,
+     "edge_f1_gt": 0.1279,
+     "hist_corr_gt": 0.6577
+    }
+   },
+   "coverage": {
+    "rule": 0.9315497979051619,
+    "vggt_depth_ground": 0.9286703278225854,
+    "vggt_depth_sensor": 0.9395690928815869,
+    "vggt_pointmap": 0.5810225012098539,
+    "union_sensor_vggt": 0.9639248540263008
+   },
+   "render_ms": {
+    "rule": 332.5,
+    "vggt_depth_ground": 140.8,
+    "vggt_depth_sensor": 133.0,
+    "vggt_pointmap": 591.4,
+    "union_sensor_vggt": 339.6
+   },
+   "n_points": {
+    "rule": 554385,
+    "vggt_depth_ground": 265517,
+    "vggt_depth_sensor": 269516,
+    "vggt_pointmap": 910930,
+    "union_sensor_vggt": 823901
+   }
+  },
+  {
+   "id": "town10_disp_frame_000055",
+   "run": "town10_disp",
+   "index": 55,
+   "arms": {
+    "rule": {
+     "ssim_gt": 0.5699,
+     "psnr_gt": 18.83,
+     "edge_f1_gt": 0.1741,
+     "hist_corr_gt": 0.7202
+    },
+    "vggt_depth_ground": {
+     "ssim_gt": 0.4591,
+     "psnr_gt": 15.99,
+     "edge_f1_gt": 0.1232,
+     "hist_corr_gt": 0.7169
+    },
+    "vggt_depth_sensor": {
+     "ssim_gt": 0.474,
+     "psnr_gt": 17.21,
+     "edge_f1_gt": 0.1269,
+     "hist_corr_gt": 0.6966
+    },
+    "vggt_pointmap": {
+     "ssim_gt": 0.4546,
+     "psnr_gt": 17.11,
+     "edge_f1_gt": 0.0925,
+     "hist_corr_gt": 0.8746
+    },
+    "union_sensor_vggt": {
+     "ssim_gt": 0.5177,
+     "psnr_gt": 17.83,
+     "edge_f1_gt": 0.1272,
+     "hist_corr_gt": 0.7015
+    }
+   },
+   "coverage": {
+    "rule": 0.9335210375661549,
+    "vggt_depth_ground": 0.9323674973200923,
+    "vggt_depth_sensor": 0.9425858196516695,
+    "vggt_pointmap": 0.6456207549893589,
+    "union_sensor_vggt": 0.9640007832576872
+   },
+   "render_ms": {
+    "rule": 299.0,
+    "vggt_depth_ground": 137.2,
+    "vggt_depth_sensor": 133.0,
+    "vggt_pointmap": 537.0,
+    "union_sensor_vggt": 330.4
+   },
+   "n_points": {
+    "rule": 554145,
+    "vggt_depth_ground": 264908,
+    "vggt_depth_sensor": 269444,
+    "vggt_pointmap": 1160305,
+    "union_sensor_vggt": 823589
+   }
+  },
+  {
+   "id": "town10_disp_frame_000056",
+   "run": "town10_disp",
+   "index": 56,
+   "arms": {
+    "rule": {
+     "ssim_gt": 0.5683,
+     "psnr_gt": 18.86,
+     "edge_f1_gt": 0.1665,
+     "hist_corr_gt": 0.7256
+    },
+    "vggt_depth_ground": {
+     "ssim_gt": 0.4544,
+     "psnr_gt": 16.17,
+     "edge_f1_gt": 0.127,
+     "hist_corr_gt": 0.7111
+    },
+    "vggt_depth_sensor": {
+     "ssim_gt": 0.4785,
+     "psnr_gt": 17.43,
+     "edge_f1_gt": 0.1214,
+     "hist_corr_gt": 0.6966
+    },
+    "vggt_pointmap": {
+     "ssim_gt": 0.463,
+     "psnr_gt": 16.1,
+     "edge_f1_gt": 0.088,
+     "hist_corr_gt": 0.7537
+    },
+    "union_sensor_vggt": {
+     "ssim_gt": 0.5174,
+     "psnr_gt": 17.83,
+     "edge_f1_gt": 0.1228,
+     "hist_corr_gt": 0.706
+    }
+   },
+   "coverage": {
+    "rule": 0.9363742244532515,
+    "vggt_depth_ground": 0.9280920975220275,
+    "vggt_depth_sensor": 0.9485521050256085,
+    "vggt_pointmap": 0.587461884102431,
+    "union_sensor_vggt": 0.9656332617324948
+   },
+   "render_ms": {
+    "rule": 307.8,
+    "vggt_depth_ground": 137.8,
+    "vggt_depth_sensor": 127.7,
+    "vggt_pointmap": 613.8,
+    "union_sensor_vggt": 307.0
+   },
+   "n_points": {
+    "rule": 554225,
+    "vggt_depth_ground": 264084,
+    "vggt_depth_sensor": 269056,
+    "vggt_pointmap": 744336,
+    "union_sensor_vggt": 823281
+   }
+  },
+  {
+   "id": "town10_disp_frame_000057",
+   "run": "town10_disp",
+   "index": 57,
+   "arms": {
+    "rule": {
+     "ssim_gt": 0.5667,
+     "psnr_gt": 18.91,
+     "edge_f1_gt": 0.167,
+     "hist_corr_gt": 0.7249
+    },
+    "vggt_depth_ground": {
+     "ssim_gt": 0.4517,
+     "psnr_gt": 16.32,
+     "edge_f1_gt": 0.1294,
+     "hist_corr_gt": 0.7084
+    },
+    "vggt_depth_sensor": {
+     "ssim_gt": 0.479,
+     "psnr_gt": 17.54,
+     "edge_f1_gt": 0.1098,
+     "hist_corr_gt": 0.6877
+    },
+    "vggt_pointmap": {
+     "ssim_gt": 0.4519,
+     "psnr_gt": 16.03,
+     "edge_f1_gt": 0.0966,
+     "hist_corr_gt": 0.728
+    },
+    "union_sensor_vggt": {
+     "ssim_gt": 0.5152,
+     "psnr_gt": 17.83,
+     "edge_f1_gt": 0.1203,
+     "hist_corr_gt": 0.6752
+    }
+   },
+   "coverage": {
+    "rule": 0.9389908625810289,
+    "vggt_depth_ground": 0.9194507669192445,
+    "vggt_depth_sensor": 0.9465954671398821,
+    "vggt_pointmap": 0.5933025942090772,
+    "union_sensor_vggt": 0.9669649436368101
+   },
+   "render_ms": {
+    "rule": 291.9,
+    "vggt_depth_ground": 145.0,
+    "vggt_depth_sensor": 129.4,
+    "vggt_pointmap": 605.4,
+    "union_sensor_vggt": 301.7
+   },
+   "n_points": {
+    "rule": 554079,
+    "vggt_depth_ground": 265155,
+    "vggt_depth_sensor": 270614,
+    "vggt_pointmap": 748436,
+    "union_sensor_vggt": 824693
+   }
+  },
+  {
+   "id": "town10_disp_frame_000058",
+   "run": "town10_disp",
+   "index": 58,
+   "arms": {
+    "rule": {
+     "ssim_gt": 0.567,
+     "psnr_gt": 18.95,
+     "edge_f1_gt": 0.1595,
+     "hist_corr_gt": 0.7277
+    },
+    "vggt_depth_ground": {
+     "ssim_gt": 0.4546,
+     "psnr_gt": 15.96,
+     "edge_f1_gt": 0.1173,
+     "hist_corr_gt": 0.7029
+    },
+    "vggt_depth_sensor": {
+     "ssim_gt": 0.4796,
+     "psnr_gt": 17.08,
+     "edge_f1_gt": 0.1201,
+     "hist_corr_gt": 0.703
+    },
+    "vggt_pointmap": {
+     "ssim_gt": 0.4481,
+     "psnr_gt": 16.49,
+     "edge_f1_gt": 0.089,
+     "hist_corr_gt": 0.8813
+    },
+    "union_sensor_vggt": {
+     "ssim_gt": 0.5143,
+     "psnr_gt": 17.69,
+     "edge_f1_gt": 0.1273,
+     "hist_corr_gt": 0.7131
+    }
+   },
+   "coverage": {
+    "rule": 0.9414410404707669,
+    "vggt_depth_ground": 0.9318505944756541,
+    "vggt_depth_sensor": 0.94621582098295,
+    "vggt_pointmap": 0.5987694988688977,
+    "union_sensor_vggt": 0.9678673333482868
+   },
+   "render_ms": {
+    "rule": 292.3,
+    "vggt_depth_ground": 140.0,
+    "vggt_depth_sensor": 130.8,
+    "vggt_pointmap": 627.9,
+    "union_sensor_vggt": 285.4
+   },
+   "n_points": {
+    "rule": 553623,
+    "vggt_depth_ground": 266030,
+    "vggt_depth_sensor": 270057,
+    "vggt_pointmap": 973636,
+    "union_sensor_vggt": 823680
+   }
+  },
+  {
+   "id": "town10_disp_frame_000059",
+   "run": "town10_disp",
+   "index": 59,
+   "arms": {
+    "rule": {
+     "ssim_gt": 0.5663,
+     "psnr_gt": 18.96,
+     "edge_f1_gt": 0.1616,
+     "hist_corr_gt": 0.7185
+    },
+    "vggt_depth_ground": {
+     "ssim_gt": 0.4574,
+     "psnr_gt": 16.34,
+     "edge_f1_gt": 0.1241,
+     "hist_corr_gt": 0.7102
+    },
+    "vggt_depth_sensor": {
+     "ssim_gt": 0.4722,
+     "psnr_gt": 17.45,
+     "edge_f1_gt": 0.1098,
+     "hist_corr_gt": 0.6941
+    },
+    "vggt_pointmap": {
+     "ssim_gt": 0.4576,
+     "psnr_gt": 14.62,
+     "edge_f1_gt": 0.0702,
+     "hist_corr_gt": 0.2589
+    },
+    "union_sensor_vggt": {
+     "ssim_gt": 0.5139,
+     "psnr_gt": 17.83,
+     "edge_f1_gt": 0.1173,
+     "hist_corr_gt": 0.6801
+    }
+   },
+   "coverage": {
+    "rule": 0.9423259080519238,
+    "vggt_depth_ground": 0.9271546635499107,
+    "vggt_depth_sensor": 0.9449980329257143,
+    "vggt_pointmap": 0.9613169769636833,
+    "union_sensor_vggt": 0.9694268029467613
+   },
+   "render_ms": {
+    "rule": 285.1,
+    "vggt_depth_ground": 141.4,
+    "vggt_depth_sensor": 130.9,
+    "vggt_pointmap": 229.8,
+    "union_sensor_vggt": 304.3
+   },
+   "n_points": {
+    "rule": 553482,
+    "vggt_depth_ground": 266611,
+    "vggt_depth_sensor": 270809,
+    "vggt_pointmap": 569988,
+    "union_sensor_vggt": 824291
+   }
+  },
+  {
+   "id": "town10_disp_frame_000060",
+   "run": "town10_disp",
+   "index": 60,
+   "arms": {
+    "rule": {
+     "ssim_gt": 0.567,
+     "psnr_gt": 18.96,
+     "edge_f1_gt": 0.1659,
+     "hist_corr_gt": 0.7187
+    },
+    "vggt_depth_ground": {
+     "ssim_gt": 0.4543,
+     "psnr_gt": 16.14,
+     "edge_f1_gt": 0.1244,
+     "hist_corr_gt": 0.7063
+    },
+    "vggt_depth_sensor": {
+     "ssim_gt": 0.4696,
+     "psnr_gt": 17.37,
+     "edge_f1_gt": 0.1171,
+     "hist_corr_gt": 0.7038
+    },
+    "vggt_pointmap": {
+     "ssim_gt": 0.3901,
+     "psnr_gt": 9.55,
+     "edge_f1_gt": 0.0974,
+     "hist_corr_gt": 0.2198
+    },
+    "union_sensor_vggt": {
+     "ssim_gt": 0.5108,
+     "psnr_gt": 17.75,
+     "edge_f1_gt": 0.1207,
+     "hist_corr_gt": 0.6874
+    }
+   },
+   "coverage": {
+    "rule": 0.9423989169282568,
+    "vggt_depth_ground": 0.9247161670803861,
+    "vggt_depth_sensor": 0.9481607774484632,
+    "vggt_pointmap": 0.9300428946976471,
+    "union_sensor_vggt": 0.9700663607034391
+   },
+   "render_ms": {
+    "rule": 291.5,
+    "vggt_depth_ground": 144.0,
+    "vggt_depth_sensor": 127.4,
+    "vggt_pointmap": 274.0,
+    "union_sensor_vggt": 302.6
+   },
+   "n_points": {
+    "rule": 553488,
+    "vggt_depth_ground": 264566,
+    "vggt_depth_sensor": 269028,
+    "vggt_pointmap": 678648,
+    "union_sensor_vggt": 822516
+   }
+  },
+  {
+   "id": "town10_disp_frame_000061",
+   "run": "town10_disp",
+   "index": 61,
+   "arms": {
+    "rule": {
+     "ssim_gt": 0.5636,
+     "psnr_gt": 18.92,
+     "edge_f1_gt": 0.159,
+     "hist_corr_gt": 0.717
+    },
+    "vggt_depth_ground": {
+     "ssim_gt": 0.448,
+     "psnr_gt": 16.03,
+     "edge_f1_gt": 0.1206,
+     "hist_corr_gt": 0.7149
+    },
+    "vggt_depth_sensor": {
+     "ssim_gt": 0.4693,
+     "psnr_gt": 17.3,
+     "edge_f1_gt": 0.11,
+     "hist_corr_gt": 0.714
+    },
+    "vggt_pointmap": {
+     "ssim_gt": 0.3952,
+     "psnr_gt": 12.93,
+     "edge_f1_gt": 0.1189,
+     "hist_corr_gt": 0.6217
+    },
+    "union_sensor_vggt": {
+     "ssim_gt": 0.5126,
+     "psnr_gt": 17.74,
+     "edge_f1_gt": 0.1139,
+     "hist_corr_gt": 0.708
+    }
+   },
+   "coverage": {
+    "rule": 0.9448082098472483,
+    "vggt_depth_ground": 0.9265151057932329,
+    "vggt_depth_sensor": 0.9505525482371348,
+    "vggt_pointmap": 0.7276097231114025,
+    "union_sensor_vggt": 0.9697801659082135
+   },
+   "render_ms": {
+    "rule": 274.8,
+    "vggt_depth_ground": 142.7,
+    "vggt_depth_sensor": 125.7,
+    "vggt_pointmap": 369.5,
+    "union_sensor_vggt": 295.7
+   },
+   "n_points": {
+    "rule": 553509,
+    "vggt_depth_ground": 263941,
+    "vggt_depth_sensor": 269298,
+    "vggt_pointmap": 455083,
+    "union_sensor_vggt": 822807
+   }
+  },
+  {
+   "id": "town10_disp_frame_000062",
+   "run": "town10_disp",
+   "index": 62,
+   "arms": {
+    "rule": {
+     "ssim_gt": 0.5632,
+     "psnr_gt": 18.92,
+     "edge_f1_gt": 0.1493,
+     "hist_corr_gt": 0.717
+    },
+    "vggt_depth_ground": {
+     "ssim_gt": 0.4467,
+     "psnr_gt": 16.06,
+     "edge_f1_gt": 0.1219,
+     "hist_corr_gt": 0.7046
+    },
+    "vggt_depth_sensor": {
+     "ssim_gt": 0.4754,
+     "psnr_gt": 17.46,
+     "edge_f1_gt": 0.1086,
+     "hist_corr_gt": 0.6953
+    },
+    "vggt_pointmap": {
+     "ssim_gt": 0.4652,
+     "psnr_gt": 17.1,
+     "edge_f1_gt": 0.076,
+     "hist_corr_gt": 0.7528
+    },
+    "union_sensor_vggt": {
+     "ssim_gt": 0.5135,
+     "psnr_gt": 17.77,
+     "edge_f1_gt": 0.113,
+     "hist_corr_gt": 0.677
+    }
+   },
+   "coverage": {
+    "rule": 0.9452462631052467,
+    "vggt_depth_ground": 0.9286352835619455,
+    "vggt_depth_sensor": 0.9512213095443457,
+    "vggt_pointmap": 0.5824914398016753,
+    "union_sensor_vggt": 0.9674935279014615
+   },
+   "render_ms": {
+    "rule": 315.4,
+    "vggt_depth_ground": 139.3,
+    "vggt_depth_sensor": 127.6,
+    "vggt_pointmap": 662.0,
+    "union_sensor_vggt": 297.1
+   },
+   "n_points": {
+    "rule": 553227,
+    "vggt_depth_ground": 263191,
+    "vggt_depth_sensor": 268626,
+    "vggt_pointmap": 737767,
+    "union_sensor_vggt": 821853
+   }
+  },
+  {
+   "id": "town10_disp_frame_000063",
+   "run": "town10_disp",
+   "index": 63,
+   "arms": {
+    "rule": {
+     "ssim_gt": 0.5644,
+     "psnr_gt": 18.94,
+     "edge_f1_gt": 0.1559,
+     "hist_corr_gt": 0.7259
+    },
+    "vggt_depth_ground": {
+     "ssim_gt": 0.4596,
+     "psnr_gt": 16.52,
+     "edge_f1_gt": 0.118,
+     "hist_corr_gt": 0.7033
+    },
+    "vggt_depth_sensor": {
+     "ssim_gt": 0.4748,
+     "psnr_gt": 17.35,
+     "edge_f1_gt": 0.111,
+     "hist_corr_gt": 0.7214
+    },
+    "vggt_pointmap": {
+     "ssim_gt": 0.3786,
+     "psnr_gt": 10.69,
+     "edge_f1_gt": 0.1065,
+     "hist_corr_gt": 0.5728
+    },
+    "union_sensor_vggt": {
+     "ssim_gt": 0.515,
+     "psnr_gt": 17.74,
+     "edge_f1_gt": 0.12,
+     "hist_corr_gt": 0.7163
+    }
+   },
+   "coverage": {
+    "rule": 0.9466363521106286,
+    "vggt_depth_ground": 0.9354689143867214,
+    "vggt_depth_sensor": 0.9546118417612537,
+    "vggt_pointmap": 0.8563448145719876,
+    "union_sensor_vggt": 0.9687697230597637
+   },
+   "render_ms": {
+    "rule": 287.4,
+    "vggt_depth_ground": 138.5,
+    "vggt_depth_sensor": 126.1,
+    "vggt_pointmap": 314.4,
+    "union_sensor_vggt": 307.2
+   },
+   "n_points": {
+    "rule": 553433,
+    "vggt_depth_ground": 264145,
+    "vggt_depth_sensor": 268109,
+    "vggt_pointmap": 580570,
+    "union_sensor_vggt": 821542
+   }
+  },
+  {
+   "id": "town10_disp_frame_000064",
+   "run": "town10_disp",
+   "index": 64,
+   "arms": {
+    "rule": {
+     "ssim_gt": 0.5622,
+     "psnr_gt": 18.87,
+     "edge_f1_gt": 0.1592,
+     "hist_corr_gt": 0.7234
+    },
+    "vggt_depth_ground": {
+     "ssim_gt": 0.4538,
+     "psnr_gt": 16.46,
+     "edge_f1_gt": 0.1215,
+     "hist_corr_gt": 0.7215
+    },
+    "vggt_depth_sensor": {
+     "ssim_gt": 0.4687,
+     "psnr_gt": 17.32,
+     "edge_f1_gt": 0.1106,
+     "hist_corr_gt": 0.7293
+    },
+    "vggt_pointmap": {
+     "ssim_gt": 0.4097,
+     "psnr_gt": 12.11,
+     "edge_f1_gt": 0.1049,
+     "hist_corr_gt": 0.5409
+    },
+    "union_sensor_vggt": {
+     "ssim_gt": 0.5108,
+     "psnr_gt": 17.69,
+     "edge_f1_gt": 0.1235,
+     "hist_corr_gt": 0.7156
+    }
+   },
+   "coverage": {
+    "rule": 0.9467064406319083,
+    "vggt_depth_ground": 0.9298267884237013,
+    "vggt_depth_sensor": 0.9556164438995969,
+    "vggt_pointmap": 0.6675584621499213,
+    "union_sensor_vggt": 0.9702123784561052
+   },
+   "render_ms": {
+    "rule": 287.4,
+    "vggt_depth_ground": 138.9,
+    "vggt_depth_sensor": 124.7,
+    "vggt_pointmap": 425.8,
+    "union_sensor_vggt": 306.5
+   },
+   "n_points": {
+    "rule": 553343,
+    "vggt_depth_ground": 263236,
+    "vggt_depth_sensor": 268323,
+    "vggt_pointmap": 467410,
+    "union_sensor_vggt": 821666
+   }
+  },
+  {
+   "id": "town10_disp_frame_000065",
+   "run": "town10_disp",
+   "index": 65,
+   "arms": {
+    "rule": {
+     "ssim_gt": 0.56,
+     "psnr_gt": 18.83,
+     "edge_f1_gt": 0.1539,
+     "hist_corr_gt": 0.722
+    },
+    "vggt_depth_ground": {
+     "ssim_gt": 0.4504,
+     "psnr_gt": 16.13,
+     "edge_f1_gt": 0.1218,
+     "hist_corr_gt": 0.7215
+    },
+    "vggt_depth_sensor": {
+     "ssim_gt": 0.4705,
+     "psnr_gt": 17.22,
+     "edge_f1_gt": 0.1098,
+     "hist_corr_gt": 0.7283
+    },
+    "vggt_pointmap": {
+     "ssim_gt": 0.4522,
+     "psnr_gt": 12.73,
+     "edge_f1_gt": 0.0704,
+     "hist_corr_gt": 0.371
+    },
+    "union_sensor_vggt": {
+     "ssim_gt": 0.5131,
+     "psnr_gt": 17.64,
+     "edge_f1_gt": 0.1202,
+     "hist_corr_gt": 0.7159
+    }
+   },
+   "coverage": {
+    "rule": 0.9480848482170767,
+    "vggt_depth_ground": 0.9369787379492893,
+    "vggt_depth_sensor": 0.9569189222533789,
+    "vggt_pointmap": 0.6758259873058788,
+    "union_sensor_vggt": 0.9701335288696655
+   },
+   "render_ms": {
+    "rule": 302.3,
+    "vggt_depth_ground": 133.9,
+    "vggt_depth_sensor": 123.5,
+    "vggt_pointmap": 485.3,
+    "union_sensor_vggt": 311.9
+   },
+   "n_points": {
+    "rule": 552960,
+    "vggt_depth_ground": 263458,
+    "vggt_depth_sensor": 268128,
+    "vggt_pointmap": 643992,
+    "union_sensor_vggt": 821088
+   }
+  },
+  {
+   "id": "town10_disp_frame_000066",
+   "run": "town10_disp",
+   "index": 66,
+   "arms": {
+    "rule": {
+     "ssim_gt": 0.5584,
+     "psnr_gt": 18.78,
+     "edge_f1_gt": 0.1463,
+     "hist_corr_gt": 0.7193
+    },
+    "vggt_depth_ground": {
+     "ssim_gt": 0.4522,
+     "psnr_gt": 16.59,
+     "edge_f1_gt": 0.1194,
+     "hist_corr_gt": 0.7115
+    },
+    "vggt_depth_sensor": {
+     "ssim_gt": 0.4747,
+     "psnr_gt": 17.38,
+     "edge_f1_gt": 0.1078,
+     "hist_corr_gt": 0.7201
+    },
+    "vggt_pointmap": {
+     "ssim_gt": 0.4462,
+     "psnr_gt": 16.36,
+     "edge_f1_gt": 0.0904,
+     "hist_corr_gt": 0.7042
+    },
+    "union_sensor_vggt": {
+     "ssim_gt": 0.5131,
+     "psnr_gt": 17.72,
+     "edge_f1_gt": 0.1148,
+     "hist_corr_gt": 0.6964
+    }
+   },
+   "coverage": {
+    "rule": 0.9484002465628356,
+    "vggt_depth_ground": 0.9354105072856549,
+    "vggt_depth_sensor": 0.9566531699435264,
+    "vggt_pointmap": 0.602784987067217,
+    "union_sensor_vggt": 0.9710271575159825
+   },
+   "render_ms": {
+    "rule": 302.4,
+    "vggt_depth_ground": 136.6,
+    "vggt_depth_sensor": 122.8,
+    "vggt_pointmap": 589.5,
+    "union_sensor_vggt": 312.5
+   },
+   "n_points": {
+    "rule": 552744,
+    "vggt_depth_ground": 264152,
+    "vggt_depth_sensor": 268029,
+    "vggt_pointmap": 824983,
+    "union_sensor_vggt": 820773
+   }
+  },
+  {
+   "id": "town10_disp_frame_000067",
+   "run": "town10_disp",
+   "index": 67,
+   "arms": {
+    "rule": {
+     "ssim_gt": 0.5561,
+     "psnr_gt": 18.74,
+     "edge_f1_gt": 0.1499,
+     "hist_corr_gt": 0.7188
+    },
+    "vggt_depth_ground": {
+     "ssim_gt": 0.4534,
+     "psnr_gt": 16.55,
+     "edge_f1_gt": 0.1128,
+     "hist_corr_gt": 0.7072
+    },
+    "vggt_depth_sensor": {
+     "ssim_gt": 0.4626,
+     "psnr_gt": 17.3,
+     "edge_f1_gt": 0.1047,
+     "hist_corr_gt": 0.7147
+    },
+    "vggt_pointmap": {
+     "ssim_gt": 0.3803,
+     "psnr_gt": 10.99,
+     "edge_f1_gt": 0.1302,
+     "hist_corr_gt": 0.4205
+    },
+    "union_sensor_vggt": {
+     "ssim_gt": 0.5082,
+     "psnr_gt": 17.69,
+     "edge_f1_gt": 0.1153,
+     "hist_corr_gt": 0.7003
+    }
+   },
+   "coverage": {
+    "rule": 0.9487594502343945,
+    "vggt_depth_ground": 0.9368297998415699,
+    "vggt_depth_sensor": 0.956883877992739,
+    "vggt_pointmap": 0.8024496620629114,
+    "union_sensor_vggt": 0.9719207861622992
+   },
+   "render_ms": {
+    "rule": 323.4,
+    "vggt_depth_ground": 136.6,
+    "vggt_depth_sensor": 122.0,
+    "vggt_pointmap": 338.1,
+    "union_sensor_vggt": 319.8
+   },
+   "n_points": {
+    "rule": 552232,
+    "vggt_depth_ground": 264743,
+    "vggt_depth_sensor": 268600,
+    "vggt_pointmap": 511413,
+    "union_sensor_vggt": 820832
+   }
+  },
+  {
+   "id": "town10_disp_frame_000068",
+   "run": "town10_disp",
+   "index": 68,
+   "arms": {
+    "rule": {
+     "ssim_gt": 0.5555,
+     "psnr_gt": 18.7,
+     "edge_f1_gt": 0.149,
+     "hist_corr_gt": 0.7183
+    },
+    "vggt_depth_ground": {
+     "ssim_gt": 0.4506,
+     "psnr_gt": 16.26,
+     "edge_f1_gt": 0.115,
+     "hist_corr_gt": 0.7065
+    },
+    "vggt_depth_sensor": {
+     "ssim_gt": 0.4684,
+     "psnr_gt": 17.08,
+     "edge_f1_gt": 0.1035,
+     "hist_corr_gt": 0.7303
+    },
+    "vggt_pointmap": {
+     "ssim_gt": 0.4139,
+     "psnr_gt": 12.91,
+     "edge_f1_gt": 0.1089,
+     "hist_corr_gt": 0.7221
+    },
+    "union_sensor_vggt": {
+     "ssim_gt": 0.5061,
+     "psnr_gt": 17.52,
+     "edge_f1_gt": 0.1117,
+     "hist_corr_gt": 0.7156
+    }
+   },
+   "coverage": {
+    "rule": 0.9492091849126062,
+    "vggt_depth_ground": 0.9366837820889038,
+    "vggt_depth_sensor": 0.9578008694794825,
+    "vggt_pointmap": 0.8887519945987131,
+    "union_sensor_vggt": 0.9713688390572212
+   },
+   "render_ms": {
+    "rule": 281.2,
+    "vggt_depth_ground": 136.3,
+    "vggt_depth_sensor": 122.6,
+    "vggt_pointmap": 286.5,
+    "union_sensor_vggt": 291.4
+   },
+   "n_points": {
+    "rule": 552333,
+    "vggt_depth_ground": 264362,
+    "vggt_depth_sensor": 268388,
+    "vggt_pointmap": 686734,
+    "union_sensor_vggt": 820721
+   }
+  },
+  {
+   "id": "town10_disp_frame_000069",
+   "run": "town10_disp",
+   "index": 69,
+   "arms": {
+    "rule": {
+     "ssim_gt": 0.5529,
+     "psnr_gt": 18.66,
+     "edge_f1_gt": 0.1439,
+     "hist_corr_gt": 0.7178
+    },
+    "vggt_depth_ground": {
+     "ssim_gt": 0.451,
+     "psnr_gt": 16.56,
+     "edge_f1_gt": 0.1121,
+     "hist_corr_gt": 0.7013
+    },
+    "vggt_depth_sensor": {
+     "ssim_gt": 0.4658,
+     "psnr_gt": 17.2,
+     "edge_f1_gt": 0.1052,
+     "hist_corr_gt": 0.691
+    },
+    "vggt_pointmap": {
+     "ssim_gt": 0.4356,
+     "psnr_gt": 12.96,
+     "edge_f1_gt": 0.081,
+     "hist_corr_gt": 0.7761
+    },
+    "union_sensor_vggt": {
+     "ssim_gt": 0.5046,
+     "psnr_gt": 17.56,
+     "edge_f1_gt": 0.1185,
+     "hist_corr_gt": 0.6675
+    }
+   },
+   "coverage": {
+    "rule": 0.949723167401991,
+    "vggt_depth_ground": 0.9389120129945892,
+    "vggt_depth_sensor": 0.9570707807161517,
+    "vggt_pointmap": 0.9559201608251424,
+    "union_sensor_vggt": 0.9713980426077544
+   },
+   "render_ms": {
+    "rule": 279.0,
+    "vggt_depth_ground": 136.7,
+    "vggt_depth_sensor": 122.8,
+    "vggt_pointmap": 252.3,
+    "union_sensor_vggt": 335.2
+   },
+   "n_points": {
+    "rule": 552474,
+    "vggt_depth_ground": 264737,
+    "vggt_depth_sensor": 268486,
+    "vggt_pointmap": 698753,
+    "union_sensor_vggt": 820960
+   }
+  },
+  {
+   "id": "town10_disp_frame_000070",
+   "run": "town10_disp",
+   "index": 70,
+   "arms": {
+    "rule": {
+     "ssim_gt": 0.5518,
+     "psnr_gt": 18.66,
+     "edge_f1_gt": 0.142,
+     "hist_corr_gt": 0.7244
+    },
+    "vggt_depth_ground": {
+     "ssim_gt": 0.453,
+     "psnr_gt": 16.65,
+     "edge_f1_gt": 0.1156,
+     "hist_corr_gt": 0.7069
+    },
+    "vggt_depth_sensor": {
+     "ssim_gt": 0.4622,
+     "psnr_gt": 17.21,
+     "edge_f1_gt": 0.1099,
+     "hist_corr_gt": 0.7002
+    },
+    "vggt_pointmap": {
+     "ssim_gt": 0.4031,
+     "psnr_gt": 12.37,
+     "edge_f1_gt": 0.1046,
+     "hist_corr_gt": 0.4203
+    },
+    "union_sensor_vggt": {
+     "ssim_gt": 0.5061,
+     "psnr_gt": 17.57,
+     "edge_f1_gt": 0.1145,
+     "hist_corr_gt": 0.6723
+    }
+   },
+   "coverage": {
+    "rule": 0.9510577696613596,
+    "vggt_depth_ground": 0.9457631659496849,
+    "vggt_depth_sensor": 0.9610278618134044,
+    "vggt_pointmap": 0.7263627315036335,
+    "union_sensor_vggt": 0.9732437070014545
+   },
+   "render_ms": {
+    "rule": 290.8,
+    "vggt_depth_ground": 130.6,
+    "vggt_depth_sensor": 122.5,
+    "vggt_pointmap": 378.4,
+    "union_sensor_vggt": 291.8
+   },
+   "n_points": {
+    "rule": 552224,
+    "vggt_depth_ground": 265310,
+    "vggt_depth_sensor": 269051,
+    "vggt_pointmap": 471127,
+    "union_sensor_vggt": 821275
+   }
+  },
+  {
+   "id": "town10_disp_frame_000071",
+   "run": "town10_disp",
+   "index": 71,
+   "arms": {
+    "rule": {
+     "ssim_gt": 0.5529,
+     "psnr_gt": 18.64,
+     "edge_f1_gt": 0.1465,
+     "hist_corr_gt": 0.7259
+    },
+    "vggt_depth_ground": {
+     "ssim_gt": 0.4393,
+     "psnr_gt": 16.07,
+     "edge_f1_gt": 0.1194,
+     "hist_corr_gt": 0.7164
+    },
+    "vggt_depth_sensor": {
+     "ssim_gt": 0.4671,
+     "psnr_gt": 17.15,
+     "edge_f1_gt": 0.1129,
+     "hist_corr_gt": 0.731
+    },
+    "vggt_pointmap": {
+     "ssim_gt": 0.4269,
+     "psnr_gt": 12.68,
+     "edge_f1_gt": 0.1133,
+     "hist_corr_gt": 0.8405
+    },
+    "union_sensor_vggt": {
+     "ssim_gt": 0.5065,
+     "psnr_gt": 17.58,
+     "edge_f1_gt": 0.1188,
+     "hist_corr_gt": 0.7163
+    }
+   },
+   "coverage": {
+    "rule": 0.9498224594738041,
+    "vggt_depth_ground": 0.9400655532406518,
+    "vggt_depth_sensor": 0.9633904290515427,
+    "vggt_pointmap": 0.9588872415593186,
+    "union_sensor_vggt": 0.972525299658337
+   },
+   "render_ms": {
+    "rule": 296.3,
+    "vggt_depth_ground": 135.3,
+    "vggt_depth_sensor": 121.4,
+    "vggt_pointmap": 235.7,
+    "union_sensor_vggt": 307.4
+   },
+   "n_points": {
+    "rule": 551800,
+    "vggt_depth_ground": 263731,
+    "vggt_depth_sensor": 268915,
+    "vggt_pointmap": 608342,
+    "union_sensor_vggt": 820715
+   }
+  },
+  {
+   "id": "town10_disp_frame_000072",
+   "run": "town10_disp",
+   "index": 72,
+   "arms": {
+    "rule": {
+     "ssim_gt": 0.5537,
+     "psnr_gt": 18.64,
+     "edge_f1_gt": 0.1357,
+     "hist_corr_gt": 0.7231
+    },
+    "vggt_depth_ground": {
+     "ssim_gt": 0.4408,
+     "psnr_gt": 15.86,
+     "edge_f1_gt": 0.1163,
+     "hist_corr_gt": 0.7172
+    },
+    "vggt_depth_sensor": {
+     "ssim_gt": 0.4682,
+     "psnr_gt": 17.14,
+     "edge_f1_gt": 0.1149,
+     "hist_corr_gt": 0.7193
+    },
+    "vggt_pointmap": {
+     "ssim_gt": 0.3983,
+     "psnr_gt": 11.44,
+     "edge_f1_gt": 0.0832,
+     "hist_corr_gt": 0.6107
+    },
+    "union_sensor_vggt": {
+     "ssim_gt": 0.5059,
+     "psnr_gt": 17.5,
+     "edge_f1_gt": 0.1086,
+     "hist_corr_gt": 0.6997
+    }
+   },
+   "coverage": {
+    "rule": 0.9504298933248951,
+    "vggt_depth_ground": 0.9409504208218087,
+    "vggt_depth_sensor": 0.9627099863241184,
+    "vggt_pointmap": 0.9692837055491486,
+    "union_sensor_vggt": 0.9723004323192312
+   },
+   "render_ms": {
+    "rule": 303.6,
+    "vggt_depth_ground": 133.0,
+    "vggt_depth_sensor": 119.7,
+    "vggt_pointmap": 266.0,
+    "union_sensor_vggt": 301.7
+   },
+   "n_points": {
+    "rule": 551474,
+    "vggt_depth_ground": 263996,
+    "vggt_depth_sensor": 268396,
+    "vggt_pointmap": 645493,
+    "union_sensor_vggt": 819870
+   }
+  },
+  {
+   "id": "town10_disp_frame_000073",
+   "run": "town10_disp",
+   "index": 73,
+   "arms": {
+    "rule": {
+     "ssim_gt": 0.5547,
+     "psnr_gt": 18.65,
+     "edge_f1_gt": 0.1454,
+     "hist_corr_gt": 0.7207
+    },
+    "vggt_depth_ground": {
+     "ssim_gt": 0.4503,
+     "psnr_gt": 16.42,
+     "edge_f1_gt": 0.1168,
+     "hist_corr_gt": 0.7134
+    },
+    "vggt_depth_sensor": {
+     "ssim_gt": 0.4627,
+     "psnr_gt": 17.14,
+     "edge_f1_gt": 0.105,
+     "hist_corr_gt": 0.7134
+    },
+    "vggt_pointmap": {
+     "ssim_gt": 0.4743,
+     "psnr_gt": 16.2,
+     "edge_f1_gt": 0.0653,
+     "hist_corr_gt": 0.404
+    },
+    "union_sensor_vggt": {
+     "ssim_gt": 0.5037,
+     "psnr_gt": 17.5,
+     "edge_f1_gt": 0.109,
+     "hist_corr_gt": 0.6897
+    }
+   },
+   "coverage": {
+    "rule": 0.9500736100083897,
+    "vggt_depth_ground": 0.949153698166593,
+    "vggt_depth_sensor": 0.9636240574558085,
+    "vggt_pointmap": 0.6629530622308311,
+    "union_sensor_vggt": 0.9736876009695596
+   },
+   "render_ms": {
+    "rule": 345.7,
+    "vggt_depth_ground": 129.5,
+    "vggt_depth_sensor": 119.0,
+    "vggt_pointmap": 537.7,
+    "union_sensor_vggt": 322.0
+   },
+   "n_points": {
+    "rule": 551743,
+    "vggt_depth_ground": 264729,
+    "vggt_depth_sensor": 268751,
+    "vggt_pointmap": 638835,
+    "union_sensor_vggt": 820494
+   }
+  },
+  {
+   "id": "town10_disp_frame_000074",
+   "run": "town10_disp",
+   "index": 74,
+   "arms": {
+    "rule": {
+     "ssim_gt": 0.5552,
+     "psnr_gt": 18.75,
+     "edge_f1_gt": 0.1404,
+     "hist_corr_gt": 0.7236
+    },
+    "vggt_depth_ground": {
+     "ssim_gt": 0.4502,
+     "psnr_gt": 16.27,
+     "edge_f1_gt": 0.1147,
+     "hist_corr_gt": 0.7134
+    },
+    "vggt_depth_sensor": {
+     "ssim_gt": 0.4655,
+     "psnr_gt": 17.13,
+     "edge_f1_gt": 0.1073,
+     "hist_corr_gt": 0.7007
+    },
+    "vggt_pointmap": {
+     "ssim_gt": 0.4027,
+     "psnr_gt": 12.02,
+     "edge_f1_gt": 0.11,
+     "hist_corr_gt": 0.4713
+    },
+    "union_sensor_vggt": {
+     "ssim_gt": 0.5069,
+     "psnr_gt": 17.5,
+     "edge_f1_gt": 0.1155,
+     "hist_corr_gt": 0.6762
+    }
+   },
+   "coverage": {
+    "rule": 0.9505116632663883,
+    "vggt_depth_ground": 0.950835822677307,
+    "vggt_depth_sensor": 0.9608906051258982,
+    "vggt_pointmap": 0.697778296241708,
+    "union_sensor_vggt": 0.9734160079496006
+   },
+   "render_ms": {
+    "rule": 298.7,
+    "vggt_depth_ground": 125.6,
+    "vggt_depth_sensor": 118.6,
+    "vggt_pointmap": 422.2,
+    "union_sensor_vggt": 299.9
+   },
+   "n_points": {
+    "rule": 551612,
+    "vggt_depth_ground": 264741,
+    "vggt_depth_sensor": 268659,
+    "vggt_pointmap": 480141,
+    "union_sensor_vggt": 820271
+   }
+  },
+  {
+   "id": "town10_disp_frame_000075",
+   "run": "town10_disp",
+   "index": 75,
+   "arms": {
+    "rule": {
+     "ssim_gt": 0.556,
+     "psnr_gt": 18.79,
+     "edge_f1_gt": 0.1419,
+     "hist_corr_gt": 0.7245
+    },
+    "vggt_depth_ground": {
+     "ssim_gt": 0.4493,
+     "psnr_gt": 16.26,
+     "edge_f1_gt": 0.1128,
+     "hist_corr_gt": 0.7118
+    },
+    "vggt_depth_sensor": {
+     "ssim_gt": 0.464,
+     "psnr_gt": 17.17,
+     "edge_f1_gt": 0.109,
+     "hist_corr_gt": 0.7258
+    },
+    "vggt_pointmap": {
+     "ssim_gt": 0.3708,
+     "psnr_gt": 8.86,
+     "edge_f1_gt": 0.0896,
+     "hist_corr_gt": 0.0181
+    },
+    "union_sensor_vggt": {
+     "ssim_gt": 0.5073,
+     "psnr_gt": 17.61,
+     "edge_f1_gt": 0.1159,
+     "hist_corr_gt": 0.7078
+    }
+   },
+   "coverage": {
+    "rule": 0.9512359113196123,
+    "vggt_depth_ground": 0.9503481233834021,
+    "vggt_depth_sensor": 0.9621901631246269,
+    "vggt_pointmap": 0.9176430671412378,
+    "union_sensor_vggt": 0.9733692822687474
+   },
+   "render_ms": {
+    "rule": 309.6,
+    "vggt_depth_ground": 128.5,
+    "vggt_depth_sensor": 118.8,
+    "vggt_pointmap": 278.8,
+    "union_sensor_vggt": 327.2
+   },
+   "n_points": {
+    "rule": 551322,
+    "vggt_depth_ground": 264568,
+    "vggt_depth_sensor": 268765,
+    "vggt_pointmap": 695960,
+    "union_sensor_vggt": 820087
+   }
+  },
+  {
+   "id": "town10_disp_frame_000076",
+   "run": "town10_disp",
+   "index": 76,
+   "arms": {
+    "rule": {
+     "ssim_gt": 0.559,
+     "psnr_gt": 18.79,
+     "edge_f1_gt": 0.1553,
+     "hist_corr_gt": 0.7215
+    },
+    "vggt_depth_ground": {
+     "ssim_gt": 0.4466,
+     "psnr_gt": 15.93,
+     "edge_f1_gt": 0.1167,
+     "hist_corr_gt": 0.718
+    },
+    "vggt_depth_sensor": {
+     "ssim_gt": 0.4612,
+     "psnr_gt": 16.89,
+     "edge_f1_gt": 0.1052,
+     "hist_corr_gt": 0.7483
+    },
+    "vggt_pointmap": {
+     "ssim_gt": 0.3887,
+     "psnr_gt": 9.07,
+     "edge_f1_gt": 0.0754,
+     "hist_corr_gt": -0.2786
+    },
+    "union_sensor_vggt": {
+     "ssim_gt": 0.5043,
+     "psnr_gt": 17.43,
+     "edge_f1_gt": 0.1094,
+     "hist_corr_gt": 0.7305
+    }
+   },
+   "coverage": {
+    "rule": 0.951215468834239,
+    "vggt_depth_ground": 0.9531575049446989,
+    "vggt_depth_sensor": 0.9642606948574329,
+    "vggt_pointmap": 0.9994159289893354,
+    "union_sensor_vggt": 0.97454034464513
+   },
+   "render_ms": {
+    "rule": 314.8,
+    "vggt_depth_ground": 124.1,
+    "vggt_depth_sensor": 117.5,
+    "vggt_pointmap": 272.5,
+    "union_sensor_vggt": 318.3
+   },
+   "n_points": {
+    "rule": 551426,
+    "vggt_depth_ground": 265005,
+    "vggt_depth_sensor": 269169,
+    "vggt_pointmap": 712441,
+    "union_sensor_vggt": 820595
+   }
+  },
+  {
+   "id": "town10_disp_frame_000077",
+   "run": "town10_disp",
+   "index": 77,
+   "arms": {
+    "rule": {
+     "ssim_gt": 0.5587,
+     "psnr_gt": 18.84,
+     "edge_f1_gt": 0.1445,
+     "hist_corr_gt": 0.7178
+    },
+    "vggt_depth_ground": {
+     "ssim_gt": 0.4581,
+     "psnr_gt": 16.33,
+     "edge_f1_gt": 0.1134,
+     "hist_corr_gt": 0.7164
+    },
+    "vggt_depth_sensor": {
+     "ssim_gt": 0.4657,
+     "psnr_gt": 17.17,
+     "edge_f1_gt": 0.1078,
+     "hist_corr_gt": 0.7039
+    },
+    "vggt_pointmap": {
+     "ssim_gt": 0.3994,
+     "psnr_gt": 12.17,
+     "edge_f1_gt": 0.1185,
+     "hist_corr_gt": 0.5299
+    },
+    "union_sensor_vggt": {
+     "ssim_gt": 0.509,
+     "psnr_gt": 17.59,
+     "edge_f1_gt": 0.1207,
+     "hist_corr_gt": 0.6845
+    }
+   },
+   "coverage": {
+    "rule": 0.9505321057517615,
+    "vggt_depth_ground": 0.9533619297984315,
+    "vggt_depth_sensor": 0.9629290129531177,
+    "vggt_pointmap": 0.8697609256869536,
+    "union_sensor_vggt": 0.9733546804934808
+   },
+   "render_ms": {
+    "rule": 336.0,
+    "vggt_depth_ground": 123.8,
+    "vggt_depth_sensor": 117.6,
+    "vggt_pointmap": 324.8,
+    "union_sensor_vggt": 330.4
+   },
+   "n_points": {
+    "rule": 551536,
+    "vggt_depth_ground": 265264,
+    "vggt_depth_sensor": 268969,
+    "vggt_pointmap": 778143,
+    "union_sensor_vggt": 820505
+   }
+  },
+  {
+   "id": "town10_disp_frame_000078",
+   "run": "town10_disp",
+   "index": 78,
+   "arms": {
+    "rule": {
+     "ssim_gt": 0.5586,
+     "psnr_gt": 18.87,
+     "edge_f1_gt": 0.1439,
+     "hist_corr_gt": 0.7221
+    },
+    "vggt_depth_ground": {
+     "ssim_gt": 0.4605,
+     "psnr_gt": 16.38,
+     "edge_f1_gt": 0.1094,
+     "hist_corr_gt": 0.712
+    },
+    "vggt_depth_sensor": {
+     "ssim_gt": 0.4681,
+     "psnr_gt": 17.26,
+     "edge_f1_gt": 0.1032,
+     "hist_corr_gt": 0.7106
+    },
+    "vggt_pointmap": {
+     "ssim_gt": 0.361,
+     "psnr_gt": 7.25,
+     "edge_f1_gt": 0.0777,
+     "hist_corr_gt": -0.2475
+    },
+    "union_sensor_vggt": {
+     "ssim_gt": 0.5098,
+     "psnr_gt": 17.68,
+     "edge_f1_gt": 0.1147,
+     "hist_corr_gt": 0.6872
+    }
+   },
+   "coverage": {
+    "rule": 0.9510110439805064,
+    "vggt_depth_ground": 0.9520448496693827,
+    "vggt_depth_sensor": 0.9595647639316895,
+    "vggt_pointmap": 1.0,
+    "union_sensor_vggt": 0.972081405690232
+   },
+   "render_ms": {
+    "rule": 298.7,
+    "vggt_depth_ground": 124.6,
+    "vggt_depth_sensor": 120.4,
+    "vggt_pointmap": 267.9,
+    "union_sensor_vggt": 334.2
+   },
+   "n_points": {
+    "rule": 551418,
+    "vggt_depth_ground": 264966,
+    "vggt_depth_sensor": 268446,
+    "vggt_pointmap": 714289,
+    "union_sensor_vggt": 819864
+   }
+  },
+  {
+   "id": "town10_disp_frame_000079",
+   "run": "town10_disp",
+   "index": 79,
+   "arms": {
+    "rule": {
+     "ssim_gt": 0.5578,
+     "psnr_gt": 18.85,
+     "edge_f1_gt": 0.1505,
+     "hist_corr_gt": 0.7251
+    },
+    "vggt_depth_ground": {
+     "ssim_gt": 0.4665,
+     "psnr_gt": 16.78,
+     "edge_f1_gt": 0.1236,
+     "hist_corr_gt": 0.7212
+    },
+    "vggt_depth_sensor": {
+     "ssim_gt": 0.4681,
+     "psnr_gt": 17.26,
+     "edge_f1_gt": 0.1134,
+     "hist_corr_gt": 0.7266
+    },
+    "vggt_pointmap": {
+     "ssim_gt": 0.3771,
+     "psnr_gt": 11.28,
+     "edge_f1_gt": 0.0762,
+     "hist_corr_gt": 0.5373
+    },
+    "union_sensor_vggt": {
+     "ssim_gt": 0.5063,
+     "psnr_gt": 17.7,
+     "edge_f1_gt": 0.1173,
+     "hist_corr_gt": 0.7112
+    }
+   },
+   "coverage": {
+    "rule": 0.951133698892746,
+    "vggt_depth_ground": 0.9549885675631323,
+    "vggt_depth_sensor": 0.9618163576778016,
+    "vggt_pointmap": 0.8134272767083526,
+    "union_sensor_vggt": 0.972236184508058
+   },
+   "render_ms": {
+    "rule": 340.1,
+    "vggt_depth_ground": 122.4,
+    "vggt_depth_sensor": 118.4,
+    "vggt_pointmap": 382.0,
+    "union_sensor_vggt": 307.3
+   },
+   "n_points": {
+    "rule": 551050,
+    "vggt_depth_ground": 266202,
+    "vggt_depth_sensor": 268571,
+    "vggt_pointmap": 750794,
+    "union_sensor_vggt": 819621
+   }
+  }
+ ],
+ "disp50_diag": {
+  "ground_scale_median": 6.8839,
+  "sensor_scale_median": 8.0897,
+  "scale_ratio_sensor_over_ground_median": 1.1822,
+  "cam_resid_m_median": 1.6444,
+  "fx_pred_median": 221.03,
+  "fx_known": 196.0
+ },
+ "conf_sweep_eval15_selection_biased": {
+  "0.5": {
+   "rule": {
+    "ssim_gt": 0.6026,
+    "psnr_gt": 19.086,
+    "edge_f1_gt": 0.1871,
+    "hist_corr_gt": 0.7122,
+    "coverage": 0.912,
+    "wins_vs_rule": 0
+   },
+   "vggt_depth_sensor": {
+    "ssim_gt": 0.5059,
+    "psnr_gt": 16.5987,
+    "edge_f1_gt": 0.1555,
+    "hist_corr_gt": 0.6893,
+    "coverage": 0.9546,
+    "wins_vs_rule": 0
+   },
+   "vggt_pointmap": {
+    "ssim_gt": 0.5107,
+    "psnr_gt": 15.5527,
+    "edge_f1_gt": 0.1286,
+    "hist_corr_gt": 0.503,
+    "coverage": 0.618,
+    "wins_vs_rule": 0
+   }
+  },
+  "0.8": {
+   "rule": {
+    "ssim_gt": 0.6026,
+    "psnr_gt": 19.086,
+    "edge_f1_gt": 0.1871,
+    "hist_corr_gt": 0.7122,
+    "coverage": 0.912,
+    "wins_vs_rule": 0
+   },
+   "vggt_depth_sensor": {
+    "ssim_gt": 0.5059,
+    "psnr_gt": 16.5987,
+    "edge_f1_gt": 0.1555,
+    "hist_corr_gt": 0.6893,
+    "coverage": 0.9546,
+    "wins_vs_rule": 0
+   },
+   "vggt_pointmap": {
+    "ssim_gt": 0.5089,
+    "psnr_gt": 15.6513,
+    "edge_f1_gt": 0.1279,
+    "hist_corr_gt": 0.5005,
+    "coverage": 0.6456,
+    "wins_vs_rule": 0
+   }
+  },
+  "1.0": {
+   "rule": {
+    "ssim_gt": 0.6026,
+    "psnr_gt": 19.086,
+    "edge_f1_gt": 0.1871,
+    "hist_corr_gt": 0.7122,
+    "coverage": 0.912,
+    "wins_vs_rule": 0
+   },
+   "vggt_depth_sensor": {
+    "ssim_gt": 0.5059,
+    "psnr_gt": 16.5987,
+    "edge_f1_gt": 0.1555,
+    "hist_corr_gt": 0.6893,
+    "coverage": 0.9546,
+    "wins_vs_rule": 0
+   },
+   "vggt_pointmap": {
+    "ssim_gt": 0.5134,
+    "psnr_gt": 15.8293,
+    "edge_f1_gt": 0.1216,
+    "hist_corr_gt": 0.497,
+    "coverage": 0.7024,
+    "wins_vs_rule": 0
+   }
+  }
+ },
+ "infer_ms_median": 404.5,
+ "infer_calls": 65,
+ "peak_vram_mib": 7439,
+ "model_load_s": 5.2
+}
