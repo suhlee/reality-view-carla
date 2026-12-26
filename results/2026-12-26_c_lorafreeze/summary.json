@@ -1,0 +1,1 @@
+{"arm":"frozen","baseline_b":0.4283,"baseline_c_direct":0.4183,"disp50":0.3383,"frozen2x":"diverged NaN ~step500, stopped","lr_enc":0.0005,"lr_lora":0,"rep15":{"cond0":0.2897,"cond0.3":0.3534,"cond0.6":0.4012,"cond1.0":0.4019,"cond_gain":0.1115,"corr_cond0.6":0.4097,"edge_cond0.6":0.2348,"psnr_cond0.6":13.55},"steps":2424,"verdict":"reject absolute, condition consumption proven"}
