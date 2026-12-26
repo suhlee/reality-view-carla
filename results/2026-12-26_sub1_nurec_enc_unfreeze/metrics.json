@@ -1,0 +1,1344 @@
+{
+ "zeroshot": {
+  "mean": {
+   "ssim": 0.419976247543538,
+   "ssim_ego_box_filled_gt": 0.48088603701304505,
+   "edge": 0.2602349188592699,
+   "coverage": 0.920242317105517,
+   "alpha_mean": 0.8963318690657616,
+   "opacity_median": 0.41702602803707123,
+   "scale_median": 0.09390578605234623,
+   "edge_retention_vs_zeroshot": 1.0
+  },
+  "per_clip": {
+   "val01": {
+    "ssim": 0.5103605930451994,
+    "ssim_ego_box_filled_gt": 0.563363602315938,
+    "edge": 0.29314729819695157,
+    "coverage": 0.9373474271797839,
+    "alpha_mean": 0.9085838066207038,
+    "n_gaussians": 4028862,
+    "ply": {
+     "tag": "zeroshot_val01",
+     "ply": "/home/suhlee/carla-work/nurec-stage2-3cam/eval/out_zeroshot_val01/fbWwYtbqSobZ2XEMWLemoC/ply/carla_sub1_val01_3cam/carla_sub1_val01_3cam.ply",
+     "n": 4028862,
+     "opacity": {
+      "mean": 0.4785669445991516,
+      "median": 0.4802362322807312,
+      "p10": 0.029060050100088126,
+      "p90": 0.9619477987289429
+     },
+     "scale_median_axis": 0.030142564326524734,
+     "scale_max_axis_median": 0.09172269701957703,
+     "scale": {
+      "mean": 0.11599012464284897,
+      "median": 0.09172269701957703,
+      "p10": 0.018793922476470472,
+      "p90": 0.28221877813339236
+     }
+    }
+   },
+   "val02": {
+    "ssim": 0.43133607065236124,
+    "ssim_ego_box_filled_gt": 0.4899015101017775,
+    "edge": 0.24568307316965526,
+    "coverage": 0.9087479504243827,
+    "alpha_mean": 0.8785640017853843,
+    "n_gaussians": 5547461,
+    "ply": {
+     "tag": "zeroshot_val02",
+     "ply": "/home/suhlee/carla-work/nurec-stage2-3cam/eval/out_zeroshot_val02/g3x4xhR5oPY4rAw56tQeVc/ply/carla_sub1_val02_3cam/carla_sub1_val02_3cam.ply",
+     "n": 5547461,
+     "opacity": {
+      "mean": 0.4199596345424652,
+      "median": 0.3643931448459625,
+      "p10": 0.025775056332349777,
+      "p90": 0.9084188938140869
+     },
+     "scale_median_axis": 0.02280532382428646,
+     "scale_max_axis_median": 0.05936238914728165,
+     "scale": {
+      "mean": 0.08853276818990707,
+      "median": 0.05936238914728165,
+      "p10": 0.01732776314020157,
+      "p90": 0.22108088433742523
+     }
+    }
+   },
+   "val03": {
+    "ssim": 0.32828652858734125,
+    "ssim_ego_box_filled_gt": 0.3942586155953231,
+    "edge": 0.22355521967013678,
+    "coverage": 0.9129381269290122,
+    "alpha_mean": 0.8866900669203864,
+    "n_gaussians": 5401738,
+    "ply": {
+     "tag": "zeroshot_val03",
+     "ply": "/home/suhlee/carla-work/nurec-stage2-3cam/eval/out_zeroshot_val03/NHM5pD8X4663BzHWUoshns/ply/carla_sub1_val03_3cam/carla_sub1_val03_3cam.ply",
+     "n": 5401738,
+     "opacity": {
+      "mean": 0.44758954644203186,
+      "median": 0.3966817259788513,
+      "p10": 0.028587976843118673,
+      "p90": 0.9545958757400512
+     },
+     "scale_median_axis": 0.02815929614007473,
+     "scale_max_axis_median": 0.07925054430961609,
+     "scale": {
+      "mean": 0.10285446792840958,
+      "median": 0.07925054430961609,
+      "p10": 0.022118332050740718,
+      "p90": 0.22950503826141347
+     }
+    }
+   },
+   "val04": {
+    "ssim": 0.4099217978892503,
+    "ssim_ego_box_filled_gt": 0.47602042003914163,
+    "edge": 0.27855408440033597,
+    "coverage": 0.9219357638888889,
+    "alpha_mean": 0.9114896009365717,
+    "n_gaussians": 3953674,
+    "ply": {
+     "tag": "zeroshot_val04",
+     "ply": "/home/suhlee/carla-work/nurec-stage2-3cam/eval/out_zeroshot_val04/86q26TckrKubkAHa4DJGjd/ply/carla_sub1_val04_3cam/carla_sub1_val04_3cam.ply",
+     "n": 3953674,
+     "opacity": {
+      "mean": 0.448829710483551,
+      "median": 0.42679300904273987,
+      "p10": 0.03200921341776848,
+      "p90": 0.9178057909011841
+     },
+     "scale_median_axis": 0.043744444847106934,
+     "scale_max_axis_median": 0.14528751373291016,
+     "scale": {
+      "mean": 0.15792158246040344,
+      "median": 0.14528751373291016,
+      "p10": 0.037783481925725934,
+      "p90": 0.3000015318393707
+     }
+    }
+   }
+  }
+ },
+ "bg05_infercap004": {
+  "mean": {
+   "ssim": 0.4879043036037021,
+   "ssim_ego_box_filled_gt": 0.5370069718747227,
+   "edge": 0.21464510779413912,
+   "coverage": 0.9453940309124229,
+   "alpha_mean": 0.9420516081154346,
+   "opacity_median": 0.9999990463256836,
+   "scale_median": 0.040012484416365623,
+   "edge_retention_vs_zeroshot": 0.8248128603764167
+  },
+  "per_clip": {
+   "val01": {
+    "ssim": 0.573079060625147,
+    "ssim_ego_box_filled_gt": 0.6143482680673953,
+    "edge": 0.25321664330032134,
+    "coverage": 0.9553177445023147,
+    "alpha_mean": 0.9508870608276792,
+    "n_gaussians": 7075060,
+    "ply": {
+     "tag": "bg05_infercap004_val01",
+     "ply": "/home/suhlee/carla-work/nurec-stage2-3cam/eval/out_bg05_infercap004_val01/fwMrn3moRvHuSDfHkf3RuY/ply/carla_sub1_val01_3cam/carla_sub1_val01_3cam.ply",
+     "n": 7075060,
+     "opacity": {
+      "mean": 0.9999717473983765,
+      "median": 0.9999990463256836,
+      "p10": 0.9999990463256836,
+      "p90": 0.9999990463256836
+     },
+     "scale_median_axis": 0.04001247510313988,
+     "scale_max_axis_median": 0.04001249000430107,
+     "scale": {
+      "mean": 0.04001240432262421,
+      "median": 0.04001249000430107,
+      "p10": 0.04001247510313988,
+      "p90": 0.04001251980662346
+     }
+    }
+   },
+   "val02": {
+    "ssim": 0.5484155190211755,
+    "ssim_ego_box_filled_gt": 0.5930841167767843,
+    "edge": 0.1607236290971438,
+    "coverage": 0.9409371383101851,
+    "alpha_mean": 0.9393530752923753,
+    "n_gaussians": 7142501,
+    "ply": {
+     "tag": "bg05_infercap004_val02",
+     "ply": "/home/suhlee/carla-work/nurec-stage2-3cam/eval/out_bg05_infercap004_val02/8BehcycFzuGqdxxGDvmRLh/ply/carla_sub1_val02_3cam/carla_sub1_val02_3cam.ply",
+     "n": 7142501,
+     "opacity": {
+      "mean": 0.9999639987945557,
+      "median": 0.9999990463256836,
+      "p10": 0.9999990463256836,
+      "p90": 0.9999990463256836
+     },
+     "scale_median_axis": 0.04001247510313988,
+     "scale_max_axis_median": 0.040012482553720474,
+     "scale": {
+      "mean": 0.04001239314675331,
+      "median": 0.040012482553720474,
+      "p10": 0.04001247510313988,
+      "p90": 0.04001250118017197
+     }
+    }
+   },
+   "val03": {
+    "ssim": 0.3913925532941465,
+    "ssim_ego_box_filled_gt": 0.44534481785915514,
+    "edge": 0.19722618493768904,
+    "coverage": 0.9518943504050927,
+    "alpha_mean": 0.9475445648034414,
+    "n_gaussians": 6965109,
+    "ply": {
+     "tag": "bg05_infercap004_val03",
+     "ply": "/home/suhlee/carla-work/nurec-stage2-3cam/eval/out_bg05_infercap004_val03/QSYWvULUr6Szo75aR7aiKJ/ply/carla_sub1_val03_3cam/carla_sub1_val03_3cam.ply",
+     "n": 6965109,
+     "opacity": {
+      "mean": 0.9999716877937317,
+      "median": 0.9999990463256836,
+      "p10": 0.9999990463256836,
+      "p90": 0.9999990463256836
+     },
+     "scale_median_axis": 0.04001247510313988,
+     "scale_max_axis_median": 0.040012482553720474,
+     "scale": {
+      "mean": 0.040012381970882416,
+      "median": 0.040012482553720474,
+      "p10": 0.04001247510313988,
+      "p90": 0.04001250118017197
+     }
+    }
+   },
+   "val04": {
+    "ssim": 0.4387300814743395,
+    "ssim_ego_box_filled_gt": 0.4952506847955563,
+    "edge": 0.24741397384140226,
+    "coverage": 0.9334268904320988,
+    "alpha_mean": 0.9304217315382428,
+    "n_gaussians": 6982424,
+    "ply": {
+     "tag": "bg05_infercap004_val04",
+     "ply": "/home/suhlee/carla-work/nurec-stage2-3cam/eval/out_bg05_infercap004_val04/D4SBWWUw4uu375zKgq3ujd/ply/carla_sub1_val04_3cam/carla_sub1_val04_3cam.ply",
+     "n": 6982424,
+     "opacity": {
+      "mean": 0.9999709129333496,
+      "median": 0.9999990463256836,
+      "p10": 0.9999990463256836,
+      "p90": 0.9999990463256836
+     },
+     "scale_median_axis": 0.04001247510313988,
+     "scale_max_axis_median": 0.040012482553720474,
+     "scale": {
+      "mean": 0.04001238942146301,
+      "median": 0.040012482553720474,
+      "p10": 0.04001247510313988,
+      "p90": 0.04001251608133316
+     }
+    }
+   }
+  }
+ },
+ "bg20sky_300_uncap": {
+  "mean": {
+   "ssim": 0.4845440488446642,
+   "ssim_ego_box_filled_gt": 0.5343843801981873,
+   "edge": 0.23135402757260534,
+   "coverage": 0.9304207658179013,
+   "alpha_mean": 0.9075987074110242,
+   "opacity_median": 0.28805646300315857,
+   "scale_median": 0.05677610915154219,
+   "edge_retention_vs_zeroshot": 0.8890199231784002
+  },
+  "per_clip": {
+   "val01": {
+    "ssim": 0.5704040152055245,
+    "ssim_ego_box_filled_gt": 0.6077898133684089,
+    "edge": 0.26561446239550907,
+    "coverage": 0.9337348090277777,
+    "alpha_mean": 0.9051904877026876,
+    "n_gaussians": 4714735,
+    "ply": {
+     "tag": "bg20sky_300_uncap_val01",
+     "ply": "/home/suhlee/carla-work/nurec-stage2-3cam/eval/out_bg20sky_300_uncap_val01/6BqKZNE7RqHwk8KiofJyhZ/ply/carla_sub1_val01_3cam/carla_sub1_val01_3cam.ply",
+     "n": 4714735,
+     "opacity": {
+      "mean": 0.35150375962257385,
+      "median": 0.3045663833618164,
+      "p10": 0.16491619646549227,
+      "p90": 0.6291581034660343
+     },
+     "scale_median_axis": 0.041634801775217056,
+     "scale_max_axis_median": 0.061208575963974,
+     "scale": {
+      "mean": 0.09074722975492477,
+      "median": 0.061208575963974,
+      "p10": 0.027272363379597667,
+      "p90": 0.22021018266677872
+     }
+    }
+   },
+   "val02": {
+    "ssim": 0.5284075146472013,
+    "ssim_ego_box_filled_gt": 0.5730639425692735,
+    "edge": 0.19474398427539402,
+    "coverage": 0.9284018132716049,
+    "alpha_mean": 0.9087123324473699,
+    "n_gaussians": 6344189,
+    "ply": {
+     "tag": "bg20sky_300_uncap_val02",
+     "ply": "/home/suhlee/carla-work/nurec-stage2-3cam/eval/out_bg20sky_300_uncap_val02/etAXE6ij328WRu9aZ4WyAv/ply/carla_sub1_val02_3cam/carla_sub1_val02_3cam.ply",
+     "n": 6344189,
+     "opacity": {
+      "mean": 0.306463360786438,
+      "median": 0.2566303014755249,
+      "p10": 0.1372439444065094,
+      "p90": 0.5833803296089173
+     },
+     "scale_median_axis": 0.0344807393848896,
+     "scale_max_axis_median": 0.048560984432697296,
+     "scale": {
+      "mean": 0.07716184854507446,
+      "median": 0.048560984432697296,
+      "p10": 0.022730205953121186,
+      "p90": 0.1868733197450638
+     }
+    }
+   },
+   "val03": {
+    "ssim": 0.4188388414956905,
+    "ssim_ego_box_filled_gt": 0.4733962146220384,
+    "edge": 0.19324852112266752,
+    "coverage": 0.943699664834105,
+    "alpha_mean": 0.9231180482440524,
+    "n_gaussians": 6265688,
+    "ply": {
+     "tag": "bg20sky_300_uncap_val03",
+     "ply": "/home/suhlee/carla-work/nurec-stage2-3cam/eval/out_bg20sky_300_uncap_val03/X5wscDrhz9KBn583jjNutg/ply/carla_sub1_val03_3cam/carla_sub1_val03_3cam.ply",
+     "n": 6265688,
+     "opacity": {
+      "mean": 0.342119961977005,
+      "median": 0.29861950874328613,
+      "p10": 0.1517489954829216,
+      "p90": 0.6129918098449707
+     },
+     "scale_median_axis": 0.03976433724164963,
+     "scale_max_axis_median": 0.05966895818710327,
+     "scale": {
+      "mean": 0.08990132808685303,
+      "median": 0.05966895818710327,
+      "p10": 0.025148006901144982,
+      "p90": 0.21716107726097103
+     }
+    }
+   },
+   "val04": {
+    "ssim": 0.4205258240302404,
+    "ssim_ego_box_filled_gt": 0.4832875502330286,
+    "edge": 0.27180914249685073,
+    "coverage": 0.9158467761381173,
+    "alpha_mean": 0.8933739612499872,
+    "n_gaussians": 5410342,
+    "ply": {
+     "tag": "bg20sky_300_uncap_val04",
+     "ply": "/home/suhlee/carla-work/nurec-stage2-3cam/eval/out_bg20sky_300_uncap_val04/26s8zdqyB6TFuyt7x4V7MM/ply/carla_sub1_val04_3cam/carla_sub1_val04_3cam.ply",
+     "n": 5410342,
+     "opacity": {
+      "mean": 0.33467692136764526,
+      "median": 0.29240965843200684,
+      "p10": 0.15081667006015778,
+      "p90": 0.5974332988262178
+     },
+     "scale_median_axis": 0.03741360083222389,
+     "scale_max_axis_median": 0.05766591802239418,
+     "scale": {
+      "mean": 0.08597663789987564,
+      "median": 0.05766591802239418,
+      "p10": 0.02513574678450823,
+      "p90": 0.1989029750227929
+     }
+    }
+   }
+  }
+ },
+ "enc4_100_cap004": {
+  "mean": {
+   "ssim": 0.31421394045982093,
+   "ssim_ego_box_filled_gt": 0.3801527455863025,
+   "edge": 0.565639566630125,
+   "coverage": 0.8699161030333719,
+   "alpha_mean": 0.8458847370412614,
+   "opacity_median": 0.9999990463256836,
+   "scale_median": 0.040012490935623646,
+   "edge_retention_vs_zeroshot": 2.1735728975557356
+  },
+  "per_clip": {
+   "val01": {
+    "ssim": 0.380041705513442,
+    "ssim_ego_box_filled_gt": 0.43770751025941634,
+    "edge": 0.6397987835937076,
+    "coverage": 0.8699386332947532,
+    "alpha_mean": 0.8445582489172617,
+    "n_gaussians": 7192469,
+    "ply": {
+     "tag": "enc4_100_cap004_val01",
+     "ply": "/home/suhlee/carla-work/nurec-stage2-3cam/eval/out_enc4_100_cap004_val01/THgamM98wwnxRjDXQ2HAAw/ply/carla_sub1_val01_3cam/carla_sub1_val01_3cam.ply",
+     "n": 7192469,
+     "opacity": {
+      "mean": 0.9996282458305359,
+      "median": 0.9999990463256836,
+      "p10": 0.9999990463256836,
+      "p90": 0.9999990463256836
+     },
+     "scale_median_axis": 0.0012931831879541278,
+     "scale_max_axis_median": 0.04001249000430107,
+     "scale": {
+      "mean": 0.040012385696172714,
+      "median": 0.04001249000430107,
+      "p10": 0.040012482553720474,
+      "p90": 0.040012624114751816
+     }
+    }
+   },
+   "val02": {
+    "ssim": 0.3856964183074456,
+    "ssim_ego_box_filled_gt": 0.44767936788223417,
+    "edge": 0.4320163196987576,
+    "coverage": 0.8942038604359568,
+    "alpha_mean": 0.8757827099826601,
+    "n_gaussians": 7181562,
+    "ply": {
+     "tag": "enc4_100_cap004_val02",
+     "ply": "/home/suhlee/carla-work/nurec-stage2-3cam/eval/out_enc4_100_cap004_val02/2BS7JPQLBZVQXM8UMh9CDG/ply/carla_sub1_val02_3cam/carla_sub1_val02_3cam.ply",
+     "n": 7181562,
+     "opacity": {
+      "mean": 0.9997562766075134,
+      "median": 0.9999990463256836,
+      "p10": 0.9999990463256836,
+      "p90": 0.9999990463256836
+     },
+     "scale_median_axis": 0.0011816378682851791,
+     "scale_max_axis_median": 0.040012482553720474,
+     "scale": {
+      "mean": 0.040012385696172714,
+      "median": 0.040012482553720474,
+      "p10": 0.04001247510313988,
+      "p90": 0.04001251608133316
+     }
+    }
+   },
+   "val03": {
+    "ssim": 0.23499610275030136,
+    "ssim_ego_box_filled_gt": 0.30460820512639153,
+    "edge": 0.5696067992183897,
+    "coverage": 0.8629103370949074,
+    "alpha_mean": 0.8390863935152689,
+    "n_gaussians": 7171271,
+    "ply": {
+     "tag": "enc4_100_cap004_val03",
+     "ply": "/home/suhlee/carla-work/nurec-stage2-3cam/eval/out_enc4_100_cap004_val03/VRdDUehQwjhG8ep3Ryif5z/ply/carla_sub1_val03_3cam/carla_sub1_val03_3cam.ply",
+     "n": 7171271,
+     "opacity": {
+      "mean": 0.9998380541801453,
+      "median": 0.9999990463256836,
+      "p10": 0.9999990463256836,
+      "p90": 0.9999990463256836
+     },
+     "scale_median_axis": 0.001168099232017994,
+     "scale_max_axis_median": 0.04001250118017197,
+     "scale": {
+      "mean": 0.040012381970882416,
+      "median": 0.04001250118017197,
+      "p10": 0.04001247510313988,
+      "p90": 0.04001254960894585
+     }
+    }
+   },
+   "val04": {
+    "ssim": 0.2561215352680948,
+    "ssim_ego_box_filled_gt": 0.3306158990771682,
+    "edge": 0.6211363640096452,
+    "coverage": 0.8526115813078703,
+    "alpha_mean": 0.824111595749855,
+    "n_gaussians": 7133744,
+    "ply": {
+     "tag": "enc4_100_cap004_val04",
+     "ply": "/home/suhlee/carla-work/nurec-stage2-3cam/eval/out_enc4_100_cap004_val04/4figQsN8WUEfg67VqtzmiS/ply/carla_sub1_val04_3cam/carla_sub1_val04_3cam.ply",
+     "n": 7133744,
+     "opacity": {
+      "mean": 0.9996225237846375,
+      "median": 0.9999990463256836,
+      "p10": 0.9999990463256836,
+      "p90": 0.9999990463256836
+     },
+     "scale_median_axis": 0.0013685249723494053,
+     "scale_max_axis_median": 0.04001249000430107,
+     "scale": {
+      "mean": 0.04001237824559212,
+      "median": 0.04001249000430107,
+      "p10": 0.04001247510313988,
+      "p90": 0.04001254960894585
+     }
+    }
+   }
+  }
+ },
+ "enc4_200_cap004": {
+  "mean": {
+   "ssim": 0.3452148101534004,
+   "ssim_ego_box_filled_gt": 0.4050718868772189,
+   "edge": 0.527974968155225,
+   "coverage": 0.8955493766878858,
+   "alpha_mean": 0.8717959912286866,
+   "opacity_median": 0.9999990463256836,
+   "scale_median": 0.04001249000430107,
+   "edge_retention_vs_zeroshot": 2.028839828527177
+  },
+  "per_clip": {
+   "val01": {
+    "ssim": 0.42310069004694617,
+    "ssim_ego_box_filled_gt": 0.47231508515499254,
+    "edge": 0.5968362788359324,
+    "coverage": 0.8885266565393518,
+    "alpha_mean": 0.8630137344201406,
+    "n_gaussians": 6838166,
+    "ply": {
+     "tag": "enc4_200_cap004_val01",
+     "ply": "/home/suhlee/carla-work/nurec-stage2-3cam/eval/out_enc4_200_cap004_val01/eEWyor3uWAvywetUvVgY7c/ply/carla_sub1_val01_3cam/carla_sub1_val01_3cam.ply",
+     "n": 6838166,
+     "opacity": {
+      "mean": 0.9978703260421753,
+      "median": 0.9999990463256836,
+      "p10": 0.9999983310699463,
+      "p90": 0.9999990463256836
+     },
+     "scale_median_axis": 0.00101699389051646,
+     "scale_max_axis_median": 0.04001249000430107,
+     "scale": {
+      "mean": 0.04001181945204735,
+      "median": 0.04001249000430107,
+      "p10": 0.04001247510313988,
+      "p90": 0.04001259803771973
+     }
+    }
+   },
+   "val02": {
+    "ssim": 0.40796276209531007,
+    "ssim_ego_box_filled_gt": 0.46478942422955133,
+    "edge": 0.41111678050624,
+    "coverage": 0.9178672960069445,
+    "alpha_mean": 0.8989607012934155,
+    "n_gaussians": 7175026,
+    "ply": {
+     "tag": "enc4_200_cap004_val02",
+     "ply": "/home/suhlee/carla-work/nurec-stage2-3cam/eval/out_enc4_200_cap004_val02/nRqXyGHDLPUoeKJDPMPJD4/ply/carla_sub1_val02_3cam/carla_sub1_val02_3cam.ply",
+     "n": 7175026,
+     "opacity": {
+      "mean": 0.9951188564300537,
+      "median": 0.9999990463256836,
+      "p10": 0.9999988079071045,
+      "p90": 0.9999990463256836
+     },
+     "scale_median_axis": 0.0010086968541145325,
+     "scale_max_axis_median": 0.04001249000430107,
+     "scale": {
+      "mean": 0.0399751253426075,
+      "median": 0.04001249000430107,
+      "p10": 0.04001247510313988,
+      "p90": 0.04001251980662346
+     }
+    }
+   },
+   "val03": {
+    "ssim": 0.2632024263342221,
+    "ssim_ego_box_filled_gt": 0.3262468173548027,
+    "edge": 0.4991350554757648,
+    "coverage": 0.8884195360725308,
+    "alpha_mean": 0.8644466896851858,
+    "n_gaussians": 6887181,
+    "ply": {
+     "tag": "enc4_200_cap004_val03",
+     "ply": "/home/suhlee/carla-work/nurec-stage2-3cam/eval/out_enc4_200_cap004_val03/BQvCyxTP36JmQtFwASLKzy/ply/carla_sub1_val03_3cam/carla_sub1_val03_3cam.ply",
+     "n": 6887181,
+     "opacity": {
+      "mean": 0.9986213445663452,
+      "median": 0.9999990463256836,
+      "p10": 0.9999990463256836,
+      "p90": 0.9999990463256836
+     },
+     "scale_median_axis": 0.001004141173325479,
+     "scale_max_axis_median": 0.04001249000430107,
+     "scale": {
+      "mean": 0.04001132398843765,
+      "median": 0.04001249000430107,
+      "p10": 0.04001247510313988,
+      "p90": 0.04001254960894585
+     }
+    }
+   },
+   "val04": {
+    "ssim": 0.2865933621371234,
+    "ssim_ego_box_filled_gt": 0.35693622076952897,
+    "edge": 0.6048117578029633,
+    "coverage": 0.8873840181327161,
+    "alpha_mean": 0.860762839516004,
+    "n_gaussians": 6895219,
+    "ply": {
+     "tag": "enc4_200_cap004_val04",
+     "ply": "/home/suhlee/carla-work/nurec-stage2-3cam/eval/out_enc4_200_cap004_val04/k7N32z3VvwwDFmh4opad9z/ply/carla_sub1_val04_3cam/carla_sub1_val04_3cam.ply",
+     "n": 6895219,
+     "opacity": {
+      "mean": 0.9970871210098267,
+      "median": 0.9999990463256836,
+      "p10": 0.9999984502792358,
+      "p90": 0.9999990463256836
+     },
+     "scale_median_axis": 0.00101612345315516,
+     "scale_max_axis_median": 0.04001249000430107,
+     "scale": {
+      "mean": 0.040004462003707886,
+      "median": 0.04001249000430107,
+      "p10": 0.04001247510313988,
+      "p90": 0.040012579411268234
+     }
+    }
+   }
+  }
+ },
+ "enc4_300_cap004": {
+  "mean": {
+   "ssim": 0.4145698045138959,
+   "ssim_ego_box_filled_gt": 0.46873969543311333,
+   "edge": 0.35438725497159695,
+   "coverage": 0.9271840940875773,
+   "alpha_mean": 0.9184036867486106,
+   "opacity_median": 0.9999990463256836,
+   "scale_median": 0.04001248814165592,
+   "edge_retention_vs_zeroshot": 1.361797473317725
+  },
+  "per_clip": {
+   "val01": {
+    "ssim": 0.49951279936013393,
+    "ssim_ego_box_filled_gt": 0.543517099486457,
+    "edge": 0.42453714542918736,
+    "coverage": 0.922609230324074,
+    "alpha_mean": 0.913878858089447,
+    "n_gaussians": 7135321,
+    "ply": {
+     "tag": "enc4_300_cap004_val01",
+     "ply": "/home/suhlee/carla-work/nurec-stage2-3cam/eval/out_enc4_300_cap004_val01/khJAgLdMhccc3jJuf6wJUr/ply/carla_sub1_val01_3cam/carla_sub1_val01_3cam.ply",
+     "n": 7135321,
+     "opacity": {
+      "mean": 0.9998652338981628,
+      "median": 0.9999990463256836,
+      "p10": 0.9999990463256836,
+      "p90": 0.9999990463256836
+     },
+     "scale_median_axis": 0.04001247510313988,
+     "scale_max_axis_median": 0.040012482553720474,
+     "scale": {
+      "mean": 0.04001238942146301,
+      "median": 0.040012482553720474,
+      "p10": 0.040012482553720474,
+      "p90": 0.040012530982494354
+     }
+    }
+   },
+   "val02": {
+    "ssim": 0.49182019907015334,
+    "ssim_ego_box_filled_gt": 0.5414089632255059,
+    "edge": 0.2610233815179931,
+    "coverage": 0.9388176962770063,
+    "alpha_mean": 0.9341389867994521,
+    "n_gaussians": 7170211,
+    "ply": {
+     "tag": "enc4_300_cap004_val02",
+     "ply": "/home/suhlee/carla-work/nurec-stage2-3cam/eval/out_enc4_300_cap004_val02/fRXF96iF8xwSmb5ztrwxj3/ply/carla_sub1_val02_3cam/carla_sub1_val02_3cam.ply",
+     "n": 7170211,
+     "opacity": {
+      "mean": 0.9999098777770996,
+      "median": 0.9999990463256836,
+      "p10": 0.9999990463256836,
+      "p90": 0.9999990463256836
+     },
+     "scale_median_axis": 0.04001247510313988,
+     "scale_max_axis_median": 0.04001249000430107,
+     "scale": {
+      "mean": 0.040012381970882416,
+      "median": 0.04001249000430107,
+      "p10": 0.04001247510313988,
+      "p90": 0.04001251980662346
+     }
+    }
+   },
+   "val03": {
+    "ssim": 0.327839622343028,
+    "ssim_ego_box_filled_gt": 0.38421956587720796,
+    "edge": 0.30048677656385636,
+    "coverage": 0.9238866584683643,
+    "alpha_mean": 0.9148712654908498,
+    "n_gaussians": 7070964,
+    "ply": {
+     "tag": "enc4_300_cap004_val03",
+     "ply": "/home/suhlee/carla-work/nurec-stage2-3cam/eval/out_enc4_300_cap004_val03/FsvAbEGQhRqemxG7wGak2m/ply/carla_sub1_val03_3cam/carla_sub1_val03_3cam.ply",
+     "n": 7070964,
+     "opacity": {
+      "mean": 0.9999301433563232,
+      "median": 0.9999990463256836,
+      "p10": 0.9999990463256836,
+      "p90": 0.9999990463256836
+     },
+     "scale_median_axis": 0.04001247510313988,
+     "scale_max_axis_median": 0.04001249000430107,
+     "scale": {
+      "mean": 0.040012381970882416,
+      "median": 0.04001249000430107,
+      "p10": 0.040012482553720474,
+      "p90": 0.04001251608133316
+     }
+    }
+   },
+   "val04": {
+    "ssim": 0.3391065972822684,
+    "ssim_ego_box_filled_gt": 0.4058131531432823,
+    "edge": 0.43150171637535095,
+    "coverage": 0.9234227912808642,
+    "alpha_mean": 0.9107256366146935,
+    "n_gaussians": 7045914,
+    "ply": {
+     "tag": "enc4_300_cap004_val04",
+     "ply": "/home/suhlee/carla-work/nurec-stage2-3cam/eval/out_enc4_300_cap004_val04/SUXyvufCgPADgqZEzfXUKG/ply/carla_sub1_val04_3cam/carla_sub1_val04_3cam.ply",
+     "n": 7045914,
+     "opacity": {
+      "mean": 0.9998692870140076,
+      "median": 0.9999990463256836,
+      "p10": 0.9999990463256836,
+      "p90": 0.9999990463256836
+     },
+     "scale_median_axis": 0.04001247510313988,
+     "scale_max_axis_median": 0.04001249000430107,
+     "scale": {
+      "mean": 0.040012381970882416,
+      "median": 0.04001249000430107,
+      "p10": 0.04001247510313988,
+      "p90": 0.04001251608133316
+     }
+    }
+   }
+  }
+ },
+ "enc4_400_cap004": {
+  "mean": {
+   "ssim": 0.4174527081626433,
+   "ssim_ego_box_filled_gt": 0.47179838021596276,
+   "edge": 0.3460333999246359,
+   "coverage": 0.9260938102816358,
+   "alpha_mean": 0.9170628533595139,
+   "opacity_median": 0.9999990463256836,
+   "scale_median": 0.04001249000430107,
+   "edge_retention_vs_zeroshot": 1.3296962661331555
+  },
+  "per_clip": {
+   "val01": {
+    "ssim": 0.49739568708119564,
+    "ssim_ego_box_filled_gt": 0.5422445927505141,
+    "edge": 0.4221772733661864,
+    "coverage": 0.9216260971257716,
+    "alpha_mean": 0.9127682579888238,
+    "n_gaussians": 7159868,
+    "ply": {
+     "tag": "enc4_400_cap004_val01",
+     "ply": "/home/suhlee/carla-work/nurec-stage2-3cam/eval/out_enc4_400_cap004_val01/3MXheMohw8yNd6HL5N2okY/ply/carla_sub1_val01_3cam/carla_sub1_val01_3cam.ply",
+     "n": 7159868,
+     "opacity": {
+      "mean": 0.9998624920845032,
+      "median": 0.9999990463256836,
+      "p10": 0.9999990463256836,
+      "p90": 0.9999990463256836
+     },
+     "scale_median_axis": 0.04001247510313988,
+     "scale_max_axis_median": 0.04001249000430107,
+     "scale": {
+      "mean": 0.04001238942146301,
+      "median": 0.04001249000430107,
+      "p10": 0.040012482553720474,
+      "p90": 0.040012530982494354
+     }
+    }
+   },
+   "val02": {
+    "ssim": 0.4934035721752379,
+    "ssim_ego_box_filled_gt": 0.5428238555237099,
+    "edge": 0.2523742425772879,
+    "coverage": 0.9381084828317903,
+    "alpha_mean": 0.933315729101499,
+    "n_gaussians": 7174212,
+    "ply": {
+     "tag": "enc4_400_cap004_val02",
+     "ply": "/home/suhlee/carla-work/nurec-stage2-3cam/eval/out_enc4_400_cap004_val02/RvLSDatb6nRYq9LKrnucNy/ply/carla_sub1_val02_3cam/carla_sub1_val02_3cam.ply",
+     "n": 7174212,
+     "opacity": {
+      "mean": 0.9999101758003235,
+      "median": 0.9999990463256836,
+      "p10": 0.9999990463256836,
+      "p90": 0.9999990463256836
+     },
+     "scale_median_axis": 0.04001247510313988,
+     "scale_max_axis_median": 0.04001249000430107,
+     "scale": {
+      "mean": 0.040012385696172714,
+      "median": 0.04001249000430107,
+      "p10": 0.04001247510313988,
+      "p90": 0.04001251980662346
+     }
+    }
+   },
+   "val03": {
+    "ssim": 0.33145421246687573,
+    "ssim_ego_box_filled_gt": 0.38837770179465964,
+    "edge": 0.2895294378201167,
+    "coverage": 0.923419777199074,
+    "alpha_mean": 0.914105064339108,
+    "n_gaussians": 7075585,
+    "ply": {
+     "tag": "enc4_400_cap004_val03",
+     "ply": "/home/suhlee/carla-work/nurec-stage2-3cam/eval/out_enc4_400_cap004_val03/juLjDpFRMR2qpBzZsR7afY/ply/carla_sub1_val03_3cam/carla_sub1_val03_3cam.ply",
+     "n": 7075585,
+     "opacity": {
+      "mean": 0.9999315738677979,
+      "median": 0.9999990463256836,
+      "p10": 0.9999990463256836,
+      "p90": 0.9999990463256836
+     },
+     "scale_median_axis": 0.04001247510313988,
+     "scale_max_axis_median": 0.04001249000430107,
+     "scale": {
+      "mean": 0.040012381970882416,
+      "median": 0.04001249000430107,
+      "p10": 0.040012482553720474,
+      "p90": 0.04001251608133316
+     }
+    }
+   },
+   "val04": {
+    "ssim": 0.3475573609272639,
+    "ssim_ego_box_filled_gt": 0.4137473707949673,
+    "edge": 0.4200526459349526,
+    "coverage": 0.9212208839699074,
+    "alpha_mean": 0.9080623620086246,
+    "n_gaussians": 7074949,
+    "ply": {
+     "tag": "enc4_400_cap004_val04",
+     "ply": "/home/suhlee/carla-work/nurec-stage2-3cam/eval/out_enc4_400_cap004_val04/gwfhofunALgBnzbFPjwGsu/ply/carla_sub1_val04_3cam/carla_sub1_val04_3cam.ply",
+     "n": 7074949,
+     "opacity": {
+      "mean": 0.999867856502533,
+      "median": 0.9999990463256836,
+      "p10": 0.9999990463256836,
+      "p90": 0.9999990463256836
+     },
+     "scale_median_axis": 0.04001247510313988,
+     "scale_max_axis_median": 0.04001249000430107,
+     "scale": {
+      "mean": 0.040012381970882416,
+      "median": 0.04001249000430107,
+      "p10": 0.04001247510313988,
+      "p90": 0.04001251980662346
+     }
+    }
+   }
+  }
+ },
+ "enc4_400_cap005": {
+  "mean": {
+   "ssim": 0.4336276021268633,
+   "ssim_ego_box_filled_gt": 0.4864100775233021,
+   "edge": 0.3030420127842161,
+   "coverage": 0.9364216368875388,
+   "alpha_mean": 0.9294976902504762,
+   "opacity_median": 0.9999990463256836,
+   "scale_median": 0.05000997707247734,
+   "edge_retention_vs_zeroshot": 1.1644940429692892
+  },
+  "per_clip": {
+   "val01": {
+    "ssim": 0.5122558375199636,
+    "ssim_ego_box_filled_gt": 0.5554348031679789,
+    "edge": 0.3705106046464708,
+    "coverage": 0.9331711154513891,
+    "alpha_mean": 0.9268365403016409,
+    "n_gaussians": 7159868,
+    "ply": {
+     "tag": "enc4_400_cap005_val01",
+     "ply": "/home/suhlee/carla-work/nurec-stage2-3cam/eval/out_enc4_400_cap005_val01/BqBTuficDfAr468RdG7ZxA/ply/carla_sub1_val01_3cam/carla_sub1_val01_3cam.ply",
+     "n": 7159868,
+     "opacity": {
+      "mean": 0.9998624920845032,
+      "median": 0.9999990463256836,
+      "p10": 0.9999990463256836,
+      "p90": 0.9999990463256836
+     },
+     "scale_median_axis": 0.05000997707247734,
+     "scale_max_axis_median": 0.05000997707247734,
+     "scale": {
+      "mean": 0.05001039803028107,
+      "median": 0.05000997707247734,
+      "p10": 0.05000997707247734,
+      "p90": 0.05001001060009003
+     }
+    }
+   },
+   "val02": {
+    "ssim": 0.5090187329936912,
+    "ssim_ego_box_filled_gt": 0.5562399007655956,
+    "edge": 0.22244111448526382,
+    "coverage": 0.9426640866126544,
+    "alpha_mean": 0.9397688524590598,
+    "n_gaussians": 7174212,
+    "ply": {
+     "tag": "enc4_400_cap005_val02",
+     "ply": "/home/suhlee/carla-work/nurec-stage2-3cam/eval/out_enc4_400_cap005_val02/8hnzwtvYgMrmSD3ZFhYJNs/ply/carla_sub1_val02_3cam/carla_sub1_val02_3cam.ply",
+     "n": 7174212,
+     "opacity": {
+      "mean": 0.9999101758003235,
+      "median": 0.9999990463256836,
+      "p10": 0.9999990463256836,
+      "p90": 0.9999990463256836
+     },
+     "scale_median_axis": 0.05000997707247734,
+     "scale_max_axis_median": 0.05000997707247734,
+     "scale": {
+      "mean": 0.05001039803028107,
+      "median": 0.05000997707247734,
+      "p10": 0.05000997707247734,
+      "p90": 0.05000999942421913
+     }
+    }
+   },
+   "val03": {
+    "ssim": 0.3455446831606052,
+    "ssim_ego_box_filled_gt": 0.40134007235368097,
+    "edge": 0.2504514315062099,
+    "coverage": 0.9358274860146606,
+    "alpha_mean": 0.9280259244971805,
+    "n_gaussians": 7075585,
+    "ply": {
+     "tag": "enc4_400_cap005_val03",
+     "ply": "/home/suhlee/carla-work/nurec-stage2-3cam/eval/out_enc4_400_cap005_val03/5vZjFe489Z6VMa7RWajrez/ply/carla_sub1_val03_3cam/carla_sub1_val03_3cam.ply",
+     "n": 7075585,
+     "opacity": {
+      "mean": 0.9999315738677979,
+      "median": 0.9999990463256836,
+      "p10": 0.9999990463256836,
+      "p90": 0.9999990463256836
+     },
+     "scale_median_axis": 0.05000997707247734,
+     "scale_max_axis_median": 0.05000997707247734,
+     "scale": {
+      "mean": 0.05001038685441017,
+      "median": 0.05000997707247734,
+      "p10": 0.05000997707247734,
+      "p90": 0.05000999942421913
+     }
+    }
+   },
+   "val04": {
+    "ssim": 0.3676911548331932,
+    "ssim_ego_box_filled_gt": 0.43262553380595314,
+    "edge": 0.36876490049892,
+    "coverage": 0.9340238594714507,
+    "alpha_mean": 0.9233594437440237,
+    "n_gaussians": 7074949,
+    "ply": {
+     "tag": "enc4_400_cap005_val04",
+     "ply": "/home/suhlee/carla-work/nurec-stage2-3cam/eval/out_enc4_400_cap005_val04/kCYdad5Ab54Hi8reZXDkRH/ply/carla_sub1_val04_3cam/carla_sub1_val04_3cam.ply",
+     "n": 7074949,
+     "opacity": {
+      "mean": 0.999867856502533,
+      "median": 0.9999990463256836,
+      "p10": 0.9999990463256836,
+      "p90": 0.9999990463256836
+     },
+     "scale_median_axis": 0.05000997707247734,
+     "scale_max_axis_median": 0.05000997707247734,
+     "scale": {
+      "mean": 0.05001038312911987,
+      "median": 0.05000997707247734,
+      "p10": 0.05000997707247734,
+      "p90": 0.05000999942421913
+     }
+    }
+   }
+  }
+ },
+ "enc4_400_cap006": {
+  "mean": {
+   "ssim": 0.4453904143086186,
+   "ssim_ego_box_filled_gt": 0.4977802424519151,
+   "edge": 0.27164002363052636,
+   "coverage": 0.9430263189621914,
+   "alpha_mean": 0.9374087490141392,
+   "opacity_median": 0.9999990463256836,
+   "scale_median": 0.06000830605626106,
+   "edge_retention_vs_zeroshot": 1.043826189126541
+  },
+  "per_clip": {
+   "val01": {
+    "ssim": 0.5217558415951552,
+    "ssim_ego_box_filled_gt": 0.5653643839889102,
+    "edge": 0.33228054145971936,
+    "coverage": 0.941603370949074,
+    "alpha_mean": 0.9363064070542654,
+    "n_gaussians": 7159868,
+    "ply": {
+     "tag": "enc4_400_cap006_val01",
+     "ply": "/home/suhlee/carla-work/nurec-stage2-3cam/eval/out_enc4_400_cap006_val01/GSmaCF5Aoxqgs6sA4goSaJ/ply/carla_sub1_val01_3cam/carla_sub1_val01_3cam.ply",
+     "n": 7159868,
+     "opacity": {
+      "mean": 0.9998624920845032,
+      "median": 0.9999990463256836,
+      "p10": 0.9999990463256836,
+      "p90": 0.9999990463256836
+     },
+     "scale_median_axis": 0.06000829488039017,
+     "scale_max_axis_median": 0.06000830605626106,
+     "scale": {
+      "mean": 0.060008734464645386,
+      "median": 0.06000830605626106,
+      "p10": 0.06000829488039017,
+      "p90": 0.06000833585858345
+     }
+    }
+   },
+   "val02": {
+    "ssim": 0.5189373918153621,
+    "ssim_ego_box_filled_gt": 0.5651050645996024,
+    "edge": 0.20026792916986677,
+    "coverage": 0.9454682677469136,
+    "alpha_mean": 0.9435322963529162,
+    "n_gaussians": 7174212,
+    "ply": {
+     "tag": "enc4_400_cap006_val02",
+     "ply": "/home/suhlee/carla-work/nurec-stage2-3cam/eval/out_enc4_400_cap006_val02/UkEqweSbbXJgE6z7Vdvxeu/ply/carla_sub1_val02_3cam/carla_sub1_val02_3cam.ply",
+     "n": 7174212,
+     "opacity": {
+      "mean": 0.9999101758003235,
+      "median": 0.9999990463256836,
+      "p10": 0.9999990463256836,
+      "p90": 0.9999990463256836
+     },
+     "scale_median_axis": 0.06000829488039017,
+     "scale_max_axis_median": 0.06000830605626106,
+     "scale": {
+      "mean": 0.060008738189935684,
+      "median": 0.06000830605626106,
+      "p10": 0.06000829488039017,
+      "p90": 0.060008324682712555
+     }
+    }
+   },
+   "val03": {
+    "ssim": 0.3557770257746732,
+    "ssim_ego_box_filled_gt": 0.4117585768302282,
+    "edge": 0.22338365101151997,
+    "coverage": 0.9444849537037039,
+    "alpha_mean": 0.9372666842407651,
+    "n_gaussians": 7075585,
+    "ply": {
+     "tag": "enc4_400_cap006_val03",
+     "ply": "/home/suhlee/carla-work/nurec-stage2-3cam/eval/out_enc4_400_cap006_val03/SPAMdkTj78uBbPWS3Us8VE/ply/carla_sub1_val03_3cam/carla_sub1_val03_3cam.ply",
+     "n": 7075585,
+     "opacity": {
+      "mean": 0.9999315738677979,
+      "median": 0.9999990463256836,
+      "p10": 0.9999990463256836,
+      "p90": 0.9999990463256836
+     },
+     "scale_median_axis": 0.06000829488039017,
+     "scale_max_axis_median": 0.06000830605626106,
+     "scale": {
+      "mean": 0.06000874564051628,
+      "median": 0.06000830605626106,
+      "p10": 0.06000829488039017,
+      "p90": 0.060008324682712555
+     }
+    }
+   },
+   "val04": {
+    "ssim": 0.38509139804928394,
+    "ssim_ego_box_filled_gt": 0.4488929443889194,
+    "edge": 0.33062797288099927,
+    "coverage": 0.940548683449074,
+    "alpha_mean": 0.93252960840861,
+    "n_gaussians": 7074949,
+    "ply": {
+     "tag": "enc4_400_cap006_val04",
+     "ply": "/home/suhlee/carla-work/nurec-stage2-3cam/eval/out_enc4_400_cap006_val04/XQmq36G3VubzC4TRcmArCN/ply/carla_sub1_val04_3cam/carla_sub1_val04_3cam.ply",
+     "n": 7074949,
+     "opacity": {
+      "mean": 0.999867856502533,
+      "median": 0.9999990463256836,
+      "p10": 0.9999990463256836,
+      "p90": 0.9999990463256836
+     },
+     "scale_median_axis": 0.06000829488039017,
+     "scale_max_axis_median": 0.06000830605626106,
+     "scale": {
+      "mean": 0.06000873073935509,
+      "median": 0.06000830605626106,
+      "p10": 0.06000829488039017,
+      "p90": 0.060008324682712555
+     }
+    }
+   }
+  }
+ },
+ "enc4_400_cap007": {
+  "mean": {
+   "ssim": 0.4542948940285929,
+   "ssim_ego_box_filled_gt": 0.506444968973045,
+   "edge": 0.24678017157647344,
+   "coverage": 0.9472042130835262,
+   "alpha_mean": 0.9427067910631498,
+   "opacity_median": 0.9999990463256836,
+   "scale_median": 0.07000710815191269,
+   "edge_retention_vs_zeroshot": 0.9482976867909393
+  },
+  "per_clip": {
+   "val01": {
+    "ssim": 0.5305324489319765,
+    "ssim_ego_box_filled_gt": 0.5744164056248136,
+    "edge": 0.30137913591331905,
+    "coverage": 0.9477364848572533,
+    "alpha_mean": 0.9431039459175534,
+    "n_gaussians": 7159868,
+    "ply": {
+     "tag": "enc4_400_cap007_val01",
+     "ply": "/home/suhlee/carla-work/nurec-stage2-3cam/eval/out_enc4_400_cap007_val01/mXv4zzMTnM5c6vCf3qXJ8U/ply/carla_sub1_val01_3cam/carla_sub1_val01_3cam.ply",
+     "n": 7159868,
+     "opacity": {
+      "mean": 0.9998624920845032,
+      "median": 0.9999990463256836,
+      "p10": 0.9999990463256836,
+      "p90": 0.9999990463256836
+     },
+     "scale_median_axis": 0.07000710815191269,
+     "scale_max_axis_median": 0.07000710815191269,
+     "scale": {
+      "mean": 0.07000724226236343,
+      "median": 0.07000710815191269,
+      "p10": 0.07000710815191269,
+      "p90": 0.07000714540481567
+     }
+    }
+   },
+   "val02": {
+    "ssim": 0.5254847710883175,
+    "ssim_ego_box_filled_gt": 0.571022234581135,
+    "edge": 0.18330448203616673,
+    "coverage": 0.9473328390239197,
+    "alpha_mean": 0.94598188996315,
+    "n_gaussians": 7174212,
+    "ply": {
+     "tag": "enc4_400_cap007_val02",
+     "ply": "/home/suhlee/carla-work/nurec-stage2-3cam/eval/out_enc4_400_cap007_val02/bFre6ascajBoRjjeqVmf8j/ply/carla_sub1_val02_3cam/carla_sub1_val02_3cam.ply",
+     "n": 7174212,
+     "opacity": {
+      "mean": 0.9999101758003235,
+      "median": 0.9999990463256836,
+      "p10": 0.9999990463256836,
+      "p90": 0.9999990463256836
+     },
+     "scale_median_axis": 0.07000710815191269,
+     "scale_max_axis_median": 0.07000710815191269,
+     "scale": {
+      "mean": 0.07000724971294403,
+      "median": 0.07000710815191269,
+      "p10": 0.07000710815191269,
+      "p90": 0.07000713050365448
+     }
+    }
+   },
+   "val03": {
+    "ssim": 0.36380766221770533,
+    "ssim_ego_box_filled_gt": 0.42004876666598856,
+    "edge": 0.2022416889667511,
+    "coverage": 0.9504294463734566,
+    "alpha_mean": 0.9437363578213586,
+    "n_gaussians": 7075585,
+    "ply": {
+     "tag": "enc4_400_cap007_val03",
+     "ply": "/home/suhlee/carla-work/nurec-stage2-3cam/eval/out_enc4_400_cap007_val03/No3dnW6cPBFc6SWJUaXWrn/ply/carla_sub1_val03_3cam/carla_sub1_val03_3cam.ply",
+     "n": 7075585,
+     "opacity": {
+      "mean": 0.9999315738677979,
+      "median": 0.9999990463256836,
+      "p10": 0.9999990463256836,
+      "p90": 0.9999990463256836
+     },
+     "scale_median_axis": 0.07000710815191269,
+     "scale_max_axis_median": 0.07000710815191269,
+     "scale": {
+      "mean": 0.07000726461410522,
+      "median": 0.07000710815191269,
+      "p10": 0.07000710815191269,
+      "p90": 0.07000713050365448
+     }
+    }
+   },
+   "val04": {
+    "ssim": 0.39735469387637246,
+    "ssim_ego_box_filled_gt": 0.460292469020243,
+    "edge": 0.3001953793896569,
+    "coverage": 0.9433180820794753,
+    "alpha_mean": 0.9380049705505371,
+    "n_gaussians": 7074949,
+    "ply": {
+     "tag": "enc4_400_cap007_val04",
+     "ply": "/home/suhlee/carla-work/nurec-stage2-3cam/eval/out_enc4_400_cap007_val04/gNxVoSZcXLkEFFGFMdCJYV/ply/carla_sub1_val04_3cam/carla_sub1_val04_3cam.ply",
+     "n": 7074949,
+     "opacity": {
+      "mean": 0.999867856502533,
+      "median": 0.9999990463256836,
+      "p10": 0.9999990463256836,
+      "p90": 0.9999990463256836
+     },
+     "scale_median_axis": 0.07000710815191269,
+     "scale_max_axis_median": 0.07000710815191269,
+     "scale": {
+      "mean": 0.07000722736120224,
+      "median": 0.07000710815191269,
+      "p10": 0.07000710815191269,
+      "p90": 0.07000714540481567
+     }
+    }
+   }
+  }
+ },
+ "enc4_400_uncap": {
+  "mean": {
+   "ssim": 0.4894291201123484,
+   "ssim_ego_box_filled_gt": 0.5407028170647445,
+   "edge": 0.09872259799804951,
+   "coverage": 0.9584529320987655,
+   "alpha_mean": 0.9584029035435782,
+   "opacity_median": 0.9999990463256836,
+   "scale_median": 0.3000015318393707,
+   "edge_retention_vs_zeroshot": 0.3793595357256295
+  },
+  "per_clip": {
+   "val01": {
+    "ssim": 0.5666645058879145,
+    "ssim_ego_box_filled_gt": 0.6111846775920304,
+    "edge": 0.10937356452147166,
+    "coverage": 0.9625500337577161,
+    "alpha_mean": 0.9625254637665219,
+    "n_gaussians": 7159868,
+    "ply": {
+     "tag": "enc4_400_uncap_val01",
+     "ply": "/home/suhlee/carla-work/nurec-stage2-3cam/eval/out_enc4_400_uncap_val01/Rcssq9y8nNDGmsBJVtPprd/ply/carla_sub1_val01_3cam/carla_sub1_val01_3cam.ply",
+     "n": 7159868,
+     "opacity": {
+      "mean": 0.9998624920845032,
+      "median": 0.9999990463256836,
+      "p10": 0.9999990463256836,
+      "p90": 0.9999990463256836
+     },
+     "scale_median_axis": 0.3000015318393707,
+     "scale_max_axis_median": 0.3000015318393707,
+     "scale": {
+      "mean": 0.2999982535839081,
+      "median": 0.3000015318393707,
+      "p10": 0.3000015318393707,
+      "p90": 0.3000015914440155
+     }
+    }
+   },
+   "val02": {
+    "ssim": 0.5408082996253614,
+    "ssim_ego_box_filled_gt": 0.5875883118973838,
+    "edge": 0.08216623548004362,
+    "coverage": 0.9587462022569445,
+    "alpha_mean": 0.9586224423514472,
+    "n_gaussians": 7174212,
+    "ply": {
+     "tag": "enc4_400_uncap_val02",
+     "ply": "/home/suhlee/carla-work/nurec-stage2-3cam/eval/out_enc4_400_uncap_val02/XJoc3diqzwUtuytGZZQ8xW/ply/carla_sub1_val02_3cam/carla_sub1_val02_3cam.ply",
+     "n": 7174212,
+     "opacity": {
+      "mean": 0.9999101758003235,
+      "median": 0.9999990463256836,
+      "p10": 0.9999990463256836,
+      "p90": 0.9999990463256836
+     },
+     "scale_median_axis": 0.3000015318393707,
+     "scale_max_axis_median": 0.3000015318393707,
+     "scale": {
+      "mean": 0.2999981641769409,
+      "median": 0.3000015318393707,
+      "p10": 0.3000015318393707,
+      "p90": 0.3000015914440155
+     }
+    }
+   },
+   "val03": {
+    "ssim": 0.39944476827427194,
+    "ssim_ego_box_filled_gt": 0.45645757350656724,
+    "edge": 0.08290678759415944,
+    "coverage": 0.9613561559606482,
+    "alpha_mean": 0.9613355795542399,
+    "n_gaussians": 7075585,
+    "ply": {
+     "tag": "enc4_400_uncap_val03",
+     "ply": "/home/suhlee/carla-work/nurec-stage2-3cam/eval/out_enc4_400_uncap_val03/CUCgdQRrbQiEKVySUZxTZn/ply/carla_sub1_val03_3cam/carla_sub1_val03_3cam.ply",
+     "n": 7075585,
+     "opacity": {
+      "mean": 0.9999315738677979,
+      "median": 0.9999990463256836,
+      "p10": 0.9999990463256836,
+      "p90": 0.9999990463256836
+     },
+     "scale_median_axis": 0.3000015318393707,
+     "scale_max_axis_median": 0.3000015318393707,
+     "scale": {
+      "mean": 0.2999997138977051,
+      "median": 0.3000015318393707,
+      "p10": 0.3000015318393707,
+      "p90": 0.3000015914440155
+     }
+    }
+   },
+   "val04": {
+    "ssim": 0.45079890666184597,
+    "ssim_ego_box_filled_gt": 0.5075807052629967,
+    "edge": 0.12044380439652337,
+    "coverage": 0.951159336419753,
+    "alpha_mean": 0.951128128502104,
+    "n_gaussians": 7074949,
+    "ply": {
+     "tag": "enc4_400_uncap_val04",
+     "ply": "/home/suhlee/carla-work/nurec-stage2-3cam/eval/out_enc4_400_uncap_val04/LxFuonmvoJi9vG8QtMopuo/ply/carla_sub1_val04_3cam/carla_sub1_val04_3cam.ply",
+     "n": 7074949,
+     "opacity": {
+      "mean": 0.999867856502533,
+      "median": 0.9999990463256836,
+      "p10": 0.9999990463256836,
+      "p90": 0.9999990463256836
+     },
+     "scale_median_axis": 0.3000015318393707,
+     "scale_max_axis_median": 0.3000015318393707,
+     "scale": {
+      "mean": 0.29999837279319763,
+      "median": 0.3000015318393707,
+      "p10": 0.3000015318393707,
+      "p90": 0.3000015914440155
+     }
+    }
+   }
+  }
+ }
+}
