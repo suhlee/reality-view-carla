@@ -1,0 +1,244 @@
+{
+ "condition": "depth-sensor, sub2, 5cam 504x280, merge cap 8000000, val01-04 x18f, GT rear 8m above 5m, ego not composited (no Model3 asset on sub2, same as baseline)",
+ "gate": {
+  "delta_ssim_vs_baseline_stage2_400": 0.01,
+  "edge_retention_vs_zeroshot": 0.8,
+  "coverage": 0.85
+ },
+ "baseline": {
+  "zeroshot": {
+   "ssim": 0.4261,
+   "edge": 0.2255,
+   "coverage": 0.9542,
+   "ego_box_diag": 0.4861,
+   "gaussians": 7676164
+  },
+  "baseline_stage1_ft800": {
+   "ssim": 0.3778,
+   "edge": 0.3017,
+   "coverage": 0.3172,
+   "ego_box_diag": 0.4351,
+   "gaussians": 7620688
+  },
+  "baseline_stage2_200": {
+   "ssim": 0.456,
+   "edge": 0.1764,
+   "coverage": 0.6623,
+   "ego_box_diag": 0.5078,
+   "gaussians": 7599603
+  },
+  "baseline_stage2_400": {
+   "ssim": 0.4625,
+   "edge": 0.1897,
+   "coverage": 0.65,
+   "ego_box_diag": 0.5133,
+   "gaussians": 7538738
+  }
+ },
+ "arms": {
+  "expand_stage1_800": {
+   "mean": {
+    "ssim": 0.38391479615260055,
+    "edge": 0.29354159554673565,
+    "coverage": 0.2872321686921296,
+    "ego_box_diag": 0.4406421260425338,
+    "gaussians": 7430313
+   },
+   "per_clip": {
+    "val01": {
+     "ssim": 0.45237747772976206,
+     "edge": 0.3191839638683531,
+     "coverage": 0.2697115523726852,
+     "ego_box_diag": 0.5015123304393556,
+     "gaussians": 7647023
+    },
+    "val02": {
+     "ssim": 0.39846934157389186,
+     "edge": 0.2765063949757152,
+     "coverage": 0.3349324845679012,
+     "ego_box_diag": 0.45298044107578417,
+     "gaussians": 7578484
+    },
+    "val03": {
+     "ssim": 0.30939337556008945,
+     "edge": 0.2863163501024246,
+     "coverage": 0.3011096643518518,
+     "ego_box_diag": 0.372296612571787,
+     "gaussians": 7287311
+    },
+    "val04": {
+     "ssim": 0.37541898974665894,
+     "edge": 0.29215967324044967,
+     "coverage": 0.24317497347608028,
+     "ego_box_diag": 0.43577912008320846,
+     "gaussians": 7208434
+    }
+   }
+  },
+  "expand_stage2_100": {
+   "mean": {
+    "ssim": 0.4259226571906496,
+    "edge": 0.18811576627194881,
+    "coverage": 0.42985010971257714,
+    "ego_box_diag": 0.4811563991286136,
+    "gaussians": 7531460
+   },
+   "per_clip": {
+    "val01": {
+     "ssim": 0.5030210674912842,
+     "edge": 0.19454720367987952,
+     "coverage": 0.4317991054205247,
+     "ego_box_diag": 0.5506861789358986,
+     "gaussians": 7578719
+    },
+    "val02": {
+     "ssim": 0.44432680364008303,
+     "edge": 0.17450777606831658,
+     "coverage": 0.47867543161651227,
+     "ego_box_diag": 0.49664614929093254,
+     "gaussians": 7727263
+    },
+    "val03": {
+     "ssim": 0.3468022318901839,
+     "edge": 0.18439455744293,
+     "coverage": 0.4126886815200617,
+     "ego_box_diag": 0.4087485201932766,
+     "gaussians": 7341203
+    },
+    "val04": {
+     "ssim": 0.4095405257410473,
+     "edge": 0.19901352789666918,
+     "coverage": 0.39623722029320985,
+     "ego_box_diag": 0.46854474809434676,
+     "gaussians": 7478657
+    }
+   }
+  },
+  "expand_stage2_200": {
+   "mean": {
+    "ssim": 0.45067099537010546,
+    "edge": 0.17581300478842524,
+    "coverage": 0.407492992259838,
+    "ego_box_diag": 0.5031600722836124,
+    "gaussians": 7477604
+   },
+   "per_clip": {
+    "val01": {
+     "ssim": 0.5353164396904133,
+     "edge": 0.18674904273615944,
+     "coverage": 0.4240554470486111,
+     "ego_box_diag": 0.5786087297730975,
+     "gaussians": 7413566
+    },
+    "val02": {
+     "ssim": 0.4734284259654857,
+     "edge": 0.17205600274933708,
+     "coverage": 0.46195746527777776,
+     "ego_box_diag": 0.522370845079422,
+     "gaussians": 7551002
+    },
+    "val03": {
+     "ssim": 0.3563473119779869,
+     "edge": 0.18599501252174377,
+     "coverage": 0.4287922574266976,
+     "ego_box_diag": 0.4176078703668382,
+     "gaussians": 7648046
+    },
+    "val04": {
+     "ssim": 0.43759180384653584,
+     "edge": 0.15845196114646065,
+     "coverage": 0.31516679928626545,
+     "ego_box_diag": 0.49405284391509163,
+     "gaussians": 7297802
+    }
+   }
+  },
+  "expand_stage2_300": {
+   "mean": {
+    "ssim": 0.4623308312837724,
+    "edge": 0.17745657648063368,
+    "coverage": 0.4807703691647377,
+    "ego_box_diag": 0.5131404089430968,
+    "gaussians": 7573207
+   },
+   "per_clip": {
+    "val01": {
+     "ssim": 0.5424685566513627,
+     "edge": 0.19688992864555782,
+     "coverage": 0.5212904489776234,
+     "ego_box_diag": 0.5843323562984113,
+     "gaussians": 7705336
+    },
+    "val02": {
+     "ssim": 0.4860643474040207,
+     "edge": 0.17464504142602286,
+     "coverage": 0.551030936535494,
+     "ego_box_diag": 0.532720434444922,
+     "gaussians": 7780474
+    },
+    "val03": {
+     "ssim": 0.37574634342281904,
+     "edge": 0.1717237023015817,
+     "coverage": 0.4171875,
+     "ego_box_diag": 0.43478520711263013,
+     "gaussians": 7223061
+    },
+    "val04": {
+     "ssim": 0.44504407765688725,
+     "edge": 0.16656763354937235,
+     "coverage": 0.43357259114583335,
+     "ego_box_diag": 0.5007236379164237,
+     "gaussians": 7583958
+    }
+   }
+  },
+  "expand_stage2_400": {
+   "mean": {
+    "ssim": 0.47032581421512143,
+    "edge": 0.17224327329960132,
+    "coverage": 0.5532073296440971,
+    "ego_box_diag": 0.5206126755586378,
+    "gaussians": 7687881
+   },
+   "per_clip": {
+    "val01": {
+     "ssim": 0.5511787627582198,
+     "edge": 0.19250847482019,
+     "coverage": 0.5915084876543211,
+     "ego_box_diag": 0.592664283182886,
+     "gaussians": 7777537
+    },
+    "val02": {
+     "ssim": 0.4945356338112442,
+     "edge": 0.17020824468798107,
+     "coverage": 0.6264458550347222,
+     "ego_box_diag": 0.5400890713488615,
+     "gaussians": 7940806
+    },
+    "val03": {
+     "ssim": 0.38175511360168457,
+     "edge": 0.16510053434305721,
+     "coverage": 0.4822183641975309,
+     "ego_box_diag": 0.44039606385760843,
+     "gaussians": 7384731
+    },
+    "val04": {
+     "ssim": 0.4538337466893373,
+     "edge": 0.1611558393471771,
+     "coverage": 0.5126566116898147,
+     "ego_box_diag": 0.5093012838451951,
+     "gaussians": 7648453
+    }
+   }
+  }
+ },
+ "peak_stage2_arm": "expand_stage2_400",
+ "gate_check_peak": {
+  "delta_ssim_vs_baseline": 0.007825814215121407,
+  "edge_retention_vs_zeroshot": 0.7638282629694072,
+  "coverage": 0.5532073296440971,
+  "pass_delta": false,
+  "pass_edge": false,
+  "pass_coverage": false
+ }
+}
