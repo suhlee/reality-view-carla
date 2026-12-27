@@ -1,0 +1,479 @@
+{
+ "n": 94,
+ "missing": 0,
+ "dist_median": 0.0,
+ "dist_max": 13.573,
+ "dyaw_max": 35.25,
+ "rows": [
+  {
+   "id": "town10_sunset_frame_000010",
+   "dist_m": 6.344,
+   "dyaw_deg": 2.18
+  },
+  {
+   "id": "town10_sunset_frame_000088",
+   "dist_m": 10.033,
+   "dyaw_deg": 35.25
+  },
+  {
+   "id": "town10_sunset_frame_000148",
+   "dist_m": 11.91,
+   "dyaw_deg": 7.91
+  },
+  {
+   "id": "town10_sunset_frame_000208",
+   "dist_m": 13.573,
+   "dyaw_deg": 19.28
+  },
+  {
+   "id": "town10_sunset_frame_000268",
+   "dist_m": 10.782,
+   "dyaw_deg": 10.94
+  },
+  {
+   "id": "town12_clear_frame_000055",
+   "dist_m": 0.0,
+   "dyaw_deg": 0.0
+  },
+  {
+   "id": "town12_clear_frame_000115",
+   "dist_m": 0.0,
+   "dyaw_deg": 0.0
+  },
+  {
+   "id": "town12_clear_frame_000175",
+   "dist_m": 0.01,
+   "dyaw_deg": 0.08
+  },
+  {
+   "id": "town12_clear_frame_000235",
+   "dist_m": 0.005,
+   "dyaw_deg": 0.01
+  },
+  {
+   "id": "town12_clear_frame_000295",
+   "dist_m": 0.005,
+   "dyaw_deg": 0.0
+  },
+  {
+   "id": "town12_cloudy_frame_000064",
+   "dist_m": 0.0,
+   "dyaw_deg": 0.0
+  },
+  {
+   "id": "town12_cloudy_frame_000124",
+   "dist_m": 0.001,
+   "dyaw_deg": 0.0
+  },
+  {
+   "id": "town12_cloudy_frame_000184",
+   "dist_m": 0.0,
+   "dyaw_deg": 0.0
+  },
+  {
+   "id": "town10_clear_frame_000070",
+   "dist_m": 0.0,
+   "dyaw_deg": 0.0
+  },
+  {
+   "id": "town10_clear_frame_000130",
+   "dist_m": 0.0,
+   "dyaw_deg": 0.0
+  },
+  {
+   "id": "town12_sunset_frame_000031",
+   "dist_m": 0.0,
+   "dyaw_deg": 0.0
+  },
+  {
+   "id": "town12_sunset_frame_000091",
+   "dist_m": 0.0,
+   "dyaw_deg": 0.0
+  },
+  {
+   "id": "town12_sunset_frame_000151",
+   "dist_m": 0.001,
+   "dyaw_deg": 0.01
+  },
+  {
+   "id": "town12_sunset_frame_000298",
+   "dist_m": 0.011,
+   "dyaw_deg": 0.0
+  },
+  {
+   "id": "town10_rain_tr_frame_000067",
+   "dist_m": 0.0,
+   "dyaw_deg": 0.0
+  },
+  {
+   "id": "town10_rain_tr_frame_000127",
+   "dist_m": 0.0,
+   "dyaw_deg": 0.0
+  },
+  {
+   "id": "town10_cloudy_frame_000019",
+   "dist_m": 0.0,
+   "dyaw_deg": 0.0
+  },
+  {
+   "id": "town10_cloudy_frame_000079",
+   "dist_m": 0.0,
+   "dyaw_deg": 0.0
+  },
+  {
+   "id": "town10_cloudy_frame_000139",
+   "dist_m": 0.0,
+   "dyaw_deg": 0.0
+  },
+  {
+   "id": "town10_cloudy_frame_000199",
+   "dist_m": 0.0,
+   "dyaw_deg": 0.0
+  },
+  {
+   "id": "town12_rain_tr_frame_000025",
+   "dist_m": 0.0,
+   "dyaw_deg": 0.0
+  },
+  {
+   "id": "town12_rain_tr_frame_000085",
+   "dist_m": 0.0,
+   "dyaw_deg": 0.0
+  },
+  {
+   "id": "town12_rain_tr_frame_000145",
+   "dist_m": 0.0,
+   "dyaw_deg": 0.0
+  },
+  {
+   "id": "town12_rain_tr_frame_000205",
+   "dist_m": 0.0,
+   "dyaw_deg": 0.0
+  },
+  {
+   "id": "town15_clear_frame_000010",
+   "dist_m": 0.0,
+   "dyaw_deg": 0.0
+  },
+  {
+   "id": "town15_clear_frame_000082",
+   "dist_m": 0.001,
+   "dyaw_deg": 0.0
+  },
+  {
+   "id": "town15_clear_frame_000124",
+   "dist_m": 0.001,
+   "dyaw_deg": 0.0
+  },
+  {
+   "id": "town15_clear_frame_000163",
+   "dist_m": 0.001,
+   "dyaw_deg": 0.0
+  },
+  {
+   "id": "town15_clear_frame_000205",
+   "dist_m": 0.008,
+   "dyaw_deg": 0.02
+  },
+  {
+   "id": "town15_clear_frame_000247",
+   "dist_m": 0.011,
+   "dyaw_deg": 0.02
+  },
+  {
+   "id": "town10_rain_frame_000010",
+   "dist_m": 0.0,
+   "dyaw_deg": 0.0
+  },
+  {
+   "id": "town10_rain_frame_000037",
+   "dist_m": 0.0,
+   "dyaw_deg": 0.0
+  },
+  {
+   "id": "town10_rain_frame_000064",
+   "dist_m": 0.0,
+   "dyaw_deg": 0.0
+  },
+  {
+   "id": "town10_rain_frame_000094",
+   "dist_m": 0.0,
+   "dyaw_deg": 0.0
+  },
+  {
+   "id": "town10_rain_frame_000121",
+   "dist_m": 0.0,
+   "dyaw_deg": 0.0
+  },
+  {
+   "id": "town10_rain_frame_000154",
+   "dist_m": 0.0,
+   "dyaw_deg": 0.0
+  },
+  {
+   "id": "town10_clear_frame_000010",
+   "dist_m": 0.0,
+   "dyaw_deg": 0.0
+  },
+  {
+   "id": "town12_clear_frame_000034",
+   "dist_m": 0.0,
+   "dyaw_deg": 0.0
+  },
+  {
+   "id": "town12_cloudy_frame_000199",
+   "dist_m": 0.0,
+   "dyaw_deg": 0.0
+  },
+  {
+   "id": "town10_disp_frame_000030",
+   "dist_m": 0.0,
+   "dyaw_deg": 0.0
+  },
+  {
+   "id": "town10_disp_frame_000031",
+   "dist_m": 0.0,
+   "dyaw_deg": 0.0
+  },
+  {
+   "id": "town10_disp_frame_000032",
+   "dist_m": 0.0,
+   "dyaw_deg": 0.0
+  },
+  {
+   "id": "town10_disp_frame_000033",
+   "dist_m": 0.0,
+   "dyaw_deg": 0.0
+  },
+  {
+   "id": "town10_disp_frame_000034",
+   "dist_m": 0.0,
+   "dyaw_deg": 0.0
+  },
+  {
+   "id": "town10_disp_frame_000035",
+   "dist_m": 0.0,
+   "dyaw_deg": 0.0
+  },
+  {
+   "id": "town10_disp_frame_000036",
+   "dist_m": 0.0,
+   "dyaw_deg": 0.0
+  },
+  {
+   "id": "town10_disp_frame_000037",
+   "dist_m": 0.0,
+   "dyaw_deg": 0.0
+  },
+  {
+   "id": "town10_disp_frame_000038",
+   "dist_m": 0.0,
+   "dyaw_deg": 0.0
+  },
+  {
+   "id": "town10_disp_frame_000039",
+   "dist_m": 0.0,
+   "dyaw_deg": 0.0
+  },
+  {
+   "id": "town10_disp_frame_000040",
+   "dist_m": 0.0,
+   "dyaw_deg": 0.0
+  },
+  {
+   "id": "town10_disp_frame_000041",
+   "dist_m": 0.0,
+   "dyaw_deg": 0.0
+  },
+  {
+   "id": "town10_disp_frame_000042",
+   "dist_m": 0.0,
+   "dyaw_deg": 0.0
+  },
+  {
+   "id": "town10_disp_frame_000043",
+   "dist_m": 0.0,
+   "dyaw_deg": 0.0
+  },
+  {
+   "id": "town10_disp_frame_000044",
+   "dist_m": 0.0,
+   "dyaw_deg": 0.0
+  },
+  {
+   "id": "town10_disp_frame_000045",
+   "dist_m": 0.0,
+   "dyaw_deg": 0.0
+  },
+  {
+   "id": "town10_disp_frame_000046",
+   "dist_m": 0.0,
+   "dyaw_deg": 0.0
+  },
+  {
+   "id": "town10_disp_frame_000047",
+   "dist_m": 0.0,
+   "dyaw_deg": 0.0
+  },
+  {
+   "id": "town10_disp_frame_000048",
+   "dist_m": 0.0,
+   "dyaw_deg": 0.0
+  },
+  {
+   "id": "town10_disp_frame_000049",
+   "dist_m": 0.0,
+   "dyaw_deg": 0.0
+  },
+  {
+   "id": "town10_disp_frame_000050",
+   "dist_m": 0.0,
+   "dyaw_deg": 0.0
+  },
+  {
+   "id": "town10_disp_frame_000051",
+   "dist_m": 0.0,
+   "dyaw_deg": 0.0
+  },
+  {
+   "id": "town10_disp_frame_000052",
+   "dist_m": 0.0,
+   "dyaw_deg": 0.0
+  },
+  {
+   "id": "town10_disp_frame_000053",
+   "dist_m": 0.0,
+   "dyaw_deg": 0.0
+  },
+  {
+   "id": "town10_disp_frame_000054",
+   "dist_m": 0.0,
+   "dyaw_deg": 0.0
+  },
+  {
+   "id": "town10_disp_frame_000055",
+   "dist_m": 0.0,
+   "dyaw_deg": 0.0
+  },
+  {
+   "id": "town10_disp_frame_000056",
+   "dist_m": 0.0,
+   "dyaw_deg": 0.0
+  },
+  {
+   "id": "town10_disp_frame_000057",
+   "dist_m": 0.0,
+   "dyaw_deg": 0.0
+  },
+  {
+   "id": "town10_disp_frame_000058",
+   "dist_m": 0.0,
+   "dyaw_deg": 0.0
+  },
+  {
+   "id": "town10_disp_frame_000059",
+   "dist_m": 0.0,
+   "dyaw_deg": 0.0
+  },
+  {
+   "id": "town10_disp_frame_000060",
+   "dist_m": 0.0,
+   "dyaw_deg": 0.0
+  },
+  {
+   "id": "town10_disp_frame_000061",
+   "dist_m": 0.0,
+   "dyaw_deg": 0.0
+  },
+  {
+   "id": "town10_disp_frame_000062",
+   "dist_m": 0.0,
+   "dyaw_deg": 0.0
+  },
+  {
+   "id": "town10_disp_frame_000063",
+   "dist_m": 0.0,
+   "dyaw_deg": 0.0
+  },
+  {
+   "id": "town10_disp_frame_000064",
+   "dist_m": 0.0,
+   "dyaw_deg": 0.0
+  },
+  {
+   "id": "town10_disp_frame_000065",
+   "dist_m": 0.0,
+   "dyaw_deg": 0.0
+  },
+  {
+   "id": "town10_disp_frame_000066",
+   "dist_m": 0.0,
+   "dyaw_deg": 0.0
+  },
+  {
+   "id": "town10_disp_frame_000067",
+   "dist_m": 0.0,
+   "dyaw_deg": 0.0
+  },
+  {
+   "id": "town10_disp_frame_000068",
+   "dist_m": 0.0,
+   "dyaw_deg": 0.0
+  },
+  {
+   "id": "town10_disp_frame_000069",
+   "dist_m": 0.0,
+   "dyaw_deg": 0.0
+  },
+  {
+   "id": "town10_disp_frame_000070",
+   "dist_m": 0.0,
+   "dyaw_deg": 0.0
+  },
+  {
+   "id": "town10_disp_frame_000071",
+   "dist_m": 0.0,
+   "dyaw_deg": 0.0
+  },
+  {
+   "id": "town10_disp_frame_000072",
+   "dist_m": 0.0,
+   "dyaw_deg": 0.0
+  },
+  {
+   "id": "town10_disp_frame_000073",
+   "dist_m": 0.0,
+   "dyaw_deg": 0.0
+  },
+  {
+   "id": "town10_disp_frame_000074",
+   "dist_m": 0.0,
+   "dyaw_deg": 0.0
+  },
+  {
+   "id": "town10_disp_frame_000075",
+   "dist_m": 0.0,
+   "dyaw_deg": 0.0
+  },
+  {
+   "id": "town10_disp_frame_000076",
+   "dist_m": 0.0,
+   "dyaw_deg": 0.0
+  },
+  {
+   "id": "town10_disp_frame_000077",
+   "dist_m": 0.0,
+   "dyaw_deg": 0.0
+  },
+  {
+   "id": "town10_disp_frame_000078",
+   "dist_m": 0.0,
+   "dyaw_deg": 0.0
+  },
+  {
+   "id": "town10_disp_frame_000079",
+   "dist_m": 0.0,
+   "dyaw_deg": 0.0
+  }
+ ]
+}
