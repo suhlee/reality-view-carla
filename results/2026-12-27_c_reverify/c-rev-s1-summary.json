@@ -1,0 +1,328 @@
+{
+ "arms": {
+  "c-rev-s1-p": {
+   "cfg": {
+    "data": "303",
+    "cond_mode": "stretch",
+    "inject": "all",
+    "head_init": "zero",
+    "init_encoder": "~/carla-work/c-rev-pretrain-303-stretch/cond_encoder_pretrained.pt"
+   },
+   "verdict": {
+    "ssim_cond0": 0.4734,
+    "ssim_cond0.6": 0.485,
+    "cond_gain": 0.0116,
+    "edge_cond0.6": 0.2872,
+    "gate_pass": true,
+    "ref_ssim_cond0": 0.4046,
+    "ref_ssim_cond0.6": 0.4034,
+    "ref_cond_gain": -0.0012,
+    "ref_edge_cond0.6": 0.3727,
+    "ref_gate_pass": false,
+    "evals": {
+     "cond0.0_seed0": {
+      "n": 15,
+      "ssim": 0.4715,
+      "psnr": 16.9293,
+      "edge_f1": 0.1812,
+      "hist_corr": 0.4516,
+      "groups_ssim": {
+       "town15": 0.4459,
+       "rain": 0.5044,
+       "train3": 0.4568
+      }
+     },
+     "cond0.0_seed1": {
+      "n": 15,
+      "ssim": 0.4753,
+      "psnr": 17.0613,
+      "edge_f1": 0.1627,
+      "hist_corr": 0.4114,
+      "groups_ssim": {
+       "town15": 0.4637,
+       "rain": 0.4934,
+       "train3": 0.4626
+      }
+     },
+     "cond0.6_seed0": {
+      "n": 15,
+      "ssim": 0.4891,
+      "psnr": 17.6153,
+      "edge_f1": 0.2951,
+      "hist_corr": 0.4893,
+      "groups_ssim": {
+       "town15": 0.4636,
+       "rain": 0.5096,
+       "train3": 0.4989
+      }
+     },
+     "cond0.6_seed1": {
+      "n": 15,
+      "ssim": 0.4809,
+      "psnr": 17.4373,
+      "edge_f1": 0.2792,
+      "hist_corr": 0.4706,
+      "groups_ssim": {
+       "town15": 0.4613,
+       "rain": 0.4994,
+       "train3": 0.4832
+      }
+     },
+     "ref_g7_768_cond0.0": {
+      "n": 15,
+      "ssim": 0.4046,
+      "psnr": 16.1,
+      "edge_f1": 0.3614,
+      "hist_corr": 0.4721,
+      "groups_ssim": {
+       "town15": 0.3998,
+       "rain": 0.4164,
+       "train3": 0.3908
+      }
+     },
+     "ref_g7_768_cond0.6": {
+      "n": 15,
+      "ssim": 0.4034,
+      "psnr": 16.542,
+      "edge_f1": 0.3727,
+      "hist_corr": 0.5024,
+      "groups_ssim": {
+       "town15": 0.4002,
+       "rain": 0.4053,
+       "train3": 0.4062
+      }
+     },
+     "disp50": {
+      "n": 50,
+      "ssim": 0.4239,
+      "psnr": 16.9644,
+      "edge_f1": 0.3318,
+      "hist_corr": 0.7415,
+      "groups_ssim": {}
+     }
+    }
+   }
+  },
+  "c-rev-s1-ep": {
+   "cfg": {
+    "data": "682",
+    "cond_mode": "stretch",
+    "inject": "all",
+    "head_init": "zero",
+    "init_encoder": "~/carla-work/c-rev-pretrain-682-stretch/cond_encoder_pretrained.pt"
+   },
+   "verdict": {
+    "ssim_cond0": 0.4547,
+    "ssim_cond0.6": 0.4826,
+    "cond_gain": 0.0279,
+    "edge_cond0.6": 0.285,
+    "gate_pass": true,
+    "ref_ssim_cond0": 0.4064,
+    "ref_ssim_cond0.6": 0.4121,
+    "ref_cond_gain": 0.0057,
+    "ref_edge_cond0.6": 0.3718,
+    "ref_gate_pass": false,
+    "evals": {
+     "cond0.0_seed0": {
+      "n": 15,
+      "ssim": 0.4596,
+      "psnr": 16.6793,
+      "edge_f1": 0.2053,
+      "hist_corr": 0.4644,
+      "groups_ssim": {
+       "town15": 0.4384,
+       "rain": 0.4854,
+       "train3": 0.4508
+      }
+     },
+     "cond0.0_seed1": {
+      "n": 15,
+      "ssim": 0.4499,
+      "psnr": 15.9807,
+      "edge_f1": 0.1865,
+      "hist_corr": 0.5189,
+      "groups_ssim": {
+       "town15": 0.4279,
+       "rain": 0.4765,
+       "train3": 0.4407
+      }
+     },
+     "cond0.6_seed0": {
+      "n": 15,
+      "ssim": 0.4865,
+      "psnr": 17.2093,
+      "edge_f1": 0.2944,
+      "hist_corr": 0.5357,
+      "groups_ssim": {
+       "town15": 0.4564,
+       "rain": 0.5175,
+       "train3": 0.4848
+      }
+     },
+     "cond0.6_seed1": {
+      "n": 15,
+      "ssim": 0.4787,
+      "psnr": 16.7693,
+      "edge_f1": 0.2755,
+      "hist_corr": 0.5205,
+      "groups_ssim": {
+       "town15": 0.453,
+       "rain": 0.5085,
+       "train3": 0.4705
+      }
+     },
+     "ref_g7_768_cond0.0": {
+      "n": 15,
+      "ssim": 0.4064,
+      "psnr": 15.768,
+      "edge_f1": 0.3645,
+      "hist_corr": 0.4762,
+      "groups_ssim": {
+       "town15": 0.3786,
+       "rain": 0.4389,
+       "train3": 0.3972
+      }
+     },
+     "ref_g7_768_cond0.6": {
+      "n": 15,
+      "ssim": 0.4121,
+      "psnr": 16.1933,
+      "edge_f1": 0.3718,
+      "hist_corr": 0.5139,
+      "groups_ssim": {
+       "town15": 0.3795,
+       "rain": 0.4488,
+       "train3": 0.4041
+      }
+     },
+     "disp50": {
+      "n": 50,
+      "ssim": 0.4031,
+      "psnr": 17.2582,
+      "edge_f1": 0.307,
+      "hist_corr": 0.7474,
+      "groups_ssim": {}
+     }
+    }
+   }
+  },
+  "c-rev-s1-e": {
+   "cfg": {
+    "data": "682",
+    "cond_mode": "stretch",
+    "inject": "all",
+    "head_init": "zero",
+    "init_encoder": ""
+   },
+   "verdict": {
+    "ssim_cond0": 0.4561,
+    "ssim_cond0.6": 0.4808,
+    "cond_gain": 0.0248,
+    "edge_cond0.6": 0.2796,
+    "gate_pass": false,
+    "ref_ssim_cond0": 0.4013,
+    "ref_ssim_cond0.6": 0.3998,
+    "ref_cond_gain": -0.0015,
+    "ref_edge_cond0.6": 0.3498,
+    "ref_gate_pass": false,
+    "evals": {
+     "cond0.0_seed0": {
+      "n": 15,
+      "ssim": 0.4592,
+      "psnr": 16.194,
+      "edge_f1": 0.2353,
+      "hist_corr": 0.4804,
+      "groups_ssim": {
+       "town15": 0.437,
+       "rain": 0.4868,
+       "train3": 0.4485
+      }
+     },
+     "cond0.0_seed1": {
+      "n": 15,
+      "ssim": 0.4529,
+      "psnr": 15.6567,
+      "edge_f1": 0.2562,
+      "hist_corr": 0.5526,
+      "groups_ssim": {
+       "town15": 0.4182,
+       "rain": 0.4964,
+       "train3": 0.4353
+      }
+     },
+     "cond0.6_seed0": {
+      "n": 15,
+      "ssim": 0.4882,
+      "psnr": 16.9967,
+      "edge_f1": 0.2851,
+      "hist_corr": 0.5157,
+      "groups_ssim": {
+       "town15": 0.4612,
+       "rain": 0.5206,
+       "train3": 0.4771
+      }
+     },
+     "cond0.6_seed1": {
+      "n": 15,
+      "ssim": 0.4735,
+      "psnr": 16.0573,
+      "edge_f1": 0.274,
+      "hist_corr": 0.573,
+      "groups_ssim": {
+       "town15": 0.4526,
+       "rain": 0.5012,
+       "train3": 0.46
+      }
+     },
+     "ref_g7_768_cond0.0": {
+      "n": 15,
+      "ssim": 0.4013,
+      "psnr": 15.3287,
+      "edge_f1": 0.3504,
+      "hist_corr": 0.4534,
+      "groups_ssim": {
+       "town15": 0.3748,
+       "rain": 0.4339,
+       "train3": 0.3892
+      }
+     },
+     "ref_g7_768_cond0.6": {
+      "n": 15,
+      "ssim": 0.3998,
+      "psnr": 15.432,
+      "edge_f1": 0.3498,
+      "hist_corr": 0.4621,
+      "groups_ssim": {
+       "town15": 0.3638,
+       "rain": 0.4428,
+       "train3": 0.3856
+      }
+     },
+     "disp50": {
+      "n": 50,
+      "ssim": 0.4118,
+      "psnr": 16.7952,
+      "edge_f1": 0.2944,
+      "hist_corr": 0.7298,
+      "groups_ssim": {}
+     }
+    }
+   }
+  }
+ },
+ "best_cfg": {
+  "data": "303",
+  "cond_mode": "stretch",
+  "inject": "all",
+  "head_init": "zero",
+  "init_encoder": "",
+  "arm": "c-direct",
+  "ssim": 0.495,
+  "cond_gain": 0.0171
+ },
+ "guidance": 3.0,
+ "res": [
+  512,
+  288
+ ]
+}

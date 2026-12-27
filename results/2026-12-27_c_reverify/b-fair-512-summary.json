@@ -1,0 +1,18 @@
+[
+ {
+  "guidance": 3.0,
+  "cond_scale": 0.6,
+  "seed": 0,
+  "ssim": 0.4731,
+  "edge_f1": 0.2906,
+  "psnr": 16.5073
+ },
+ {
+  "guidance": 3.0,
+  "cond_scale": 0.6,
+  "seed": 1,
+  "ssim": 0.4765,
+  "edge_f1": 0.2962,
+  "psnr": 16.432
+ }
+]

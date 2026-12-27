@@ -1,0 +1,114 @@
+{
+ "cfg": {
+  "data": "303",
+  "cond_mode": "stretch",
+  "inject": "s0",
+  "head_init": "zero",
+  "init_encoder": ""
+ },
+ "verdict": {
+  "ssim_cond0": 0.4663,
+  "ssim_cond0.6": 0.4682,
+  "cond_gain": 0.0019,
+  "edge_cond0.6": 0.2973,
+  "gate_pass": true,
+  "ref_ssim_cond0": 0.4,
+  "ref_ssim_cond0.6": 0.4043,
+  "ref_cond_gain": 0.0043,
+  "ref_edge_cond0.6": 0.3359,
+  "ref_gate_pass": false,
+  "evals": {
+   "cond0.0_seed0": {
+    "n": 15,
+    "ssim": 0.4717,
+    "psnr": 16.9267,
+    "edge_f1": 0.3044,
+    "hist_corr": 0.5193,
+    "groups_ssim": {
+     "town15": 0.4448,
+     "rain": 0.5055,
+     "train3": 0.458
+    }
+   },
+   "cond0.0_seed1": {
+    "n": 15,
+    "ssim": 0.4609,
+    "psnr": 17.102,
+    "edge_f1": 0.2985,
+    "hist_corr": 0.5069,
+    "groups_ssim": {
+     "town15": 0.4356,
+     "rain": 0.4916,
+     "train3": 0.4503
+    }
+   },
+   "cond0.6_seed0": {
+    "n": 15,
+    "ssim": 0.4738,
+    "psnr": 16.9327,
+    "edge_f1": 0.3007,
+    "hist_corr": 0.5228,
+    "groups_ssim": {
+     "town15": 0.4471,
+     "rain": 0.5075,
+     "train3": 0.4599
+    }
+   },
+   "cond0.6_seed1": {
+    "n": 15,
+    "ssim": 0.4626,
+    "psnr": 17.1347,
+    "edge_f1": 0.2938,
+    "hist_corr": 0.5163,
+    "groups_ssim": {
+     "town15": 0.4391,
+     "rain": 0.4913,
+     "train3": 0.4524
+    }
+   },
+   "ref_g7_768_cond0.0": {
+    "n": 15,
+    "ssim": 0.4,
+    "psnr": 16.0793,
+    "edge_f1": 0.3438,
+    "hist_corr": 0.5658,
+    "groups_ssim": {
+     "town15": 0.3918,
+     "rain": 0.4108,
+     "train3": 0.3947
+    }
+   },
+   "ref_g7_768_cond0.6": {
+    "n": 15,
+    "ssim": 0.4043,
+    "psnr": 16.1653,
+    "edge_f1": 0.3359,
+    "hist_corr": 0.5558,
+    "groups_ssim": {
+     "town15": 0.395,
+     "rain": 0.4162,
+     "train3": 0.3991
+    }
+   },
+   "disp50": {
+    "n": 50,
+    "ssim": 0.3882,
+    "psnr": 15.6048,
+    "edge_f1": 0.3223,
+    "hist_corr": 0.7455,
+    "groups_ssim": {}
+   }
+  }
+ },
+ "mask_diag": null,
+ "best_cfg": {
+  "data": "303",
+  "cond_mode": "stretch",
+  "inject": "all",
+  "head_init": "zero",
+  "init_encoder": "",
+  "arm": "c-direct",
+  "ssim": 0.495,
+  "cond_gain": 0.0171
+ }
+}

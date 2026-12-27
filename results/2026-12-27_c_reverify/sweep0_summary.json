@@ -1,0 +1,149 @@
+[
+ {
+  "res": [
+   768,
+   432
+  ],
+  "guidance": 1.0,
+  "ssim_cond0": 0.4307,
+  "ssim_cond0.6": 0.4315,
+  "cond_gain": 0.0008,
+  "edge_cond0.6": 0.2313,
+  "seeds": [
+   0,
+   1
+  ]
+ },
+ {
+  "res": [
+   768,
+   432
+  ],
+  "guidance": 1.5,
+  "ssim_cond0": 0.4398,
+  "ssim_cond0.6": 0.4373,
+  "cond_gain": -0.0025,
+  "edge_cond0.6": 0.252,
+  "seeds": [
+   0,
+   1
+  ]
+ },
+ {
+  "res": [
+   768,
+   432
+  ],
+  "guidance": 2.0,
+  "ssim_cond0": 0.4395,
+  "ssim_cond0.6": 0.437,
+  "cond_gain": -0.0024,
+  "edge_cond0.6": 0.2694,
+  "seeds": [
+   0,
+   1
+  ]
+ },
+ {
+  "res": [
+   768,
+   432
+  ],
+  "guidance": 3.0,
+  "ssim_cond0": 0.4302,
+  "ssim_cond0.6": 0.4297,
+  "cond_gain": -0.0004,
+  "edge_cond0.6": 0.2939,
+  "seeds": [
+   0,
+   1
+  ]
+ },
+ {
+  "res": [
+   768,
+   432
+  ],
+  "guidance": 7.0,
+  "ssim_cond0": 0.4085,
+  "ssim_cond0.6": 0.4113,
+  "cond_gain": 0.0029,
+  "edge_cond0.6": 0.3392,
+  "seeds": [
+   0,
+   1
+  ]
+ },
+ {
+  "res": [
+   512,
+   288
+  ],
+  "guidance": 1.0,
+  "ssim_cond0": 0.4804,
+  "ssim_cond0.6": 0.4993,
+  "cond_gain": 0.0189,
+  "edge_cond0.6": 0.2268,
+  "seeds": [
+   0
+  ]
+ },
+ {
+  "res": [
+   512,
+   288
+  ],
+  "guidance": 1.5,
+  "ssim_cond0": 0.4861,
+  "ssim_cond0.6": 0.5039,
+  "cond_gain": 0.0178,
+  "edge_cond0.6": 0.2431,
+  "seeds": [
+   0
+  ]
+ },
+ {
+  "res": [
+   512,
+   288
+  ],
+  "guidance": 2.0,
+  "ssim_cond0": 0.4847,
+  "ssim_cond0.6": 0.4992,
+  "cond_gain": 0.0145,
+  "edge_cond0.6": 0.2688,
+  "seeds": [
+   0,
+   1
+  ]
+ },
+ {
+  "res": [
+   512,
+   288
+  ],
+  "guidance": 3.0,
+  "ssim_cond0": 0.4779,
+  "ssim_cond0.6": 0.495,
+  "cond_gain": 0.0171,
+  "edge_cond0.6": 0.2874,
+  "seeds": [
+   0
+  ]
+ },
+ {
+  "res": [
+   512,
+   288
+  ],
+  "guidance": 7.0,
+  "ssim_cond0": 0.4511,
+  "ssim_cond0.6": 0.465,
+  "cond_gain": 0.0139,
+  "edge_cond0.6": 0.3482,
+  "seeds": [
+   0,
+   1
+  ]
+ }
+]

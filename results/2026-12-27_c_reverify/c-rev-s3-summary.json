@@ -1,0 +1,113 @@
+{
+ "cfg": {
+  "data": "303",
+  "cond_mode": "pad",
+  "inject": "all",
+  "head_init": "zero",
+  "init_encoder": ""
+ },
+ "verdict": {
+  "ssim_cond0": 0.4646,
+  "ssim_cond0.6": 0.48,
+  "cond_gain": 0.0154,
+  "edge_cond0.6": 0.2854,
+  "gate_pass": true,
+  "ref_ssim_cond0": 0.4065,
+  "ref_ssim_cond0.6": 0.4047,
+  "ref_cond_gain": -0.0018,
+  "ref_edge_cond0.6": 0.343,
+  "ref_gate_pass": false,
+  "evals": {
+   "cond0.0_seed0": {
+    "n": 15,
+    "ssim": 0.4778,
+    "psnr": 17.1847,
+    "edge_f1": 0.2708,
+    "hist_corr": 0.5167,
+    "groups_ssim": {
+     "town15": 0.4531,
+     "rain": 0.5093,
+     "train3": 0.4643
+    }
+   },
+   "cond0.0_seed1": {
+    "n": 15,
+    "ssim": 0.4514,
+    "psnr": 16.5267,
+    "edge_f1": 0.217,
+    "hist_corr": 0.4687,
+    "groups_ssim": {
+     "town15": 0.4369,
+     "rain": 0.4709,
+     "train3": 0.4412
+    }
+   },
+   "cond0.6_seed0": {
+    "n": 15,
+    "ssim": 0.4821,
+    "psnr": 17.198,
+    "edge_f1": 0.2868,
+    "hist_corr": 0.5153,
+    "groups_ssim": {
+     "town15": 0.4529,
+     "rain": 0.511,
+     "train3": 0.4826
+    }
+   },
+   "cond0.6_seed1": {
+    "n": 15,
+    "ssim": 0.4779,
+    "psnr": 17.188,
+    "edge_f1": 0.284,
+    "hist_corr": 0.4791,
+    "groups_ssim": {
+     "town15": 0.4542,
+     "rain": 0.5071,
+     "train3": 0.4669
+    }
+   },
+   "ref_g7_768_cond0.0": {
+    "n": 15,
+    "ssim": 0.4065,
+    "psnr": 16.042,
+    "edge_f1": 0.3526,
+    "hist_corr": 0.4635,
+    "groups_ssim": {
+     "town15": 0.4083,
+     "rain": 0.4108,
+     "train3": 0.3944
+    }
+   },
+   "ref_g7_768_cond0.6": {
+    "n": 15,
+    "ssim": 0.4047,
+    "psnr": 15.706,
+    "edge_f1": 0.343,
+    "hist_corr": 0.4648,
+    "groups_ssim": {
+     "town15": 0.3927,
+     "rain": 0.4203,
+     "train3": 0.3977
+    }
+   },
+   "disp50": {
+    "n": 50,
+    "ssim": 0.4206,
+    "psnr": 16.8156,
+    "edge_f1": 0.3431,
+    "hist_corr": 0.7631,
+    "groups_ssim": {}
+   }
+  }
+ },
+ "best_cfg": {
+  "data": "303",
+  "cond_mode": "stretch",
+  "inject": "all",
+  "head_init": "zero",
+  "init_encoder": "",
+  "arm": "c-direct",
+  "ssim": 0.495,
+  "cond_gain": 0.0171
+ }
+}
