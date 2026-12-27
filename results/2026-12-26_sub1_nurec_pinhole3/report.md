@@ -1,7 +1,7 @@
 # 서브1 NuRec 핀홀 직접 수집 3대 실험 (깊이센서 조건)
 
 - 날짜: 2026-12-26 23:40 ~ 2026-12-27 06:57 KST
-- 서버: 서브1 (RTX PRO 6000 97.9GB), 작업 폴더 `/mnt/data/suhlee/nurec-pinhole3-20261226`
+- 서버: 서브1 (RTX PRO 6000 97.9GB), 작업 폴더 `<work>`
 - GPU·우선 사용자: 시작 전 GPU 0%, VRAM 182MiB, 계산 앱 없음, jk 미사용 확인. 드라이버가 단계마다 다른 사용자 VRAM >500MiB면 중단하도록 가드.
 - 사진: `contact_sheet_pinhole.jpg` (GT | 어안 최고 / 핀홀 제로샷 | 핀홀 학습 최고 생존본)
 - 영상: `gt_vs_pinhole.mp4` (GT | 핀홀, H.264/yuv420p/faststart)

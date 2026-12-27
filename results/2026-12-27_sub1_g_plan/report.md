@@ -27,7 +27,7 @@ SSIM은 정답 화면(GT, 차 뒤 8m·위 5m)과의 구조 유사도
 
 ## 조건
 
-- 서브1 xviewcarla-gru, RTX PRO 6000 Blackwell 97.9GB.
+- 서브1 sub1, RTX PRO 6000 Blackwell 97.9GB.
   시작 전 실측(07:51): 다른 트랙 NuRec 학습 GPU 100%라
   대기, 08:11 GPU 0%·다른 사용자 CPU 소량(jk WeKnora
   0.9%) 확인 후 시작. 재실행 표시50 구간에는 다른 트랙

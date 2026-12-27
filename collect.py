@@ -342,10 +342,27 @@ def main():
                         help="카메라별 시맨틱 세그멘테이션 어안 동시 수집 "
                              "({name}_semantic.png, 640x360, 동적 잔상 제거용)")
     parser.add_argument("--semantic-face-size", type=int, default=256)
+    parser.add_argument("--no-semantic-prewarm", action="store_true",
+                        help="시맨틱 더미 워밍업 생략. B안(depth만) 수집과 "
+                             "틱 구조를 맞춰 같은 궤적 재수집이 필요할 때 "
+                             "(D안 깊이센서 재실험, 2026-12-25)")
+    parser.add_argument("--skip-rgb", action="store_true",
+                        help="RGB 어안 4대 생략(GT+시맨틱/깊이만). VRAM "
+                             "8GiB에서 13센서 Vulkan OOM 회피용. 더미는 "
+                             "gt+front_semantic으로 B안과 틱 수 동일 "
+                             "(D안 깊이센서 재실험, 2026-12-25)")
     parser.add_argument("--depth", action="store_true",
                         help="카메라별 깊이 GT 어안 동시 수집 "
                              "({name}_depth.png, 640x360, 깊이 평가 기준 강화용)")
     parser.add_argument("--depth-face-size", type=int, default=256)
+    parser.add_argument("--rgb-width", type=int, default=1280,
+                        help="어안 RGB 가로 해상도 (기본 1280, GT는 1280 고정)")
+    parser.add_argument("--rgb-height", type=int, default=720,
+                        help="어안 RGB 세로 해상도 (기본 720)")
+    parser.add_argument("--depth-width", type=int, default=640,
+                        help="깊이 어안 가로 해상도 (기본 640)")
+    parser.add_argument("--depth-height", type=int, default=360,
+                        help="깊이 어안 세로 해상도 (기본 360)")
     parser.add_argument("--ego-desired-speed", type=float, default=None,
                         help="ego 목표 속도 km/h (TrafficManager "
                              "set_desired_speed, 없으면 속도 차이 %%로 대체). "
@@ -363,6 +380,10 @@ def main():
     parser.add_argument("--traffic", type=int, default=0,
                         help="autopilot 교통 차량 수 (동적 물체 장면 검증용)")
     parser.add_argument("--traffic-seed", type=int, default=42)
+    parser.add_argument("--force-map-load", action="store_true",
+                        help="현재 맵과 같아도 EmptyMap 경유로 강제 재로드. "
+                             "기본 맵(Town10HD_Opt) 첫 렌더 Vulkan OOM "
+                             "회피용 (D안 깊이센서 재실험, 2026-12-25)")
     parser.add_argument("--map", dest="map_name", default=None,
                         help="수집 전 로드할 맵 이름 (예: Town10HD_Opt, Town12, "
                              "Town15). 생략하면 현재 월드를 그대로 쓴다 (기존 동작)")
@@ -370,6 +391,9 @@ def main():
                         help="날씨 프리셋 이름 (예: ClearNoon, CloudyNoon, "
                              "ClearSunset, MidRainyNoon). carla.WeatherParameters의 "
                              "속성명. 생략하면 현재 날씨 유지 (기존 동작)")
+    parser.add_argument("--fog-density", type=float, default=None,
+                        help="날씨 프리셋 적용 후 fog_density 덮어쓰기 0~100 "
+                             "(안개 다양화 수집용, 2026-12-25). 생략하면 프리셋 값")
     parser.add_argument("--spawn-index", type=int, default=0,
                         help="ego 스폰 지점 인덱스 (spawn_points 기준, 범위를 "
                              "넘으면 모듈로 순환). 기본 0 (기존 동작)")
@@ -394,6 +418,15 @@ def main():
                         help="비동기 저장 워커 스레드 수")
     parser.add_argument("--save-queue-frames", type=int, default=16,
                         help="비동기 저장 큐에 쌓을 수 있는 프레임 수 (backpressure)")
+    parser.add_argument("--save-stride", type=int, default=1,
+                        help="저장 후보 간격(프레임). 1=전부 후보(기본)")
+    parser.add_argument("--save-skip-first", type=int, default=0,
+                        help="저장 후보에서 제외할 앞 프레임 수")
+    parser.add_argument("--save-min-dist", type=float, default=0.0,
+                        help="직전 저장 프레임 대비 최소 이동 거리(m). "
+                             "0=필터 끔(기본). 깊이센서 재실험 디스크 절약용")
+    parser.add_argument("--save-min-yaw-deg", type=float, default=10.0,
+                        help="이동이 부족해도 저장할 최소 yaw 변화(도)")
     parser.add_argument("--png-level", type=int, default=6,
                         help="async-zlib PNG zlib 압축 레벨 0~9")
     args = parser.parse_args()
@@ -433,8 +466,9 @@ def main():
             current_map = world.get_map().name
         except Exception:  # noqa: BLE001
             current_map = None
-        if current_map and (current_map == args.map_name
-                            or current_map.endswith("/" + args.map_name)):
+        if not args.force_map_load and current_map and (
+                current_map == args.map_name
+                or current_map.endswith("/" + args.map_name)):
             print(f"map already loaded: {current_map} (load 생략)",
                   flush=True)
         else:
@@ -455,8 +489,13 @@ def main():
                              if n[:1].isupper())
             parser.error(f"unknown weather preset: {args.weather} "
                          f"(available: {', '.join(presets)})")
+        if args.fog_density is not None:
+            preset.fog_density = args.fog_density
+            preset.fog_distance = 15.0
+            preset.fog_falloff = 0.8
         world.set_weather(preset)
-        print(f"weather set: {args.weather}", flush=True)
+        print(f"weather set: {args.weather} fog={args.fog_density}",
+              flush=True)
     try:
         map_name_actual = world.get_map().name
     except Exception:  # noqa: BLE001 - 메타 기록용, 실패해도 수집은 계속
@@ -529,11 +568,22 @@ def main():
             # 차올라, 그 상태에서 센서를 추가 스폰하면 Vulkan OOM 크래시가
             # 난다(2026-12-15 재현). 더미 센서로 먼저 워밍업하고 destroy한
             # 뒤 본 센서를 한 번에 스폰하면 안정적임을 검증했다.
-            dummies = [("gt", 1280, 720, args.face_size),
-                       ("front", 1280, 720, args.face_size)]
-            if args.semantic:
-                dummies.append(("front_semantic", 640, 360,
-                                args.semantic_face_size))
+            if args.skip_rgb and args.semantic:
+                # RGB 더미 대신 시맨틱 더미: 더미 2개 x 16틱으로
+                # B안(gt+front)과 틱 구조 동일.
+                dummies = [("gt", 1280, 720, args.face_size),
+                           ("front_semantic", args.depth_width, args.depth_height,
+                            args.semantic_face_size)]
+            elif args.skip_rgb:
+                dummies = [("gt", 1280, 720, args.face_size)]
+            else:
+                dummies = [("gt", 1280, 720, args.face_size),
+                           ("front", args.rgb_width, args.rgb_height,
+                            args.face_size)]
+                if args.semantic and not args.no_semantic_prewarm:
+                    dummies.append(("front_semantic", args.depth_width,
+                                    args.depth_height,
+                                    args.semantic_face_size))
             # depth 더미는 넣지 않는다: 2026-12-15 실측, depth prewarm
             # 단계에서 Vulkan OOM 크래시 (semantic 더미로 어안 경로는
             # 이미 워밍업됨). 본 depth 센서는 일괄 스폰에 포함된다.
@@ -554,7 +604,11 @@ def main():
 
         queues = {}
         for name, pose in rig_poses.items():
-            sensor, q = make_camera(world, ego, name, pose, 1280, 720,
+            if args.skip_rgb and name != "gt":
+                continue
+            sw, sh = (1280, 720) if name == "gt" else \
+                (args.rgb_width, args.rgb_height)
+            sensor, q = make_camera(world, ego, name, pose, sw, sh,
                                     mode=args.camera_mode,
                                     face_size=args.face_size,
                                     fisheye_attrs=fisheye_attrs,
@@ -565,7 +619,7 @@ def main():
             for name in ("front", "rear", "left", "right"):
                 sensor, q = make_camera(
                     world, ego, f"{name}_semantic", rig_poses[name],
-                    640, 360, mode=args.camera_mode,
+                    args.depth_width, args.depth_height, mode=args.camera_mode,
                     face_size=args.semantic_face_size,
                     fisheye_fov=args.fisheye_fov)
                 actors.append(sensor)
@@ -574,7 +628,7 @@ def main():
             for name in ("front", "rear", "left", "right"):
                 sensor, q = make_camera(
                     world, ego, f"{name}_depth", rig_poses[name],
-                    640, 360, mode=args.camera_mode,
+                    args.depth_width, args.depth_height, mode=args.camera_mode,
                     face_size=args.depth_face_size,
                     fisheye_fov=args.fisheye_fov)
                 actors.append(sensor)
@@ -691,6 +745,8 @@ def main():
                                max_jobs=args.save_queue_frames * len(queues),
                                png_level=args.png_level)
         drain_s = 0.0
+        saved_count = 0
+        last_saved = None  # (x, y, yaw)
         wall_start = time.perf_counter()
         try:
             for i in range(args.frames):
@@ -711,6 +767,22 @@ def main():
                     f"{ {n: img.frame for n, img in images.items()} }"
                 )
 
+                # 저장 선택 필터: stride 후보 중 이동/yaw가 충분한 것만 저장.
+                # 틱/센서 수신은 전 프레임 수행해 시뮬레이션 진행은 동일하다.
+                loc_now = ego.get_location()
+                yaw_now = ego.get_transform().rotation.yaw
+                candidate = (i >= args.save_skip_first and
+                             (i - args.save_skip_first) % args.save_stride == 0)
+                if candidate and args.save_min_dist > 0 and last_saved is not None:
+                    dist = ((loc_now.x - last_saved[0]) ** 2
+                            + (loc_now.y - last_saved[1]) ** 2) ** 0.5
+                    dyaw = abs((yaw_now - last_saved[2] + 180.0) % 360.0 - 180.0)
+                    candidate = dist >= args.save_min_dist or dyaw >= args.save_min_yaw_deg
+                if not candidate:
+                    phases["loop"].append(time.perf_counter() - loop_t0)
+                    continue
+                last_saved = (loc_now.x, loc_now.y, yaw_now)
+                saved_count += 1
                 frame_dir = os.path.join(args.out, f"frame_{i:06d}")
                 os.makedirs(frame_dir, exist_ok=True)
                 t0 = time.perf_counter()
@@ -738,6 +810,10 @@ def main():
                     "save_mode": args.save_mode,
                     "semantic": bool(args.semantic),
                     "depth": bool(args.depth),
+                    "rgb_size": [args.rgb_width, args.rgb_height],
+                    "depth_size": [args.depth_width, args.depth_height],
+                    "face_size": args.face_size,
+                    "depth_face_size": args.depth_face_size,
                     "traffic": args.traffic,
                     "pedestrians": args.pedestrians,
                     "pedestrian_ai": bool(args.pedestrian_ai),
@@ -798,6 +874,10 @@ def main():
             "save_workers": args.save_workers if saver else None,
             "png_level": args.png_level if args.save_mode == "async-zlib" else None,
             "frames": len(tick_times),
+            "saved_frames": saved_count,
+            "save_stride": args.save_stride,
+            "save_skip_first": args.save_skip_first,
+            "save_min_dist": args.save_min_dist,
             "sensors_per_frame": len(queues),
             "stationary": bool(args.stationary),
             "wall_s": wall_s,

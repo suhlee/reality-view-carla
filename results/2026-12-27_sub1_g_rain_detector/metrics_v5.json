@@ -1,0 +1,1442 @@
+{
+ "sat_and_lum50": {
+  "balanced": {
+   "thresholds_signed": [
+    -0.04401169251650572,
+    0.3630882427096367
+   ],
+   "dev_conf": {
+    "tp": 130,
+    "fn": 0,
+    "fp": 7,
+    "tn": 416,
+    "recall": 1.0,
+    "fp_rate": 0.016548463356973995
+   },
+   "town_cv": {
+    "town10": {
+     "tp": 47,
+     "fn": 7,
+     "fp": 74,
+     "tn": 136,
+     "recall": 0.8703703703703703,
+     "fp_rate": 0.3523809523809524
+    },
+    "town12": {
+     "tp": 76,
+     "fn": 0,
+     "fp": 0,
+     "tn": 213,
+     "recall": 1.0,
+     "fp_rate": 0.0
+    }
+   },
+   "downstream": {
+    "eval15": {
+     "ssim": 0.6341466666666666,
+     "delta": 0.010186666666666566,
+     "edge_retention": 0.9588325346112884,
+     "coverage": 0.9321167361661804,
+     "conf": {
+      "tp": 6,
+      "fn": 0,
+      "fp": 0,
+      "tn": 9,
+      "recall": 1.0,
+      "fp_rate": 0.0
+     },
+     "gate": true
+    },
+    "val29": {
+     "ssim": 0.6675137931034484,
+     "delta": 0.0013000000000000789,
+     "edge_retention": 0.9446585330753611,
+     "coverage": 0.9049573468952977,
+     "conf": {
+      "tp": 6,
+      "fn": 0,
+      "fp": 0,
+      "tn": 23,
+      "recall": 1.0,
+      "fp_rate": 0.0
+     },
+     "gate": false
+    },
+    "disp50": {
+     "ssim": 0.589012,
+     "delta": 0.0,
+     "edge_retention": 1.0,
+     "coverage": 0.9478829932757911,
+     "conf": {
+      "tp": 0,
+      "fn": 0,
+      "fp": 0,
+      "tn": 50,
+      "recall": 0.0,
+      "fp_rate": 0.0
+     },
+     "gate": false
+    }
+   }
+  },
+  "cost": {
+   "thresholds_signed": [
+    -0.04401169251650572,
+    0.3630882427096367
+   ],
+   "dev_conf": {
+    "tp": 130,
+    "fn": 0,
+    "fp": 7,
+    "tn": 416,
+    "recall": 1.0,
+    "fp_rate": 0.016548463356973995
+   },
+   "town_cv": {
+    "town10": {
+     "tp": 47,
+     "fn": 7,
+     "fp": 74,
+     "tn": 136,
+     "recall": 0.8703703703703703,
+     "fp_rate": 0.3523809523809524
+    },
+    "town12": {
+     "tp": 76,
+     "fn": 0,
+     "fp": 0,
+     "tn": 213,
+     "recall": 1.0,
+     "fp_rate": 0.0
+    }
+   },
+   "downstream": {
+    "eval15": {
+     "ssim": 0.6341466666666666,
+     "delta": 0.010186666666666566,
+     "edge_retention": 0.9588325346112884,
+     "coverage": 0.9321167361661804,
+     "conf": {
+      "tp": 6,
+      "fn": 0,
+      "fp": 0,
+      "tn": 9,
+      "recall": 1.0,
+      "fp_rate": 0.0
+     },
+     "gate": true
+    },
+    "val29": {
+     "ssim": 0.6675137931034484,
+     "delta": 0.0013000000000000789,
+     "edge_retention": 0.9446585330753611,
+     "coverage": 0.9049573468952977,
+     "conf": {
+      "tp": 6,
+      "fn": 0,
+      "fp": 0,
+      "tn": 23,
+      "recall": 1.0,
+      "fp_rate": 0.0
+     },
+     "gate": false
+    },
+    "disp50": {
+     "ssim": 0.589012,
+     "delta": 0.0,
+     "edge_retention": 1.0,
+     "coverage": 0.9478829932757911,
+     "conf": {
+      "tp": 0,
+      "fn": 0,
+      "fp": 0,
+      "tn": 50,
+      "recall": 0.0,
+      "fp_rate": 0.0
+     },
+     "gate": false
+    }
+   }
+  },
+  "recall90": {
+   "thresholds_signed": [
+    -0.04401169251650572,
+    0.3630882427096367
+   ],
+   "dev_conf": {
+    "tp": 130,
+    "fn": 0,
+    "fp": 7,
+    "tn": 416,
+    "recall": 1.0,
+    "fp_rate": 0.016548463356973995
+   },
+   "town_cv": {
+    "town10": {
+     "tp": 47,
+     "fn": 7,
+     "fp": 74,
+     "tn": 136,
+     "recall": 0.8703703703703703,
+     "fp_rate": 0.3523809523809524
+    },
+    "town12": {
+     "tp": 76,
+     "fn": 0,
+     "fp": 0,
+     "tn": 213,
+     "recall": 1.0,
+     "fp_rate": 0.0
+    }
+   },
+   "downstream": {
+    "eval15": {
+     "ssim": 0.6341466666666666,
+     "delta": 0.010186666666666566,
+     "edge_retention": 0.9588325346112884,
+     "coverage": 0.9321167361661804,
+     "conf": {
+      "tp": 6,
+      "fn": 0,
+      "fp": 0,
+      "tn": 9,
+      "recall": 1.0,
+      "fp_rate": 0.0
+     },
+     "gate": true
+    },
+    "val29": {
+     "ssim": 0.6675137931034484,
+     "delta": 0.0013000000000000789,
+     "edge_retention": 0.9446585330753611,
+     "coverage": 0.9049573468952977,
+     "conf": {
+      "tp": 6,
+      "fn": 0,
+      "fp": 0,
+      "tn": 23,
+      "recall": 1.0,
+      "fp_rate": 0.0
+     },
+     "gate": false
+    },
+    "disp50": {
+     "ssim": 0.589012,
+     "delta": 0.0,
+     "edge_retention": 1.0,
+     "coverage": 0.9478829932757911,
+     "conf": {
+      "tp": 0,
+      "fn": 0,
+      "fp": 0,
+      "tn": 50,
+      "recall": 0.0,
+      "fp_rate": 0.0
+     },
+     "gate": false
+    }
+   }
+  }
+ },
+ "sat_lum50_grad": {
+  "balanced": {
+   "thresholds_signed": [
+    -0.04401169251650572,
+    0.3630882427096367,
+    0.021846088115125895
+   ],
+   "dev_conf": {
+    "tp": 130,
+    "fn": 0,
+    "fp": 7,
+    "tn": 416,
+    "recall": 1.0,
+    "fp_rate": 0.016548463356973995
+   },
+   "town_cv": {
+    "town10": {
+     "tp": 54,
+     "fn": 0,
+     "fp": 74,
+     "tn": 136,
+     "recall": 1.0,
+     "fp_rate": 0.3523809523809524
+    },
+    "town12": {
+     "tp": 0,
+     "fn": 76,
+     "fp": 0,
+     "tn": 213,
+     "recall": 0.0,
+     "fp_rate": 0.0
+    }
+   },
+   "downstream": {
+    "eval15": {
+     "ssim": 0.6341466666666666,
+     "delta": 0.010186666666666566,
+     "edge_retention": 0.9588325346112884,
+     "coverage": 0.9321167361661804,
+     "conf": {
+      "tp": 6,
+      "fn": 0,
+      "fp": 0,
+      "tn": 9,
+      "recall": 1.0,
+      "fp_rate": 0.0
+     },
+     "gate": true
+    },
+    "val29": {
+     "ssim": 0.6675137931034484,
+     "delta": 0.0013000000000000789,
+     "edge_retention": 0.9446585330753611,
+     "coverage": 0.9049573468952977,
+     "conf": {
+      "tp": 6,
+      "fn": 0,
+      "fp": 0,
+      "tn": 23,
+      "recall": 1.0,
+      "fp_rate": 0.0
+     },
+     "gate": false
+    },
+    "disp50": {
+     "ssim": 0.589012,
+     "delta": 0.0,
+     "edge_retention": 1.0,
+     "coverage": 0.9478829932757911,
+     "conf": {
+      "tp": 0,
+      "fn": 0,
+      "fp": 0,
+      "tn": 50,
+      "recall": 0.0,
+      "fp_rate": 0.0
+     },
+     "gate": false
+    }
+   }
+  },
+  "cost": {
+   "thresholds_signed": [
+    -0.04401169251650572,
+    0.3630882427096367,
+    0.021846088115125895
+   ],
+   "dev_conf": {
+    "tp": 130,
+    "fn": 0,
+    "fp": 7,
+    "tn": 416,
+    "recall": 1.0,
+    "fp_rate": 0.016548463356973995
+   },
+   "town_cv": {
+    "town10": {
+     "tp": 54,
+     "fn": 0,
+     "fp": 74,
+     "tn": 136,
+     "recall": 1.0,
+     "fp_rate": 0.3523809523809524
+    },
+    "town12": {
+     "tp": 0,
+     "fn": 76,
+     "fp": 0,
+     "tn": 213,
+     "recall": 0.0,
+     "fp_rate": 0.0
+    }
+   },
+   "downstream": {
+    "eval15": {
+     "ssim": 0.6341466666666666,
+     "delta": 0.010186666666666566,
+     "edge_retention": 0.9588325346112884,
+     "coverage": 0.9321167361661804,
+     "conf": {
+      "tp": 6,
+      "fn": 0,
+      "fp": 0,
+      "tn": 9,
+      "recall": 1.0,
+      "fp_rate": 0.0
+     },
+     "gate": true
+    },
+    "val29": {
+     "ssim": 0.6675137931034484,
+     "delta": 0.0013000000000000789,
+     "edge_retention": 0.9446585330753611,
+     "coverage": 0.9049573468952977,
+     "conf": {
+      "tp": 6,
+      "fn": 0,
+      "fp": 0,
+      "tn": 23,
+      "recall": 1.0,
+      "fp_rate": 0.0
+     },
+     "gate": false
+    },
+    "disp50": {
+     "ssim": 0.589012,
+     "delta": 0.0,
+     "edge_retention": 1.0,
+     "coverage": 0.9478829932757911,
+     "conf": {
+      "tp": 0,
+      "fn": 0,
+      "fp": 0,
+      "tn": 50,
+      "recall": 0.0,
+      "fp_rate": 0.0
+     },
+     "gate": false
+    }
+   }
+  },
+  "recall90": {
+   "thresholds_signed": [
+    -0.04401169251650572,
+    0.3630882427096367,
+    0.021846088115125895
+   ],
+   "dev_conf": {
+    "tp": 130,
+    "fn": 0,
+    "fp": 7,
+    "tn": 416,
+    "recall": 1.0,
+    "fp_rate": 0.016548463356973995
+   },
+   "town_cv": {
+    "town10": {
+     "tp": 54,
+     "fn": 0,
+     "fp": 74,
+     "tn": 136,
+     "recall": 1.0,
+     "fp_rate": 0.3523809523809524
+    },
+    "town12": {
+     "tp": 0,
+     "fn": 76,
+     "fp": 0,
+     "tn": 213,
+     "recall": 0.0,
+     "fp_rate": 0.0
+    }
+   },
+   "downstream": {
+    "eval15": {
+     "ssim": 0.6341466666666666,
+     "delta": 0.010186666666666566,
+     "edge_retention": 0.9588325346112884,
+     "coverage": 0.9321167361661804,
+     "conf": {
+      "tp": 6,
+      "fn": 0,
+      "fp": 0,
+      "tn": 9,
+      "recall": 1.0,
+      "fp_rate": 0.0
+     },
+     "gate": true
+    },
+    "val29": {
+     "ssim": 0.6675137931034484,
+     "delta": 0.0013000000000000789,
+     "edge_retention": 0.9446585330753611,
+     "coverage": 0.9049573468952977,
+     "conf": {
+      "tp": 6,
+      "fn": 0,
+      "fp": 0,
+      "tn": 23,
+      "recall": 1.0,
+      "fp_rate": 0.0
+     },
+     "gate": false
+    },
+    "disp50": {
+     "ssim": 0.589012,
+     "delta": 0.0,
+     "edge_retention": 1.0,
+     "coverage": 0.9478829932757911,
+     "conf": {
+      "tp": 0,
+      "fn": 0,
+      "fp": 0,
+      "tn": 50,
+      "recall": 0.0,
+      "fp_rate": 0.0
+     },
+     "gate": false
+    }
+   }
+  }
+ },
+ "sat_and_lummean": {
+  "balanced": {
+   "thresholds_signed": [
+    -0.04401169251650572,
+    0.40583062171936035
+   ],
+   "dev_conf": {
+    "tp": 130,
+    "fn": 0,
+    "fp": 37,
+    "tn": 386,
+    "recall": 1.0,
+    "fp_rate": 0.08747044917257683
+   },
+   "town_cv": {
+    "town10": {
+     "tp": 47,
+     "fn": 7,
+     "fp": 74,
+     "tn": 136,
+     "recall": 0.8703703703703703,
+     "fp_rate": 0.3523809523809524
+    },
+    "town12": {
+     "tp": 76,
+     "fn": 0,
+     "fp": 0,
+     "tn": 213,
+     "recall": 1.0,
+     "fp_rate": 0.0
+    }
+   },
+   "downstream": {
+    "eval15": {
+     "ssim": 0.6341466666666666,
+     "delta": 0.010186666666666566,
+     "edge_retention": 0.9588325346112884,
+     "coverage": 0.9321167361661804,
+     "conf": {
+      "tp": 6,
+      "fn": 0,
+      "fp": 0,
+      "tn": 9,
+      "recall": 1.0,
+      "fp_rate": 0.0
+     },
+     "gate": true
+    },
+    "val29": {
+     "ssim": 0.6674551724137932,
+     "delta": 0.0012413793103448478,
+     "edge_retention": 0.9373670829402453,
+     "coverage": 0.9060797702547575,
+     "conf": {
+      "tp": 6,
+      "fn": 0,
+      "fp": 1,
+      "tn": 22,
+      "recall": 1.0,
+      "fp_rate": 0.043478260869565216
+     },
+     "gate": false
+    },
+    "disp50": {
+     "ssim": 0.589012,
+     "delta": 0.0,
+     "edge_retention": 1.0,
+     "coverage": 0.9478829932757911,
+     "conf": {
+      "tp": 0,
+      "fn": 0,
+      "fp": 0,
+      "tn": 50,
+      "recall": 0.0,
+      "fp_rate": 0.0
+     },
+     "gate": false
+    }
+   }
+  },
+  "cost": {
+   "thresholds_signed": [
+    -0.04401169251650572,
+    0.40583062171936035
+   ],
+   "dev_conf": {
+    "tp": 130,
+    "fn": 0,
+    "fp": 37,
+    "tn": 386,
+    "recall": 1.0,
+    "fp_rate": 0.08747044917257683
+   },
+   "town_cv": {
+    "town10": {
+     "tp": 47,
+     "fn": 7,
+     "fp": 74,
+     "tn": 136,
+     "recall": 0.8703703703703703,
+     "fp_rate": 0.3523809523809524
+    },
+    "town12": {
+     "tp": 76,
+     "fn": 0,
+     "fp": 0,
+     "tn": 213,
+     "recall": 1.0,
+     "fp_rate": 0.0
+    }
+   },
+   "downstream": {
+    "eval15": {
+     "ssim": 0.6341466666666666,
+     "delta": 0.010186666666666566,
+     "edge_retention": 0.9588325346112884,
+     "coverage": 0.9321167361661804,
+     "conf": {
+      "tp": 6,
+      "fn": 0,
+      "fp": 0,
+      "tn": 9,
+      "recall": 1.0,
+      "fp_rate": 0.0
+     },
+     "gate": true
+    },
+    "val29": {
+     "ssim": 0.6674551724137932,
+     "delta": 0.0012413793103448478,
+     "edge_retention": 0.9373670829402453,
+     "coverage": 0.9060797702547575,
+     "conf": {
+      "tp": 6,
+      "fn": 0,
+      "fp": 1,
+      "tn": 22,
+      "recall": 1.0,
+      "fp_rate": 0.043478260869565216
+     },
+     "gate": false
+    },
+    "disp50": {
+     "ssim": 0.589012,
+     "delta": 0.0,
+     "edge_retention": 1.0,
+     "coverage": 0.9478829932757911,
+     "conf": {
+      "tp": 0,
+      "fn": 0,
+      "fp": 0,
+      "tn": 50,
+      "recall": 0.0,
+      "fp_rate": 0.0
+     },
+     "gate": false
+    }
+   }
+  },
+  "recall90": {
+   "thresholds_signed": [
+    -0.04401169251650572,
+    0.4090963304042816
+   ],
+   "dev_conf": {
+    "tp": 122,
+    "fn": 8,
+    "fp": 18,
+    "tn": 405,
+    "recall": 0.9384615384615385,
+    "fp_rate": 0.0425531914893617
+   },
+   "town_cv": {
+    "town10": {
+     "tp": 0,
+     "fn": 54,
+     "fp": 0,
+     "tn": 210,
+     "recall": 0.0,
+     "fp_rate": 0.0
+    },
+    "town12": {
+     "tp": 76,
+     "fn": 0,
+     "fp": 0,
+     "tn": 213,
+     "recall": 1.0,
+     "fp_rate": 0.0
+    }
+   },
+   "downstream": {
+    "eval15": {
+     "ssim": 0.6341466666666666,
+     "delta": 0.010186666666666566,
+     "edge_retention": 0.9588325346112884,
+     "coverage": 0.9321167361661804,
+     "conf": {
+      "tp": 6,
+      "fn": 0,
+      "fp": 0,
+      "tn": 9,
+      "recall": 1.0,
+      "fp_rate": 0.0
+     },
+     "gate": true
+    },
+    "val29": {
+     "ssim": 0.666893103448276,
+     "delta": 0.0006793103448277105,
+     "edge_retention": 0.9538048257887078,
+     "coverage": 0.903576321060771,
+     "conf": {
+      "tp": 5,
+      "fn": 1,
+      "fp": 0,
+      "tn": 23,
+      "recall": 0.8333333333333334,
+      "fp_rate": 0.0
+     },
+     "gate": false
+    },
+    "disp50": {
+     "ssim": 0.589012,
+     "delta": 0.0,
+     "edge_retention": 1.0,
+     "coverage": 0.9478829932757911,
+     "conf": {
+      "tp": 0,
+      "fn": 0,
+      "fp": 0,
+      "tn": 50,
+      "recall": 0.0,
+      "fp_rate": 0.0
+     },
+     "gate": false
+    }
+   }
+  }
+ },
+ "dark_and_lum50": {
+  "balanced": {
+   "thresholds_signed": [
+    -0.03188541666666667,
+    0.3630882427096367
+   ],
+   "dev_conf": {
+    "tp": 130,
+    "fn": 0,
+    "fp": 97,
+    "tn": 326,
+    "recall": 1.0,
+    "fp_rate": 0.2293144208037825
+   },
+   "town_cv": {
+    "town10": {
+     "tp": 4,
+     "fn": 50,
+     "fp": 66,
+     "tn": 144,
+     "recall": 0.07407407407407407,
+     "fp_rate": 0.3142857142857143
+    },
+    "town12": {
+     "tp": 76,
+     "fn": 0,
+     "fp": 90,
+     "tn": 123,
+     "recall": 1.0,
+     "fp_rate": 0.4225352112676056
+    }
+   },
+   "downstream": {
+    "eval15": {
+     "ssim": 0.6326533333333334,
+     "delta": 0.00869333333333333,
+     "edge_retention": 0.8722044728434507,
+     "coverage": 0.9479875030486327,
+     "conf": {
+      "tp": 6,
+      "fn": 0,
+      "fp": 6,
+      "tn": 3,
+      "recall": 1.0,
+      "fp_rate": 0.6666666666666666
+     },
+     "gate": false
+    },
+    "val29": {
+     "ssim": 0.6670551724137932,
+     "delta": 0.0008413793103448919,
+     "edge_retention": 0.9190105374246472,
+     "coverage": 0.911670135442005,
+     "conf": {
+      "tp": 6,
+      "fn": 0,
+      "fp": 5,
+      "tn": 18,
+      "recall": 1.0,
+      "fp_rate": 0.21739130434782608
+     },
+     "gate": false
+    },
+    "disp50": {
+     "ssim": 0.589012,
+     "delta": 0.0,
+     "edge_retention": 1.0,
+     "coverage": 0.9478829932757911,
+     "conf": {
+      "tp": 0,
+      "fn": 0,
+      "fp": 0,
+      "tn": 50,
+      "recall": 0.0,
+      "fp_rate": 0.0
+     },
+     "gate": false
+    }
+   }
+  },
+  "cost": {
+   "thresholds_signed": [
+    -0.03188541666666667,
+    0.3630882427096367
+   ],
+   "dev_conf": {
+    "tp": 130,
+    "fn": 0,
+    "fp": 97,
+    "tn": 326,
+    "recall": 1.0,
+    "fp_rate": 0.2293144208037825
+   },
+   "town_cv": {
+    "town10": {
+     "tp": 4,
+     "fn": 50,
+     "fp": 66,
+     "tn": 144,
+     "recall": 0.07407407407407407,
+     "fp_rate": 0.3142857142857143
+    },
+    "town12": {
+     "tp": 76,
+     "fn": 0,
+     "fp": 90,
+     "tn": 123,
+     "recall": 1.0,
+     "fp_rate": 0.4225352112676056
+    }
+   },
+   "downstream": {
+    "eval15": {
+     "ssim": 0.6326533333333334,
+     "delta": 0.00869333333333333,
+     "edge_retention": 0.8722044728434507,
+     "coverage": 0.9479875030486327,
+     "conf": {
+      "tp": 6,
+      "fn": 0,
+      "fp": 6,
+      "tn": 3,
+      "recall": 1.0,
+      "fp_rate": 0.6666666666666666
+     },
+     "gate": false
+    },
+    "val29": {
+     "ssim": 0.6670551724137932,
+     "delta": 0.0008413793103448919,
+     "edge_retention": 0.9190105374246472,
+     "coverage": 0.911670135442005,
+     "conf": {
+      "tp": 6,
+      "fn": 0,
+      "fp": 5,
+      "tn": 18,
+      "recall": 1.0,
+      "fp_rate": 0.21739130434782608
+     },
+     "gate": false
+    },
+    "disp50": {
+     "ssim": 0.589012,
+     "delta": 0.0,
+     "edge_retention": 1.0,
+     "coverage": 0.9478829932757911,
+     "conf": {
+      "tp": 0,
+      "fn": 0,
+      "fp": 0,
+      "tn": 50,
+      "recall": 0.0,
+      "fp_rate": 0.0
+     },
+     "gate": false
+    }
+   }
+  },
+  "recall90": {
+   "thresholds_signed": [
+    -0.03188541666666667,
+    0.3630882427096367
+   ],
+   "dev_conf": {
+    "tp": 130,
+    "fn": 0,
+    "fp": 97,
+    "tn": 326,
+    "recall": 1.0,
+    "fp_rate": 0.2293144208037825
+   },
+   "town_cv": {
+    "town10": {
+     "tp": 4,
+     "fn": 50,
+     "fp": 66,
+     "tn": 144,
+     "recall": 0.07407407407407407,
+     "fp_rate": 0.3142857142857143
+    },
+    "town12": {
+     "tp": 76,
+     "fn": 0,
+     "fp": 90,
+     "tn": 123,
+     "recall": 1.0,
+     "fp_rate": 0.4225352112676056
+    }
+   },
+   "downstream": {
+    "eval15": {
+     "ssim": 0.6326533333333334,
+     "delta": 0.00869333333333333,
+     "edge_retention": 0.8722044728434507,
+     "coverage": 0.9479875030486327,
+     "conf": {
+      "tp": 6,
+      "fn": 0,
+      "fp": 6,
+      "tn": 3,
+      "recall": 1.0,
+      "fp_rate": 0.6666666666666666
+     },
+     "gate": false
+    },
+    "val29": {
+     "ssim": 0.6670551724137932,
+     "delta": 0.0008413793103448919,
+     "edge_retention": 0.9190105374246472,
+     "coverage": 0.911670135442005,
+     "conf": {
+      "tp": 6,
+      "fn": 0,
+      "fp": 5,
+      "tn": 18,
+      "recall": 1.0,
+      "fp_rate": 0.21739130434782608
+     },
+     "gate": false
+    },
+    "disp50": {
+     "ssim": 0.589012,
+     "delta": 0.0,
+     "edge_retention": 1.0,
+     "coverage": 0.9478829932757911,
+     "conf": {
+      "tp": 0,
+      "fn": 0,
+      "fp": 0,
+      "tn": 50,
+      "recall": 0.0,
+      "fp_rate": 0.0
+     },
+     "gate": false
+    }
+   }
+  }
+ },
+ "sat_and_bright": {
+  "balanced": {
+   "thresholds_signed": [
+    -0.04401169251650572,
+    0.011818576388888889
+   ],
+   "dev_conf": {
+    "tp": 130,
+    "fn": 0,
+    "fp": 7,
+    "tn": 416,
+    "recall": 1.0,
+    "fp_rate": 0.016548463356973995
+   },
+   "town_cv": {
+    "town10": {
+     "tp": 47,
+     "fn": 7,
+     "fp": 33,
+     "tn": 177,
+     "recall": 0.8703703703703703,
+     "fp_rate": 0.15714285714285714
+    },
+    "town12": {
+     "tp": 76,
+     "fn": 0,
+     "fp": 0,
+     "tn": 213,
+     "recall": 1.0,
+     "fp_rate": 0.0
+    }
+   },
+   "downstream": {
+    "eval15": {
+     "ssim": 0.6323266666666666,
+     "delta": 0.008366666666666522,
+     "edge_retention": 0.9639909478168264,
+     "coverage": 0.9298966822546443,
+     "conf": {
+      "tp": 5,
+      "fn": 1,
+      "fp": 0,
+      "tn": 9,
+      "recall": 0.8333333333333334,
+      "fp_rate": 0.0
+     },
+     "gate": false
+    },
+    "val29": {
+     "ssim": 0.6675137931034484,
+     "delta": 0.0013000000000000789,
+     "edge_retention": 0.9446585330753611,
+     "coverage": 0.9049573468952977,
+     "conf": {
+      "tp": 6,
+      "fn": 0,
+      "fp": 0,
+      "tn": 23,
+      "recall": 1.0,
+      "fp_rate": 0.0
+     },
+     "gate": false
+    },
+    "disp50": {
+     "ssim": 0.589012,
+     "delta": 0.0,
+     "edge_retention": 1.0,
+     "coverage": 0.9478829932757911,
+     "conf": {
+      "tp": 0,
+      "fn": 0,
+      "fp": 0,
+      "tn": 50,
+      "recall": 0.0,
+      "fp_rate": 0.0
+     },
+     "gate": false
+    }
+   }
+  },
+  "cost": {
+   "thresholds_signed": [
+    -0.04401169251650572,
+    0.011818576388888889
+   ],
+   "dev_conf": {
+    "tp": 130,
+    "fn": 0,
+    "fp": 7,
+    "tn": 416,
+    "recall": 1.0,
+    "fp_rate": 0.016548463356973995
+   },
+   "town_cv": {
+    "town10": {
+     "tp": 47,
+     "fn": 7,
+     "fp": 33,
+     "tn": 177,
+     "recall": 0.8703703703703703,
+     "fp_rate": 0.15714285714285714
+    },
+    "town12": {
+     "tp": 76,
+     "fn": 0,
+     "fp": 0,
+     "tn": 213,
+     "recall": 1.0,
+     "fp_rate": 0.0
+    }
+   },
+   "downstream": {
+    "eval15": {
+     "ssim": 0.6323266666666666,
+     "delta": 0.008366666666666522,
+     "edge_retention": 0.9639909478168264,
+     "coverage": 0.9298966822546443,
+     "conf": {
+      "tp": 5,
+      "fn": 1,
+      "fp": 0,
+      "tn": 9,
+      "recall": 0.8333333333333334,
+      "fp_rate": 0.0
+     },
+     "gate": false
+    },
+    "val29": {
+     "ssim": 0.6675137931034484,
+     "delta": 0.0013000000000000789,
+     "edge_retention": 0.9446585330753611,
+     "coverage": 0.9049573468952977,
+     "conf": {
+      "tp": 6,
+      "fn": 0,
+      "fp": 0,
+      "tn": 23,
+      "recall": 1.0,
+      "fp_rate": 0.0
+     },
+     "gate": false
+    },
+    "disp50": {
+     "ssim": 0.589012,
+     "delta": 0.0,
+     "edge_retention": 1.0,
+     "coverage": 0.9478829932757911,
+     "conf": {
+      "tp": 0,
+      "fn": 0,
+      "fp": 0,
+      "tn": 50,
+      "recall": 0.0,
+      "fp_rate": 0.0
+     },
+     "gate": false
+    }
+   }
+  },
+  "recall90": {
+   "thresholds_signed": [
+    -0.04401169251650572,
+    0.011818576388888889
+   ],
+   "dev_conf": {
+    "tp": 130,
+    "fn": 0,
+    "fp": 7,
+    "tn": 416,
+    "recall": 1.0,
+    "fp_rate": 0.016548463356973995
+   },
+   "town_cv": {
+    "town10": {
+     "tp": 47,
+     "fn": 7,
+     "fp": 33,
+     "tn": 177,
+     "recall": 0.8703703703703703,
+     "fp_rate": 0.15714285714285714
+    },
+    "town12": {
+     "tp": 76,
+     "fn": 0,
+     "fp": 0,
+     "tn": 213,
+     "recall": 1.0,
+     "fp_rate": 0.0
+    }
+   },
+   "downstream": {
+    "eval15": {
+     "ssim": 0.6323266666666666,
+     "delta": 0.008366666666666522,
+     "edge_retention": 0.9639909478168264,
+     "coverage": 0.9298966822546443,
+     "conf": {
+      "tp": 5,
+      "fn": 1,
+      "fp": 0,
+      "tn": 9,
+      "recall": 0.8333333333333334,
+      "fp_rate": 0.0
+     },
+     "gate": false
+    },
+    "val29": {
+     "ssim": 0.6675137931034484,
+     "delta": 0.0013000000000000789,
+     "edge_retention": 0.9446585330753611,
+     "coverage": 0.9049573468952977,
+     "conf": {
+      "tp": 6,
+      "fn": 0,
+      "fp": 0,
+      "tn": 23,
+      "recall": 1.0,
+      "fp_rate": 0.0
+     },
+     "gate": false
+    },
+    "disp50": {
+     "ssim": 0.589012,
+     "delta": 0.0,
+     "edge_retention": 1.0,
+     "coverage": 0.9478829932757911,
+     "conf": {
+      "tp": 0,
+      "fn": 0,
+      "fp": 0,
+      "tn": 50,
+      "recall": 0.0,
+      "fp_rate": 0.0
+     },
+     "gate": false
+    }
+   }
+  }
+ },
+ "sat_lum90_grad": {
+  "balanced": {
+   "thresholds_signed": [
+    -0.04401169251650572,
+    0.6559181600809096,
+    0.021846088115125895
+   ],
+   "dev_conf": {
+    "tp": 130,
+    "fn": 0,
+    "fp": 7,
+    "tn": 416,
+    "recall": 1.0,
+    "fp_rate": 0.016548463356973995
+   },
+   "town_cv": {
+    "town10": {
+     "tp": 54,
+     "fn": 0,
+     "fp": 74,
+     "tn": 136,
+     "recall": 1.0,
+     "fp_rate": 0.3523809523809524
+    },
+    "town12": {
+     "tp": 0,
+     "fn": 76,
+     "fp": 0,
+     "tn": 213,
+     "recall": 0.0,
+     "fp_rate": 0.0
+    }
+   },
+   "downstream": {
+    "eval15": {
+     "ssim": 0.6341466666666666,
+     "delta": 0.010186666666666566,
+     "edge_retention": 0.9588325346112884,
+     "coverage": 0.9321167361661804,
+     "conf": {
+      "tp": 6,
+      "fn": 0,
+      "fp": 0,
+      "tn": 9,
+      "recall": 1.0,
+      "fp_rate": 0.0
+     },
+     "gate": true
+    },
+    "val29": {
+     "ssim": 0.6675137931034484,
+     "delta": 0.0013000000000000789,
+     "edge_retention": 0.9446585330753611,
+     "coverage": 0.9049573468952977,
+     "conf": {
+      "tp": 6,
+      "fn": 0,
+      "fp": 0,
+      "tn": 23,
+      "recall": 1.0,
+      "fp_rate": 0.0
+     },
+     "gate": false
+    },
+    "disp50": {
+     "ssim": 0.589012,
+     "delta": 0.0,
+     "edge_retention": 1.0,
+     "coverage": 0.9478829932757911,
+     "conf": {
+      "tp": 0,
+      "fn": 0,
+      "fp": 0,
+      "tn": 50,
+      "recall": 0.0,
+      "fp_rate": 0.0
+     },
+     "gate": false
+    }
+   }
+  },
+  "cost": {
+   "thresholds_signed": [
+    -0.04401169251650572,
+    0.6559181600809096,
+    0.021846088115125895
+   ],
+   "dev_conf": {
+    "tp": 130,
+    "fn": 0,
+    "fp": 7,
+    "tn": 416,
+    "recall": 1.0,
+    "fp_rate": 0.016548463356973995
+   },
+   "town_cv": {
+    "town10": {
+     "tp": 54,
+     "fn": 0,
+     "fp": 74,
+     "tn": 136,
+     "recall": 1.0,
+     "fp_rate": 0.3523809523809524
+    },
+    "town12": {
+     "tp": 0,
+     "fn": 76,
+     "fp": 0,
+     "tn": 213,
+     "recall": 0.0,
+     "fp_rate": 0.0
+    }
+   },
+   "downstream": {
+    "eval15": {
+     "ssim": 0.6341466666666666,
+     "delta": 0.010186666666666566,
+     "edge_retention": 0.9588325346112884,
+     "coverage": 0.9321167361661804,
+     "conf": {
+      "tp": 6,
+      "fn": 0,
+      "fp": 0,
+      "tn": 9,
+      "recall": 1.0,
+      "fp_rate": 0.0
+     },
+     "gate": true
+    },
+    "val29": {
+     "ssim": 0.6675137931034484,
+     "delta": 0.0013000000000000789,
+     "edge_retention": 0.9446585330753611,
+     "coverage": 0.9049573468952977,
+     "conf": {
+      "tp": 6,
+      "fn": 0,
+      "fp": 0,
+      "tn": 23,
+      "recall": 1.0,
+      "fp_rate": 0.0
+     },
+     "gate": false
+    },
+    "disp50": {
+     "ssim": 0.589012,
+     "delta": 0.0,
+     "edge_retention": 1.0,
+     "coverage": 0.9478829932757911,
+     "conf": {
+      "tp": 0,
+      "fn": 0,
+      "fp": 0,
+      "tn": 50,
+      "recall": 0.0,
+      "fp_rate": 0.0
+     },
+     "gate": false
+    }
+   }
+  },
+  "recall90": {
+   "thresholds_signed": [
+    -0.04401169251650572,
+    0.6559181600809096,
+    0.021846088115125895
+   ],
+   "dev_conf": {
+    "tp": 130,
+    "fn": 0,
+    "fp": 7,
+    "tn": 416,
+    "recall": 1.0,
+    "fp_rate": 0.016548463356973995
+   },
+   "town_cv": {
+    "town10": {
+     "tp": 54,
+     "fn": 0,
+     "fp": 74,
+     "tn": 136,
+     "recall": 1.0,
+     "fp_rate": 0.3523809523809524
+    },
+    "town12": {
+     "tp": 0,
+     "fn": 76,
+     "fp": 0,
+     "tn": 213,
+     "recall": 0.0,
+     "fp_rate": 0.0
+    }
+   },
+   "downstream": {
+    "eval15": {
+     "ssim": 0.6341466666666666,
+     "delta": 0.010186666666666566,
+     "edge_retention": 0.9588325346112884,
+     "coverage": 0.9321167361661804,
+     "conf": {
+      "tp": 6,
+      "fn": 0,
+      "fp": 0,
+      "tn": 9,
+      "recall": 1.0,
+      "fp_rate": 0.0
+     },
+     "gate": true
+    },
+    "val29": {
+     "ssim": 0.6675137931034484,
+     "delta": 0.0013000000000000789,
+     "edge_retention": 0.9446585330753611,
+     "coverage": 0.9049573468952977,
+     "conf": {
+      "tp": 6,
+      "fn": 0,
+      "fp": 0,
+      "tn": 23,
+      "recall": 1.0,
+      "fp_rate": 0.0
+     },
+     "gate": false
+    },
+    "disp50": {
+     "ssim": 0.589012,
+     "delta": 0.0,
+     "edge_retention": 1.0,
+     "coverage": 0.9478829932757911,
+     "conf": {
+      "tp": 0,
+      "fn": 0,
+      "fp": 0,
+      "tn": 50,
+      "recall": 0.0,
+      "fp_rate": 0.0
+     },
+     "gate": false
+    }
+   }
+  }
+ }
+}
