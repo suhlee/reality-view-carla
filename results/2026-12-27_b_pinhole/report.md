@@ -79,3 +79,39 @@ keyword argument 'control_mode'` — 설치된 diffusers 버전의 Union
   eval-controlnet,eval-adapter,eval-*-disp50,media},
   b_pin_components.py, pin_collect.py, pin_b_dataset.py,
   pin_geom.py, b_pin_media.py, b-pin-pipeline.sh/.log
+
+## Union 재평가 완료 (2026-12-27 13:44–14:41 KST, 메인)
+
+plain 해석: Union(여러 조건 종류를 한 부품으로 받는 ControlNet 변형)은
+기존 ControlNet보다 나빴다. 대표15 SSIM **0.3976**으로 ControlNet
+0.4291보다 **−0.0315**, T2I-Adapter 0.4087보다도 −0.0111 낮다.
+표시50도 0.3558로 ControlNet 0.3779보다 −0.0221 낮다.
+부품 교체 근거 없음, 기존 ControlNet 유지가 확정됐다.
+
+| 부품 | 대표15 SSIM | PSNR | 엣지 F1 | 색상 상관 | 표시50 SSIM | 표시50 엣지 |
+|---|---:|---:|---:|---:|---:|---:|
+| ControlNet (기존) | **0.4291** | 16.21 | 0.3253 | 0.7298 | **0.3779** | 0.3842 |
+| T2I-Adapter | 0.4087 | 15.60 | 0.2983 | 0.5836 | 0.3606 | 0.3889 |
+| ControlNet-Union | 0.3976 | 15.91 | 0.3539 | 0.7021 | 0.3558 | 0.3972 |
+
+- 같은 데이터(train 342쌍)·같은 예산(2,736스텝, LoRA rank16 lr2e-4)·
+  같은 평가(대표15/표시50, cond0.6, seed0, 20스텝). Union 학습은
+  10:30–11:28 완료(loss 0.2254→0.0698), 평가는 장치 오류 수정 후
+  13:44–14:41 재실행해 eval/disp/media 모두 exit=0.
+- 사진으로도 Union은 자차 한 대는 유지하지만(Adapter의 복제 없음)
+  도로 폭·차선 배치가 정답과 더 어긋나고, 엣지 F1만 셋 중 가장
+  높다(선은 또렷한데 위치가 틀린 형태).
+- 장치 오류 원인과 수정: sequential CPU offload에서 Union의
+  transformer_layes 안 MultiheadAttention이 out_proj 서브모듈을
+  직접 호출하지 않아 그 가중치가 meta 장치에 남았다
+  (`Tensor on device meta is not on the expected device cuda:0`).
+  model CPU offload는 controlnet+unet 동시 상주로 8GiB에서 OOM.
+  수정은 sequential offload 후 작은(320차원) transformer 층과
+  task_embedding만 저장 가중치로 복원해 GPU에 고정하는 방식
+  (`b_pin_components.py` cmd_eval union 분기).
+- 미디어: contact_sheet_union.jpg (GT|BEV윤곽|ControlNet|Adapter|
+  Union, 6행), gt_vs_bpin_union.mp4 (GT|Union 2분할 표시50,
+  h264 1024×288 5fps 50프레임), union_summary.json.
+- 최종 의견: B안 핀홀 부품 비교는 ControlNet 유지로 종결.
+  Union·Adapter 모두 교체 근거 없음. 남은 B안 보완은 색 조건
+  (별도 실험)과 어안 동일 평가셋 비교뿐이다.

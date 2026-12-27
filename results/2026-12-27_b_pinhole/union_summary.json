@@ -1,0 +1,50 @@
+{
+  "union_eval15": {
+    "ssim_gt": 0.3976,
+    "psnr_gt": 15.91,
+    "edge_f1_gt": 0.3539,
+    "hist_corr_gt": 0.7021,
+    "ssim_bev": 0.3568,
+    "n": 15
+  },
+  "union_disp50": {
+    "ssim_gt": 0.3558,
+    "psnr_gt": 15.2464,
+    "edge_f1_gt": 0.3972,
+    "hist_corr_gt": 0.5907,
+    "ssim_bev": 0.3185,
+    "n": 50
+  },
+  "controlnet_eval15": {
+    "ssim_gt": 0.4291,
+    "psnr_gt": 16.2127,
+    "edge_f1_gt": 0.3253,
+    "hist_corr_gt": 0.7298,
+    "ssim_bev": 0.3882,
+    "n": 15
+  },
+  "controlnet_disp50": {
+    "ssim_gt": 0.3779,
+    "psnr_gt": 15.8606,
+    "edge_f1_gt": 0.3842,
+    "hist_corr_gt": 0.5101,
+    "ssim_bev": 0.3393,
+    "n": 50
+  },
+  "adapter_eval15": {
+    "ssim_gt": 0.4087,
+    "psnr_gt": 15.5953,
+    "edge_f1_gt": 0.2983,
+    "hist_corr_gt": 0.5836,
+    "ssim_bev": 0.3758,
+    "n": 15
+  },
+  "adapter_disp50": {
+    "ssim_gt": 0.3606,
+    "psnr_gt": 14.3286,
+    "edge_f1_gt": 0.3889,
+    "hist_corr_gt": 0.6805,
+    "ssim_bev": 0.3249,
+    "n": 50
+  }
+}

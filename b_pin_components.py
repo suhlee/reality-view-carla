@@ -237,7 +237,30 @@ def cmd_eval(args):
     sd = load_file(os.path.join(args.lora, "adapter_model.safetensors"))
     set_peft_model_state_dict(pipe.unet, sd)
     pipe.unet = pipe.unet.half()
-    pipe.enable_sequential_cpu_offload(); pipe.vae.enable_tiling()
+    if args.kind == "union":
+        # Sequential offload leaves Union transformer_layes params on meta:
+        # MultiheadAttention calls F.multi_head_attention_forward directly,
+        # so attn.out_proj (a submodule) is never called and its hook never
+        # materializes it (RuntimeError: Tensor on device meta ... cuda:0).
+        # Model offload OOMs on 8GiB (controlnet+unet co-resident).
+        # Fix: sequential offload, then pin the tiny (320-dim) transformer
+        # layers and the root task_embedding parameter on GPU with their
+        # saved weights restored.
+        from accelerate.hooks import remove_hook_from_module
+        tl_state = {k: v.detach().cpu().clone() for k, v in
+                    pipe.controlnet.transformer_layes.state_dict().items()}
+        task_emb = pipe.controlnet.task_embedding.detach().cpu().clone()
+        pipe.enable_sequential_cpu_offload()
+        remove_hook_from_module(pipe.controlnet.transformer_layes,
+                                recurse=True)
+        pipe.controlnet.transformer_layes.load_state_dict(tl_state,
+                                                         assign=True)
+        pipe.controlnet.transformer_layes.to("cuda", torch.float16)
+        pipe.controlnet.task_embedding = torch.nn.Parameter(
+            task_emb.cuda().half(), requires_grad=False)
+    else:
+        pipe.enable_sequential_cpu_offload()
+    pipe.vae.enable_tiling()
     pipe.enable_attention_slicing()
     results = []
     for pair in pairs:
@@ -258,7 +281,7 @@ def cmd_eval(args):
             img = pipe(image=canny, adapter_conditioning_scale=args.cond_scale,
                        **kw).images[0]
         else:
-            img = pipe(image=[canny], control_mode=[3],
+            img = pipe(control_image=[canny], control_mode=[3],
                        controlnet_conditioning_scale=args.cond_scale,
                        **kw).images[0]
         img.save(os.path.join(args.out, f"{pair['id']}_after.png"))
