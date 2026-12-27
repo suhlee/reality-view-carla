@@ -1,0 +1,194 @@
+{
+ "rule": "sat_p50 <= 0.0440 AND lum_p50 >= 0.3631",
+ "dev_conf": {
+  "tp": 130,
+  "fn": 0,
+  "fp": 6,
+  "tn": 417,
+  "recall": 1.0,
+  "fp_rate": 0.014184397163120567
+ },
+ "dev_conf_smooth": {
+  "tp": 130,
+  "fn": 0,
+  "fp": 4,
+  "tn": 419,
+  "recall": 1.0,
+  "fp_rate": 0.009456264775413711
+ },
+ "per_run": {
+  "town10_clear": {
+   "n": 53,
+   "rain": 0,
+   "pred_rain": 0,
+   "pred_rain_smooth": 0
+  },
+  "town10_cloudy": {
+   "n": 78,
+   "rain": 0,
+   "pred_rain": 6,
+   "pred_rain_smooth": 4
+  },
+  "town10_disp": {
+   "n": 110,
+   "rain": 0,
+   "pred_rain": 0,
+   "pred_rain_smooth": 0
+  },
+  "town10_rain": {
+   "n": 47,
+   "rain": 1,
+   "pred_rain": 47,
+   "pred_rain_smooth": 47
+  },
+  "town10_rain_tr": {
+   "n": 56,
+   "rain": 1,
+   "pred_rain": 56,
+   "pred_rain_smooth": 56
+  },
+  "town10_sunset": {
+   "n": 91,
+   "rain": 0,
+   "pred_rain": 0,
+   "pred_rain_smooth": 0
+  },
+  "town12_clear": {
+   "n": 96,
+   "rain": 0,
+   "pred_rain": 0,
+   "pred_rain_smooth": 0
+  },
+  "town12_cloudy": {
+   "n": 63,
+   "rain": 0,
+   "pred_rain": 0,
+   "pred_rain_smooth": 0
+  },
+  "town12_rain_tr": {
+   "n": 80,
+   "rain": 1,
+   "pred_rain": 80,
+   "pred_rain_smooth": 80
+  },
+  "town12_sunset": {
+   "n": 68,
+   "rain": 0,
+   "pred_rain": 0,
+   "pred_rain_smooth": 0
+  },
+  "town15_clear": {
+   "n": 70,
+   "rain": 0,
+   "pred_rain": 0,
+   "pred_rain_smooth": 0
+  }
+ },
+ "downstream": {
+  "eval15": {
+   "ssim": 0.6341466666666666,
+   "delta": 0.010186666666666566,
+   "edge_retention": 0.9588325346112884,
+   "coverage": 0.9321167361661804,
+   "conf": {
+    "tp": 6,
+    "fn": 0,
+    "fp": 0,
+    "tn": 9,
+    "recall": 1.0,
+    "fp_rate": 0.0
+   },
+   "gate": true
+  },
+  "val29": {
+   "ssim": 0.6675137931034484,
+   "delta": 0.0013000000000000789,
+   "edge_retention": 0.9446585330753611,
+   "coverage": 0.9049573468952977,
+   "conf": {
+    "tp": 6,
+    "fn": 0,
+    "fp": 0,
+    "tn": 23,
+    "recall": 1.0,
+    "fp_rate": 0.0
+   },
+   "gate": false
+  },
+  "disp50": {
+   "ssim": 0.589012,
+   "delta": 0.0,
+   "edge_retention": 1.0,
+   "coverage": 0.9478829932757911,
+   "conf": {
+    "tp": 0,
+    "fn": 0,
+    "fp": 0,
+    "tn": 50,
+    "recall": 0.0,
+    "fp_rate": 0.0
+   },
+   "gate": false
+  }
+ },
+ "downstream_smooth": {
+  "eval15": {
+   "ssim": 0.6341466666666666,
+   "delta": 0.010186666666666566,
+   "edge_retention": 0.9588325346112884,
+   "coverage": 0.9321167361661804,
+   "conf": {
+    "tp": 6,
+    "fn": 0,
+    "fp": 0,
+    "tn": 9,
+    "recall": 1.0,
+    "fp_rate": 0.0
+   },
+   "gate": true
+  },
+  "val29": {
+   "ssim": 0.6675137931034484,
+   "delta": 0.0013000000000000789,
+   "edge_retention": 0.9446585330753611,
+   "coverage": 0.9049573468952977,
+   "conf": {
+    "tp": 6,
+    "fn": 0,
+    "fp": 0,
+    "tn": 23,
+    "recall": 1.0,
+    "fp_rate": 0.0
+   },
+   "gate": false
+  },
+  "disp50": {
+   "ssim": 0.589012,
+   "delta": 0.0,
+   "edge_retention": 1.0,
+   "coverage": 0.9478829932757911,
+   "conf": {
+    "tp": 0,
+    "fn": 0,
+    "fp": 0,
+    "tn": 50,
+    "recall": 0.0,
+    "fp_rate": 0.0
+   },
+   "gate": false
+  }
+ },
+ "sat_range_recall100_fp_le7": [
+  0.0424,
+  0.0476
+ ],
+ "lum_range_recall100_fp_le7": [
+  0.3635,
+  0.364
+ ],
+ "speed": {
+  "4cam_320x180_ms": 95.88136672973633,
+  "4cam_160x90_ms": 85.61118841171265,
+  "1cam_160x90_ms": 21.82379961013794
+ }
+}
