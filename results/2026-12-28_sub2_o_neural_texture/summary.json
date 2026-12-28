@@ -1,0 +1,903 @@
+{
+ "experiment": "sub2 O neural texture",
+ "date": "2026-12-28",
+ "space_log": 106,
+ "conclusion": "no deblur; exposure correction only; adoption not recommended",
+ "baseline": "pixtex_trilinear eval15 0.6746",
+ "all": {
+  "hyper": {
+   "internal_val": {
+    "base": {
+     "obs_mae": 25.445,
+     "obs_psnr": 20.492
+    },
+    "unsharp0.5": {
+     "obs_mae": 26.292,
+     "obs_psnr": 19.671
+    },
+    "unsharp1.0": {
+     "obs_mae": 28.707,
+     "obs_psnr": 18.076
+    },
+    "unsharp1.5": {
+     "obs_mae": 31.47,
+     "obs_psnr": 16.673
+    },
+    "neural_a0.5": {
+     "obs_mae": 17.016,
+     "obs_psnr": 22.256
+    },
+    "neural_a0.75": {
+     "obs_mae": 13.198,
+     "obs_psnr": 23.324
+    },
+    "neural_a1.0": {
+     "obs_mae": 11.184,
+     "obs_psnr": 24.165
+    },
+    "neural_a1.25": {
+     "obs_mae": 11.595,
+     "obs_psnr": 24.16
+    }
+   },
+   "unsharp_k": 0.5,
+   "neural_amp": 1.0
+  },
+  "train_info": {
+   "seed0": {
+    "val_mae": 0.04568884050205237,
+    "best_step": 2000
+   },
+   "seed1": {
+    "val_mae": 0.04462063852414584,
+    "best_step": 2000
+   }
+  },
+  "eval_sec": 454.1,
+  "agg": {
+   "eval15": {
+    "pixtex_trilinear": {
+     "ssim_gt": 0.6746,
+     "psnr_gt": 19.8287,
+     "edge_f1_gt": 0.5233,
+     "obs_psnr": 22.035,
+     "obs_mae": 14.948,
+     "hole_psnr": 18.4485,
+     "boundary_gap": 5.649,
+     "wins_vs_base": 0,
+     "delta_vs_base": 0.0
+    },
+    "unsharp": {
+     "ssim_gt": 0.636,
+     "psnr_gt": 18.256,
+     "edge_f1_gt": 0.6012,
+     "obs_psnr": 20.615,
+     "obs_mae": 18.048,
+     "hole_psnr": 16.7387,
+     "boundary_gap": 11.539,
+     "wins_vs_base": 0,
+     "delta_vs_base": -0.0386
+    },
+    "neural_s0": {
+     "ssim_gt": 0.6693,
+     "psnr_gt": 19.218,
+     "edge_f1_gt": 0.5245,
+     "obs_psnr": 20.62,
+     "obs_mae": 19.541,
+     "hole_psnr": 18.3313,
+     "boundary_gap": 6.167,
+     "wins_vs_base": 2,
+     "delta_vs_base": -0.0053
+    },
+    "neural_s1": {
+     "ssim_gt": 0.671,
+     "psnr_gt": 19.3807,
+     "edge_f1_gt": 0.5165,
+     "obs_psnr": 20.918,
+     "obs_mae": 18.708,
+     "hole_psnr": 18.2095,
+     "boundary_gap": 5.772,
+     "wins_vs_base": 0,
+     "delta_vs_base": -0.0036
+    },
+    "neural_ens": {
+     "ssim_gt": 0.6711,
+     "psnr_gt": 19.3067,
+     "edge_f1_gt": 0.5189,
+     "obs_psnr": 20.754,
+     "obs_mae": 19.071,
+     "hole_psnr": 18.2739,
+     "boundary_gap": 5.849,
+     "wins_vs_base": 1,
+     "delta_vs_base": -0.0035
+    },
+    "neural_ens_a05": {
+     "ssim_gt": 0.6743,
+     "psnr_gt": 19.78,
+     "edge_f1_gt": 0.5214,
+     "obs_psnr": 21.708,
+     "obs_mae": 16.304,
+     "hole_psnr": 18.4739,
+     "boundary_gap": 5.67,
+     "wins_vs_base": 5,
+     "delta_vs_base": -0.0003
+    },
+    "neural_ens_hp": {
+     "ssim_gt": 0.6741,
+     "psnr_gt": 19.8093,
+     "edge_f1_gt": 0.5198,
+     "obs_psnr": 22.043,
+     "obs_mae": 14.943,
+     "hole_psnr": 18.4126,
+     "boundary_gap": 5.625,
+     "wins_vs_base": 3,
+     "delta_vs_base": -0.0005
+    }
+   },
+   "clear9": {
+    "pixtex_trilinear": {
+     "ssim_gt": 0.7067,
+     "psnr_gt": 20.4867,
+     "edge_f1_gt": 0.6122,
+     "obs_psnr": 22.61,
+     "obs_mae": 14.188,
+     "hole_psnr": 18.3087,
+     "boundary_gap": 5.265,
+     "wins_vs_base": 0,
+     "delta_vs_base": 0.0
+    },
+    "unsharp": {
+     "ssim_gt": 0.6598,
+     "psnr_gt": 19.2789,
+     "edge_f1_gt": 0.6717,
+     "obs_psnr": 21.849,
+     "obs_mae": 15.497,
+     "hole_psnr": 16.8663,
+     "boundary_gap": 10.707,
+     "wins_vs_base": 0,
+     "delta_vs_base": -0.0469
+    },
+    "neural_s0": {
+     "ssim_gt": 0.6982,
+     "psnr_gt": 19.5211,
+     "edge_f1_gt": 0.6116,
+     "obs_psnr": 20.858,
+     "obs_mae": 19.635,
+     "hole_psnr": 18.1251,
+     "boundary_gap": 6.057,
+     "wins_vs_base": 1,
+     "delta_vs_base": -0.0085
+    },
+    "neural_s1": {
+     "ssim_gt": 0.7012,
+     "psnr_gt": 19.8233,
+     "edge_f1_gt": 0.5997,
+     "obs_psnr": 21.511,
+     "obs_mae": 17.829,
+     "hole_psnr": 17.9413,
+     "boundary_gap": 5.436,
+     "wins_vs_base": 0,
+     "delta_vs_base": -0.0055
+    },
+    "neural_ens": {
+     "ssim_gt": 0.7013,
+     "psnr_gt": 19.6811,
+     "edge_f1_gt": 0.6027,
+     "obs_psnr": 21.155,
+     "obs_mae": 18.65,
+     "hole_psnr": 18.037,
+     "boundary_gap": 5.551,
+     "wins_vs_base": 1,
+     "delta_vs_base": -0.0054
+    },
+    "neural_ens_a05": {
+     "ssim_gt": 0.7063,
+     "psnr_gt": 20.4311,
+     "edge_f1_gt": 0.6083,
+     "obs_psnr": 22.396,
+     "obs_mae": 15.272,
+     "hole_psnr": 18.3536,
+     "boundary_gap": 5.283,
+     "wins_vs_base": 2,
+     "delta_vs_base": -0.0004
+    },
+    "neural_ens_hp": {
+     "ssim_gt": 0.706,
+     "psnr_gt": 20.4611,
+     "edge_f1_gt": 0.6062,
+     "obs_psnr": 22.617,
+     "obs_mae": 14.192,
+     "hole_psnr": 18.2559,
+     "boundary_gap": 5.24,
+     "wins_vs_base": 2,
+     "delta_vs_base": -0.0007
+    }
+   },
+   "rain6": {
+    "pixtex_trilinear": {
+     "ssim_gt": 0.6265,
+     "psnr_gt": 18.8417,
+     "edge_f1_gt": 0.3899,
+     "obs_psnr": 21.173,
+     "obs_mae": 16.087,
+     "hole_psnr": 18.6582,
+     "boundary_gap": 6.224,
+     "wins_vs_base": 0,
+     "delta_vs_base": 0.0
+    },
+    "unsharp": {
+     "ssim_gt": 0.6002,
+     "psnr_gt": 16.7217,
+     "edge_f1_gt": 0.4954,
+     "obs_psnr": 18.764,
+     "obs_mae": 21.875,
+     "hole_psnr": 16.5473,
+     "boundary_gap": 12.787,
+     "wins_vs_base": 0,
+     "delta_vs_base": -0.0263
+    },
+    "neural_s0": {
+     "ssim_gt": 0.626,
+     "psnr_gt": 18.7633,
+     "edge_f1_gt": 0.3938,
+     "obs_psnr": 20.264,
+     "obs_mae": 19.4,
+     "hole_psnr": 18.6407,
+     "boundary_gap": 6.332,
+     "wins_vs_base": 1,
+     "delta_vs_base": -0.0005
+    },
+    "neural_s1": {
+     "ssim_gt": 0.6256,
+     "psnr_gt": 18.7167,
+     "edge_f1_gt": 0.3919,
+     "obs_psnr": 20.027,
+     "obs_mae": 20.026,
+     "hole_psnr": 18.6117,
+     "boundary_gap": 6.275,
+     "wins_vs_base": 0,
+     "delta_vs_base": -0.0009
+    },
+    "neural_ens": {
+     "ssim_gt": 0.6259,
+     "psnr_gt": 18.745,
+     "edge_f1_gt": 0.3931,
+     "obs_psnr": 20.152,
+     "obs_mae": 19.703,
+     "hole_psnr": 18.6292,
+     "boundary_gap": 6.297,
+     "wins_vs_base": 0,
+     "delta_vs_base": -0.0006
+    },
+    "neural_ens_a05": {
+     "ssim_gt": 0.6263,
+     "psnr_gt": 18.8033,
+     "edge_f1_gt": 0.391,
+     "obs_psnr": 20.677,
+     "obs_mae": 17.852,
+     "hole_psnr": 18.6543,
+     "boundary_gap": 6.251,
+     "wins_vs_base": 3,
+     "delta_vs_base": -0.0002
+    },
+    "neural_ens_hp": {
+     "ssim_gt": 0.6264,
+     "psnr_gt": 18.8317,
+     "edge_f1_gt": 0.3902,
+     "obs_psnr": 21.182,
+     "obs_mae": 16.069,
+     "hole_psnr": 18.6477,
+     "boundary_gap": 6.204,
+     "wins_vs_base": 1,
+     "delta_vs_base": -0.0001
+    }
+   },
+   "disp50": {
+    "pixtex_trilinear": {
+     "ssim_gt": 0.6632,
+     "psnr_gt": 19.2768,
+     "edge_f1_gt": 0.6007,
+     "obs_psnr": 20.741,
+     "obs_mae": 19.395,
+     "hole_psnr": 16.7789,
+     "boundary_gap": 6.166,
+     "wins_vs_base": 0,
+     "delta_vs_base": 0.0
+    },
+    "unsharp": {
+     "ssim_gt": 0.6319,
+     "psnr_gt": 19.9844,
+     "edge_f1_gt": 0.6663,
+     "obs_psnr": 20.651,
+     "obs_mae": 19.154,
+     "hole_psnr": 18.4814,
+     "boundary_gap": 9.975,
+     "wins_vs_base": 0,
+     "delta_vs_base": -0.0313
+    },
+    "neural_s0": {
+     "ssim_gt": 0.6381,
+     "psnr_gt": 19.1396,
+     "edge_f1_gt": 0.6113,
+     "obs_psnr": 19.36,
+     "obs_mae": 24.366,
+     "hole_psnr": 18.6435,
+     "boundary_gap": 12.006,
+     "wins_vs_base": 0,
+     "delta_vs_base": -0.0251
+    },
+    "neural_s1": {
+     "ssim_gt": 0.6555,
+     "psnr_gt": 20.552,
+     "edge_f1_gt": 0.6051,
+     "obs_psnr": 21.474,
+     "obs_mae": 17.617,
+     "hole_psnr": 18.765,
+     "boundary_gap": 9.468,
+     "wins_vs_base": 0,
+     "delta_vs_base": -0.0077
+    },
+    "neural_ens": {
+     "ssim_gt": 0.6504,
+     "psnr_gt": 19.9088,
+     "edge_f1_gt": 0.6074,
+     "obs_psnr": 20.469,
+     "obs_mae": 20.776,
+     "hole_psnr": 18.7131,
+     "boundary_gap": 10.421,
+     "wins_vs_base": 0,
+     "delta_vs_base": -0.0128
+    },
+    "neural_ens_a05": {
+     "ssim_gt": 0.6746,
+     "psnr_gt": 21.7232,
+     "edge_f1_gt": 0.6015,
+     "obs_psnr": 24.101,
+     "obs_mae": 9.909,
+     "hole_psnr": 18.4465,
+     "boundary_gap": 7.126,
+     "wins_vs_base": 50,
+     "delta_vs_base": 0.0114
+    },
+    "neural_ens_hp": {
+     "ssim_gt": 0.6553,
+     "psnr_gt": 19.0672,
+     "edge_f1_gt": 0.6004,
+     "obs_psnr": 20.664,
+     "obs_mae": 19.515,
+     "hole_psnr": 16.4407,
+     "boundary_gap": 6.339,
+     "wins_vs_base": 0,
+     "delta_vs_base": -0.0079
+    }
+   },
+   "val29": {
+    "pixtex_trilinear": {
+     "ssim_gt": 0.708,
+     "psnr_gt": 20.1124,
+     "edge_f1_gt": 0.5468,
+     "obs_psnr": 22.131,
+     "obs_mae": 18.292,
+     "hole_psnr": 18.3029,
+     "boundary_gap": 4.435,
+     "wins_vs_base": 0,
+     "delta_vs_base": 0.0
+    },
+    "unsharp": {
+     "ssim_gt": 0.6683,
+     "psnr_gt": 19.6228,
+     "edge_f1_gt": 0.6185,
+     "obs_psnr": 21.615,
+     "obs_mae": 18.884,
+     "hole_psnr": 18.1846,
+     "boundary_gap": 8.681,
+     "wins_vs_base": 0,
+     "delta_vs_base": -0.0397
+    },
+    "neural_s0": {
+     "ssim_gt": 0.7068,
+     "psnr_gt": 20.9159,
+     "edge_f1_gt": 0.5599,
+     "obs_psnr": 22.814,
+     "obs_mae": 16.57,
+     "hole_psnr": 19.3879,
+     "boundary_gap": 6.642,
+     "wins_vs_base": 13,
+     "delta_vs_base": -0.0012
+    },
+    "neural_s1": {
+     "ssim_gt": 0.7101,
+     "psnr_gt": 21.3431,
+     "edge_f1_gt": 0.5594,
+     "obs_psnr": 23.555,
+     "obs_mae": 14.721,
+     "hole_psnr": 19.4432,
+     "boundary_gap": 6.193,
+     "wins_vs_base": 17,
+     "delta_vs_base": 0.0021
+    },
+    "neural_ens": {
+     "ssim_gt": 0.7102,
+     "psnr_gt": 21.1814,
+     "edge_f1_gt": 0.5597,
+     "obs_psnr": 23.24,
+     "obs_mae": 15.487,
+     "hole_psnr": 19.4313,
+     "boundary_gap": 6.287,
+     "wins_vs_base": 15,
+     "delta_vs_base": 0.0022
+    },
+    "neural_ens_a05": {
+     "ssim_gt": 0.719,
+     "psnr_gt": 21.3817,
+     "edge_f1_gt": 0.5502,
+     "obs_psnr": 23.929,
+     "obs_mae": 13.767,
+     "hole_psnr": 19.2047,
+     "boundary_gap": 4.576,
+     "wins_vs_base": 22,
+     "delta_vs_base": 0.011
+    },
+    "neural_ens_hp": {
+     "ssim_gt": 0.7074,
+     "psnr_gt": 20.0786,
+     "edge_f1_gt": 0.5519,
+     "obs_psnr": 22.136,
+     "obs_mae": 18.295,
+     "hole_psnr": 18.2355,
+     "boundary_gap": 4.469,
+     "wins_vs_base": 13,
+     "delta_vs_base": -0.0006
+    }
+   }
+  }
+ },
+ "clean": {
+  "hyper": {
+   "internal_val": {
+    "base": {
+     "obs_mae": 11.308,
+     "obs_psnr": 24.102
+    },
+    "unsharp0.5": {
+     "obs_mae": 12.97,
+     "obs_psnr": 22.81
+    },
+    "unsharp1.0": {
+     "obs_mae": 16.941,
+     "obs_psnr": 20.377
+    },
+    "unsharp1.5": {
+     "obs_mae": 21.34,
+     "obs_psnr": 18.252
+    },
+    "neural_a0.5": {
+     "obs_mae": 10.495,
+     "obs_psnr": 24.424
+    },
+    "neural_a0.75": {
+     "obs_mae": 10.303,
+     "obs_psnr": 24.485
+    },
+    "neural_a1.0": {
+     "obs_mae": 10.284,
+     "obs_psnr": 24.478
+    },
+    "neural_a1.25": {
+     "obs_mae": 10.429,
+     "obs_psnr": 24.41
+    }
+   },
+   "unsharp_k": 0.5,
+   "neural_amp": 0.75
+  },
+  "train_info": {
+   "seed0": {
+    "val_mae": 0.04010649810329376,
+    "best_step": 1750
+   },
+   "seed1": {
+    "val_mae": 0.04056270264482074,
+    "best_step": 1000
+   }
+  },
+  "eval_sec": 444.0,
+  "agg": {
+   "eval15": {
+    "pixtex_trilinear": {
+     "ssim_gt": 0.6746,
+     "psnr_gt": 19.8287,
+     "edge_f1_gt": 0.5233,
+     "obs_psnr": 22.035,
+     "obs_mae": 14.948,
+     "hole_psnr": 18.4485,
+     "boundary_gap": 5.649,
+     "wins_vs_base": 0,
+     "delta_vs_base": 0.0
+    },
+    "unsharp": {
+     "ssim_gt": 0.636,
+     "psnr_gt": 18.256,
+     "edge_f1_gt": 0.6012,
+     "obs_psnr": 20.615,
+     "obs_mae": 18.048,
+     "hole_psnr": 16.7387,
+     "boundary_gap": 11.539,
+     "wins_vs_base": 0,
+     "delta_vs_base": -0.0386
+    },
+    "neural_s0": {
+     "ssim_gt": 0.6732,
+     "psnr_gt": 19.6693,
+     "edge_f1_gt": 0.523,
+     "obs_psnr": 21.49,
+     "obs_mae": 16.931,
+     "hole_psnr": 18.3859,
+     "boundary_gap": 5.684,
+     "wins_vs_base": 3,
+     "delta_vs_base": -0.0014
+    },
+    "neural_s1": {
+     "ssim_gt": 0.6736,
+     "psnr_gt": 19.6273,
+     "edge_f1_gt": 0.5213,
+     "obs_psnr": 21.428,
+     "obs_mae": 17.15,
+     "hole_psnr": 18.3654,
+     "boundary_gap": 5.695,
+     "wins_vs_base": 3,
+     "delta_vs_base": -0.001
+    },
+    "neural_ens": {
+     "ssim_gt": 0.6736,
+     "psnr_gt": 19.6513,
+     "edge_f1_gt": 0.523,
+     "obs_psnr": 21.463,
+     "obs_mae": 17.03,
+     "hole_psnr": 18.3789,
+     "boundary_gap": 5.686,
+     "wins_vs_base": 4,
+     "delta_vs_base": -0.001
+    },
+    "neural_ens_a05": {
+     "ssim_gt": 0.6744,
+     "psnr_gt": 19.7593,
+     "edge_f1_gt": 0.5229,
+     "obs_psnr": 21.763,
+     "obs_mae": 15.952,
+     "hole_psnr": 18.4311,
+     "boundary_gap": 5.661,
+     "wins_vs_base": 4,
+     "delta_vs_base": -0.0002
+    },
+    "neural_ens_hp": {
+     "ssim_gt": 0.6746,
+     "psnr_gt": 19.828,
+     "edge_f1_gt": 0.5231,
+     "obs_psnr": 22.045,
+     "obs_mae": 14.924,
+     "hole_psnr": 18.441,
+     "boundary_gap": 5.644,
+     "wins_vs_base": 7,
+     "delta_vs_base": 0.0
+    }
+   },
+   "clear9": {
+    "pixtex_trilinear": {
+     "ssim_gt": 0.7067,
+     "psnr_gt": 20.4867,
+     "edge_f1_gt": 0.6122,
+     "obs_psnr": 22.61,
+     "obs_mae": 14.188,
+     "hole_psnr": 18.3087,
+     "boundary_gap": 5.265,
+     "wins_vs_base": 0,
+     "delta_vs_base": 0.0
+    },
+    "unsharp": {
+     "ssim_gt": 0.6598,
+     "psnr_gt": 19.2789,
+     "edge_f1_gt": 0.6717,
+     "obs_psnr": 21.849,
+     "obs_mae": 15.497,
+     "hole_psnr": 16.8663,
+     "boundary_gap": 10.707,
+     "wins_vs_base": 0,
+     "delta_vs_base": -0.0469
+    },
+    "neural_s0": {
+     "ssim_gt": 0.7047,
+     "psnr_gt": 20.2622,
+     "edge_f1_gt": 0.6092,
+     "obs_psnr": 22.185,
+     "obs_mae": 15.758,
+     "hole_psnr": 18.2124,
+     "boundary_gap": 5.301,
+     "wins_vs_base": 2,
+     "delta_vs_base": -0.002
+    },
+    "neural_s1": {
+     "ssim_gt": 0.7054,
+     "psnr_gt": 20.2333,
+     "edge_f1_gt": 0.6079,
+     "obs_psnr": 22.104,
+     "obs_mae": 16.033,
+     "hole_psnr": 18.222,
+     "boundary_gap": 5.3,
+     "wins_vs_base": 2,
+     "delta_vs_base": -0.0013
+    },
+    "neural_ens": {
+     "ssim_gt": 0.7053,
+     "psnr_gt": 20.2489,
+     "edge_f1_gt": 0.6098,
+     "obs_psnr": 22.146,
+     "obs_mae": 15.891,
+     "hole_psnr": 18.2179,
+     "boundary_gap": 5.297,
+     "wins_vs_base": 2,
+     "delta_vs_base": -0.0014
+    },
+    "neural_ens_a05": {
+     "ssim_gt": 0.7065,
+     "psnr_gt": 20.3944,
+     "edge_f1_gt": 0.6096,
+     "obs_psnr": 22.408,
+     "obs_mae": 14.949,
+     "hole_psnr": 18.2856,
+     "boundary_gap": 5.273,
+     "wins_vs_base": 2,
+     "delta_vs_base": -0.0002
+    },
+    "neural_ens_hp": {
+     "ssim_gt": 0.7067,
+     "psnr_gt": 20.4822,
+     "edge_f1_gt": 0.6102,
+     "obs_psnr": 22.62,
+     "obs_mae": 14.169,
+     "hole_psnr": 18.293,
+     "boundary_gap": 5.261,
+     "wins_vs_base": 3,
+     "delta_vs_base": 0.0
+    }
+   },
+   "rain6": {
+    "pixtex_trilinear": {
+     "ssim_gt": 0.6265,
+     "psnr_gt": 18.8417,
+     "edge_f1_gt": 0.3899,
+     "obs_psnr": 21.173,
+     "obs_mae": 16.087,
+     "hole_psnr": 18.6582,
+     "boundary_gap": 6.224,
+     "wins_vs_base": 0,
+     "delta_vs_base": 0.0
+    },
+    "unsharp": {
+     "ssim_gt": 0.6002,
+     "psnr_gt": 16.7217,
+     "edge_f1_gt": 0.4954,
+     "obs_psnr": 18.764,
+     "obs_mae": 21.875,
+     "hole_psnr": 16.5473,
+     "boundary_gap": 12.787,
+     "wins_vs_base": 0,
+     "delta_vs_base": -0.0263
+    },
+    "neural_s0": {
+     "ssim_gt": 0.626,
+     "psnr_gt": 18.78,
+     "edge_f1_gt": 0.3936,
+     "obs_psnr": 20.448,
+     "obs_mae": 18.69,
+     "hole_psnr": 18.646,
+     "boundary_gap": 6.258,
+     "wins_vs_base": 1,
+     "delta_vs_base": -0.0005
+    },
+    "neural_s1": {
+     "ssim_gt": 0.6258,
+     "psnr_gt": 18.7183,
+     "edge_f1_gt": 0.3913,
+     "obs_psnr": 20.415,
+     "obs_mae": 18.825,
+     "hole_psnr": 18.5805,
+     "boundary_gap": 6.288,
+     "wins_vs_base": 1,
+     "delta_vs_base": -0.0007
+    },
+    "neural_ens": {
+     "ssim_gt": 0.626,
+     "psnr_gt": 18.755,
+     "edge_f1_gt": 0.3928,
+     "obs_psnr": 20.439,
+     "obs_mae": 18.738,
+     "hole_psnr": 18.6205,
+     "boundary_gap": 6.27,
+     "wins_vs_base": 2,
+     "delta_vs_base": -0.0005
+    },
+    "neural_ens_a05": {
+     "ssim_gt": 0.6263,
+     "psnr_gt": 18.8067,
+     "edge_f1_gt": 0.3928,
+     "obs_psnr": 20.796,
+     "obs_mae": 17.457,
+     "hole_psnr": 18.6495,
+     "boundary_gap": 6.243,
+     "wins_vs_base": 2,
+     "delta_vs_base": -0.0002
+    },
+    "neural_ens_hp": {
+     "ssim_gt": 0.6266,
+     "psnr_gt": 18.8467,
+     "edge_f1_gt": 0.3923,
+     "obs_psnr": 21.183,
+     "obs_mae": 16.056,
+     "hole_psnr": 18.663,
+     "boundary_gap": 6.219,
+     "wins_vs_base": 4,
+     "delta_vs_base": 0.0001
+    }
+   },
+   "disp50": {
+    "pixtex_trilinear": {
+     "ssim_gt": 0.6632,
+     "psnr_gt": 19.2768,
+     "edge_f1_gt": 0.6007,
+     "obs_psnr": 20.741,
+     "obs_mae": 19.395,
+     "hole_psnr": 16.7789,
+     "boundary_gap": 6.166,
+     "wins_vs_base": 0,
+     "delta_vs_base": 0.0
+    },
+    "unsharp": {
+     "ssim_gt": 0.6319,
+     "psnr_gt": 19.9844,
+     "edge_f1_gt": 0.6663,
+     "obs_psnr": 20.651,
+     "obs_mae": 19.154,
+     "hole_psnr": 18.4814,
+     "boundary_gap": 9.975,
+     "wins_vs_base": 0,
+     "delta_vs_base": -0.0313
+    },
+    "neural_s0": {
+     "ssim_gt": 0.6699,
+     "psnr_gt": 20.224,
+     "edge_f1_gt": 0.5957,
+     "obs_psnr": 21.896,
+     "obs_mae": 16.074,
+     "hole_psnr": 17.5169,
+     "boundary_gap": 6.228,
+     "wins_vs_base": 50,
+     "delta_vs_base": 0.0067
+    },
+    "neural_s1": {
+     "ssim_gt": 0.6696,
+     "psnr_gt": 20.1918,
+     "edge_f1_gt": 0.5944,
+     "obs_psnr": 21.892,
+     "obs_mae": 16.053,
+     "hole_psnr": 17.4585,
+     "boundary_gap": 6.239,
+     "wins_vs_base": 50,
+     "delta_vs_base": 0.0064
+    },
+    "neural_ens": {
+     "ssim_gt": 0.6699,
+     "psnr_gt": 20.209,
+     "edge_f1_gt": 0.5954,
+     "obs_psnr": 21.896,
+     "obs_mae": 16.062,
+     "hole_psnr": 17.4886,
+     "boundary_gap": 6.23,
+     "wins_vs_base": 50,
+     "delta_vs_base": 0.0067
+    },
+    "neural_ens_a05": {
+     "ssim_gt": 0.6673,
+     "psnr_gt": 19.7552,
+     "edge_f1_gt": 0.5977,
+     "obs_psnr": 21.329,
+     "obs_mae": 17.692,
+     "hole_psnr": 17.1443,
+     "boundary_gap": 6.189,
+     "wins_vs_base": 50,
+     "delta_vs_base": 0.0041
+    },
+    "neural_ens_hp": {
+     "ssim_gt": 0.6636,
+     "psnr_gt": 19.3094,
+     "edge_f1_gt": 0.5952,
+     "obs_psnr": 20.748,
+     "obs_mae": 19.365,
+     "hole_psnr": 16.8369,
+     "boundary_gap": 6.132,
+     "wins_vs_base": 48,
+     "delta_vs_base": 0.0004
+    }
+   },
+   "val29": {
+    "pixtex_trilinear": {
+     "ssim_gt": 0.708,
+     "psnr_gt": 20.1124,
+     "edge_f1_gt": 0.5468,
+     "obs_psnr": 22.131,
+     "obs_mae": 18.292,
+     "hole_psnr": 18.3029,
+     "boundary_gap": 4.435,
+     "wins_vs_base": 0,
+     "delta_vs_base": 0.0
+    },
+    "unsharp": {
+     "ssim_gt": 0.6683,
+     "psnr_gt": 19.6228,
+     "edge_f1_gt": 0.6185,
+     "obs_psnr": 21.615,
+     "obs_mae": 18.884,
+     "hole_psnr": 18.1846,
+     "boundary_gap": 8.681,
+     "wins_vs_base": 0,
+     "delta_vs_base": -0.0397
+    },
+    "neural_s0": {
+     "ssim_gt": 0.713,
+     "psnr_gt": 20.5469,
+     "edge_f1_gt": 0.5426,
+     "obs_psnr": 22.721,
+     "obs_mae": 16.854,
+     "hole_psnr": 18.6655,
+     "boundary_gap": 4.467,
+     "wins_vs_base": 21,
+     "delta_vs_base": 0.005
+    },
+    "neural_s1": {
+     "ssim_gt": 0.7127,
+     "psnr_gt": 20.5117,
+     "edge_f1_gt": 0.5414,
+     "obs_psnr": 22.717,
+     "obs_mae": 16.87,
+     "hole_psnr": 18.6282,
+     "boundary_gap": 4.463,
+     "wins_vs_base": 20,
+     "delta_vs_base": 0.0047
+    },
+    "neural_ens": {
+     "ssim_gt": 0.7131,
+     "psnr_gt": 20.531,
+     "edge_f1_gt": 0.5426,
+     "obs_psnr": 22.722,
+     "obs_mae": 16.862,
+     "hole_psnr": 18.649,
+     "boundary_gap": 4.461,
+     "wins_vs_base": 20,
+     "delta_vs_base": 0.0051
+    },
+    "neural_ens_a05": {
+     "ssim_gt": 0.7111,
+     "psnr_gt": 20.3517,
+     "edge_f1_gt": 0.545,
+     "obs_psnr": 22.477,
+     "obs_mae": 17.476,
+     "hole_psnr": 18.4954,
+     "boundary_gap": 4.441,
+     "wins_vs_base": 22,
+     "delta_vs_base": 0.0031
+    },
+    "neural_ens_hp": {
+     "ssim_gt": 0.7092,
+     "psnr_gt": 20.1372,
+     "edge_f1_gt": 0.5435,
+     "obs_psnr": 22.142,
+     "obs_mae": 18.269,
+     "hole_psnr": 18.3442,
+     "boundary_gap": 4.436,
+     "wins_vs_base": 21,
+     "delta_vs_base": 0.0012
+    }
+   }
+  }
+ }
+}
