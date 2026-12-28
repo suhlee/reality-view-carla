@@ -271,7 +271,7 @@ def aggregate_all(rows, baseline="cand_s0", body="body"):
     }
     out = {}
     for key, pred in subsets.items():
-        agg = S.agg_subset(rows, pred)
+        agg = S.agg_subset(rows, pred, body=body)
         if not agg:
             continue
         sub = [r for r in rows if pred(r)]

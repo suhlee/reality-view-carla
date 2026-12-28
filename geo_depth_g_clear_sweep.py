@@ -330,8 +330,8 @@ def evaluate(frames, arm_specs, heads, torch, save_arms=()):
             prev = images[key]
     return rows, images
 
-def enrich(agg, rows):
-    base = agg["arms"]["body"]
+def enrich(agg, rows, body="body"):
+    base = agg["arms"][body]
     agg["delta_vs_body"] = {a: round(agg["arms"][a]["ssim_gt"] - base["ssim_gt"], 4)
                             for a in agg["arms"]}
     agg["gate_vs_body"] = {}
@@ -345,7 +345,7 @@ def enrich(agg, rows):
                          and x["coverage"] >= 0.85)}
     return agg
 
-def agg_subset(rows, pred):
+def agg_subset(rows, pred, body="body"):
     sub = [r for r in rows if pred(r)]
     if not sub:
         return None
@@ -358,7 +358,7 @@ def agg_subset(rows, pred):
         r2 = dict(r); r2["arms"] = {a: r["arms"][a] for a in common}
         r2["coverage"] = {a: r["coverage"][a] for a in common}
         sub2.append(r2)
-    return enrich(aggregate(sub2), sub2)
+    return enrich(aggregate(sub2), sub2, body=body)
 
 # ---------- 학습 ----------
 def make_head(torch, weights=None, width=128, in_dim=32):

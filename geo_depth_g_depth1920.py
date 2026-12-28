@@ -399,19 +399,35 @@ def prep_down960():
                 if not os.path.exists(d):
                     try:
                         os.link(s, d)
+                    except FileExistsError:
+                        pass
                     except OSError:
-                        shutil.copy(s, d)
-            Image.open(os.path.join(src, cam + "_depth.png")).resize(
-                (960, 540), Image.NEAREST).save(
-                os.path.join(dst, cam + "_depth.png"), compress_level=1)
+                        try:
+                            shutil.copy(s, d)
+                        except (FileExistsError, shutil.SameFileError):
+                            pass
+            dp = os.path.join(dst, cam + "_depth.png")
+            if not os.path.exists(dp):
+                tmp = dp + f".tmp{os.getpid()}"
+                Image.open(os.path.join(src, cam + "_depth.png")).resize(
+                    (960, 540), Image.NEAREST).save(tmp, compress_level=1)
+                try:
+                    os.rename(tmp, dp)
+                except FileExistsError:
+                    os.remove(tmp)
         for fn in ("gt.png", "meta.json"):
             s = os.path.join(src, fn)
             d = os.path.join(dst, fn)
             if not os.path.exists(d):
                 try:
                     os.link(s, d)
+                except FileExistsError:
+                    pass
                 except OSError:
-                    shutil.copy(s, d)
+                    try:
+                        shutil.copy(s, d)
+                    except (FileExistsError, shutil.SameFileError):
+                        pass
         made += 1
     # profile 복사 (pose/indices용은 아니지만 기록용)
     for run in set(r for r, _ in needed):
