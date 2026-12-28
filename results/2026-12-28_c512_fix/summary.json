@@ -1,0 +1,251 @@
+{
+ "state": "done",
+ "started": "2026-12-28 13:15:18 KST",
+ "arms": {
+  "base": {
+   "arm": "base",
+   "data": "303",
+   "ssim_cond0": 0.4753,
+   "ssim_cond0.6": 0.4914,
+   "cond_gain": 0.0161,
+   "edge_cond0.6": 0.2957,
+   "psnr_cond0.6": 17.5144,
+   "per_seed": {
+    "c0.0s0": {
+     "n": 15,
+     "ssim": 0.4779,
+     "psnr": 16.758,
+     "edge_f1": 0.2095,
+     "hist_corr": 0.5562,
+     "groups_ssim": {
+      "town15": 0.4516,
+      "rain": 0.512,
+      "train3": 0.4621
+     }
+    },
+    "c0.0s1": {
+     "n": 15,
+     "ssim": 0.4728,
+     "psnr": 16.9427,
+     "edge_f1": 0.201,
+     "hist_corr": 0.5421,
+     "groups_ssim": {
+      "town15": 0.4463,
+      "rain": 0.5059,
+      "train3": 0.4596
+     }
+    },
+    "c0.6s0": {
+     "n": 15,
+     "ssim": 0.495,
+     "psnr": 17.4567,
+     "edge_f1": 0.2874,
+     "hist_corr": 0.5545,
+     "groups_ssim": {
+      "town15": 0.4604,
+      "rain": 0.5314,
+      "train3": 0.4916
+     }
+    },
+    "c0.6s1": {
+     "n": 15,
+     "ssim": 0.4877,
+     "psnr": 17.572,
+     "edge_f1": 0.304,
+     "hist_corr": 0.5874,
+     "groups_ssim": {
+      "town15": 0.4561,
+      "rain": 0.5223,
+      "train3": 0.4817
+     }
+    }
+   },
+   "disp50": {
+    "n": 50,
+    "ssim": 0.4248,
+    "psnr": 16.6316,
+    "edge_f1": 0.3558,
+    "hist_corr": 0.7377,
+    "groups_ssim": {}
+   },
+   "gate_pass": true,
+   "steps": 2424
+  },
+  "step2x-303": {
+   "arm": "step2x-303",
+   "data": "303",
+   "ssim_cond0": 0.4586,
+   "ssim_cond0.6": 0.4713,
+   "cond_gain": 0.0127,
+   "edge_cond0.6": 0.3255,
+   "psnr_cond0.6": 17.2216,
+   "per_seed": {
+    "c0.0s0": {
+     "n": 15,
+     "ssim": 0.4537,
+     "psnr": 16.3053,
+     "edge_f1": 0.2457,
+     "hist_corr": 0.4065,
+     "groups_ssim": {
+      "town15": 0.4371,
+      "rain": 0.4784,
+      "train3": 0.4377
+     }
+    },
+    "c0.0s1": {
+     "n": 15,
+     "ssim": 0.4634,
+     "psnr": 16.372,
+     "edge_f1": 0.2303,
+     "hist_corr": 0.4166,
+     "groups_ssim": {
+      "town15": 0.4467,
+      "rain": 0.4863,
+      "train3": 0.4511
+     }
+    },
+    "c0.6s0": {
+     "n": 15,
+     "ssim": 0.4674,
+     "psnr": 17.118,
+     "edge_f1": 0.3235,
+     "hist_corr": 0.7697,
+     "groups_ssim": {
+      "town15": 0.4467,
+      "rain": 0.4795,
+      "train3": 0.4846
+     }
+    },
+    "c0.6s1": {
+     "n": 15,
+     "ssim": 0.4752,
+     "psnr": 17.3253,
+     "edge_f1": 0.3274,
+     "hist_corr": 0.5752,
+     "groups_ssim": {
+      "town15": 0.4594,
+      "rain": 0.4839,
+      "train3": 0.4895
+     }
+    }
+   },
+   "disp50": {
+    "n": 50,
+    "ssim": 0.4104,
+    "psnr": 16.746,
+    "edge_f1": 0.3797,
+    "hist_corr": 0.6344,
+    "groups_ssim": {}
+   },
+   "gate_pass": true,
+   "steps": 4848,
+   "train": {
+    "steps": 4848,
+    "lr_lora": 0.0002,
+    "lr_enc": 0.0005,
+    "warmup": 100,
+    "seed": 0,
+    "cond_mode": "stretch",
+    "inject": "all",
+    "head_init": "zero",
+    "init_encoder": null,
+    "train_pairs": 303,
+    "cond_channels": 68,
+    "loss_first100": 0.1096,
+    "loss_last100": 0.0938,
+    "elapsed_s": 6119.9,
+    "peak_vram_mib": 5898
+   }
+  },
+  "data682-step2x": {
+   "arm": "data682-step2x",
+   "data": "682",
+   "ssim_cond0": 0.4839,
+   "ssim_cond0.6": 0.486,
+   "cond_gain": 0.0021,
+   "edge_cond0.6": 0.3017,
+   "psnr_cond0.6": 17.033,
+   "per_seed": {
+    "c0.0s0": {
+     "n": 15,
+     "ssim": 0.478,
+     "psnr": 17.1487,
+     "edge_f1": 0.2793,
+     "hist_corr": 0.6077,
+     "groups_ssim": {
+      "town15": 0.4526,
+      "rain": 0.5091,
+      "train3": 0.4665
+     }
+    },
+    "c0.0s1": {
+     "n": 15,
+     "ssim": 0.4899,
+     "psnr": 16.9633,
+     "edge_f1": 0.2293,
+     "hist_corr": 0.6251,
+     "groups_ssim": {
+      "town15": 0.4718,
+      "rain": 0.5147,
+      "train3": 0.4764
+     }
+    },
+    "c0.6s0": {
+     "n": 15,
+     "ssim": 0.483,
+     "psnr": 17.0233,
+     "edge_f1": 0.3143,
+     "hist_corr": 0.6061,
+     "groups_ssim": {
+      "town15": 0.4521,
+      "rain": 0.5122,
+      "train3": 0.4863
+     }
+    },
+    "c0.6s1": {
+     "n": 15,
+     "ssim": 0.489,
+     "psnr": 17.0427,
+     "edge_f1": 0.2891,
+     "hist_corr": 0.5517,
+     "groups_ssim": {
+      "town15": 0.4761,
+      "rain": 0.5013,
+      "train3": 0.4902
+     }
+    }
+   },
+   "disp50": {
+    "n": 50,
+    "ssim": 0.4258,
+    "psnr": 16.379,
+    "edge_f1": 0.2716,
+    "hist_corr": 0.7646,
+    "groups_ssim": {}
+   },
+   "gate_pass": true,
+   "steps": 4848,
+   "train": {
+    "steps": 4848,
+    "lr_lora": 0.0002,
+    "lr_enc": 0.0005,
+    "warmup": 100,
+    "seed": 0,
+    "cond_mode": "stretch",
+    "inject": "all",
+    "head_init": "zero",
+    "init_encoder": null,
+    "train_pairs": 682,
+    "cond_channels": 68,
+    "loss_first100": 0.135,
+    "loss_last100": 0.1126,
+    "elapsed_s": 5875.4,
+    "peak_vram_mib": 5898
+   }
+  }
+ },
+ "gpu_used_mib": 5781,
+ "waited_s": 3060,
+ "best": "base",
+ "finished": "2026-12-28 20:44:16 KST"
+}
