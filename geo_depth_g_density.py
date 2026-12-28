@@ -173,7 +173,7 @@ def stage_infer(summary):
                       save_arms=tuple(groups["base75"][:1]
                                       + groups["infer_cap150k"][:1]
                                       + groups["infer_cap300k"][:1]))
-    agg = R.aggregate_all(rows, baseline="base75_s0", body="base75_s0")
+    agg = R.aggregate_all(rows, baseline="base75_s0")
     res = {"eval_sec": round(time.time() - t0, 1),
            "eval_peak_vram_gb": round(
                torch.cuda.max_memory_allocated() / 1e9, 2),
@@ -257,7 +257,7 @@ def stage_evaltrain(summary):
     rows = R.evaluate(R.all_frames(), specs, heads, torch,
                       save_arms=("train_cap150k_matched_s0",
                                  "train_cap300k_matched_s0"))
-    agg = R.aggregate_all(rows, baseline="base75_s0", body="base75_s0")
+    agg = R.aggregate_all(rows, baseline="base75_s0")
     train_info = {}
     for fn in sorted(os.listdir(OUT)):
         if fn.startswith("train_info_density_"):
@@ -331,7 +331,7 @@ def stage_curcap(summary):
     t0 = time.time()
     rows = R.evaluate(R.all_frames(), specs, heads, torch,
                       save_arms=("cur3m_s0",))
-    agg = R.aggregate_all(rows, baseline="cur3m_s0", body="cur3m_s0")
+    agg = R.aggregate_all(rows, baseline="cur3m_s0")
     # 기준(base75)은 infer 단계 같은 세션 설계값 재사용
     infer = summary["stages"]["infer"]["seed_stats"]
     stats = {}
