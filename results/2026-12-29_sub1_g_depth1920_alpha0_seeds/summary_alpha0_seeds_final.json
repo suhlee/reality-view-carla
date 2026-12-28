@@ -1,0 +1,450 @@
+{
+ "condition": "fisheye4 RGB1920x1080 + depth sensor, depth only, no semantic GT, ego Model3, GT rear 8m up 5m, sub1",
+ "eval_sec": 923.1,
+ "baselines": {
+  "down960_same_scene_cand960_scale08_eval15": 0.6567,
+  "transfer_cand960_scale08_eval15": 0.6597,
+  "current_best_depth960_alpha0_scale090_seedmean_eval15": 0.6605
+ },
+ "segments": {
+  "eval15": {
+   "scale090": {
+    "seeds": [
+     {
+      "ssim_gt": 0.6673,
+      "coverage": 0.9412,
+      "psnr_gt": 19.91
+     },
+     {
+      "ssim_gt": 0.666,
+      "coverage": 0.9418,
+      "psnr_gt": 19.9093
+     },
+     {
+      "ssim_gt": 0.6666,
+      "coverage": 0.9411,
+      "psnr_gt": 19.82
+     }
+    ],
+    "ssim_mean": 0.6666,
+    "ssim_range": 0.0013
+   },
+   "scale08": {
+    "seeds": [
+     {
+      "ssim_gt": 0.6668,
+      "coverage": 0.9382,
+      "psnr_gt": 19.9533
+     },
+     {
+      "ssim_gt": 0.6655,
+      "coverage": 0.9388,
+      "psnr_gt": 19.9507
+     },
+     {
+      "ssim_gt": 0.6671,
+      "coverage": 0.9382,
+      "psnr_gt": 19.868
+     }
+    ],
+    "ssim_mean": 0.6665,
+    "ssim_range": 0.0016
+   },
+   "transfer_cand960_scale08": {
+    "ssim_gt": 0.6597,
+    "coverage": 0.9427,
+    "psnr_gt": 19.7727
+   },
+   "transfer_alpha0_s0_scale090": {
+    "ssim_gt": 0.6564,
+    "coverage": 0.943,
+    "psnr_gt": 19.718
+   }
+  },
+  "clear9": {
+   "scale090": {
+    "seeds": [
+     {
+      "ssim_gt": 0.7079,
+      "coverage": 0.9192,
+      "psnr_gt": 20.9044
+     },
+     {
+      "ssim_gt": 0.7065,
+      "coverage": 0.9197,
+      "psnr_gt": 20.9033
+     },
+     {
+      "ssim_gt": 0.7075,
+      "coverage": 0.9191,
+      "psnr_gt": 20.79
+     }
+    ],
+    "ssim_mean": 0.7073,
+    "ssim_range": 0.0014
+   },
+   "scale08": {
+    "seeds": [
+     {
+      "ssim_gt": 0.7063,
+      "coverage": 0.9158,
+      "psnr_gt": 20.9444
+     },
+     {
+      "ssim_gt": 0.7048,
+      "coverage": 0.9163,
+      "psnr_gt": 20.9411
+     },
+     {
+      "ssim_gt": 0.7072,
+      "coverage": 0.9158,
+      "psnr_gt": 20.8378
+     }
+    ],
+    "ssim_mean": 0.7061,
+    "ssim_range": 0.0024
+   },
+   "transfer_cand960_scale08": {
+    "ssim_gt": 0.7046,
+    "coverage": 0.9201,
+    "psnr_gt": 20.7033
+   },
+   "transfer_alpha0_s0_scale090": {
+    "ssim_gt": 0.6992,
+    "coverage": 0.9206,
+    "psnr_gt": 20.6167
+   }
+  },
+  "rain6": {
+   "scale090": {
+    "seeds": [
+     {
+      "ssim_gt": 0.6063,
+      "coverage": 0.9741,
+      "psnr_gt": 18.4183
+     },
+     {
+      "ssim_gt": 0.6054,
+      "coverage": 0.9748,
+      "psnr_gt": 18.4183
+     },
+     {
+      "ssim_gt": 0.6052,
+      "coverage": 0.9742,
+      "psnr_gt": 18.365
+     }
+    ],
+    "ssim_mean": 0.6056,
+    "ssim_range": 0.0011
+   },
+   "scale08": {
+    "seeds": [
+     {
+      "ssim_gt": 0.6075,
+      "coverage": 0.9717,
+      "psnr_gt": 18.4667
+     },
+     {
+      "ssim_gt": 0.6067,
+      "coverage": 0.9725,
+      "psnr_gt": 18.465
+     },
+     {
+      "ssim_gt": 0.6068,
+      "coverage": 0.9718,
+      "psnr_gt": 18.4133
+     }
+    ],
+    "ssim_mean": 0.607,
+    "ssim_range": 0.0008
+   },
+   "transfer_cand960_scale08": {
+    "ssim_gt": 0.5925,
+    "coverage": 0.9764,
+    "psnr_gt": 18.3767
+   },
+   "transfer_alpha0_s0_scale090": {
+    "ssim_gt": 0.5921,
+    "coverage": 0.9766,
+    "psnr_gt": 18.37
+   }
+  },
+  "disp50": {
+   "scale090": {
+    "seeds": [
+     {
+      "ssim_gt": 0.6444,
+      "coverage": 0.9567,
+      "psnr_gt": 18.53
+     },
+     {
+      "ssim_gt": 0.6428,
+      "coverage": 0.9568,
+      "psnr_gt": 18.48
+     },
+     {
+      "ssim_gt": 0.6459,
+      "coverage": 0.9567,
+      "psnr_gt": 18.702
+     }
+    ],
+    "ssim_mean": 0.6444,
+    "ssim_range": 0.0031
+   },
+   "scale08": {
+    "seeds": [
+     {
+      "ssim_gt": 0.6457,
+      "coverage": 0.9552,
+      "psnr_gt": 18.589
+     },
+     {
+      "ssim_gt": 0.6449,
+      "coverage": 0.9554,
+      "psnr_gt": 18.5438
+     },
+     {
+      "ssim_gt": 0.6496,
+      "coverage": 0.9552,
+      "psnr_gt": 18.7718
+     }
+    ],
+    "ssim_mean": 0.6467,
+    "ssim_range": 0.0047
+   },
+   "transfer_cand960_scale08": {
+    "ssim_gt": 0.6473,
+    "coverage": 0.957,
+    "psnr_gt": 18.5978
+   },
+   "transfer_alpha0_s0_scale090": {
+    "ssim_gt": 0.64,
+    "coverage": 0.9574,
+    "psnr_gt": 18.4856
+   }
+  },
+  "val29": {
+   "scale090": {
+    "seeds": [
+     {
+      "ssim_gt": 0.7007,
+      "coverage": 0.9211,
+      "psnr_gt": 20.1028
+     },
+     {
+      "ssim_gt": 0.6998,
+      "coverage": 0.9214,
+      "psnr_gt": 20.0872
+     },
+     {
+      "ssim_gt": 0.7017,
+      "coverage": 0.921,
+      "psnr_gt": 20.2086
+     }
+    ],
+    "ssim_mean": 0.7007,
+    "ssim_range": 0.0019
+   },
+   "scale08": {
+    "seeds": [
+     {
+      "ssim_gt": 0.7013,
+      "coverage": 0.918,
+      "psnr_gt": 20.1317
+     },
+     {
+      "ssim_gt": 0.7006,
+      "coverage": 0.9183,
+      "psnr_gt": 20.1141
+     },
+     {
+      "ssim_gt": 0.7033,
+      "coverage": 0.9179,
+      "psnr_gt": 20.2431
+     }
+    ],
+    "ssim_mean": 0.7017,
+    "ssim_range": 0.0027
+   },
+   "transfer_cand960_scale08": {
+    "ssim_gt": 0.6991,
+    "coverage": 0.9218,
+    "psnr_gt": 20.0862
+   },
+   "transfer_alpha0_s0_scale090": {
+    "ssim_gt": 0.693,
+    "coverage": 0.9227,
+    "psnr_gt": 19.9952
+   }
+  }
+ },
+ "timing": {
+  "depth1920": {
+   "frames": [
+    "town10_disp_40",
+    "town10_disp_41",
+    "town10_disp_42",
+    "town10_disp_43",
+    "town10_disp_44"
+   ],
+   "ms_median": {
+    "frame_points": 714.2,
+    "build_gaussians": 656.0,
+    "base_geom_feat": 3100.6,
+    "dino_feat": 1505.7,
+    "merge_past4_cached": 5162.1,
+    "head": 319.2,
+    "render": 133.8,
+    "finish_eval": 81.9,
+    "total": 11178.6
+   },
+   "ms_mean": {
+    "frame_points": 798.4,
+    "build_gaussians": 621.3,
+    "base_geom_feat": 3375.1,
+    "dino_feat": 1536.6,
+    "merge_past4_cached": 5009.4,
+    "head": 327.2,
+    "render": 158.6,
+    "finish_eval": 805.3,
+    "total": 12631.9
+   },
+   "pts_current_mean": 5157665,
+   "pts_merged_past4_mean": 5450685,
+   "pts_dist_bins_mean": [
+    2243972,
+    2079071,
+    567875,
+    132550,
+    133071
+   ],
+   "dist_bins_m": [
+    [
+     0,
+     10
+    ],
+    [
+     10,
+     20
+    ],
+    [
+     20,
+     30
+    ],
+    [
+     30,
+     50
+    ],
+    [
+     50,
+     80
+    ]
+   ],
+   "peak_vram_gb": 2.22
+  },
+  "depth960": {
+   "frames": [
+    "town10_disp_40",
+    "town10_disp_41",
+    "town10_disp_42",
+    "town10_disp_43",
+    "town10_disp_44"
+   ],
+   "ms_median": {
+    "frame_points": 433.1,
+    "build_gaussians": 63.8,
+    "base_geom_feat": 839.1,
+    "dino_feat": 2736.0,
+    "merge_past4_cached": 5593.0,
+    "head": 67.6,
+    "render": 33.3,
+    "finish_eval": 79.5,
+    "total": 9765.7
+   },
+   "ms_mean": {
+    "frame_points": 455.8,
+    "build_gaussians": 64.4,
+    "base_geom_feat": 836.6,
+    "dino_feat": 2858.6,
+    "merge_past4_cached": 5603.9,
+    "head": 69.1,
+    "render": 34.8,
+    "finish_eval": 79.7,
+    "total": 10003.1
+   },
+   "pts_current_mean": 1277527,
+   "pts_merged_past4_mean": 1546337,
+   "pts_dist_bins_mean": [
+    558884,
+    508215,
+    137866,
+    33980,
+    38284
+   ],
+   "dist_bins_m": [
+    [
+     0,
+     10
+    ],
+    [
+     10,
+     20
+    ],
+    [
+     20,
+     30
+    ],
+    [
+     30,
+     50
+    ],
+    [
+     50,
+     80
+    ]
+   ],
+   "peak_vram_gb": 2.22
+  }
+ },
+ "train_info": {
+  "s0": {
+   "steps": 800,
+   "lr": "0.001->0.0001",
+   "edge_w": 8.0,
+   "alpha_w": 0.0,
+   "pool": 1301,
+   "first100": 0.34432,
+   "last100": 0.33813,
+   "train_sec": 2280.0,
+   "seed": 0,
+   "peak_vram_gb": 2.97,
+   "wall_sec": 2280.6
+  },
+  "s1": {
+   "steps": 800,
+   "lr": "0.001->0.0001",
+   "edge_w": 8.0,
+   "alpha_w": 0.0,
+   "pool": 1301,
+   "first100": 0.33725,
+   "last100": 0.34281,
+   "train_sec": 2767.9,
+   "seed": 1,
+   "peak_vram_gb": 2.99,
+   "wall_sec": 2768.4
+  },
+  "s2": {
+   "steps": 800,
+   "lr": "0.001->0.0001",
+   "edge_w": 8.0,
+   "alpha_w": 0.0,
+   "pool": 1301,
+   "first100": 0.34121,
+   "last100": 0.33359,
+   "train_sec": 2753.7,
+   "seed": 2,
+   "peak_vram_gb": 2.98,
+   "wall_sec": 2754.4
+  }
+ }
+}

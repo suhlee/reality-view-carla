@@ -259,6 +259,8 @@ def evaluate(frames, specs, heads, torch, save_arms=()):
 
 
 def aggregate_all(rows, baseline="cand_s0", body="body"):
+    if rows and body not in rows[0]["arms"] and baseline in rows[0]["arms"]:
+        body = baseline
     val_keys = {(r, i) for r, i in val_frames()}
     subsets = {
         "eval15": lambda r: (r["run"], r["index"]) in set(EVAL15),
