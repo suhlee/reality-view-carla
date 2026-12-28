@@ -1,0 +1,77 @@
+{
+  "meta640": {
+    "cond_channels": 68,
+    "method": "depth-res arm 640x360 (factor 3 from 1920 collection), fisheye-direct exact splat, DINO raw/PCA/normalization reused from c-direct",
+    "depth_res": [
+      640,
+      360
+    ],
+    "feat_coverage_pre_fill": 0.0729,
+    "feat_coverage_post_fill": 0.2839,
+    "height_depth_coverage": 0.8058,
+    "bev_coverage": 0.2497,
+    "canny_coverage": 0.0574,
+    "pca64_var_ratio": 0.8615,
+    "elapsed_s": 904.7
+  },
+  "meta960": {
+    "cond_channels": 68,
+    "method": "depth-res arm 960x540 (factor 2 from 1920 collection), fisheye-direct exact splat, DINO raw/PCA/normalization reused from c-direct",
+    "depth_res": [
+      960,
+      540
+    ],
+    "feat_coverage_pre_fill": 0.0733,
+    "feat_coverage_post_fill": 0.2838,
+    "height_depth_coverage": 0.875,
+    "bev_coverage": 0.3673,
+    "canny_coverage": 0.0611,
+    "pca64_var_ratio": 0.8615,
+    "elapsed_s": 929.9
+  },
+  "meta1920": {
+    "cond_channels": 68,
+    "method": "depth-res arm 1920x1080 (factor 1 from 1920 collection), fisheye-direct exact splat, DINO raw/PCA/normalization reused from c-direct",
+    "depth_res": [
+      1920,
+      1080
+    ],
+    "feat_coverage_pre_fill": 0.0731,
+    "feat_coverage_post_fill": 0.2844,
+    "height_depth_coverage": 0.9113,
+    "bev_coverage": 0.5874,
+    "canny_coverage": 0.0603,
+    "pca64_var_ratio": 0.8615,
+    "elapsed_s": 1417.5
+  },
+  "640_vs_960": {
+    "feat_mean_abs_diff": 0.3407,
+    "feat_cell_changed_frac": 0.1456,
+    "height_mean_abs_diff_m": 0.2501,
+    "logrange_mean_abs_diff": 0.0412,
+    "coverage_x": 0.8077,
+    "coverage_y": 0.8767,
+    "canny_iou": 0.2016,
+    "grid_depth_median_abs_diff_m": 0.0024
+  },
+  "960_vs_1920": {
+    "feat_mean_abs_diff": 0.3289,
+    "feat_cell_changed_frac": 0.1351,
+    "height_mean_abs_diff_m": 0.2389,
+    "logrange_mean_abs_diff": 0.0299,
+    "coverage_x": 0.8767,
+    "coverage_y": 0.9131,
+    "canny_iou": 0.2116,
+    "grid_depth_median_abs_diff_m": 0.0029
+  },
+  "640_vs_1920": {
+    "feat_mean_abs_diff": 0.3227,
+    "feat_cell_changed_frac": 0.1372,
+    "height_mean_abs_diff_m": 0.3661,
+    "logrange_mean_abs_diff": 0.0509,
+    "coverage_x": 0.8077,
+    "coverage_y": 0.9131,
+    "canny_iou": 0.1766,
+    "grid_depth_median_abs_diff_m": 0.0015
+  }
+}

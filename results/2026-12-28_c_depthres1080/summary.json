@@ -1,0 +1,208 @@
+{
+  "existing_640_reference": {
+    "rep15_cond0.6_g3_512_seed0": 0.495,
+    "cond_gain_seed0": 0.0171,
+    "edge_seed0": 0.2874,
+    "note": "old main collection, train init unfixed, seed0 only; diagnostic only"
+  },
+  "depth640": {
+    "rep15_cond0": 0.468,
+    "rep15_cond0.6": 0.4893,
+    "cond_gain": 0.0213,
+    "edge_cond0.6": 0.2858,
+    "disp50": {
+      "n": 50,
+      "ssim": 0.4113,
+      "psnr": 16.128,
+      "edge_f1": 0.3274,
+      "hist_corr": 0.8041,
+      "groups_ssim": {}
+    },
+    "evals": {
+      "cond0.0_seed0": {
+        "n": 15,
+        "ssim": 0.4653,
+        "psnr": 16.4887,
+        "edge_f1": 0.2379,
+        "hist_corr": 0.6186,
+        "groups_ssim": {
+          "town15": 0.4368,
+          "rain": 0.5009,
+          "train3": 0.451
+        }
+      },
+      "cond0.0_seed1": {
+        "n": 15,
+        "ssim": 0.4707,
+        "psnr": 17.1167,
+        "edge_f1": 0.1884,
+        "hist_corr": 0.6294,
+        "groups_ssim": {
+          "town15": 0.4547,
+          "rain": 0.489,
+          "train3": 0.466
+        }
+      },
+      "cond0.6_seed0": {
+        "n": 15,
+        "ssim": 0.4901,
+        "psnr": 17.1373,
+        "edge_f1": 0.2804,
+        "hist_corr": 0.6748,
+        "groups_ssim": {
+          "town15": 0.4608,
+          "rain": 0.5256,
+          "train3": 0.4777
+        }
+      },
+      "cond0.6_seed1": {
+        "n": 15,
+        "ssim": 0.4885,
+        "psnr": 17.5333,
+        "edge_f1": 0.2911,
+        "hist_corr": 0.6974,
+        "groups_ssim": {
+          "town15": 0.4626,
+          "rain": 0.5097,
+          "train3": 0.4976
+        }
+      }
+    }
+  },
+  "depth960": {
+    "rep15_cond0": 0.4754,
+    "rep15_cond0.6": 0.4929,
+    "cond_gain": 0.0175,
+    "edge_cond0.6": 0.2747,
+    "disp50": {
+      "n": 50,
+      "ssim": 0.4069,
+      "psnr": 16.1178,
+      "edge_f1": 0.3555,
+      "hist_corr": 0.7084,
+      "groups_ssim": {}
+    },
+    "evals": {
+      "cond0.0_seed0": {
+        "n": 15,
+        "ssim": 0.4725,
+        "psnr": 16.6167,
+        "edge_f1": 0.244,
+        "hist_corr": 0.5731,
+        "groups_ssim": {
+          "town15": 0.4438,
+          "rain": 0.5116,
+          "train3": 0.4518
+        }
+      },
+      "cond0.0_seed1": {
+        "n": 15,
+        "ssim": 0.4783,
+        "psnr": 17.1287,
+        "edge_f1": 0.1604,
+        "hist_corr": 0.5457,
+        "groups_ssim": {
+          "town15": 0.4625,
+          "rain": 0.5012,
+          "train3": 0.4642
+        }
+      },
+      "cond0.6_seed0": {
+        "n": 15,
+        "ssim": 0.4929,
+        "psnr": 17.514,
+        "edge_f1": 0.2974,
+        "hist_corr": 0.603,
+        "groups_ssim": {
+          "town15": 0.4581,
+          "rain": 0.5293,
+          "train3": 0.4897
+        }
+      },
+      "cond0.6_seed1": {
+        "n": 15,
+        "ssim": 0.4929,
+        "psnr": 17.6627,
+        "edge_f1": 0.2519,
+        "hist_corr": 0.59,
+        "groups_ssim": {
+          "town15": 0.4703,
+          "rain": 0.5169,
+          "train3": 0.4899
+        }
+      }
+    }
+  },
+  "depth1920": {
+    "rep15_cond0": 0.4733,
+    "rep15_cond0.6": 0.4909,
+    "cond_gain": 0.0177,
+    "edge_cond0.6": 0.2969,
+    "disp50": {
+      "n": 50,
+      "ssim": 0.4107,
+      "psnr": 16.0528,
+      "edge_f1": 0.3652,
+      "hist_corr": 0.7107,
+      "groups_ssim": {}
+    },
+    "evals": {
+      "cond0.0_seed0": {
+        "n": 15,
+        "ssim": 0.4655,
+        "psnr": 16.348,
+        "edge_f1": 0.2498,
+        "hist_corr": 0.558,
+        "groups_ssim": {
+          "town15": 0.4413,
+          "rain": 0.4975,
+          "train3": 0.4501
+        }
+      },
+      "cond0.0_seed1": {
+        "n": 15,
+        "ssim": 0.481,
+        "psnr": 16.808,
+        "edge_f1": 0.1975,
+        "hist_corr": 0.5417,
+        "groups_ssim": {
+          "town15": 0.4661,
+          "rain": 0.5013,
+          "train3": 0.47
+        }
+      },
+      "cond0.6_seed0": {
+        "n": 15,
+        "ssim": 0.4854,
+        "psnr": 17.1553,
+        "edge_f1": 0.3171,
+        "hist_corr": 0.5653,
+        "groups_ssim": {
+          "town15": 0.4547,
+          "rain": 0.5169,
+          "train3": 0.4838
+        }
+      },
+      "cond0.6_seed1": {
+        "n": 15,
+        "ssim": 0.4965,
+        "psnr": 17.5133,
+        "edge_f1": 0.2767,
+        "hist_corr": 0.5736,
+        "groups_ssim": {
+          "town15": 0.4756,
+          "rain": 0.5166,
+          "train3": 0.4981
+        }
+      }
+    }
+  },
+  "cross_960train_1920cond": {
+    "rep15_cond0.6": 0.4933,
+    "edge": 0.2753
+  },
+  "cross_1920train_960cond": {
+    "rep15_cond0.6": 0.4901,
+    "edge": 0.2967
+  }
+}
