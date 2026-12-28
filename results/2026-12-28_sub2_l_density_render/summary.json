@@ -1,0 +1,5322 @@
+{
+ "meta": {
+  "eval_sec": 3216.1,
+  "eval_peak_vram_gb": 1.04,
+  "frames": 94,
+  "val_n": 29,
+  "specs": {
+   "body_r768": [
+    0,
+    "body",
+    1.0,
+    1.0,
+    75000,
+    768
+   ],
+   "body_r1024": [
+    0,
+    "body",
+    1.0,
+    1.0,
+    75000,
+    1024
+   ],
+   "body_r1280": [
+    0,
+    "body",
+    1.0,
+    1.0,
+    75000,
+    1280
+   ],
+   "g_ctrl_s0_cap75k_r768": [
+    4,
+    "g_ctrl_s0",
+    1.0,
+    1.0,
+    75000,
+    768
+   ],
+   "g_ctrl_s0_cap150k_r768": [
+    4,
+    "g_ctrl_s0",
+    1.0,
+    1.0,
+    150000,
+    768
+   ],
+   "g_ctrl_s0_cap300k_r768": [
+    4,
+    "g_ctrl_s0",
+    1.0,
+    1.0,
+    300000,
+    768
+   ],
+   "g_ctrl_s0_cap75k_r1024": [
+    4,
+    "g_ctrl_s0",
+    1.0,
+    1.0,
+    75000,
+    1024
+   ],
+   "g_ctrl_s0_cap75k_r1280": [
+    4,
+    "g_ctrl_s0",
+    1.0,
+    1.0,
+    75000,
+    1280
+   ],
+   "g_ctrl_cap150_s0_cap150k_r768": [
+    4,
+    "g_ctrl_cap150_s0",
+    1.0,
+    1.0,
+    150000,
+    768
+   ],
+   "g_ctrl_r768_s0_cap75k_r768": [
+    4,
+    "g_ctrl_r768_s0",
+    1.0,
+    1.0,
+    75000,
+    768
+   ],
+   "g_ctrl_r768_s0_cap75k_r1024": [
+    4,
+    "g_ctrl_r768_s0",
+    1.0,
+    1.0,
+    75000,
+    1024
+   ],
+   "g_ctrl_r768_s0_cap75k_r1280": [
+    4,
+    "g_ctrl_r768_s0",
+    1.0,
+    1.0,
+    75000,
+    1280
+   ],
+   "g_ctrl_s1_cap75k_r768": [
+    4,
+    "g_ctrl_s1",
+    1.0,
+    1.0,
+    75000,
+    768
+   ],
+   "g_ctrl_s1_cap150k_r768": [
+    4,
+    "g_ctrl_s1",
+    1.0,
+    1.0,
+    150000,
+    768
+   ],
+   "g_ctrl_s1_cap300k_r768": [
+    4,
+    "g_ctrl_s1",
+    1.0,
+    1.0,
+    300000,
+    768
+   ],
+   "g_ctrl_s1_cap75k_r1024": [
+    4,
+    "g_ctrl_s1",
+    1.0,
+    1.0,
+    75000,
+    1024
+   ],
+   "g_ctrl_s1_cap75k_r1280": [
+    4,
+    "g_ctrl_s1",
+    1.0,
+    1.0,
+    75000,
+    1280
+   ],
+   "g_ctrl_cap150_s1_cap150k_r768": [
+    4,
+    "g_ctrl_cap150_s1",
+    1.0,
+    1.0,
+    150000,
+    768
+   ],
+   "g_ctrl_r768_s1_cap75k_r768": [
+    4,
+    "g_ctrl_r768_s1",
+    1.0,
+    1.0,
+    75000,
+    768
+   ],
+   "g_ctrl_r768_s1_cap75k_r1024": [
+    4,
+    "g_ctrl_r768_s1",
+    1.0,
+    1.0,
+    75000,
+    1024
+   ],
+   "g_ctrl_r768_s1_cap75k_r1280": [
+    4,
+    "g_ctrl_r768_s1",
+    1.0,
+    1.0,
+    75000,
+    1280
+   ],
+   "g_ctrl_s2_cap75k_r768": [
+    4,
+    "g_ctrl_s2",
+    1.0,
+    1.0,
+    75000,
+    768
+   ],
+   "g_ctrl_s2_cap150k_r768": [
+    4,
+    "g_ctrl_s2",
+    1.0,
+    1.0,
+    150000,
+    768
+   ],
+   "g_ctrl_s2_cap300k_r768": [
+    4,
+    "g_ctrl_s2",
+    1.0,
+    1.0,
+    300000,
+    768
+   ],
+   "g_ctrl_s2_cap75k_r1024": [
+    4,
+    "g_ctrl_s2",
+    1.0,
+    1.0,
+    75000,
+    1024
+   ],
+   "g_ctrl_s2_cap75k_r1280": [
+    4,
+    "g_ctrl_s2",
+    1.0,
+    1.0,
+    75000,
+    1280
+   ],
+   "g_ctrl_cap150_s2_cap150k_r768": [
+    4,
+    "g_ctrl_cap150_s2",
+    1.0,
+    1.0,
+    150000,
+    768
+   ],
+   "g_ctrl_r768_s2_cap75k_r768": [
+    4,
+    "g_ctrl_r768_s2",
+    1.0,
+    1.0,
+    75000,
+    768
+   ],
+   "g_ctrl_r768_s2_cap75k_r1024": [
+    4,
+    "g_ctrl_r768_s2",
+    1.0,
+    1.0,
+    75000,
+    1024
+   ],
+   "g_ctrl_r768_s2_cap75k_r1280": [
+    4,
+    "g_ctrl_r768_s2",
+    1.0,
+    1.0,
+    75000,
+    1280
+   ],
+   "g_ctrl_cap150_s0_cap75k_r768": [
+    4,
+    "g_ctrl_cap150_s0",
+    1.0,
+    1.0,
+    75000,
+    768
+   ],
+   "l_tan_s0_cap75k_r768": [
+    4,
+    "l_tan_s0",
+    0.0,
+    1.0,
+    75000,
+    768
+   ],
+   "l_tan_s0_cap150k_r768": [
+    4,
+    "l_tan_s0",
+    0.0,
+    1.0,
+    150000,
+    768
+   ],
+   "l_tan_s0_cap300k_r768": [
+    4,
+    "l_tan_s0",
+    0.0,
+    1.0,
+    300000,
+    768
+   ],
+   "l_tan_s0_cap75k_r1024": [
+    4,
+    "l_tan_s0",
+    0.0,
+    1.0,
+    75000,
+    1024
+   ],
+   "l_tan_s0_cap75k_r1280": [
+    4,
+    "l_tan_s0",
+    0.0,
+    1.0,
+    75000,
+    1280
+   ],
+   "l_tan_cap150_s0_cap150k_r768": [
+    4,
+    "l_tan_cap150_s0",
+    0.0,
+    1.0,
+    150000,
+    768
+   ],
+   "l_tan_r768_s0_cap75k_r768": [
+    4,
+    "l_tan_r768_s0",
+    0.0,
+    1.0,
+    75000,
+    768
+   ],
+   "l_tan_r768_s0_cap75k_r1024": [
+    4,
+    "l_tan_r768_s0",
+    0.0,
+    1.0,
+    75000,
+    1024
+   ],
+   "l_tan_r768_s0_cap75k_r1280": [
+    4,
+    "l_tan_r768_s0",
+    0.0,
+    1.0,
+    75000,
+    1280
+   ],
+   "l_tan_s1_cap75k_r768": [
+    4,
+    "l_tan_s1",
+    0.0,
+    1.0,
+    75000,
+    768
+   ],
+   "l_tan_s1_cap150k_r768": [
+    4,
+    "l_tan_s1",
+    0.0,
+    1.0,
+    150000,
+    768
+   ],
+   "l_tan_s1_cap300k_r768": [
+    4,
+    "l_tan_s1",
+    0.0,
+    1.0,
+    300000,
+    768
+   ],
+   "l_tan_s1_cap75k_r1024": [
+    4,
+    "l_tan_s1",
+    0.0,
+    1.0,
+    75000,
+    1024
+   ],
+   "l_tan_s1_cap75k_r1280": [
+    4,
+    "l_tan_s1",
+    0.0,
+    1.0,
+    75000,
+    1280
+   ],
+   "l_tan_cap150_s1_cap150k_r768": [
+    4,
+    "l_tan_cap150_s1",
+    0.0,
+    1.0,
+    150000,
+    768
+   ],
+   "l_tan_r768_s1_cap75k_r768": [
+    4,
+    "l_tan_r768_s1",
+    0.0,
+    1.0,
+    75000,
+    768
+   ],
+   "l_tan_r768_s1_cap75k_r1024": [
+    4,
+    "l_tan_r768_s1",
+    0.0,
+    1.0,
+    75000,
+    1024
+   ],
+   "l_tan_r768_s1_cap75k_r1280": [
+    4,
+    "l_tan_r768_s1",
+    0.0,
+    1.0,
+    75000,
+    1280
+   ],
+   "l_tan_s2_cap75k_r768": [
+    4,
+    "l_tan_s2",
+    0.0,
+    1.0,
+    75000,
+    768
+   ],
+   "l_tan_s2_cap150k_r768": [
+    4,
+    "l_tan_s2",
+    0.0,
+    1.0,
+    150000,
+    768
+   ],
+   "l_tan_s2_cap300k_r768": [
+    4,
+    "l_tan_s2",
+    0.0,
+    1.0,
+    300000,
+    768
+   ],
+   "l_tan_s2_cap75k_r1024": [
+    4,
+    "l_tan_s2",
+    0.0,
+    1.0,
+    75000,
+    1024
+   ],
+   "l_tan_s2_cap75k_r1280": [
+    4,
+    "l_tan_s2",
+    0.0,
+    1.0,
+    75000,
+    1280
+   ],
+   "l_tan_cap150_s2_cap150k_r768": [
+    4,
+    "l_tan_cap150_s2",
+    0.0,
+    1.0,
+    150000,
+    768
+   ],
+   "l_tan_r768_s2_cap75k_r768": [
+    4,
+    "l_tan_r768_s2",
+    0.0,
+    1.0,
+    75000,
+    768
+   ],
+   "l_tan_r768_s2_cap75k_r1024": [
+    4,
+    "l_tan_r768_s2",
+    0.0,
+    1.0,
+    75000,
+    1024
+   ],
+   "l_tan_r768_s2_cap75k_r1280": [
+    4,
+    "l_tan_r768_s2",
+    0.0,
+    1.0,
+    75000,
+    1280
+   ],
+   "l_tan_cap150_s0_cap75k_r768": [
+    4,
+    "l_tan_cap150_s0",
+    0.0,
+    1.0,
+    75000,
+    768
+   ]
+  },
+  "heads": [
+   "body",
+   "g_ctrl_cap150_s0",
+   "g_ctrl_cap150_s1",
+   "g_ctrl_cap150_s2",
+   "g_ctrl_r768_s0",
+   "g_ctrl_r768_s1",
+   "g_ctrl_r768_s2",
+   "g_ctrl_s0",
+   "g_ctrl_s1",
+   "g_ctrl_s2",
+   "l_tan_cap150_s0",
+   "l_tan_cap150_s1",
+   "l_tan_cap150_s2",
+   "l_tan_r768_s0",
+   "l_tan_r768_s1",
+   "l_tan_r768_s2",
+   "l_tan_s0",
+   "l_tan_s1",
+   "l_tan_s2"
+  ],
+  "gt_native_size": [
+   1280,
+   720
+  ]
+ },
+ "timing": {
+  "l_tan_s0_cap75k_r768": {
+   "pts_mean": 1542757,
+   "merge_ms_median": 520.2,
+   "head_ms_median": 102.5,
+   "render_ms_median": 76.5,
+   "finish_ms_median": 1029.5,
+   "n": 8
+  },
+  "l_tan_s0_cap150k_r768": {
+   "pts_mean": 1811402,
+   "merge_ms_median": 535.3,
+   "head_ms_median": 119.4,
+   "render_ms_median": 65.0,
+   "finish_ms_median": 139.6,
+   "n": 8
+  },
+  "l_tan_s0_cap300k_r768": {
+   "pts_mean": 2080047,
+   "merge_ms_median": 571.7,
+   "head_ms_median": 143.6,
+   "render_ms_median": 76.3,
+   "finish_ms_median": 761.5,
+   "n": 8
+  },
+  "l_tan_cap150_s0_cap150k_r768": {
+   "pts_mean": 1811402,
+   "merge_ms_median": 536.0,
+   "head_ms_median": 119.9,
+   "render_ms_median": 67.3,
+   "finish_ms_median": 1101.6,
+   "n": 8
+  },
+  "l_tan_s0_cap75k_r1024": {
+   "pts_mean": 1542757,
+   "merge_ms_median": 481.2,
+   "head_ms_median": 101.9,
+   "render_ms_median": 72.6,
+   "finish_ms_median": 1564.7,
+   "n": 8
+  },
+  "l_tan_s0_cap75k_r1280": {
+   "pts_mean": 1542757,
+   "merge_ms_median": 453.1,
+   "head_ms_median": 99.7,
+   "render_ms_median": 71.8,
+   "finish_ms_median": 1219.4,
+   "n": 8
+  },
+  "l_tan_r768_s0_cap75k_r1024": {
+   "pts_mean": 1542757,
+   "merge_ms_median": 470.5,
+   "head_ms_median": 101.3,
+   "render_ms_median": 77.7,
+   "finish_ms_median": 681.5,
+   "n": 8
+  }
+ },
+ "subsets": {
+  "eval15": {
+   "n": 15,
+   "arms": {
+    "body_r1024": {
+     "native_ssim": 0.6605,
+     "native_edge_f1": 0.192,
+     "common768_ssim": 0.6346,
+     "common768_edge_f1": 0.2483,
+     "far_native_ssim": 0.5016,
+     "far_native_edge_f1": 0.0239,
+     "far_common768_ssim": 0.4631,
+     "far_common768_edge_f1": 0.0652,
+     "coverage": 0.9245,
+     "hole_frac": 0.0779
+    },
+    "body_r1280": {
+     "native_ssim": 0.6874,
+     "native_edge_f1": 0.1816,
+     "common768_ssim": 0.6351,
+     "common768_edge_f1": 0.2529,
+     "far_native_ssim": 0.5408,
+     "far_native_edge_f1": 0.0077,
+     "far_common768_ssim": 0.4639,
+     "far_common768_edge_f1": 0.0665,
+     "coverage": 0.9243,
+     "hole_frac": 0.0781
+    },
+    "body_r768": {
+     "native_ssim": 0.6331,
+     "native_edge_f1": 0.2434,
+     "common768_ssim": 0.6331,
+     "common768_edge_f1": 0.2434,
+     "far_native_ssim": 0.4618,
+     "far_native_edge_f1": 0.0624,
+     "far_common768_ssim": 0.4618,
+     "far_common768_edge_f1": 0.0624,
+     "coverage": 0.925,
+     "hole_frac": 0.0774
+    },
+    "g_ctrl_cap150_s0_cap150k_r768": {
+     "native_ssim": 0.6491,
+     "native_edge_f1": 0.2601,
+     "common768_ssim": 0.6491,
+     "common768_edge_f1": 0.2601,
+     "far_native_ssim": 0.4825,
+     "far_native_edge_f1": 0.0721,
+     "far_common768_ssim": 0.4825,
+     "far_common768_edge_f1": 0.0721,
+     "coverage": 0.9447,
+     "hole_frac": 0.0571
+    },
+    "g_ctrl_cap150_s0_cap75k_r768": {
+     "native_ssim": 0.645,
+     "native_edge_f1": 0.2617,
+     "common768_ssim": 0.645,
+     "common768_edge_f1": 0.2617,
+     "far_native_ssim": 0.4831,
+     "far_native_edge_f1": 0.073,
+     "far_common768_ssim": 0.4831,
+     "far_common768_edge_f1": 0.073,
+     "coverage": 0.9444,
+     "hole_frac": 0.0574
+    },
+    "g_ctrl_cap150_s1_cap150k_r768": {
+     "native_ssim": 0.6493,
+     "native_edge_f1": 0.2601,
+     "common768_ssim": 0.6493,
+     "common768_edge_f1": 0.2601,
+     "far_native_ssim": 0.4828,
+     "far_native_edge_f1": 0.0705,
+     "far_common768_ssim": 0.4828,
+     "far_common768_edge_f1": 0.0705,
+     "coverage": 0.9444,
+     "hole_frac": 0.0574
+    },
+    "g_ctrl_cap150_s2_cap150k_r768": {
+     "native_ssim": 0.6493,
+     "native_edge_f1": 0.26,
+     "common768_ssim": 0.6493,
+     "common768_edge_f1": 0.26,
+     "far_native_ssim": 0.4824,
+     "far_native_edge_f1": 0.0707,
+     "far_common768_ssim": 0.4824,
+     "far_common768_edge_f1": 0.0707,
+     "coverage": 0.9448,
+     "hole_frac": 0.057
+    },
+    "g_ctrl_r768_s0_cap75k_r1024": {
+     "native_ssim": 0.6619,
+     "native_edge_f1": 0.1969,
+     "common768_ssim": 0.6375,
+     "common768_edge_f1": 0.2655,
+     "far_native_ssim": 0.5122,
+     "far_native_edge_f1": 0.025,
+     "far_common768_ssim": 0.4771,
+     "far_common768_edge_f1": 0.0802,
+     "coverage": 0.9456,
+     "hole_frac": 0.0561
+    },
+    "g_ctrl_r768_s0_cap75k_r1280": {
+     "native_ssim": 0.6879,
+     "native_edge_f1": 0.1831,
+     "common768_ssim": 0.6381,
+     "common768_edge_f1": 0.2672,
+     "far_native_ssim": 0.5491,
+     "far_native_edge_f1": 0.0084,
+     "far_common768_ssim": 0.4777,
+     "far_common768_edge_f1": 0.0796,
+     "coverage": 0.9454,
+     "hole_frac": 0.0563
+    },
+    "g_ctrl_r768_s0_cap75k_r768": {
+     "native_ssim": 0.6365,
+     "native_edge_f1": 0.2605,
+     "common768_ssim": 0.6365,
+     "common768_edge_f1": 0.2605,
+     "far_native_ssim": 0.4759,
+     "far_native_edge_f1": 0.0762,
+     "far_common768_ssim": 0.4759,
+     "far_common768_edge_f1": 0.0762,
+     "coverage": 0.946,
+     "hole_frac": 0.0557
+    },
+    "g_ctrl_r768_s1_cap75k_r1024": {
+     "native_ssim": 0.6617,
+     "native_edge_f1": 0.1963,
+     "common768_ssim": 0.6373,
+     "common768_edge_f1": 0.2662,
+     "far_native_ssim": 0.5124,
+     "far_native_edge_f1": 0.0233,
+     "far_common768_ssim": 0.4773,
+     "far_common768_edge_f1": 0.0763,
+     "coverage": 0.9453,
+     "hole_frac": 0.0564
+    },
+    "g_ctrl_r768_s1_cap75k_r1280": {
+     "native_ssim": 0.6878,
+     "native_edge_f1": 0.1842,
+     "common768_ssim": 0.6379,
+     "common768_edge_f1": 0.2688,
+     "far_native_ssim": 0.5493,
+     "far_native_edge_f1": 0.008,
+     "far_common768_ssim": 0.478,
+     "far_common768_edge_f1": 0.0784,
+     "coverage": 0.9451,
+     "hole_frac": 0.0566
+    },
+    "g_ctrl_r768_s1_cap75k_r768": {
+     "native_ssim": 0.6362,
+     "native_edge_f1": 0.2603,
+     "common768_ssim": 0.6362,
+     "common768_edge_f1": 0.2603,
+     "far_native_ssim": 0.4762,
+     "far_native_edge_f1": 0.0708,
+     "far_common768_ssim": 0.4762,
+     "far_common768_edge_f1": 0.0708,
+     "coverage": 0.9457,
+     "hole_frac": 0.056
+    },
+    "g_ctrl_r768_s2_cap75k_r1024": {
+     "native_ssim": 0.6623,
+     "native_edge_f1": 0.1958,
+     "common768_ssim": 0.6383,
+     "common768_edge_f1": 0.2658,
+     "far_native_ssim": 0.5127,
+     "far_native_edge_f1": 0.0225,
+     "far_common768_ssim": 0.4778,
+     "far_common768_edge_f1": 0.0795,
+     "coverage": 0.9452,
+     "hole_frac": 0.0566
+    },
+    "g_ctrl_r768_s2_cap75k_r1280": {
+     "native_ssim": 0.6882,
+     "native_edge_f1": 0.1833,
+     "common768_ssim": 0.6389,
+     "common768_edge_f1": 0.2696,
+     "far_native_ssim": 0.5495,
+     "far_native_edge_f1": 0.008,
+     "far_common768_ssim": 0.4785,
+     "far_common768_edge_f1": 0.0801,
+     "coverage": 0.945,
+     "hole_frac": 0.0568
+    },
+    "g_ctrl_r768_s2_cap75k_r768": {
+     "native_ssim": 0.6371,
+     "native_edge_f1": 0.2601,
+     "common768_ssim": 0.6371,
+     "common768_edge_f1": 0.2601,
+     "far_native_ssim": 0.4766,
+     "far_native_edge_f1": 0.0731,
+     "far_common768_ssim": 0.4766,
+     "far_common768_edge_f1": 0.0731,
+     "coverage": 0.9456,
+     "hole_frac": 0.0561
+    },
+    "g_ctrl_s0_cap150k_r768": {
+     "native_ssim": 0.6487,
+     "native_edge_f1": 0.2573,
+     "common768_ssim": 0.6487,
+     "common768_edge_f1": 0.2573,
+     "far_native_ssim": 0.4819,
+     "far_native_edge_f1": 0.0694,
+     "far_common768_ssim": 0.4819,
+     "far_common768_edge_f1": 0.0694,
+     "coverage": 0.945,
+     "hole_frac": 0.0568
+    },
+    "g_ctrl_s0_cap300k_r768": {
+     "native_ssim": 0.6492,
+     "native_edge_f1": 0.2589,
+     "common768_ssim": 0.6492,
+     "common768_edge_f1": 0.2589,
+     "far_native_ssim": 0.4815,
+     "far_native_edge_f1": 0.073,
+     "far_common768_ssim": 0.4815,
+     "far_common768_edge_f1": 0.073,
+     "coverage": 0.9451,
+     "hole_frac": 0.0567
+    },
+    "g_ctrl_s0_cap75k_r1024": {
+     "native_ssim": 0.6684,
+     "native_edge_f1": 0.1953,
+     "common768_ssim": 0.6454,
+     "common768_edge_f1": 0.2632,
+     "far_native_ssim": 0.5176,
+     "far_native_edge_f1": 0.0231,
+     "far_common768_ssim": 0.4836,
+     "far_common768_edge_f1": 0.0734,
+     "coverage": 0.9443,
+     "hole_frac": 0.0575
+    },
+    "g_ctrl_s0_cap75k_r1280": {
+     "native_ssim": 0.693,
+     "native_edge_f1": 0.182,
+     "common768_ssim": 0.6455,
+     "common768_edge_f1": 0.268,
+     "far_native_ssim": 0.5537,
+     "far_native_edge_f1": 0.008,
+     "far_common768_ssim": 0.4841,
+     "far_common768_edge_f1": 0.077,
+     "coverage": 0.9441,
+     "hole_frac": 0.0577
+    },
+    "g_ctrl_s0_cap75k_r768": {
+     "native_ssim": 0.6451,
+     "native_edge_f1": 0.2623,
+     "common768_ssim": 0.6451,
+     "common768_edge_f1": 0.2623,
+     "far_native_ssim": 0.4826,
+     "far_native_edge_f1": 0.0731,
+     "far_common768_ssim": 0.4826,
+     "far_common768_edge_f1": 0.0731,
+     "coverage": 0.9447,
+     "hole_frac": 0.0571
+    },
+    "g_ctrl_s1_cap150k_r768": {
+     "native_ssim": 0.6491,
+     "native_edge_f1": 0.2578,
+     "common768_ssim": 0.6491,
+     "common768_edge_f1": 0.2578,
+     "far_native_ssim": 0.4825,
+     "far_native_edge_f1": 0.0699,
+     "far_common768_ssim": 0.4825,
+     "far_common768_edge_f1": 0.0699,
+     "coverage": 0.9445,
+     "hole_frac": 0.0573
+    },
+    "g_ctrl_s1_cap300k_r768": {
+     "native_ssim": 0.6495,
+     "native_edge_f1": 0.2609,
+     "common768_ssim": 0.6495,
+     "common768_edge_f1": 0.2609,
+     "far_native_ssim": 0.4821,
+     "far_native_edge_f1": 0.0699,
+     "far_common768_ssim": 0.4821,
+     "far_common768_edge_f1": 0.0699,
+     "coverage": 0.9446,
+     "hole_frac": 0.0572
+    },
+    "g_ctrl_s1_cap75k_r1024": {
+     "native_ssim": 0.6689,
+     "native_edge_f1": 0.1963,
+     "common768_ssim": 0.6459,
+     "common768_edge_f1": 0.2661,
+     "far_native_ssim": 0.518,
+     "far_native_edge_f1": 0.0219,
+     "far_common768_ssim": 0.4842,
+     "far_common768_edge_f1": 0.0762,
+     "coverage": 0.9438,
+     "hole_frac": 0.058
+    },
+    "g_ctrl_s1_cap75k_r1280": {
+     "native_ssim": 0.6935,
+     "native_edge_f1": 0.1819,
+     "common768_ssim": 0.646,
+     "common768_edge_f1": 0.2667,
+     "far_native_ssim": 0.554,
+     "far_native_edge_f1": 0.0084,
+     "far_common768_ssim": 0.4847,
+     "far_common768_edge_f1": 0.0778,
+     "coverage": 0.9436,
+     "hole_frac": 0.0582
+    },
+    "g_ctrl_s1_cap75k_r768": {
+     "native_ssim": 0.6455,
+     "native_edge_f1": 0.2614,
+     "common768_ssim": 0.6455,
+     "common768_edge_f1": 0.2614,
+     "far_native_ssim": 0.4831,
+     "far_native_edge_f1": 0.0726,
+     "far_common768_ssim": 0.4831,
+     "far_common768_edge_f1": 0.0726,
+     "coverage": 0.9442,
+     "hole_frac": 0.0576
+    },
+    "g_ctrl_s2_cap150k_r768": {
+     "native_ssim": 0.6492,
+     "native_edge_f1": 0.2568,
+     "common768_ssim": 0.6492,
+     "common768_edge_f1": 0.2568,
+     "far_native_ssim": 0.4825,
+     "far_native_edge_f1": 0.0714,
+     "far_common768_ssim": 0.4825,
+     "far_common768_edge_f1": 0.0714,
+     "coverage": 0.9447,
+     "hole_frac": 0.0571
+    },
+    "g_ctrl_s2_cap300k_r768": {
+     "native_ssim": 0.6499,
+     "native_edge_f1": 0.2553,
+     "common768_ssim": 0.6499,
+     "common768_edge_f1": 0.2553,
+     "far_native_ssim": 0.482,
+     "far_native_edge_f1": 0.0699,
+     "far_common768_ssim": 0.482,
+     "far_common768_edge_f1": 0.0699,
+     "coverage": 0.9447,
+     "hole_frac": 0.057
+    },
+    "g_ctrl_s2_cap75k_r1024": {
+     "native_ssim": 0.6686,
+     "native_edge_f1": 0.1985,
+     "common768_ssim": 0.6457,
+     "common768_edge_f1": 0.2633,
+     "far_native_ssim": 0.518,
+     "far_native_edge_f1": 0.0222,
+     "far_common768_ssim": 0.4842,
+     "far_common768_edge_f1": 0.0759,
+     "coverage": 0.944,
+     "hole_frac": 0.0578
+    },
+    "g_ctrl_s2_cap75k_r1280": {
+     "native_ssim": 0.6932,
+     "native_edge_f1": 0.1817,
+     "common768_ssim": 0.6457,
+     "common768_edge_f1": 0.2654,
+     "far_native_ssim": 0.554,
+     "far_native_edge_f1": 0.0075,
+     "far_common768_ssim": 0.4847,
+     "far_common768_edge_f1": 0.0765,
+     "coverage": 0.9438,
+     "hole_frac": 0.058
+    },
+    "g_ctrl_s2_cap75k_r768": {
+     "native_ssim": 0.6453,
+     "native_edge_f1": 0.2596,
+     "common768_ssim": 0.6453,
+     "common768_edge_f1": 0.2596,
+     "far_native_ssim": 0.4831,
+     "far_native_edge_f1": 0.0734,
+     "far_common768_ssim": 0.4831,
+     "far_common768_edge_f1": 0.0734,
+     "coverage": 0.9444,
+     "hole_frac": 0.0574
+    },
+    "l_tan_cap150_s0_cap150k_r768": {
+     "native_ssim": 0.6492,
+     "native_edge_f1": 0.2588,
+     "common768_ssim": 0.6492,
+     "common768_edge_f1": 0.2588,
+     "far_native_ssim": 0.4821,
+     "far_native_edge_f1": 0.074,
+     "far_common768_ssim": 0.4821,
+     "far_common768_edge_f1": 0.074,
+     "coverage": 0.9445,
+     "hole_frac": 0.0573
+    },
+    "l_tan_cap150_s0_cap75k_r768": {
+     "native_ssim": 0.645,
+     "native_edge_f1": 0.2604,
+     "common768_ssim": 0.645,
+     "common768_edge_f1": 0.2604,
+     "far_native_ssim": 0.4826,
+     "far_native_edge_f1": 0.0752,
+     "far_common768_ssim": 0.4826,
+     "far_common768_edge_f1": 0.0752,
+     "coverage": 0.9442,
+     "hole_frac": 0.0576
+    },
+    "l_tan_cap150_s1_cap150k_r768": {
+     "native_ssim": 0.6486,
+     "native_edge_f1": 0.2574,
+     "common768_ssim": 0.6486,
+     "common768_edge_f1": 0.2574,
+     "far_native_ssim": 0.4818,
+     "far_native_edge_f1": 0.0732,
+     "far_common768_ssim": 0.4818,
+     "far_common768_edge_f1": 0.0732,
+     "coverage": 0.9444,
+     "hole_frac": 0.0574
+    },
+    "l_tan_cap150_s2_cap150k_r768": {
+     "native_ssim": 0.6489,
+     "native_edge_f1": 0.2606,
+     "common768_ssim": 0.6489,
+     "common768_edge_f1": 0.2606,
+     "far_native_ssim": 0.4817,
+     "far_native_edge_f1": 0.0747,
+     "far_common768_ssim": 0.4817,
+     "far_common768_edge_f1": 0.0747,
+     "coverage": 0.9447,
+     "hole_frac": 0.0571
+    },
+    "l_tan_r768_s0_cap75k_r1024": {
+     "native_ssim": 0.6633,
+     "native_edge_f1": 0.1969,
+     "common768_ssim": 0.6392,
+     "common768_edge_f1": 0.2697,
+     "far_native_ssim": 0.5118,
+     "far_native_edge_f1": 0.0253,
+     "far_common768_ssim": 0.4766,
+     "far_common768_edge_f1": 0.0838,
+     "coverage": 0.9452,
+     "hole_frac": 0.0566
+    },
+    "l_tan_r768_s0_cap75k_r1280": {
+     "native_ssim": 0.6891,
+     "native_edge_f1": 0.1813,
+     "common768_ssim": 0.6398,
+     "common768_edge_f1": 0.2733,
+     "far_native_ssim": 0.5488,
+     "far_native_edge_f1": 0.0078,
+     "far_common768_ssim": 0.4772,
+     "far_common768_edge_f1": 0.0853,
+     "coverage": 0.945,
+     "hole_frac": 0.0568
+    },
+    "l_tan_r768_s0_cap75k_r768": {
+     "native_ssim": 0.638,
+     "native_edge_f1": 0.2646,
+     "common768_ssim": 0.638,
+     "common768_edge_f1": 0.2646,
+     "far_native_ssim": 0.4754,
+     "far_native_edge_f1": 0.0806,
+     "far_common768_ssim": 0.4754,
+     "far_common768_edge_f1": 0.0806,
+     "coverage": 0.9456,
+     "hole_frac": 0.0562
+    },
+    "l_tan_r768_s1_cap75k_r1024": {
+     "native_ssim": 0.6626,
+     "native_edge_f1": 0.1961,
+     "common768_ssim": 0.6384,
+     "common768_edge_f1": 0.2694,
+     "far_native_ssim": 0.5114,
+     "far_native_edge_f1": 0.0244,
+     "far_common768_ssim": 0.4761,
+     "far_common768_edge_f1": 0.0825,
+     "coverage": 0.9451,
+     "hole_frac": 0.0566
+    },
+    "l_tan_r768_s1_cap75k_r1280": {
+     "native_ssim": 0.6885,
+     "native_edge_f1": 0.1829,
+     "common768_ssim": 0.639,
+     "common768_edge_f1": 0.2717,
+     "far_native_ssim": 0.5485,
+     "far_native_edge_f1": 0.0081,
+     "far_common768_ssim": 0.4768,
+     "far_common768_edge_f1": 0.0822,
+     "coverage": 0.9449,
+     "hole_frac": 0.0568
+    },
+    "l_tan_r768_s1_cap75k_r768": {
+     "native_ssim": 0.6372,
+     "native_edge_f1": 0.2639,
+     "common768_ssim": 0.6372,
+     "common768_edge_f1": 0.2639,
+     "far_native_ssim": 0.4749,
+     "far_native_edge_f1": 0.0779,
+     "far_common768_ssim": 0.4749,
+     "far_common768_edge_f1": 0.0779,
+     "coverage": 0.9455,
+     "hole_frac": 0.0562
+    },
+    "l_tan_r768_s2_cap75k_r1024": {
+     "native_ssim": 0.6636,
+     "native_edge_f1": 0.1969,
+     "common768_ssim": 0.6397,
+     "common768_edge_f1": 0.2665,
+     "far_native_ssim": 0.5119,
+     "far_native_edge_f1": 0.0253,
+     "far_common768_ssim": 0.4769,
+     "far_common768_edge_f1": 0.0832,
+     "coverage": 0.945,
+     "hole_frac": 0.0567
+    },
+    "l_tan_r768_s2_cap75k_r1280": {
+     "native_ssim": 0.6893,
+     "native_edge_f1": 0.1832,
+     "common768_ssim": 0.6403,
+     "common768_edge_f1": 0.2722,
+     "far_native_ssim": 0.5488,
+     "far_native_edge_f1": 0.0074,
+     "far_common768_ssim": 0.4775,
+     "far_common768_edge_f1": 0.0866,
+     "coverage": 0.9448,
+     "hole_frac": 0.0569
+    },
+    "l_tan_r768_s2_cap75k_r768": {
+     "native_ssim": 0.6384,
+     "native_edge_f1": 0.2631,
+     "common768_ssim": 0.6384,
+     "common768_edge_f1": 0.2631,
+     "far_native_ssim": 0.4757,
+     "far_native_edge_f1": 0.0812,
+     "far_common768_ssim": 0.4757,
+     "far_common768_edge_f1": 0.0812,
+     "coverage": 0.9454,
+     "hole_frac": 0.0563
+    },
+    "l_tan_s0_cap150k_r768": {
+     "native_ssim": 0.6488,
+     "native_edge_f1": 0.2591,
+     "common768_ssim": 0.6488,
+     "common768_edge_f1": 0.2591,
+     "far_native_ssim": 0.4819,
+     "far_native_edge_f1": 0.0757,
+     "far_common768_ssim": 0.4819,
+     "far_common768_edge_f1": 0.0757,
+     "coverage": 0.9447,
+     "hole_frac": 0.0571
+    },
+    "l_tan_s0_cap300k_r768": {
+     "native_ssim": 0.6491,
+     "native_edge_f1": 0.263,
+     "common768_ssim": 0.6491,
+     "common768_edge_f1": 0.263,
+     "far_native_ssim": 0.4814,
+     "far_native_edge_f1": 0.0763,
+     "far_common768_ssim": 0.4814,
+     "far_common768_edge_f1": 0.0763,
+     "coverage": 0.9448,
+     "hole_frac": 0.057
+    },
+    "l_tan_s0_cap75k_r1024": {
+     "native_ssim": 0.6687,
+     "native_edge_f1": 0.1971,
+     "common768_ssim": 0.6456,
+     "common768_edge_f1": 0.2662,
+     "far_native_ssim": 0.5176,
+     "far_native_edge_f1": 0.0278,
+     "far_common768_ssim": 0.4835,
+     "far_common768_edge_f1": 0.0769,
+     "coverage": 0.944,
+     "hole_frac": 0.0578
+    },
+    "l_tan_s0_cap75k_r1280": {
+     "native_ssim": 0.6934,
+     "native_edge_f1": 0.1812,
+     "common768_ssim": 0.6457,
+     "common768_edge_f1": 0.2698,
+     "far_native_ssim": 0.5537,
+     "far_native_edge_f1": 0.0094,
+     "far_common768_ssim": 0.4839,
+     "far_common768_edge_f1": 0.0781,
+     "coverage": 0.9437,
+     "hole_frac": 0.0581
+    },
+    "l_tan_s0_cap75k_r768": {
+     "native_ssim": 0.6451,
+     "native_edge_f1": 0.2622,
+     "common768_ssim": 0.6451,
+     "common768_edge_f1": 0.2622,
+     "far_native_ssim": 0.4825,
+     "far_native_edge_f1": 0.0752,
+     "far_common768_ssim": 0.4825,
+     "far_common768_edge_f1": 0.0752,
+     "coverage": 0.9444,
+     "hole_frac": 0.0574
+    },
+    "l_tan_s1_cap150k_r768": {
+     "native_ssim": 0.6484,
+     "native_edge_f1": 0.2579,
+     "common768_ssim": 0.6484,
+     "common768_edge_f1": 0.2579,
+     "far_native_ssim": 0.4818,
+     "far_native_edge_f1": 0.0752,
+     "far_common768_ssim": 0.4818,
+     "far_common768_edge_f1": 0.0752,
+     "coverage": 0.9445,
+     "hole_frac": 0.0573
+    },
+    "l_tan_s1_cap300k_r768": {
+     "native_ssim": 0.6488,
+     "native_edge_f1": 0.2621,
+     "common768_ssim": 0.6488,
+     "common768_edge_f1": 0.2621,
+     "far_native_ssim": 0.4814,
+     "far_native_edge_f1": 0.0763,
+     "far_common768_ssim": 0.4814,
+     "far_common768_edge_f1": 0.0763,
+     "coverage": 0.9446,
+     "hole_frac": 0.0572
+    },
+    "l_tan_s1_cap75k_r1024": {
+     "native_ssim": 0.6681,
+     "native_edge_f1": 0.1973,
+     "common768_ssim": 0.6449,
+     "common768_edge_f1": 0.2639,
+     "far_native_ssim": 0.5175,
+     "far_native_edge_f1": 0.028,
+     "far_common768_ssim": 0.4835,
+     "far_common768_edge_f1": 0.0773,
+     "coverage": 0.9438,
+     "hole_frac": 0.058
+    },
+    "l_tan_s1_cap75k_r1280": {
+     "native_ssim": 0.6929,
+     "native_edge_f1": 0.1809,
+     "common768_ssim": 0.645,
+     "common768_edge_f1": 0.268,
+     "far_native_ssim": 0.5536,
+     "far_native_edge_f1": 0.0086,
+     "far_common768_ssim": 0.4839,
+     "far_common768_edge_f1": 0.0778,
+     "coverage": 0.9436,
+     "hole_frac": 0.0582
+    },
+    "l_tan_s1_cap75k_r768": {
+     "native_ssim": 0.6445,
+     "native_edge_f1": 0.2616,
+     "common768_ssim": 0.6445,
+     "common768_edge_f1": 0.2616,
+     "far_native_ssim": 0.4824,
+     "far_native_edge_f1": 0.0738,
+     "far_common768_ssim": 0.4824,
+     "far_common768_edge_f1": 0.0738,
+     "coverage": 0.9442,
+     "hole_frac": 0.0576
+    },
+    "l_tan_s2_cap150k_r768": {
+     "native_ssim": 0.6483,
+     "native_edge_f1": 0.2564,
+     "common768_ssim": 0.6483,
+     "common768_edge_f1": 0.2564,
+     "far_native_ssim": 0.4816,
+     "far_native_edge_f1": 0.0744,
+     "far_common768_ssim": 0.4816,
+     "far_common768_edge_f1": 0.0744,
+     "coverage": 0.9447,
+     "hole_frac": 0.057
+    },
+    "l_tan_s2_cap300k_r768": {
+     "native_ssim": 0.6487,
+     "native_edge_f1": 0.2598,
+     "common768_ssim": 0.6487,
+     "common768_edge_f1": 0.2598,
+     "far_native_ssim": 0.4812,
+     "far_native_edge_f1": 0.0752,
+     "far_common768_ssim": 0.4812,
+     "far_common768_edge_f1": 0.0752,
+     "coverage": 0.9448,
+     "hole_frac": 0.0569
+    },
+    "l_tan_s2_cap75k_r1024": {
+     "native_ssim": 0.6679,
+     "native_edge_f1": 0.1964,
+     "common768_ssim": 0.6448,
+     "common768_edge_f1": 0.2625,
+     "far_native_ssim": 0.5173,
+     "far_native_edge_f1": 0.0262,
+     "far_common768_ssim": 0.4833,
+     "far_common768_edge_f1": 0.0776,
+     "coverage": 0.9441,
+     "hole_frac": 0.0578
+    },
+    "l_tan_s2_cap75k_r1280": {
+     "native_ssim": 0.6926,
+     "native_edge_f1": 0.1793,
+     "common768_ssim": 0.6449,
+     "common768_edge_f1": 0.2699,
+     "far_native_ssim": 0.5534,
+     "far_native_edge_f1": 0.0082,
+     "far_common768_ssim": 0.4838,
+     "far_common768_edge_f1": 0.0811,
+     "coverage": 0.9438,
+     "hole_frac": 0.058
+    },
+    "l_tan_s2_cap75k_r768": {
+     "native_ssim": 0.6444,
+     "native_edge_f1": 0.2592,
+     "common768_ssim": 0.6444,
+     "common768_edge_f1": 0.2592,
+     "far_native_ssim": 0.4823,
+     "far_native_edge_f1": 0.0742,
+     "far_common768_ssim": 0.4823,
+     "far_common768_edge_f1": 0.0742,
+     "coverage": 0.9444,
+     "hole_frac": 0.0573
+    }
+   }
+  },
+  "clear9": {
+   "n": 9,
+   "arms": {
+    "body_r1024": {
+     "native_ssim": 0.6793,
+     "native_edge_f1": 0.2194,
+     "common768_ssim": 0.6598,
+     "common768_edge_f1": 0.2991,
+     "far_native_ssim": 0.5099,
+     "far_native_edge_f1": 0.0371,
+     "far_common768_ssim": 0.4731,
+     "far_common768_edge_f1": 0.0946,
+     "coverage": 0.9024,
+     "hole_frac": 0.1008
+    },
+    "body_r1280": {
+     "native_ssim": 0.7025,
+     "native_edge_f1": 0.2005,
+     "common768_ssim": 0.6604,
+     "common768_edge_f1": 0.3047,
+     "far_native_ssim": 0.5475,
+     "far_native_edge_f1": 0.0124,
+     "far_common768_ssim": 0.4738,
+     "far_common768_edge_f1": 0.0973,
+     "coverage": 0.9021,
+     "hole_frac": 0.101
+    },
+    "body_r768": {
+     "native_ssim": 0.6578,
+     "native_edge_f1": 0.2922,
+     "common768_ssim": 0.6578,
+     "common768_edge_f1": 0.2922,
+     "far_native_ssim": 0.4718,
+     "far_native_edge_f1": 0.0914,
+     "far_common768_ssim": 0.4718,
+     "far_common768_edge_f1": 0.0914,
+     "coverage": 0.9029,
+     "hole_frac": 0.1002
+    },
+    "g_ctrl_cap150_s0_cap150k_r768": {
+     "native_ssim": 0.6714,
+     "native_edge_f1": 0.2954,
+     "common768_ssim": 0.6714,
+     "common768_edge_f1": 0.2954,
+     "far_native_ssim": 0.4886,
+     "far_native_edge_f1": 0.0934,
+     "far_common768_ssim": 0.4886,
+     "far_common768_edge_f1": 0.0934,
+     "coverage": 0.9228,
+     "hole_frac": 0.0797
+    },
+    "g_ctrl_cap150_s0_cap75k_r768": {
+     "native_ssim": 0.6701,
+     "native_edge_f1": 0.2999,
+     "common768_ssim": 0.6701,
+     "common768_edge_f1": 0.2999,
+     "far_native_ssim": 0.4894,
+     "far_native_edge_f1": 0.0931,
+     "far_common768_ssim": 0.4894,
+     "far_common768_edge_f1": 0.0931,
+     "coverage": 0.9223,
+     "hole_frac": 0.0802
+    },
+    "g_ctrl_cap150_s1_cap150k_r768": {
+     "native_ssim": 0.6713,
+     "native_edge_f1": 0.2937,
+     "common768_ssim": 0.6713,
+     "common768_edge_f1": 0.2937,
+     "far_native_ssim": 0.4885,
+     "far_native_edge_f1": 0.0923,
+     "far_common768_ssim": 0.4885,
+     "far_common768_edge_f1": 0.0923,
+     "coverage": 0.9224,
+     "hole_frac": 0.0801
+    },
+    "g_ctrl_cap150_s2_cap150k_r768": {
+     "native_ssim": 0.672,
+     "native_edge_f1": 0.2967,
+     "common768_ssim": 0.672,
+     "common768_edge_f1": 0.2967,
+     "far_native_ssim": 0.4882,
+     "far_native_edge_f1": 0.094,
+     "far_common768_ssim": 0.4882,
+     "far_common768_edge_f1": 0.094,
+     "coverage": 0.9229,
+     "hole_frac": 0.0795
+    },
+    "g_ctrl_r768_s0_cap75k_r1024": {
+     "native_ssim": 0.6801,
+     "native_edge_f1": 0.2248,
+     "common768_ssim": 0.6612,
+     "common768_edge_f1": 0.3041,
+     "far_native_ssim": 0.5185,
+     "far_native_edge_f1": 0.0379,
+     "far_common768_ssim": 0.4843,
+     "far_common768_edge_f1": 0.0994,
+     "coverage": 0.9239,
+     "hole_frac": 0.0785
+    },
+    "g_ctrl_r768_s0_cap75k_r1280": {
+     "native_ssim": 0.7028,
+     "native_edge_f1": 0.2053,
+     "common768_ssim": 0.6618,
+     "common768_edge_f1": 0.3069,
+     "far_native_ssim": 0.5545,
+     "far_native_edge_f1": 0.013,
+     "far_common768_ssim": 0.4847,
+     "far_common768_edge_f1": 0.0983,
+     "coverage": 0.9237,
+     "hole_frac": 0.0788
+    },
+    "g_ctrl_r768_s0_cap75k_r768": {
+     "native_ssim": 0.6595,
+     "native_edge_f1": 0.2989,
+     "common768_ssim": 0.6595,
+     "common768_edge_f1": 0.2989,
+     "far_native_ssim": 0.4832,
+     "far_native_edge_f1": 0.0955,
+     "far_common768_ssim": 0.4832,
+     "far_common768_edge_f1": 0.0955,
+     "coverage": 0.9244,
+     "hole_frac": 0.078
+    },
+    "g_ctrl_r768_s1_cap75k_r1024": {
+     "native_ssim": 0.6795,
+     "native_edge_f1": 0.2237,
+     "common768_ssim": 0.6606,
+     "common768_edge_f1": 0.3039,
+     "far_native_ssim": 0.5185,
+     "far_native_edge_f1": 0.035,
+     "far_common768_ssim": 0.4843,
+     "far_common768_edge_f1": 0.098,
+     "coverage": 0.9235,
+     "hole_frac": 0.079
+    },
+    "g_ctrl_r768_s1_cap75k_r1280": {
+     "native_ssim": 0.7023,
+     "native_edge_f1": 0.2065,
+     "common768_ssim": 0.6613,
+     "common768_edge_f1": 0.3077,
+     "far_native_ssim": 0.5544,
+     "far_native_edge_f1": 0.0122,
+     "far_common768_ssim": 0.4848,
+     "far_common768_edge_f1": 0.0994,
+     "coverage": 0.9232,
+     "hole_frac": 0.0792
+    },
+    "g_ctrl_r768_s1_cap75k_r768": {
+     "native_ssim": 0.6588,
+     "native_edge_f1": 0.299,
+     "common768_ssim": 0.6588,
+     "common768_edge_f1": 0.299,
+     "far_native_ssim": 0.4832,
+     "far_native_edge_f1": 0.094,
+     "far_common768_ssim": 0.4832,
+     "far_common768_edge_f1": 0.094,
+     "coverage": 0.924,
+     "hole_frac": 0.0785
+    },
+    "g_ctrl_r768_s2_cap75k_r1024": {
+     "native_ssim": 0.6812,
+     "native_edge_f1": 0.2238,
+     "common768_ssim": 0.6629,
+     "common768_edge_f1": 0.3049,
+     "far_native_ssim": 0.5187,
+     "far_native_edge_f1": 0.0335,
+     "far_common768_ssim": 0.4847,
+     "far_common768_edge_f1": 0.1001,
+     "coverage": 0.9233,
+     "hole_frac": 0.0791
+    },
+    "g_ctrl_r768_s2_cap75k_r1280": {
+     "native_ssim": 0.7036,
+     "native_edge_f1": 0.2054,
+     "common768_ssim": 0.6635,
+     "common768_edge_f1": 0.3106,
+     "far_native_ssim": 0.5546,
+     "far_native_edge_f1": 0.012,
+     "far_common768_ssim": 0.4853,
+     "far_common768_edge_f1": 0.101,
+     "coverage": 0.9231,
+     "hole_frac": 0.0793
+    },
+    "g_ctrl_r768_s2_cap75k_r768": {
+     "native_ssim": 0.661,
+     "native_edge_f1": 0.3005,
+     "common768_ssim": 0.661,
+     "common768_edge_f1": 0.3005,
+     "far_native_ssim": 0.4836,
+     "far_native_edge_f1": 0.0949,
+     "far_common768_ssim": 0.4836,
+     "far_common768_edge_f1": 0.0949,
+     "coverage": 0.9238,
+     "hole_frac": 0.0786
+    },
+    "g_ctrl_s0_cap150k_r768": {
+     "native_ssim": 0.6708,
+     "native_edge_f1": 0.292,
+     "common768_ssim": 0.6708,
+     "common768_edge_f1": 0.292,
+     "far_native_ssim": 0.488,
+     "far_native_edge_f1": 0.0923,
+     "far_common768_ssim": 0.488,
+     "far_common768_edge_f1": 0.0923,
+     "coverage": 0.9232,
+     "hole_frac": 0.0792
+    },
+    "g_ctrl_s0_cap300k_r768": {
+     "native_ssim": 0.6697,
+     "native_edge_f1": 0.2891,
+     "common768_ssim": 0.6697,
+     "common768_edge_f1": 0.2891,
+     "far_native_ssim": 0.4875,
+     "far_native_edge_f1": 0.094,
+     "far_common768_ssim": 0.4875,
+     "far_common768_edge_f1": 0.094,
+     "coverage": 0.9234,
+     "hole_frac": 0.0791
+    },
+    "g_ctrl_s0_cap75k_r1024": {
+     "native_ssim": 0.6882,
+     "native_edge_f1": 0.221,
+     "common768_ssim": 0.6712,
+     "common768_edge_f1": 0.2996,
+     "far_native_ssim": 0.5231,
+     "far_native_edge_f1": 0.0334,
+     "far_common768_ssim": 0.4898,
+     "far_common768_edge_f1": 0.0963,
+     "coverage": 0.9223,
+     "hole_frac": 0.0802
+    },
+    "g_ctrl_s0_cap75k_r1280": {
+     "native_ssim": 0.7091,
+     "native_edge_f1": 0.2029,
+     "common768_ssim": 0.6711,
+     "common768_edge_f1": 0.3062,
+     "far_native_ssim": 0.5584,
+     "far_native_edge_f1": 0.012,
+     "far_common768_ssim": 0.4902,
+     "far_common768_edge_f1": 0.0981,
+     "coverage": 0.9221,
+     "hole_frac": 0.0804
+    },
+    "g_ctrl_s0_cap75k_r768": {
+     "native_ssim": 0.6705,
+     "native_edge_f1": 0.2986,
+     "common768_ssim": 0.6705,
+     "common768_edge_f1": 0.2986,
+     "far_native_ssim": 0.4889,
+     "far_native_edge_f1": 0.0943,
+     "far_common768_ssim": 0.4889,
+     "far_common768_edge_f1": 0.0943,
+     "coverage": 0.9228,
+     "hole_frac": 0.0797
+    },
+    "g_ctrl_s1_cap150k_r768": {
+     "native_ssim": 0.671,
+     "native_edge_f1": 0.2934,
+     "common768_ssim": 0.671,
+     "common768_edge_f1": 0.2934,
+     "far_native_ssim": 0.4883,
+     "far_native_edge_f1": 0.0929,
+     "far_common768_ssim": 0.4883,
+     "far_common768_edge_f1": 0.0929,
+     "coverage": 0.9226,
+     "hole_frac": 0.0798
+    },
+    "g_ctrl_s1_cap300k_r768": {
+     "native_ssim": 0.6699,
+     "native_edge_f1": 0.2959,
+     "common768_ssim": 0.6699,
+     "common768_edge_f1": 0.2959,
+     "far_native_ssim": 0.4877,
+     "far_native_edge_f1": 0.0923,
+     "far_common768_ssim": 0.4877,
+     "far_common768_edge_f1": 0.0923,
+     "coverage": 0.9228,
+     "hole_frac": 0.0797
+    },
+    "g_ctrl_s1_cap75k_r1024": {
+     "native_ssim": 0.6886,
+     "native_edge_f1": 0.2223,
+     "common768_ssim": 0.6715,
+     "common768_edge_f1": 0.3031,
+     "far_native_ssim": 0.5233,
+     "far_native_edge_f1": 0.0323,
+     "far_common768_ssim": 0.4901,
+     "far_common768_edge_f1": 0.099,
+     "coverage": 0.9217,
+     "hole_frac": 0.0808
+    },
+    "g_ctrl_s1_cap75k_r1280": {
+     "native_ssim": 0.7095,
+     "native_edge_f1": 0.2035,
+     "common768_ssim": 0.6715,
+     "common768_edge_f1": 0.3054,
+     "far_native_ssim": 0.5584,
+     "far_native_edge_f1": 0.013,
+     "far_common768_ssim": 0.4905,
+     "far_common768_edge_f1": 0.1035,
+     "coverage": 0.9215,
+     "hole_frac": 0.081
+    },
+    "g_ctrl_s1_cap75k_r768": {
+     "native_ssim": 0.6707,
+     "native_edge_f1": 0.2999,
+     "common768_ssim": 0.6707,
+     "common768_edge_f1": 0.2999,
+     "far_native_ssim": 0.4892,
+     "far_native_edge_f1": 0.0932,
+     "far_common768_ssim": 0.4892,
+     "far_common768_edge_f1": 0.0932,
+     "coverage": 0.9222,
+     "hole_frac": 0.0803
+    },
+    "g_ctrl_s2_cap150k_r768": {
+     "native_ssim": 0.6718,
+     "native_edge_f1": 0.2898,
+     "common768_ssim": 0.6718,
+     "common768_edge_f1": 0.2898,
+     "far_native_ssim": 0.4882,
+     "far_native_edge_f1": 0.0934,
+     "far_common768_ssim": 0.4882,
+     "far_common768_edge_f1": 0.0934,
+     "coverage": 0.9228,
+     "hole_frac": 0.0797
+    },
+    "g_ctrl_s2_cap300k_r768": {
+     "native_ssim": 0.6709,
+     "native_edge_f1": 0.2896,
+     "common768_ssim": 0.6709,
+     "common768_edge_f1": 0.2896,
+     "far_native_ssim": 0.4876,
+     "far_native_edge_f1": 0.0926,
+     "far_common768_ssim": 0.4876,
+     "far_common768_edge_f1": 0.0926,
+     "coverage": 0.9229,
+     "hole_frac": 0.0795
+    },
+    "g_ctrl_s2_cap75k_r1024": {
+     "native_ssim": 0.6888,
+     "native_edge_f1": 0.224,
+     "common768_ssim": 0.6719,
+     "common768_edge_f1": 0.3021,
+     "far_native_ssim": 0.5232,
+     "far_native_edge_f1": 0.0323,
+     "far_common768_ssim": 0.49,
+     "far_common768_edge_f1": 0.0998,
+     "coverage": 0.9219,
+     "hole_frac": 0.0806
+    },
+    "g_ctrl_s2_cap75k_r1280": {
+     "native_ssim": 0.7095,
+     "native_edge_f1": 0.2027,
+     "common768_ssim": 0.6718,
+     "common768_edge_f1": 0.304,
+     "far_native_ssim": 0.5584,
+     "far_native_edge_f1": 0.0113,
+     "far_common768_ssim": 0.4904,
+     "far_common768_edge_f1": 0.0986,
+     "coverage": 0.9217,
+     "hole_frac": 0.0809
+    },
+    "g_ctrl_s2_cap75k_r768": {
+     "native_ssim": 0.6712,
+     "native_edge_f1": 0.2988,
+     "common768_ssim": 0.6712,
+     "common768_edge_f1": 0.2988,
+     "far_native_ssim": 0.4891,
+     "far_native_edge_f1": 0.0947,
+     "far_common768_ssim": 0.4891,
+     "far_common768_edge_f1": 0.0947,
+     "coverage": 0.9224,
+     "hole_frac": 0.0801
+    },
+    "l_tan_cap150_s0_cap150k_r768": {
+     "native_ssim": 0.6729,
+     "native_edge_f1": 0.2937,
+     "common768_ssim": 0.6729,
+     "common768_edge_f1": 0.2937,
+     "far_native_ssim": 0.4887,
+     "far_native_edge_f1": 0.0955,
+     "far_common768_ssim": 0.4887,
+     "far_common768_edge_f1": 0.0955,
+     "coverage": 0.9225,
+     "hole_frac": 0.08
+    },
+    "l_tan_cap150_s0_cap75k_r768": {
+     "native_ssim": 0.6721,
+     "native_edge_f1": 0.2986,
+     "common768_ssim": 0.6721,
+     "common768_edge_f1": 0.2986,
+     "far_native_ssim": 0.4894,
+     "far_native_edge_f1": 0.0957,
+     "far_common768_ssim": 0.4894,
+     "far_common768_edge_f1": 0.0957,
+     "coverage": 0.922,
+     "hole_frac": 0.0805
+    },
+    "l_tan_cap150_s1_cap150k_r768": {
+     "native_ssim": 0.6722,
+     "native_edge_f1": 0.2973,
+     "common768_ssim": 0.6722,
+     "common768_edge_f1": 0.2973,
+     "far_native_ssim": 0.4883,
+     "far_native_edge_f1": 0.0967,
+     "far_common768_ssim": 0.4883,
+     "far_common768_edge_f1": 0.0967,
+     "coverage": 0.9223,
+     "hole_frac": 0.0802
+    },
+    "l_tan_cap150_s2_cap150k_r768": {
+     "native_ssim": 0.673,
+     "native_edge_f1": 0.2994,
+     "common768_ssim": 0.673,
+     "common768_edge_f1": 0.2994,
+     "far_native_ssim": 0.4882,
+     "far_native_edge_f1": 0.0983,
+     "far_common768_ssim": 0.4882,
+     "far_common768_edge_f1": 0.0983,
+     "coverage": 0.9228,
+     "hole_frac": 0.0797
+    },
+    "l_tan_r768_s0_cap75k_r1024": {
+     "native_ssim": 0.684,
+     "native_edge_f1": 0.2248,
+     "common768_ssim": 0.666,
+     "common768_edge_f1": 0.3086,
+     "far_native_ssim": 0.5184,
+     "far_native_edge_f1": 0.0374,
+     "far_common768_ssim": 0.484,
+     "far_common768_edge_f1": 0.1027,
+     "coverage": 0.9233,
+     "hole_frac": 0.0791
+    },
+    "l_tan_r768_s0_cap75k_r1280": {
+     "native_ssim": 0.706,
+     "native_edge_f1": 0.2003,
+     "common768_ssim": 0.6667,
+     "common768_edge_f1": 0.3127,
+     "far_native_ssim": 0.5544,
+     "far_native_edge_f1": 0.0114,
+     "far_common768_ssim": 0.4845,
+     "far_common768_edge_f1": 0.1052,
+     "coverage": 0.9231,
+     "hole_frac": 0.0794
+    },
+    "l_tan_r768_s0_cap75k_r768": {
+     "native_ssim": 0.664,
+     "native_edge_f1": 0.3019,
+     "common768_ssim": 0.664,
+     "common768_edge_f1": 0.3019,
+     "far_native_ssim": 0.4829,
+     "far_native_edge_f1": 0.099,
+     "far_common768_ssim": 0.4829,
+     "far_common768_edge_f1": 0.099,
+     "coverage": 0.9238,
+     "hole_frac": 0.0787
+    },
+    "l_tan_r768_s1_cap75k_r1024": {
+     "native_ssim": 0.6829,
+     "native_edge_f1": 0.2239,
+     "common768_ssim": 0.6647,
+     "common768_edge_f1": 0.3093,
+     "far_native_ssim": 0.5179,
+     "far_native_edge_f1": 0.036,
+     "far_common768_ssim": 0.4834,
+     "far_common768_edge_f1": 0.1027,
+     "coverage": 0.9232,
+     "hole_frac": 0.0792
+    },
+    "l_tan_r768_s1_cap75k_r1280": {
+     "native_ssim": 0.7051,
+     "native_edge_f1": 0.2029,
+     "common768_ssim": 0.6654,
+     "common768_edge_f1": 0.3116,
+     "far_native_ssim": 0.554,
+     "far_native_edge_f1": 0.0119,
+     "far_common768_ssim": 0.484,
+     "far_common768_edge_f1": 0.101,
+     "coverage": 0.923,
+     "hole_frac": 0.0795
+    },
+    "l_tan_r768_s1_cap75k_r768": {
+     "native_ssim": 0.6627,
+     "native_edge_f1": 0.3025,
+     "common768_ssim": 0.6627,
+     "common768_edge_f1": 0.3025,
+     "far_native_ssim": 0.4823,
+     "far_native_edge_f1": 0.0993,
+     "far_common768_ssim": 0.4823,
+     "far_common768_edge_f1": 0.0993,
+     "coverage": 0.9237,
+     "hole_frac": 0.0788
+    },
+    "l_tan_r768_s2_cap75k_r1024": {
+     "native_ssim": 0.6846,
+     "native_edge_f1": 0.2247,
+     "common768_ssim": 0.6669,
+     "common768_edge_f1": 0.3043,
+     "far_native_ssim": 0.5184,
+     "far_native_edge_f1": 0.0379,
+     "far_common768_ssim": 0.4841,
+     "far_common768_edge_f1": 0.1007,
+     "coverage": 0.9231,
+     "hole_frac": 0.0793
+    },
+    "l_tan_r768_s2_cap75k_r1280": {
+     "native_ssim": 0.7066,
+     "native_edge_f1": 0.2034,
+     "common768_ssim": 0.6676,
+     "common768_edge_f1": 0.3109,
+     "far_native_ssim": 0.5543,
+     "far_native_edge_f1": 0.011,
+     "far_common768_ssim": 0.4847,
+     "far_common768_edge_f1": 0.1048,
+     "coverage": 0.9229,
+     "hole_frac": 0.0795
+    },
+    "l_tan_r768_s2_cap75k_r768": {
+     "native_ssim": 0.6649,
+     "native_edge_f1": 0.3002,
+     "common768_ssim": 0.6649,
+     "common768_edge_f1": 0.3002,
+     "far_native_ssim": 0.4831,
+     "far_native_edge_f1": 0.0987,
+     "far_common768_ssim": 0.4831,
+     "far_common768_edge_f1": 0.0987,
+     "coverage": 0.9237,
+     "hole_frac": 0.0788
+    },
+    "l_tan_s0_cap150k_r768": {
+     "native_ssim": 0.6719,
+     "native_edge_f1": 0.295,
+     "common768_ssim": 0.6719,
+     "common768_edge_f1": 0.295,
+     "far_native_ssim": 0.4882,
+     "far_native_edge_f1": 0.0978,
+     "far_common768_ssim": 0.4882,
+     "far_common768_edge_f1": 0.0978,
+     "coverage": 0.9228,
+     "hole_frac": 0.0797
+    },
+    "l_tan_s0_cap300k_r768": {
+     "native_ssim": 0.6703,
+     "native_edge_f1": 0.2944,
+     "common768_ssim": 0.6703,
+     "common768_edge_f1": 0.2944,
+     "far_native_ssim": 0.4876,
+     "far_native_edge_f1": 0.096,
+     "far_common768_ssim": 0.4876,
+     "far_common768_edge_f1": 0.096,
+     "coverage": 0.9229,
+     "hole_frac": 0.0796
+    },
+    "l_tan_s0_cap75k_r1024": {
+     "native_ssim": 0.6898,
+     "native_edge_f1": 0.2244,
+     "common768_ssim": 0.673,
+     "common768_edge_f1": 0.3075,
+     "far_native_ssim": 0.5234,
+     "far_native_edge_f1": 0.0405,
+     "far_common768_ssim": 0.49,
+     "far_common768_edge_f1": 0.0998,
+     "coverage": 0.9218,
+     "hole_frac": 0.0807
+    },
+    "l_tan_s0_cap75k_r1280": {
+     "native_ssim": 0.7106,
+     "native_edge_f1": 0.2019,
+     "common768_ssim": 0.673,
+     "common768_edge_f1": 0.3106,
+     "far_native_ssim": 0.5586,
+     "far_native_edge_f1": 0.0143,
+     "far_common768_ssim": 0.4904,
+     "far_common768_edge_f1": 0.1012,
+     "coverage": 0.9216,
+     "hole_frac": 0.0809
+    },
+    "l_tan_s0_cap75k_r768": {
+     "native_ssim": 0.6721,
+     "native_edge_f1": 0.3027,
+     "common768_ssim": 0.6721,
+     "common768_edge_f1": 0.3027,
+     "far_native_ssim": 0.4891,
+     "far_native_edge_f1": 0.098,
+     "far_common768_ssim": 0.4891,
+     "far_common768_edge_f1": 0.098,
+     "coverage": 0.9223,
+     "hole_frac": 0.0802
+    },
+    "l_tan_s1_cap150k_r768": {
+     "native_ssim": 0.6717,
+     "native_edge_f1": 0.2967,
+     "common768_ssim": 0.6717,
+     "common768_edge_f1": 0.2967,
+     "far_native_ssim": 0.4881,
+     "far_native_edge_f1": 0.0973,
+     "far_common768_ssim": 0.4881,
+     "far_common768_edge_f1": 0.0973,
+     "coverage": 0.9225,
+     "hole_frac": 0.0799
+    },
+    "l_tan_s1_cap300k_r768": {
+     "native_ssim": 0.6702,
+     "native_edge_f1": 0.2936,
+     "common768_ssim": 0.6702,
+     "common768_edge_f1": 0.2936,
+     "far_native_ssim": 0.4875,
+     "far_native_edge_f1": 0.0967,
+     "far_common768_ssim": 0.4875,
+     "far_common768_edge_f1": 0.0967,
+     "coverage": 0.9227,
+     "hole_frac": 0.0798
+    },
+    "l_tan_s1_cap75k_r1024": {
+     "native_ssim": 0.6894,
+     "native_edge_f1": 0.2244,
+     "common768_ssim": 0.6725,
+     "common768_edge_f1": 0.3062,
+     "far_native_ssim": 0.5232,
+     "far_native_edge_f1": 0.0417,
+     "far_common768_ssim": 0.49,
+     "far_common768_edge_f1": 0.1022,
+     "coverage": 0.9216,
+     "hole_frac": 0.0809
+    },
+    "l_tan_s1_cap75k_r1280": {
+     "native_ssim": 0.7101,
+     "native_edge_f1": 0.2012,
+     "common768_ssim": 0.6725,
+     "common768_edge_f1": 0.309,
+     "far_native_ssim": 0.5584,
+     "far_native_edge_f1": 0.0131,
+     "far_common768_ssim": 0.4903,
+     "far_common768_edge_f1": 0.1023,
+     "coverage": 0.9214,
+     "hole_frac": 0.0811
+    },
+    "l_tan_s1_cap75k_r768": {
+     "native_ssim": 0.6716,
+     "native_edge_f1": 0.302,
+     "common768_ssim": 0.6716,
+     "common768_edge_f1": 0.302,
+     "far_native_ssim": 0.489,
+     "far_native_edge_f1": 0.0962,
+     "far_common768_ssim": 0.489,
+     "far_common768_edge_f1": 0.0962,
+     "coverage": 0.9221,
+     "hole_frac": 0.0804
+    },
+    "l_tan_s2_cap150k_r768": {
+     "native_ssim": 0.672,
+     "native_edge_f1": 0.2927,
+     "common768_ssim": 0.672,
+     "common768_edge_f1": 0.2927,
+     "far_native_ssim": 0.488,
+     "far_native_edge_f1": 0.0953,
+     "far_common768_ssim": 0.488,
+     "far_common768_edge_f1": 0.0953,
+     "coverage": 0.9229,
+     "hole_frac": 0.0796
+    },
+    "l_tan_s2_cap300k_r768": {
+     "native_ssim": 0.6704,
+     "native_edge_f1": 0.2938,
+     "common768_ssim": 0.6704,
+     "common768_edge_f1": 0.2938,
+     "far_native_ssim": 0.4874,
+     "far_native_edge_f1": 0.0943,
+     "far_common768_ssim": 0.4874,
+     "far_common768_edge_f1": 0.0943,
+     "coverage": 0.923,
+     "hole_frac": 0.0794
+    },
+    "l_tan_s2_cap75k_r1024": {
+     "native_ssim": 0.6895,
+     "native_edge_f1": 0.2231,
+     "common768_ssim": 0.6728,
+     "common768_edge_f1": 0.3024,
+     "far_native_ssim": 0.523,
+     "far_native_edge_f1": 0.0387,
+     "far_common768_ssim": 0.4898,
+     "far_common768_edge_f1": 0.1014,
+     "coverage": 0.9219,
+     "hole_frac": 0.0806
+    },
+    "l_tan_s2_cap75k_r1280": {
+     "native_ssim": 0.7102,
+     "native_edge_f1": 0.1994,
+     "common768_ssim": 0.6728,
+     "common768_edge_f1": 0.3093,
+     "far_native_ssim": 0.5582,
+     "far_native_edge_f1": 0.0125,
+     "far_common768_ssim": 0.4901,
+     "far_common768_edge_f1": 0.1033,
+     "coverage": 0.9217,
+     "hole_frac": 0.0808
+    },
+    "l_tan_s2_cap75k_r768": {
+     "native_ssim": 0.672,
+     "native_edge_f1": 0.2987,
+     "common768_ssim": 0.672,
+     "common768_edge_f1": 0.2987,
+     "far_native_ssim": 0.4889,
+     "far_native_edge_f1": 0.0963,
+     "far_common768_ssim": 0.4889,
+     "far_common768_edge_f1": 0.0963,
+     "coverage": 0.9224,
+     "hole_frac": 0.08
+    }
+   }
+  },
+  "rain6": {
+   "n": 6,
+   "arms": {
+    "body_r1024": {
+     "native_ssim": 0.6321,
+     "native_edge_f1": 0.1509,
+     "common768_ssim": 0.5967,
+     "common768_edge_f1": 0.1721,
+     "far_native_ssim": 0.4893,
+     "far_native_edge_f1": 0.004,
+     "far_common768_ssim": 0.4481,
+     "far_common768_edge_f1": 0.0211,
+     "coverage": 0.9578,
+     "hole_frac": 0.0436
+    },
+    "body_r1280": {
+     "native_ssim": 0.6647,
+     "native_edge_f1": 0.1533,
+     "common768_ssim": 0.5972,
+     "common768_edge_f1": 0.1752,
+     "far_native_ssim": 0.5307,
+     "far_native_edge_f1": 0.0005,
+     "far_common768_ssim": 0.4491,
+     "far_common768_edge_f1": 0.0204,
+     "coverage": 0.9576,
+     "hole_frac": 0.0437
+    },
+    "body_r768": {
+     "native_ssim": 0.5961,
+     "native_edge_f1": 0.1701,
+     "common768_ssim": 0.5961,
+     "common768_edge_f1": 0.1701,
+     "far_native_ssim": 0.4469,
+     "far_native_edge_f1": 0.019,
+     "far_common768_ssim": 0.4469,
+     "far_common768_edge_f1": 0.019,
+     "coverage": 0.9582,
+     "hole_frac": 0.0432
+    },
+    "g_ctrl_cap150_s0_cap150k_r768": {
+     "native_ssim": 0.6158,
+     "native_edge_f1": 0.2072,
+     "common768_ssim": 0.6158,
+     "common768_edge_f1": 0.2072,
+     "far_native_ssim": 0.4734,
+     "far_native_edge_f1": 0.04,
+     "far_common768_ssim": 0.4734,
+     "far_common768_edge_f1": 0.04,
+     "coverage": 0.9775,
+     "hole_frac": 0.0233
+    },
+    "g_ctrl_cap150_s0_cap75k_r768": {
+     "native_ssim": 0.6072,
+     "native_edge_f1": 0.2044,
+     "common768_ssim": 0.6072,
+     "common768_edge_f1": 0.2044,
+     "far_native_ssim": 0.4736,
+     "far_native_edge_f1": 0.0428,
+     "far_common768_ssim": 0.4736,
+     "far_common768_edge_f1": 0.0428,
+     "coverage": 0.9774,
+     "hole_frac": 0.0233
+    },
+    "g_ctrl_cap150_s1_cap150k_r768": {
+     "native_ssim": 0.6162,
+     "native_edge_f1": 0.2098,
+     "common768_ssim": 0.6162,
+     "common768_edge_f1": 0.2098,
+     "far_native_ssim": 0.4741,
+     "far_native_edge_f1": 0.0378,
+     "far_common768_ssim": 0.4741,
+     "far_common768_edge_f1": 0.0378,
+     "coverage": 0.9773,
+     "hole_frac": 0.0234
+    },
+    "g_ctrl_cap150_s2_cap150k_r768": {
+     "native_ssim": 0.6152,
+     "native_edge_f1": 0.205,
+     "common768_ssim": 0.6152,
+     "common768_edge_f1": 0.205,
+     "far_native_ssim": 0.4737,
+     "far_native_edge_f1": 0.0358,
+     "far_common768_ssim": 0.4737,
+     "far_common768_edge_f1": 0.0358,
+     "coverage": 0.9775,
+     "hole_frac": 0.0232
+    },
+    "g_ctrl_r768_s0_cap75k_r1024": {
+     "native_ssim": 0.6346,
+     "native_edge_f1": 0.155,
+     "common768_ssim": 0.602,
+     "common768_edge_f1": 0.2076,
+     "far_native_ssim": 0.5026,
+     "far_native_edge_f1": 0.0056,
+     "far_common768_ssim": 0.4663,
+     "far_common768_edge_f1": 0.0513,
+     "coverage": 0.9782,
+     "hole_frac": 0.0225
+    },
+    "g_ctrl_r768_s0_cap75k_r1280": {
+     "native_ssim": 0.6656,
+     "native_edge_f1": 0.1499,
+     "common768_ssim": 0.6025,
+     "common768_edge_f1": 0.2077,
+     "far_native_ssim": 0.5411,
+     "far_native_edge_f1": 0.0016,
+     "far_common768_ssim": 0.4671,
+     "far_common768_edge_f1": 0.0516,
+     "coverage": 0.9781,
+     "hole_frac": 0.0226
+    },
+    "g_ctrl_r768_s0_cap75k_r768": {
+     "native_ssim": 0.6019,
+     "native_edge_f1": 0.2029,
+     "common768_ssim": 0.6019,
+     "common768_edge_f1": 0.2029,
+     "far_native_ssim": 0.465,
+     "far_native_edge_f1": 0.0473,
+     "far_common768_ssim": 0.465,
+     "far_common768_edge_f1": 0.0473,
+     "coverage": 0.9785,
+     "hole_frac": 0.0222
+    },
+    "g_ctrl_r768_s1_cap75k_r1024": {
+     "native_ssim": 0.635,
+     "native_edge_f1": 0.1552,
+     "common768_ssim": 0.6024,
+     "common768_edge_f1": 0.2096,
+     "far_native_ssim": 0.5032,
+     "far_native_edge_f1": 0.0057,
+     "far_common768_ssim": 0.4669,
+     "far_common768_edge_f1": 0.0436,
+     "coverage": 0.9781,
+     "hole_frac": 0.0226
+    },
+    "g_ctrl_r768_s1_cap75k_r1280": {
+     "native_ssim": 0.6659,
+     "native_edge_f1": 0.1507,
+     "common768_ssim": 0.6029,
+     "common768_edge_f1": 0.2104,
+     "far_native_ssim": 0.5415,
+     "far_native_edge_f1": 0.0017,
+     "far_common768_ssim": 0.4677,
+     "far_common768_edge_f1": 0.0469,
+     "coverage": 0.9779,
+     "hole_frac": 0.0228
+    },
+    "g_ctrl_r768_s1_cap75k_r768": {
+     "native_ssim": 0.6022,
+     "native_edge_f1": 0.2021,
+     "common768_ssim": 0.6022,
+     "common768_edge_f1": 0.2021,
+     "far_native_ssim": 0.4656,
+     "far_native_edge_f1": 0.0359,
+     "far_common768_ssim": 0.4656,
+     "far_common768_edge_f1": 0.0359,
+     "coverage": 0.9784,
+     "hole_frac": 0.0223
+    },
+    "g_ctrl_r768_s2_cap75k_r1024": {
+     "native_ssim": 0.634,
+     "native_edge_f1": 0.154,
+     "common768_ssim": 0.6014,
+     "common768_edge_f1": 0.2072,
+     "far_native_ssim": 0.5035,
+     "far_native_edge_f1": 0.0061,
+     "far_common768_ssim": 0.4675,
+     "far_common768_edge_f1": 0.0487,
+     "coverage": 0.978,
+     "hole_frac": 0.0227
+    },
+    "g_ctrl_r768_s2_cap75k_r1280": {
+     "native_ssim": 0.665,
+     "native_edge_f1": 0.1501,
+     "common768_ssim": 0.6019,
+     "common768_edge_f1": 0.2081,
+     "far_native_ssim": 0.5418,
+     "far_native_edge_f1": 0.002,
+     "far_common768_ssim": 0.4683,
+     "far_common768_edge_f1": 0.0489,
+     "coverage": 0.9778,
+     "hole_frac": 0.0229
+    },
+    "g_ctrl_r768_s2_cap75k_r768": {
+     "native_ssim": 0.6012,
+     "native_edge_f1": 0.1996,
+     "common768_ssim": 0.6012,
+     "common768_edge_f1": 0.1996,
+     "far_native_ssim": 0.4662,
+     "far_native_edge_f1": 0.0406,
+     "far_common768_ssim": 0.4662,
+     "far_common768_edge_f1": 0.0406,
+     "coverage": 0.9783,
+     "hole_frac": 0.0225
+    },
+    "g_ctrl_s0_cap150k_r768": {
+     "native_ssim": 0.6155,
+     "native_edge_f1": 0.2054,
+     "common768_ssim": 0.6155,
+     "common768_edge_f1": 0.2054,
+     "far_native_ssim": 0.4728,
+     "far_native_edge_f1": 0.0351,
+     "far_common768_ssim": 0.4728,
+     "far_common768_edge_f1": 0.0351,
+     "coverage": 0.9776,
+     "hole_frac": 0.0232
+    },
+    "g_ctrl_s0_cap300k_r768": {
+     "native_ssim": 0.6185,
+     "native_edge_f1": 0.2137,
+     "common768_ssim": 0.6185,
+     "common768_edge_f1": 0.2137,
+     "far_native_ssim": 0.4725,
+     "far_native_edge_f1": 0.0416,
+     "far_common768_ssim": 0.4725,
+     "far_common768_edge_f1": 0.0416,
+     "coverage": 0.9776,
+     "hole_frac": 0.0231
+    },
+    "g_ctrl_s0_cap75k_r1024": {
+     "native_ssim": 0.6387,
+     "native_edge_f1": 0.1568,
+     "common768_ssim": 0.6068,
+     "common768_edge_f1": 0.2085,
+     "far_native_ssim": 0.5094,
+     "far_native_edge_f1": 0.0076,
+     "far_common768_ssim": 0.4743,
+     "far_common768_edge_f1": 0.0392,
+     "coverage": 0.9772,
+     "hole_frac": 0.0235
+    },
+    "g_ctrl_s0_cap75k_r1280": {
+     "native_ssim": 0.6689,
+     "native_edge_f1": 0.1507,
+     "common768_ssim": 0.607,
+     "common768_edge_f1": 0.2106,
+     "far_native_ssim": 0.5468,
+     "far_native_edge_f1": 0.0019,
+     "far_common768_ssim": 0.4749,
+     "far_common768_edge_f1": 0.0454,
+     "coverage": 0.9771,
+     "hole_frac": 0.0237
+    },
+    "g_ctrl_s0_cap75k_r768": {
+     "native_ssim": 0.607,
+     "native_edge_f1": 0.2079,
+     "common768_ssim": 0.607,
+     "common768_edge_f1": 0.2079,
+     "far_native_ssim": 0.4731,
+     "far_native_edge_f1": 0.0414,
+     "far_common768_ssim": 0.4731,
+     "far_common768_edge_f1": 0.0414,
+     "coverage": 0.9775,
+     "hole_frac": 0.0232
+    },
+    "g_ctrl_s1_cap150k_r768": {
+     "native_ssim": 0.6161,
+     "native_edge_f1": 0.2044,
+     "common768_ssim": 0.6161,
+     "common768_edge_f1": 0.2044,
+     "far_native_ssim": 0.4739,
+     "far_native_edge_f1": 0.0352,
+     "far_common768_ssim": 0.4739,
+     "far_common768_edge_f1": 0.0352,
+     "coverage": 0.9773,
+     "hole_frac": 0.0234
+    },
+    "g_ctrl_s1_cap300k_r768": {
+     "native_ssim": 0.619,
+     "native_edge_f1": 0.2083,
+     "common768_ssim": 0.619,
+     "common768_edge_f1": 0.2083,
+     "far_native_ssim": 0.4736,
+     "far_native_edge_f1": 0.0364,
+     "far_common768_ssim": 0.4736,
+     "far_common768_edge_f1": 0.0364,
+     "coverage": 0.9774,
+     "hole_frac": 0.0233
+    },
+    "g_ctrl_s1_cap75k_r1024": {
+     "native_ssim": 0.6393,
+     "native_edge_f1": 0.1574,
+     "common768_ssim": 0.6074,
+     "common768_edge_f1": 0.2105,
+     "far_native_ssim": 0.5101,
+     "far_native_edge_f1": 0.0063,
+     "far_common768_ssim": 0.4752,
+     "far_common768_edge_f1": 0.0421,
+     "coverage": 0.977,
+     "hole_frac": 0.0238
+    },
+    "g_ctrl_s1_cap75k_r1280": {
+     "native_ssim": 0.6695,
+     "native_edge_f1": 0.1496,
+     "common768_ssim": 0.6077,
+     "common768_edge_f1": 0.2085,
+     "far_native_ssim": 0.5474,
+     "far_native_edge_f1": 0.0016,
+     "far_common768_ssim": 0.476,
+     "far_common768_edge_f1": 0.0391,
+     "coverage": 0.9768,
+     "hole_frac": 0.0239
+    },
+    "g_ctrl_s1_cap75k_r768": {
+     "native_ssim": 0.6076,
+     "native_edge_f1": 0.2038,
+     "common768_ssim": 0.6076,
+     "common768_edge_f1": 0.2038,
+     "far_native_ssim": 0.4741,
+     "far_native_edge_f1": 0.0417,
+     "far_common768_ssim": 0.4741,
+     "far_common768_edge_f1": 0.0417,
+     "coverage": 0.9773,
+     "hole_frac": 0.0235
+    },
+    "g_ctrl_s2_cap150k_r768": {
+     "native_ssim": 0.6152,
+     "native_edge_f1": 0.2073,
+     "common768_ssim": 0.6152,
+     "common768_edge_f1": 0.2073,
+     "far_native_ssim": 0.4739,
+     "far_native_edge_f1": 0.0384,
+     "far_common768_ssim": 0.4739,
+     "far_common768_edge_f1": 0.0384,
+     "coverage": 0.9774,
+     "hole_frac": 0.0233
+    },
+    "g_ctrl_s2_cap300k_r768": {
+     "native_ssim": 0.6184,
+     "native_edge_f1": 0.2039,
+     "common768_ssim": 0.6184,
+     "common768_edge_f1": 0.2039,
+     "far_native_ssim": 0.4736,
+     "far_native_edge_f1": 0.036,
+     "far_common768_ssim": 0.4736,
+     "far_common768_edge_f1": 0.036,
+     "coverage": 0.9774,
+     "hole_frac": 0.0233
+    },
+    "g_ctrl_s2_cap75k_r1024": {
+     "native_ssim": 0.6383,
+     "native_edge_f1": 0.1603,
+     "common768_ssim": 0.6063,
+     "common768_edge_f1": 0.2052,
+     "far_native_ssim": 0.5102,
+     "far_native_edge_f1": 0.007,
+     "far_common768_ssim": 0.4753,
+     "far_common768_edge_f1": 0.0401,
+     "coverage": 0.9771,
+     "hole_frac": 0.0237
+    },
+    "g_ctrl_s2_cap75k_r1280": {
+     "native_ssim": 0.6686,
+     "native_edge_f1": 0.1501,
+     "common768_ssim": 0.6065,
+     "common768_edge_f1": 0.2076,
+     "far_native_ssim": 0.5475,
+     "far_native_edge_f1": 0.0019,
+     "far_common768_ssim": 0.476,
+     "far_common768_edge_f1": 0.0434,
+     "coverage": 0.9769,
+     "hole_frac": 0.0238
+    },
+    "g_ctrl_s2_cap75k_r768": {
+     "native_ssim": 0.6065,
+     "native_edge_f1": 0.2008,
+     "common768_ssim": 0.6065,
+     "common768_edge_f1": 0.2008,
+     "far_native_ssim": 0.4742,
+     "far_native_edge_f1": 0.0415,
+     "far_common768_ssim": 0.4742,
+     "far_common768_edge_f1": 0.0415,
+     "coverage": 0.9773,
+     "hole_frac": 0.0234
+    },
+    "l_tan_cap150_s0_cap150k_r768": {
+     "native_ssim": 0.6137,
+     "native_edge_f1": 0.2065,
+     "common768_ssim": 0.6137,
+     "common768_edge_f1": 0.2065,
+     "far_native_ssim": 0.4723,
+     "far_native_edge_f1": 0.0418,
+     "far_common768_ssim": 0.4723,
+     "far_common768_edge_f1": 0.0418,
+     "coverage": 0.9775,
+     "hole_frac": 0.0233
+    },
+    "l_tan_cap150_s0_cap75k_r768": {
+     "native_ssim": 0.6043,
+     "native_edge_f1": 0.203,
+     "common768_ssim": 0.6043,
+     "common768_edge_f1": 0.203,
+     "far_native_ssim": 0.4724,
+     "far_native_edge_f1": 0.0444,
+     "far_common768_ssim": 0.4724,
+     "far_common768_edge_f1": 0.0444,
+     "coverage": 0.9774,
+     "hole_frac": 0.0233
+    },
+    "l_tan_cap150_s1_cap150k_r768": {
+     "native_ssim": 0.6133,
+     "native_edge_f1": 0.1976,
+     "common768_ssim": 0.6133,
+     "common768_edge_f1": 0.1976,
+     "far_native_ssim": 0.4722,
+     "far_native_edge_f1": 0.038,
+     "far_common768_ssim": 0.4722,
+     "far_common768_edge_f1": 0.038,
+     "coverage": 0.9775,
+     "hole_frac": 0.0232
+    },
+    "l_tan_cap150_s2_cap150k_r768": {
+     "native_ssim": 0.6127,
+     "native_edge_f1": 0.2025,
+     "common768_ssim": 0.6127,
+     "common768_edge_f1": 0.2025,
+     "far_native_ssim": 0.4721,
+     "far_native_edge_f1": 0.0392,
+     "far_common768_ssim": 0.4721,
+     "far_common768_edge_f1": 0.0392,
+     "coverage": 0.9776,
+     "hole_frac": 0.0231
+    },
+    "l_tan_r768_s0_cap75k_r1024": {
+     "native_ssim": 0.6323,
+     "native_edge_f1": 0.1551,
+     "common768_ssim": 0.599,
+     "common768_edge_f1": 0.2114,
+     "far_native_ssim": 0.5019,
+     "far_native_edge_f1": 0.0072,
+     "far_common768_ssim": 0.4654,
+     "far_common768_edge_f1": 0.0556,
+     "coverage": 0.9779,
+     "hole_frac": 0.0228
+    },
+    "l_tan_r768_s0_cap75k_r1280": {
+     "native_ssim": 0.6636,
+     "native_edge_f1": 0.1527,
+     "common768_ssim": 0.5995,
+     "common768_edge_f1": 0.2144,
+     "far_native_ssim": 0.5404,
+     "far_native_edge_f1": 0.0024,
+     "far_common768_ssim": 0.4662,
+     "far_common768_edge_f1": 0.0554,
+     "coverage": 0.9778,
+     "hole_frac": 0.0229
+    },
+    "l_tan_r768_s0_cap75k_r768": {
+     "native_ssim": 0.5989,
+     "native_edge_f1": 0.2086,
+     "common768_ssim": 0.5989,
+     "common768_edge_f1": 0.2086,
+     "far_native_ssim": 0.4642,
+     "far_native_edge_f1": 0.0531,
+     "far_common768_ssim": 0.4642,
+     "far_common768_edge_f1": 0.0531,
+     "coverage": 0.9782,
+     "hole_frac": 0.0225
+    },
+    "l_tan_r768_s1_cap75k_r1024": {
+     "native_ssim": 0.6322,
+     "native_edge_f1": 0.1544,
+     "common768_ssim": 0.5989,
+     "common768_edge_f1": 0.2095,
+     "far_native_ssim": 0.5018,
+     "far_native_edge_f1": 0.0071,
+     "far_common768_ssim": 0.4651,
+     "far_common768_edge_f1": 0.0522,
+     "coverage": 0.978,
+     "hole_frac": 0.0227
+    },
+    "l_tan_r768_s1_cap75k_r1280": {
+     "native_ssim": 0.6636,
+     "native_edge_f1": 0.153,
+     "common768_ssim": 0.5994,
+     "common768_edge_f1": 0.2117,
+     "far_native_ssim": 0.5403,
+     "far_native_edge_f1": 0.0023,
+     "far_common768_ssim": 0.466,
+     "far_common768_edge_f1": 0.0539,
+     "coverage": 0.9778,
+     "hole_frac": 0.0229
+    },
+    "l_tan_r768_s1_cap75k_r768": {
+     "native_ssim": 0.5988,
+     "native_edge_f1": 0.206,
+     "common768_ssim": 0.5988,
+     "common768_edge_f1": 0.206,
+     "far_native_ssim": 0.4639,
+     "far_native_edge_f1": 0.0459,
+     "far_common768_ssim": 0.4639,
+     "far_common768_edge_f1": 0.0459,
+     "coverage": 0.9783,
+     "hole_frac": 0.0224
+    },
+    "l_tan_r768_s2_cap75k_r1024": {
+     "native_ssim": 0.6321,
+     "native_edge_f1": 0.1552,
+     "common768_ssim": 0.5989,
+     "common768_edge_f1": 0.2098,
+     "far_native_ssim": 0.5023,
+     "far_native_edge_f1": 0.0063,
+     "far_common768_ssim": 0.466,
+     "far_common768_edge_f1": 0.0568,
+     "coverage": 0.9778,
+     "hole_frac": 0.0229
+    },
+    "l_tan_r768_s2_cap75k_r1280": {
+     "native_ssim": 0.6635,
+     "native_edge_f1": 0.1531,
+     "common768_ssim": 0.5993,
+     "common768_edge_f1": 0.214,
+     "far_native_ssim": 0.5407,
+     "far_native_edge_f1": 0.0019,
+     "far_common768_ssim": 0.4668,
+     "far_common768_edge_f1": 0.0593,
+     "coverage": 0.9777,
+     "hole_frac": 0.023
+    },
+    "l_tan_r768_s2_cap75k_r768": {
+     "native_ssim": 0.5988,
+     "native_edge_f1": 0.2076,
+     "common768_ssim": 0.5988,
+     "common768_edge_f1": 0.2076,
+     "far_native_ssim": 0.4647,
+     "far_native_edge_f1": 0.055,
+     "far_common768_ssim": 0.4647,
+     "far_common768_edge_f1": 0.055,
+     "coverage": 0.9781,
+     "hole_frac": 0.0226
+    },
+    "l_tan_s0_cap150k_r768": {
+     "native_ssim": 0.6141,
+     "native_edge_f1": 0.2052,
+     "common768_ssim": 0.6141,
+     "common768_edge_f1": 0.2052,
+     "far_native_ssim": 0.4723,
+     "far_native_edge_f1": 0.0427,
+     "far_common768_ssim": 0.4723,
+     "far_common768_edge_f1": 0.0427,
+     "coverage": 0.9775,
+     "hole_frac": 0.0232
+    },
+    "l_tan_s0_cap300k_r768": {
+     "native_ssim": 0.6172,
+     "native_edge_f1": 0.216,
+     "common768_ssim": 0.6172,
+     "common768_edge_f1": 0.216,
+     "far_native_ssim": 0.4721,
+     "far_native_edge_f1": 0.0468,
+     "far_common768_ssim": 0.4721,
+     "far_common768_edge_f1": 0.0468,
+     "coverage": 0.9776,
+     "hole_frac": 0.0232
+    },
+    "l_tan_s0_cap75k_r1024": {
+     "native_ssim": 0.637,
+     "native_edge_f1": 0.1563,
+     "common768_ssim": 0.6045,
+     "common768_edge_f1": 0.2044,
+     "far_native_ssim": 0.5089,
+     "far_native_edge_f1": 0.0086,
+     "far_common768_ssim": 0.4737,
+     "far_common768_edge_f1": 0.0425,
+     "coverage": 0.9771,
+     "hole_frac": 0.0236
+    },
+    "l_tan_s0_cap75k_r1280": {
+     "native_ssim": 0.6676,
+     "native_edge_f1": 0.1502,
+     "common768_ssim": 0.6047,
+     "common768_edge_f1": 0.2086,
+     "far_native_ssim": 0.5464,
+     "far_native_edge_f1": 0.0019,
+     "far_common768_ssim": 0.4743,
+     "far_common768_edge_f1": 0.0433,
+     "coverage": 0.977,
+     "hole_frac": 0.0237
+    },
+    "l_tan_s0_cap75k_r768": {
+     "native_ssim": 0.6046,
+     "native_edge_f1": 0.2015,
+     "common768_ssim": 0.6046,
+     "common768_edge_f1": 0.2015,
+     "far_native_ssim": 0.4725,
+     "far_native_edge_f1": 0.041,
+     "far_common768_ssim": 0.4725,
+     "far_common768_edge_f1": 0.041,
+     "coverage": 0.9775,
+     "hole_frac": 0.0233
+    },
+    "l_tan_s1_cap150k_r768": {
+     "native_ssim": 0.6134,
+     "native_edge_f1": 0.1998,
+     "common768_ssim": 0.6134,
+     "common768_edge_f1": 0.1998,
+     "far_native_ssim": 0.4724,
+     "far_native_edge_f1": 0.0421,
+     "far_common768_ssim": 0.4724,
+     "far_common768_edge_f1": 0.0421,
+     "coverage": 0.9775,
+     "hole_frac": 0.0233
+    },
+    "l_tan_s1_cap300k_r768": {
+     "native_ssim": 0.6166,
+     "native_edge_f1": 0.2148,
+     "common768_ssim": 0.6166,
+     "common768_edge_f1": 0.2148,
+     "far_native_ssim": 0.4722,
+     "far_native_edge_f1": 0.0457,
+     "far_common768_ssim": 0.4722,
+     "far_common768_edge_f1": 0.0457,
+     "coverage": 0.9775,
+     "hole_frac": 0.0232
+    },
+    "l_tan_s1_cap75k_r1024": {
+     "native_ssim": 0.6362,
+     "native_edge_f1": 0.1565,
+     "common768_ssim": 0.6036,
+     "common768_edge_f1": 0.2004,
+     "far_native_ssim": 0.5089,
+     "far_native_edge_f1": 0.0076,
+     "far_common768_ssim": 0.4737,
+     "far_common768_edge_f1": 0.0398,
+     "coverage": 0.9771,
+     "hole_frac": 0.0237
+    },
+    "l_tan_s1_cap75k_r1280": {
+     "native_ssim": 0.667,
+     "native_edge_f1": 0.1505,
+     "common768_ssim": 0.6039,
+     "common768_edge_f1": 0.2064,
+     "far_native_ssim": 0.5464,
+     "far_native_edge_f1": 0.0018,
+     "far_common768_ssim": 0.4744,
+     "far_common768_edge_f1": 0.0412,
+     "coverage": 0.9769,
+     "hole_frac": 0.0238
+    },
+    "l_tan_s1_cap75k_r768": {
+     "native_ssim": 0.6038,
+     "native_edge_f1": 0.2009,
+     "common768_ssim": 0.6038,
+     "common768_edge_f1": 0.2009,
+     "far_native_ssim": 0.4726,
+     "far_native_edge_f1": 0.0403,
+     "far_common768_ssim": 0.4726,
+     "far_common768_edge_f1": 0.0403,
+     "coverage": 0.9774,
+     "hole_frac": 0.0233
+    },
+    "l_tan_s2_cap150k_r768": {
+     "native_ssim": 0.6127,
+     "native_edge_f1": 0.2021,
+     "common768_ssim": 0.6127,
+     "common768_edge_f1": 0.2021,
+     "far_native_ssim": 0.4722,
+     "far_native_edge_f1": 0.043,
+     "far_common768_ssim": 0.4722,
+     "far_common768_edge_f1": 0.043,
+     "coverage": 0.9775,
+     "hole_frac": 0.0232
+    },
+    "l_tan_s2_cap300k_r768": {
+     "native_ssim": 0.616,
+     "native_edge_f1": 0.2087,
+     "common768_ssim": 0.616,
+     "common768_edge_f1": 0.2087,
+     "far_native_ssim": 0.472,
+     "far_native_edge_f1": 0.0466,
+     "far_common768_ssim": 0.472,
+     "far_common768_edge_f1": 0.0466,
+     "coverage": 0.9776,
+     "hole_frac": 0.0231
+    },
+    "l_tan_s2_cap75k_r1024": {
+     "native_ssim": 0.6355,
+     "native_edge_f1": 0.1565,
+     "common768_ssim": 0.6028,
+     "common768_edge_f1": 0.2027,
+     "far_native_ssim": 0.5088,
+     "far_native_edge_f1": 0.0075,
+     "far_common768_ssim": 0.4736,
+     "far_common768_edge_f1": 0.0419,
+     "coverage": 0.9772,
+     "hole_frac": 0.0236
+    },
+    "l_tan_s2_cap75k_r1280": {
+     "native_ssim": 0.6663,
+     "native_edge_f1": 0.1491,
+     "common768_ssim": 0.603,
+     "common768_edge_f1": 0.2108,
+     "far_native_ssim": 0.5463,
+     "far_native_edge_f1": 0.0018,
+     "far_common768_ssim": 0.4743,
+     "far_common768_edge_f1": 0.0478,
+     "coverage": 0.977,
+     "hole_frac": 0.0237
+    },
+    "l_tan_s2_cap75k_r768": {
+     "native_ssim": 0.603,
+     "native_edge_f1": 0.2,
+     "common768_ssim": 0.603,
+     "common768_edge_f1": 0.2,
+     "far_native_ssim": 0.4724,
+     "far_native_edge_f1": 0.041,
+     "far_common768_ssim": 0.4724,
+     "far_common768_edge_f1": 0.041,
+     "coverage": 0.9775,
+     "hole_frac": 0.0232
+    }
+   }
+  },
+  "disp50": {
+   "n": 50,
+   "arms": {
+    "body_r1024": {
+     "native_ssim": 0.628,
+     "native_edge_f1": 0.15,
+     "common768_ssim": 0.6075,
+     "common768_edge_f1": 0.1973,
+     "far_native_ssim": 0.4466,
+     "far_native_edge_f1": 0.0135,
+     "far_common768_ssim": 0.4181,
+     "far_common768_edge_f1": 0.0444,
+     "coverage": 0.9499,
+     "hole_frac": 0.0517
+    },
+    "body_r1280": {
+     "native_ssim": 0.6532,
+     "native_edge_f1": 0.1171,
+     "common768_ssim": 0.6085,
+     "common768_edge_f1": 0.1999,
+     "far_native_ssim": 0.4807,
+     "far_native_edge_f1": 0.0049,
+     "far_common768_ssim": 0.4191,
+     "far_common768_edge_f1": 0.0452,
+     "coverage": 0.9497,
+     "hole_frac": 0.0519
+    },
+    "body_r768": {
+     "native_ssim": 0.6047,
+     "native_edge_f1": 0.1939,
+     "common768_ssim": 0.6047,
+     "common768_edge_f1": 0.1939,
+     "far_native_ssim": 0.4164,
+     "far_native_edge_f1": 0.0418,
+     "far_common768_ssim": 0.4164,
+     "far_common768_edge_f1": 0.0418,
+     "coverage": 0.9502,
+     "hole_frac": 0.0514
+    },
+    "g_ctrl_cap150_s0_cap150k_r768": {
+     "native_ssim": 0.6257,
+     "native_edge_f1": 0.2071,
+     "common768_ssim": 0.6257,
+     "common768_edge_f1": 0.2071,
+     "far_native_ssim": 0.4321,
+     "far_native_edge_f1": 0.0409,
+     "far_common768_ssim": 0.4321,
+     "far_common768_edge_f1": 0.0409,
+     "coverage": 0.9598,
+     "hole_frac": 0.0415
+    },
+    "g_ctrl_cap150_s0_cap75k_r768": {
+     "native_ssim": 0.6264,
+     "native_edge_f1": 0.2022,
+     "common768_ssim": 0.6264,
+     "common768_edge_f1": 0.2022,
+     "far_native_ssim": 0.4331,
+     "far_native_edge_f1": 0.0409,
+     "far_common768_ssim": 0.4331,
+     "far_common768_edge_f1": 0.0409,
+     "coverage": 0.9593,
+     "hole_frac": 0.042
+    },
+    "g_ctrl_cap150_s1_cap150k_r768": {
+     "native_ssim": 0.6286,
+     "native_edge_f1": 0.2092,
+     "common768_ssim": 0.6286,
+     "common768_edge_f1": 0.2092,
+     "far_native_ssim": 0.4339,
+     "far_native_edge_f1": 0.0409,
+     "far_common768_ssim": 0.4339,
+     "far_common768_edge_f1": 0.0409,
+     "coverage": 0.9596,
+     "hole_frac": 0.0417
+    },
+    "g_ctrl_cap150_s2_cap150k_r768": {
+     "native_ssim": 0.6295,
+     "native_edge_f1": 0.2111,
+     "common768_ssim": 0.6295,
+     "common768_edge_f1": 0.2111,
+     "far_native_ssim": 0.4335,
+     "far_native_edge_f1": 0.0423,
+     "far_common768_ssim": 0.4335,
+     "far_common768_edge_f1": 0.0423,
+     "coverage": 0.9598,
+     "hole_frac": 0.0415
+    },
+    "g_ctrl_r768_s0_cap75k_r1024": {
+     "native_ssim": 0.6311,
+     "native_edge_f1": 0.1588,
+     "common768_ssim": 0.6123,
+     "common768_edge_f1": 0.2089,
+     "far_native_ssim": 0.4551,
+     "far_native_edge_f1": 0.0153,
+     "far_common768_ssim": 0.429,
+     "far_common768_edge_f1": 0.0469,
+     "coverage": 0.9606,
+     "hole_frac": 0.0407
+    },
+    "g_ctrl_r768_s0_cap75k_r1280": {
+     "native_ssim": 0.6552,
+     "native_edge_f1": 0.1226,
+     "common768_ssim": 0.6134,
+     "common768_edge_f1": 0.2116,
+     "far_native_ssim": 0.4874,
+     "far_native_edge_f1": 0.0049,
+     "far_common768_ssim": 0.4297,
+     "far_common768_edge_f1": 0.0475,
+     "coverage": 0.9605,
+     "hole_frac": 0.0408
+    },
+    "g_ctrl_r768_s0_cap75k_r768": {
+     "native_ssim": 0.6095,
+     "native_edge_f1": 0.2041,
+     "common768_ssim": 0.6095,
+     "common768_edge_f1": 0.2041,
+     "far_native_ssim": 0.4274,
+     "far_native_edge_f1": 0.044,
+     "far_common768_ssim": 0.4274,
+     "far_common768_edge_f1": 0.044,
+     "coverage": 0.9609,
+     "hole_frac": 0.0404
+    },
+    "g_ctrl_r768_s1_cap75k_r1024": {
+     "native_ssim": 0.631,
+     "native_edge_f1": 0.1582,
+     "common768_ssim": 0.6121,
+     "common768_edge_f1": 0.2086,
+     "far_native_ssim": 0.4562,
+     "far_native_edge_f1": 0.0149,
+     "far_common768_ssim": 0.4302,
+     "far_common768_edge_f1": 0.0461,
+     "coverage": 0.9604,
+     "hole_frac": 0.0408
+    },
+    "g_ctrl_r768_s1_cap75k_r1280": {
+     "native_ssim": 0.6553,
+     "native_edge_f1": 0.1235,
+     "common768_ssim": 0.6134,
+     "common768_edge_f1": 0.2103,
+     "far_native_ssim": 0.4885,
+     "far_native_edge_f1": 0.0051,
+     "far_common768_ssim": 0.4309,
+     "far_common768_edge_f1": 0.0468,
+     "coverage": 0.9603,
+     "hole_frac": 0.041
+    },
+    "g_ctrl_r768_s1_cap75k_r768": {
+     "native_ssim": 0.6092,
+     "native_edge_f1": 0.2035,
+     "common768_ssim": 0.6092,
+     "common768_edge_f1": 0.2035,
+     "far_native_ssim": 0.4286,
+     "far_native_edge_f1": 0.043,
+     "far_common768_ssim": 0.4286,
+     "far_common768_edge_f1": 0.043,
+     "coverage": 0.9607,
+     "hole_frac": 0.0405
+    },
+    "g_ctrl_r768_s2_cap75k_r1024": {
+     "native_ssim": 0.636,
+     "native_edge_f1": 0.1592,
+     "common768_ssim": 0.6183,
+     "common768_edge_f1": 0.2125,
+     "far_native_ssim": 0.4573,
+     "far_native_edge_f1": 0.0163,
+     "far_common768_ssim": 0.4317,
+     "far_common768_edge_f1": 0.0485,
+     "coverage": 0.9602,
+     "hole_frac": 0.0411
+    },
+    "g_ctrl_r768_s2_cap75k_r1280": {
+     "native_ssim": 0.6595,
+     "native_edge_f1": 0.1241,
+     "common768_ssim": 0.6194,
+     "common768_edge_f1": 0.2148,
+     "far_native_ssim": 0.4895,
+     "far_native_edge_f1": 0.005,
+     "far_common768_ssim": 0.4325,
+     "far_common768_edge_f1": 0.0494,
+     "coverage": 0.9601,
+     "hole_frac": 0.0412
+    },
+    "g_ctrl_r768_s2_cap75k_r768": {
+     "native_ssim": 0.6154,
+     "native_edge_f1": 0.2076,
+     "common768_ssim": 0.6154,
+     "common768_edge_f1": 0.2076,
+     "far_native_ssim": 0.4301,
+     "far_native_edge_f1": 0.0459,
+     "far_common768_ssim": 0.4301,
+     "far_common768_edge_f1": 0.0459,
+     "coverage": 0.9605,
+     "hole_frac": 0.0408
+    },
+    "g_ctrl_s0_cap150k_r768": {
+     "native_ssim": 0.6214,
+     "native_edge_f1": 0.2073,
+     "common768_ssim": 0.6214,
+     "common768_edge_f1": 0.2073,
+     "far_native_ssim": 0.4309,
+     "far_native_edge_f1": 0.0405,
+     "far_common768_ssim": 0.4309,
+     "far_common768_edge_f1": 0.0405,
+     "coverage": 0.9603,
+     "hole_frac": 0.041
+    },
+    "g_ctrl_s0_cap300k_r768": {
+     "native_ssim": 0.618,
+     "native_edge_f1": 0.2101,
+     "common768_ssim": 0.618,
+     "common768_edge_f1": 0.2101,
+     "far_native_ssim": 0.4298,
+     "far_native_edge_f1": 0.0413,
+     "far_common768_ssim": 0.4298,
+     "far_common768_edge_f1": 0.0413,
+     "coverage": 0.9605,
+     "hole_frac": 0.0408
+    },
+    "g_ctrl_s0_cap75k_r1024": {
+     "native_ssim": 0.6426,
+     "native_edge_f1": 0.1592,
+     "common768_ssim": 0.626,
+     "common768_edge_f1": 0.2069,
+     "far_native_ssim": 0.4588,
+     "far_native_edge_f1": 0.0138,
+     "far_common768_ssim": 0.4338,
+     "far_common768_edge_f1": 0.0427,
+     "coverage": 0.9595,
+     "hole_frac": 0.0418
+    },
+    "g_ctrl_s0_cap75k_r1280": {
+     "native_ssim": 0.6646,
+     "native_edge_f1": 0.1191,
+     "common768_ssim": 0.6266,
+     "common768_edge_f1": 0.2088,
+     "far_native_ssim": 0.4905,
+     "far_native_edge_f1": 0.0044,
+     "far_common768_ssim": 0.4344,
+     "far_common768_edge_f1": 0.0439,
+     "coverage": 0.9593,
+     "hole_frac": 0.042
+    },
+    "g_ctrl_s0_cap75k_r768": {
+     "native_ssim": 0.6239,
+     "native_edge_f1": 0.2022,
+     "common768_ssim": 0.6239,
+     "common768_edge_f1": 0.2022,
+     "far_native_ssim": 0.4323,
+     "far_native_edge_f1": 0.041,
+     "far_common768_ssim": 0.4323,
+     "far_common768_edge_f1": 0.041,
+     "coverage": 0.9598,
+     "hole_frac": 0.0415
+    },
+    "g_ctrl_s1_cap150k_r768": {
+     "native_ssim": 0.6225,
+     "native_edge_f1": 0.2083,
+     "common768_ssim": 0.6225,
+     "common768_edge_f1": 0.2083,
+     "far_native_ssim": 0.4323,
+     "far_native_edge_f1": 0.0407,
+     "far_common768_ssim": 0.4323,
+     "far_common768_edge_f1": 0.0407,
+     "coverage": 0.96,
+     "hole_frac": 0.0412
+    },
+    "g_ctrl_s1_cap300k_r768": {
+     "native_ssim": 0.6193,
+     "native_edge_f1": 0.2113,
+     "common768_ssim": 0.6193,
+     "common768_edge_f1": 0.2113,
+     "far_native_ssim": 0.4312,
+     "far_native_edge_f1": 0.0414,
+     "far_common768_ssim": 0.4312,
+     "far_common768_edge_f1": 0.0414,
+     "coverage": 0.9603,
+     "hole_frac": 0.041
+    },
+    "g_ctrl_s1_cap75k_r1024": {
+     "native_ssim": 0.6435,
+     "native_edge_f1": 0.1582,
+     "common768_ssim": 0.627,
+     "common768_edge_f1": 0.2079,
+     "far_native_ssim": 0.4601,
+     "far_native_edge_f1": 0.0136,
+     "far_common768_ssim": 0.4352,
+     "far_common768_edge_f1": 0.0427,
+     "coverage": 0.9592,
+     "hole_frac": 0.0421
+    },
+    "g_ctrl_s1_cap75k_r1280": {
+     "native_ssim": 0.6655,
+     "native_edge_f1": 0.119,
+     "common768_ssim": 0.6275,
+     "common768_edge_f1": 0.2105,
+     "far_native_ssim": 0.4917,
+     "far_native_edge_f1": 0.0048,
+     "far_common768_ssim": 0.4358,
+     "far_common768_edge_f1": 0.0444,
+     "coverage": 0.9591,
+     "hole_frac": 0.0422
+    },
+    "g_ctrl_s1_cap75k_r768": {
+     "native_ssim": 0.6249,
+     "native_edge_f1": 0.2034,
+     "common768_ssim": 0.6249,
+     "common768_edge_f1": 0.2034,
+     "far_native_ssim": 0.4337,
+     "far_native_edge_f1": 0.0416,
+     "far_common768_ssim": 0.4337,
+     "far_common768_edge_f1": 0.0416,
+     "coverage": 0.9596,
+     "hole_frac": 0.0417
+    },
+    "g_ctrl_s2_cap150k_r768": {
+     "native_ssim": 0.6274,
+     "native_edge_f1": 0.2112,
+     "common768_ssim": 0.6274,
+     "common768_edge_f1": 0.2112,
+     "far_native_ssim": 0.4338,
+     "far_native_edge_f1": 0.0424,
+     "far_common768_ssim": 0.4338,
+     "far_common768_edge_f1": 0.0424,
+     "coverage": 0.96,
+     "hole_frac": 0.0413
+    },
+    "g_ctrl_s2_cap300k_r768": {
+     "native_ssim": 0.6246,
+     "native_edge_f1": 0.2147,
+     "common768_ssim": 0.6246,
+     "common768_edge_f1": 0.2147,
+     "far_native_ssim": 0.4327,
+     "far_native_edge_f1": 0.043,
+     "far_common768_ssim": 0.4327,
+     "far_common768_edge_f1": 0.043,
+     "coverage": 0.9602,
+     "hole_frac": 0.041
+    },
+    "g_ctrl_s2_cap75k_r1024": {
+     "native_ssim": 0.6468,
+     "native_edge_f1": 0.1584,
+     "common768_ssim": 0.6309,
+     "common768_edge_f1": 0.2112,
+     "far_native_ssim": 0.4613,
+     "far_native_edge_f1": 0.014,
+     "far_common768_ssim": 0.4367,
+     "far_common768_edge_f1": 0.0451,
+     "coverage": 0.9592,
+     "hole_frac": 0.0421
+    },
+    "g_ctrl_s2_cap75k_r1280": {
+     "native_ssim": 0.6683,
+     "native_edge_f1": 0.1205,
+     "common768_ssim": 0.6313,
+     "common768_edge_f1": 0.2126,
+     "far_native_ssim": 0.4927,
+     "far_native_edge_f1": 0.005,
+     "far_common768_ssim": 0.4373,
+     "far_common768_edge_f1": 0.0447,
+     "coverage": 0.9591,
+     "hole_frac": 0.0422
+    },
+    "g_ctrl_s2_cap75k_r768": {
+     "native_ssim": 0.629,
+     "native_edge_f1": 0.2066,
+     "common768_ssim": 0.629,
+     "common768_edge_f1": 0.2066,
+     "far_native_ssim": 0.4352,
+     "far_native_edge_f1": 0.0426,
+     "far_common768_ssim": 0.4352,
+     "far_common768_edge_f1": 0.0426,
+     "coverage": 0.9596,
+     "hole_frac": 0.0417
+    },
+    "l_tan_cap150_s0_cap150k_r768": {
+     "native_ssim": 0.6254,
+     "native_edge_f1": 0.2039,
+     "common768_ssim": 0.6254,
+     "common768_edge_f1": 0.2039,
+     "far_native_ssim": 0.4333,
+     "far_native_edge_f1": 0.0405,
+     "far_common768_ssim": 0.4333,
+     "far_common768_edge_f1": 0.0405,
+     "coverage": 0.9595,
+     "hole_frac": 0.0418
+    },
+    "l_tan_cap150_s0_cap75k_r768": {
+     "native_ssim": 0.6264,
+     "native_edge_f1": 0.1998,
+     "common768_ssim": 0.6264,
+     "common768_edge_f1": 0.1998,
+     "far_native_ssim": 0.4343,
+     "far_native_edge_f1": 0.0405,
+     "far_common768_ssim": 0.4343,
+     "far_common768_edge_f1": 0.0405,
+     "coverage": 0.959,
+     "hole_frac": 0.0423
+    },
+    "l_tan_cap150_s1_cap150k_r768": {
+     "native_ssim": 0.6288,
+     "native_edge_f1": 0.2051,
+     "common768_ssim": 0.6288,
+     "common768_edge_f1": 0.2051,
+     "far_native_ssim": 0.4346,
+     "far_native_edge_f1": 0.0411,
+     "far_common768_ssim": 0.4346,
+     "far_common768_edge_f1": 0.0411,
+     "coverage": 0.9594,
+     "hole_frac": 0.0419
+    },
+    "l_tan_cap150_s2_cap150k_r768": {
+     "native_ssim": 0.6292,
+     "native_edge_f1": 0.2081,
+     "common768_ssim": 0.6292,
+     "common768_edge_f1": 0.2081,
+     "far_native_ssim": 0.4341,
+     "far_native_edge_f1": 0.042,
+     "far_common768_ssim": 0.4341,
+     "far_common768_edge_f1": 0.042,
+     "coverage": 0.9595,
+     "hole_frac": 0.0418
+    },
+    "l_tan_r768_s0_cap75k_r1024": {
+     "native_ssim": 0.6352,
+     "native_edge_f1": 0.1567,
+     "common768_ssim": 0.6175,
+     "common768_edge_f1": 0.2085,
+     "far_native_ssim": 0.4563,
+     "far_native_edge_f1": 0.0161,
+     "far_common768_ssim": 0.4306,
+     "far_common768_edge_f1": 0.0487,
+     "coverage": 0.9601,
+     "hole_frac": 0.0412
+    },
+    "l_tan_r768_s0_cap75k_r1280": {
+     "native_ssim": 0.6585,
+     "native_edge_f1": 0.123,
+     "common768_ssim": 0.6186,
+     "common768_edge_f1": 0.2109,
+     "far_native_ssim": 0.4885,
+     "far_native_edge_f1": 0.0064,
+     "far_common768_ssim": 0.4313,
+     "far_common768_edge_f1": 0.0497,
+     "coverage": 0.9599,
+     "hole_frac": 0.0414
+    },
+    "l_tan_r768_s0_cap75k_r768": {
+     "native_ssim": 0.6146,
+     "native_edge_f1": 0.2037,
+     "common768_ssim": 0.6146,
+     "common768_edge_f1": 0.2037,
+     "far_native_ssim": 0.4291,
+     "far_native_edge_f1": 0.0463,
+     "far_common768_ssim": 0.4291,
+     "far_common768_edge_f1": 0.0463,
+     "coverage": 0.9603,
+     "hole_frac": 0.0409
+    },
+    "l_tan_r768_s1_cap75k_r1024": {
+     "native_ssim": 0.6361,
+     "native_edge_f1": 0.1571,
+     "common768_ssim": 0.6185,
+     "common768_edge_f1": 0.2104,
+     "far_native_ssim": 0.4573,
+     "far_native_edge_f1": 0.0159,
+     "far_common768_ssim": 0.4315,
+     "far_common768_edge_f1": 0.0487,
+     "coverage": 0.9599,
+     "hole_frac": 0.0414
+    },
+    "l_tan_r768_s1_cap75k_r1280": {
+     "native_ssim": 0.6595,
+     "native_edge_f1": 0.124,
+     "common768_ssim": 0.6196,
+     "common768_edge_f1": 0.2122,
+     "far_native_ssim": 0.4894,
+     "far_native_edge_f1": 0.0054,
+     "far_common768_ssim": 0.4322,
+     "far_common768_edge_f1": 0.0491,
+     "coverage": 0.9598,
+     "hole_frac": 0.0415
+    },
+    "l_tan_r768_s1_cap75k_r768": {
+     "native_ssim": 0.6156,
+     "native_edge_f1": 0.2044,
+     "common768_ssim": 0.6156,
+     "common768_edge_f1": 0.2044,
+     "far_native_ssim": 0.43,
+     "far_native_edge_f1": 0.0452,
+     "far_common768_ssim": 0.43,
+     "far_common768_edge_f1": 0.0452,
+     "coverage": 0.9602,
+     "hole_frac": 0.0411
+    },
+    "l_tan_r768_s2_cap75k_r1024": {
+     "native_ssim": 0.6396,
+     "native_edge_f1": 0.159,
+     "common768_ssim": 0.6227,
+     "common768_edge_f1": 0.2132,
+     "far_native_ssim": 0.4581,
+     "far_native_edge_f1": 0.0165,
+     "far_common768_ssim": 0.4326,
+     "far_common768_edge_f1": 0.051,
+     "coverage": 0.9598,
+     "hole_frac": 0.0414
+    },
+    "l_tan_r768_s2_cap75k_r1280": {
+     "native_ssim": 0.6625,
+     "native_edge_f1": 0.1257,
+     "common768_ssim": 0.6238,
+     "common768_edge_f1": 0.2145,
+     "far_native_ssim": 0.4901,
+     "far_native_edge_f1": 0.0058,
+     "far_common768_ssim": 0.4334,
+     "far_common768_edge_f1": 0.0511,
+     "coverage": 0.9597,
+     "hole_frac": 0.0416
+    },
+    "l_tan_r768_s2_cap75k_r768": {
+     "native_ssim": 0.6198,
+     "native_edge_f1": 0.2071,
+     "common768_ssim": 0.6198,
+     "common768_edge_f1": 0.2071,
+     "far_native_ssim": 0.4311,
+     "far_native_edge_f1": 0.0478,
+     "far_common768_ssim": 0.4311,
+     "far_common768_edge_f1": 0.0478,
+     "coverage": 0.9601,
+     "hole_frac": 0.0411
+    },
+    "l_tan_s0_cap150k_r768": {
+     "native_ssim": 0.6219,
+     "native_edge_f1": 0.2039,
+     "common768_ssim": 0.6219,
+     "common768_edge_f1": 0.2039,
+     "far_native_ssim": 0.4323,
+     "far_native_edge_f1": 0.0403,
+     "far_common768_ssim": 0.4323,
+     "far_common768_edge_f1": 0.0403,
+     "coverage": 0.96,
+     "hole_frac": 0.0413
+    },
+    "l_tan_s0_cap300k_r768": {
+     "native_ssim": 0.6187,
+     "native_edge_f1": 0.207,
+     "common768_ssim": 0.6187,
+     "common768_edge_f1": 0.207,
+     "far_native_ssim": 0.4312,
+     "far_native_edge_f1": 0.0411,
+     "far_common768_ssim": 0.4312,
+     "far_common768_edge_f1": 0.0411,
+     "coverage": 0.9602,
+     "hole_frac": 0.0411
+    },
+    "l_tan_s0_cap75k_r1024": {
+     "native_ssim": 0.6428,
+     "native_edge_f1": 0.1575,
+     "common768_ssim": 0.6264,
+     "common768_edge_f1": 0.2049,
+     "far_native_ssim": 0.4598,
+     "far_native_edge_f1": 0.0146,
+     "far_common768_ssim": 0.4351,
+     "far_common768_edge_f1": 0.043,
+     "coverage": 0.9591,
+     "hole_frac": 0.0422
+    },
+    "l_tan_s0_cap75k_r1280": {
+     "native_ssim": 0.6647,
+     "native_edge_f1": 0.1167,
+     "common768_ssim": 0.6269,
+     "common768_edge_f1": 0.207,
+     "far_native_ssim": 0.4913,
+     "far_native_edge_f1": 0.0052,
+     "far_common768_ssim": 0.4356,
+     "far_common768_edge_f1": 0.0443,
+     "coverage": 0.959,
+     "hole_frac": 0.0423
+    },
+    "l_tan_s0_cap75k_r768": {
+     "native_ssim": 0.6243,
+     "native_edge_f1": 0.2006,
+     "common768_ssim": 0.6243,
+     "common768_edge_f1": 0.2006,
+     "far_native_ssim": 0.4336,
+     "far_native_edge_f1": 0.0408,
+     "far_common768_ssim": 0.4336,
+     "far_common768_edge_f1": 0.0408,
+     "coverage": 0.9595,
+     "hole_frac": 0.0418
+    },
+    "l_tan_s1_cap150k_r768": {
+     "native_ssim": 0.6243,
+     "native_edge_f1": 0.2056,
+     "common768_ssim": 0.6243,
+     "common768_edge_f1": 0.2056,
+     "far_native_ssim": 0.4334,
+     "far_native_edge_f1": 0.0411,
+     "far_common768_ssim": 0.4334,
+     "far_common768_edge_f1": 0.0411,
+     "coverage": 0.9597,
+     "hole_frac": 0.0416
+    },
+    "l_tan_s1_cap300k_r768": {
+     "native_ssim": 0.6214,
+     "native_edge_f1": 0.208,
+     "common768_ssim": 0.6214,
+     "common768_edge_f1": 0.208,
+     "far_native_ssim": 0.4323,
+     "far_native_edge_f1": 0.041,
+     "far_common768_ssim": 0.4323,
+     "far_common768_edge_f1": 0.041,
+     "coverage": 0.9599,
+     "hole_frac": 0.0414
+    },
+    "l_tan_s1_cap75k_r1024": {
+     "native_ssim": 0.6441,
+     "native_edge_f1": 0.1571,
+     "common768_ssim": 0.6279,
+     "common768_edge_f1": 0.2057,
+     "far_native_ssim": 0.4609,
+     "far_native_edge_f1": 0.014,
+     "far_common768_ssim": 0.4362,
+     "far_common768_edge_f1": 0.0433,
+     "coverage": 0.9589,
+     "hole_frac": 0.0424
+    },
+    "l_tan_s1_cap75k_r1280": {
+     "native_ssim": 0.6659,
+     "native_edge_f1": 0.1178,
+     "common768_ssim": 0.6283,
+     "common768_edge_f1": 0.2078,
+     "far_native_ssim": 0.4924,
+     "far_native_edge_f1": 0.0051,
+     "far_common768_ssim": 0.4368,
+     "far_common768_edge_f1": 0.0447,
+     "coverage": 0.9587,
+     "hole_frac": 0.0426
+    },
+    "l_tan_s1_cap75k_r768": {
+     "native_ssim": 0.626,
+     "native_edge_f1": 0.2022,
+     "common768_ssim": 0.626,
+     "common768_edge_f1": 0.2022,
+     "far_native_ssim": 0.4347,
+     "far_native_edge_f1": 0.0413,
+     "far_common768_ssim": 0.4347,
+     "far_common768_edge_f1": 0.0413,
+     "coverage": 0.9592,
+     "hole_frac": 0.0421
+    },
+    "l_tan_s2_cap150k_r768": {
+     "native_ssim": 0.627,
+     "native_edge_f1": 0.2082,
+     "common768_ssim": 0.627,
+     "common768_edge_f1": 0.2082,
+     "far_native_ssim": 0.4344,
+     "far_native_edge_f1": 0.0428,
+     "far_common768_ssim": 0.4344,
+     "far_common768_edge_f1": 0.0428,
+     "coverage": 0.9598,
+     "hole_frac": 0.0415
+    },
+    "l_tan_s2_cap300k_r768": {
+     "native_ssim": 0.6241,
+     "native_edge_f1": 0.2118,
+     "common768_ssim": 0.6241,
+     "common768_edge_f1": 0.2118,
+     "far_native_ssim": 0.4333,
+     "far_native_edge_f1": 0.043,
+     "far_common768_ssim": 0.4333,
+     "far_common768_edge_f1": 0.043,
+     "coverage": 0.96,
+     "hole_frac": 0.0413
+    },
+    "l_tan_s2_cap75k_r1024": {
+     "native_ssim": 0.6464,
+     "native_edge_f1": 0.1591,
+     "common768_ssim": 0.6306,
+     "common768_edge_f1": 0.2095,
+     "far_native_ssim": 0.4617,
+     "far_native_edge_f1": 0.0152,
+     "far_common768_ssim": 0.4372,
+     "far_common768_edge_f1": 0.0461,
+     "coverage": 0.959,
+     "hole_frac": 0.0423
+    },
+    "l_tan_s2_cap75k_r1280": {
+     "native_ssim": 0.6678,
+     "native_edge_f1": 0.1205,
+     "common768_ssim": 0.631,
+     "common768_edge_f1": 0.2113,
+     "far_native_ssim": 0.493,
+     "far_native_edge_f1": 0.0051,
+     "far_common768_ssim": 0.4378,
+     "far_common768_edge_f1": 0.0475,
+     "coverage": 0.9588,
+     "hole_frac": 0.0425
+    },
+    "l_tan_s2_cap75k_r768": {
+     "native_ssim": 0.6287,
+     "native_edge_f1": 0.2043,
+     "common768_ssim": 0.6287,
+     "common768_edge_f1": 0.2043,
+     "far_native_ssim": 0.4357,
+     "far_native_edge_f1": 0.0428,
+     "far_common768_ssim": 0.4357,
+     "far_common768_edge_f1": 0.0428,
+     "coverage": 0.9593,
+     "hole_frac": 0.042
+    }
+   }
+  },
+  "val29": {
+   "n": 29,
+   "arms": {
+    "body_r1024": {
+     "native_ssim": 0.6979,
+     "native_edge_f1": 0.2138,
+     "common768_ssim": 0.6769,
+     "common768_edge_f1": 0.2596,
+     "far_native_ssim": 0.5538,
+     "far_native_edge_f1": 0.013,
+     "far_common768_ssim": 0.5193,
+     "far_common768_edge_f1": 0.0367,
+     "coverage": 0.8996,
+     "hole_frac": 0.1036
+    },
+    "body_r1280": {
+     "native_ssim": 0.721,
+     "native_edge_f1": 0.206,
+     "common768_ssim": 0.6775,
+     "common768_edge_f1": 0.2622,
+     "far_native_ssim": 0.589,
+     "far_native_edge_f1": 0.0054,
+     "far_common768_ssim": 0.5199,
+     "far_common768_edge_f1": 0.0374,
+     "coverage": 0.8994,
+     "hole_frac": 0.1039
+    },
+    "body_r768": {
+     "native_ssim": 0.6751,
+     "native_edge_f1": 0.2539,
+     "common768_ssim": 0.6751,
+     "common768_edge_f1": 0.2539,
+     "far_native_ssim": 0.5181,
+     "far_native_edge_f1": 0.0355,
+     "far_common768_ssim": 0.5181,
+     "far_common768_edge_f1": 0.0355,
+     "coverage": 0.9001,
+     "hole_frac": 0.1031
+    },
+    "g_ctrl_cap150_s0_cap150k_r768": {
+     "native_ssim": 0.6886,
+     "native_edge_f1": 0.2596,
+     "common768_ssim": 0.6886,
+     "common768_edge_f1": 0.2596,
+     "far_native_ssim": 0.5306,
+     "far_native_edge_f1": 0.039,
+     "far_common768_ssim": 0.5306,
+     "far_common768_edge_f1": 0.039,
+     "coverage": 0.9279,
+     "hole_frac": 0.0744
+    },
+    "g_ctrl_cap150_s0_cap75k_r768": {
+     "native_ssim": 0.6872,
+     "native_edge_f1": 0.26,
+     "common768_ssim": 0.6872,
+     "common768_edge_f1": 0.26,
+     "far_native_ssim": 0.5311,
+     "far_native_edge_f1": 0.0386,
+     "far_common768_ssim": 0.5311,
+     "far_common768_edge_f1": 0.0386,
+     "coverage": 0.9276,
+     "hole_frac": 0.0747
+    },
+    "g_ctrl_cap150_s1_cap150k_r768": {
+     "native_ssim": 0.6902,
+     "native_edge_f1": 0.2601,
+     "common768_ssim": 0.6902,
+     "common768_edge_f1": 0.2601,
+     "far_native_ssim": 0.5322,
+     "far_native_edge_f1": 0.0382,
+     "far_common768_ssim": 0.5322,
+     "far_common768_edge_f1": 0.0382,
+     "coverage": 0.9275,
+     "hole_frac": 0.0748
+    },
+    "g_ctrl_cap150_s2_cap150k_r768": {
+     "native_ssim": 0.6904,
+     "native_edge_f1": 0.2588,
+     "common768_ssim": 0.6904,
+     "common768_edge_f1": 0.2588,
+     "far_native_ssim": 0.5318,
+     "far_native_edge_f1": 0.0379,
+     "far_common768_ssim": 0.5318,
+     "far_common768_edge_f1": 0.0379,
+     "coverage": 0.9279,
+     "hole_frac": 0.0744
+    },
+    "g_ctrl_r768_s0_cap75k_r1024": {
+     "native_ssim": 0.6999,
+     "native_edge_f1": 0.2151,
+     "common768_ssim": 0.68,
+     "common768_edge_f1": 0.2653,
+     "far_native_ssim": 0.5599,
+     "far_native_edge_f1": 0.011,
+     "far_common768_ssim": 0.5276,
+     "far_common768_edge_f1": 0.0432,
+     "coverage": 0.9288,
+     "hole_frac": 0.0735
+    },
+    "g_ctrl_r768_s0_cap75k_r1280": {
+     "native_ssim": 0.7222,
+     "native_edge_f1": 0.2027,
+     "common768_ssim": 0.6805,
+     "common768_edge_f1": 0.2689,
+     "far_native_ssim": 0.5936,
+     "far_native_edge_f1": 0.0034,
+     "far_common768_ssim": 0.528,
+     "far_common768_edge_f1": 0.044,
+     "coverage": 0.9286,
+     "hole_frac": 0.0737
+    },
+    "g_ctrl_r768_s0_cap75k_r768": {
+     "native_ssim": 0.6786,
+     "native_edge_f1": 0.2617,
+     "common768_ssim": 0.6786,
+     "common768_edge_f1": 0.2617,
+     "far_native_ssim": 0.5266,
+     "far_native_edge_f1": 0.0416,
+     "far_common768_ssim": 0.5266,
+     "far_common768_edge_f1": 0.0416,
+     "coverage": 0.9292,
+     "hole_frac": 0.0731
+    },
+    "g_ctrl_r768_s1_cap75k_r1024": {
+     "native_ssim": 0.7002,
+     "native_edge_f1": 0.2168,
+     "common768_ssim": 0.6803,
+     "common768_edge_f1": 0.2658,
+     "far_native_ssim": 0.5611,
+     "far_native_edge_f1": 0.0125,
+     "far_common768_ssim": 0.5288,
+     "far_common768_edge_f1": 0.043,
+     "coverage": 0.9284,
+     "hole_frac": 0.0739
+    },
+    "g_ctrl_r768_s1_cap75k_r1280": {
+     "native_ssim": 0.7225,
+     "native_edge_f1": 0.2027,
+     "common768_ssim": 0.6809,
+     "common768_edge_f1": 0.2691,
+     "far_native_ssim": 0.5946,
+     "far_native_edge_f1": 0.0043,
+     "far_common768_ssim": 0.5293,
+     "far_common768_edge_f1": 0.044,
+     "coverage": 0.9282,
+     "hole_frac": 0.0741
+    },
+    "g_ctrl_r768_s1_cap75k_r768": {
+     "native_ssim": 0.6789,
+     "native_edge_f1": 0.2589,
+     "common768_ssim": 0.6789,
+     "common768_edge_f1": 0.2589,
+     "far_native_ssim": 0.5279,
+     "far_native_edge_f1": 0.0406,
+     "far_common768_ssim": 0.5279,
+     "far_common768_edge_f1": 0.0406,
+     "coverage": 0.9288,
+     "hole_frac": 0.0735
+    },
+    "g_ctrl_r768_s2_cap75k_r1024": {
+     "native_ssim": 0.7021,
+     "native_edge_f1": 0.2171,
+     "common768_ssim": 0.6828,
+     "common768_edge_f1": 0.2669,
+     "far_native_ssim": 0.5617,
+     "far_native_edge_f1": 0.0127,
+     "far_common768_ssim": 0.5297,
+     "far_common768_edge_f1": 0.0425,
+     "coverage": 0.9283,
+     "hole_frac": 0.074
+    },
+    "g_ctrl_r768_s2_cap75k_r1280": {
+     "native_ssim": 0.7242,
+     "native_edge_f1": 0.2037,
+     "common768_ssim": 0.6834,
+     "common768_edge_f1": 0.2708,
+     "far_native_ssim": 0.5951,
+     "far_native_edge_f1": 0.0046,
+     "far_common768_ssim": 0.5302,
+     "far_common768_edge_f1": 0.0426,
+     "coverage": 0.9282,
+     "hole_frac": 0.0741
+    },
+    "g_ctrl_r768_s2_cap75k_r768": {
+     "native_ssim": 0.6813,
+     "native_edge_f1": 0.2623,
+     "common768_ssim": 0.6813,
+     "common768_edge_f1": 0.2623,
+     "far_native_ssim": 0.5287,
+     "far_native_edge_f1": 0.0417,
+     "far_common768_ssim": 0.5287,
+     "far_common768_edge_f1": 0.0417,
+     "coverage": 0.9287,
+     "hole_frac": 0.0736
+    },
+    "g_ctrl_s0_cap150k_r768": {
+     "native_ssim": 0.6872,
+     "native_edge_f1": 0.2592,
+     "common768_ssim": 0.6872,
+     "common768_edge_f1": 0.2592,
+     "far_native_ssim": 0.53,
+     "far_native_edge_f1": 0.0393,
+     "far_common768_ssim": 0.53,
+     "far_common768_edge_f1": 0.0393,
+     "coverage": 0.9283,
+     "hole_frac": 0.074
+    },
+    "g_ctrl_s0_cap300k_r768": {
+     "native_ssim": 0.6859,
+     "native_edge_f1": 0.2586,
+     "common768_ssim": 0.6859,
+     "common768_edge_f1": 0.2586,
+     "far_native_ssim": 0.5293,
+     "far_native_edge_f1": 0.04,
+     "far_common768_ssim": 0.5293,
+     "far_common768_edge_f1": 0.04,
+     "coverage": 0.9285,
+     "hole_frac": 0.0738
+    },
+    "g_ctrl_s0_cap75k_r1024": {
+     "native_ssim": 0.7062,
+     "native_edge_f1": 0.2152,
+     "common768_ssim": 0.6877,
+     "common768_edge_f1": 0.266,
+     "far_native_ssim": 0.5632,
+     "far_native_edge_f1": 0.0113,
+     "far_common768_ssim": 0.5315,
+     "far_common768_edge_f1": 0.0399,
+     "coverage": 0.9275,
+     "hole_frac": 0.0748
+    },
+    "g_ctrl_s0_cap75k_r1280": {
+     "native_ssim": 0.7272,
+     "native_edge_f1": 0.2002,
+     "common768_ssim": 0.6879,
+     "common768_edge_f1": 0.2705,
+     "far_native_ssim": 0.5962,
+     "far_native_edge_f1": 0.0037,
+     "far_common768_ssim": 0.5319,
+     "far_common768_edge_f1": 0.0437,
+     "coverage": 0.9274,
+     "hole_frac": 0.075
+    },
+    "g_ctrl_s0_cap75k_r768": {
+     "native_ssim": 0.6867,
+     "native_edge_f1": 0.2629,
+     "common768_ssim": 0.6867,
+     "common768_edge_f1": 0.2629,
+     "far_native_ssim": 0.5307,
+     "far_native_edge_f1": 0.0392,
+     "far_common768_ssim": 0.5307,
+     "far_common768_edge_f1": 0.0392,
+     "coverage": 0.928,
+     "hole_frac": 0.0743
+    },
+    "g_ctrl_s1_cap150k_r768": {
+     "native_ssim": 0.688,
+     "native_edge_f1": 0.2585,
+     "common768_ssim": 0.688,
+     "common768_edge_f1": 0.2585,
+     "far_native_ssim": 0.5315,
+     "far_native_edge_f1": 0.0391,
+     "far_common768_ssim": 0.5315,
+     "far_common768_edge_f1": 0.0391,
+     "coverage": 0.9277,
+     "hole_frac": 0.0746
+    },
+    "g_ctrl_s1_cap300k_r768": {
+     "native_ssim": 0.6867,
+     "native_edge_f1": 0.2573,
+     "common768_ssim": 0.6867,
+     "common768_edge_f1": 0.2573,
+     "far_native_ssim": 0.5308,
+     "far_native_edge_f1": 0.04,
+     "far_common768_ssim": 0.5308,
+     "far_common768_edge_f1": 0.04,
+     "coverage": 0.9279,
+     "hole_frac": 0.0744
+    },
+    "g_ctrl_s1_cap75k_r1024": {
+     "native_ssim": 0.707,
+     "native_edge_f1": 0.2187,
+     "common768_ssim": 0.6886,
+     "common768_edge_f1": 0.2675,
+     "far_native_ssim": 0.5645,
+     "far_native_edge_f1": 0.0133,
+     "far_common768_ssim": 0.5331,
+     "far_common768_edge_f1": 0.0416,
+     "coverage": 0.927,
+     "hole_frac": 0.0753
+    },
+    "g_ctrl_s1_cap75k_r1280": {
+     "native_ssim": 0.728,
+     "native_edge_f1": 0.2,
+     "common768_ssim": 0.6888,
+     "common768_edge_f1": 0.2698,
+     "far_native_ssim": 0.5974,
+     "far_native_edge_f1": 0.0035,
+     "far_common768_ssim": 0.5334,
+     "far_common768_edge_f1": 0.0416,
+     "coverage": 0.9268,
+     "hole_frac": 0.0755
+    },
+    "g_ctrl_s1_cap75k_r768": {
+     "native_ssim": 0.6876,
+     "native_edge_f1": 0.261,
+     "common768_ssim": 0.6876,
+     "common768_edge_f1": 0.261,
+     "far_native_ssim": 0.5322,
+     "far_native_edge_f1": 0.0388,
+     "far_common768_ssim": 0.5322,
+     "far_common768_edge_f1": 0.0388,
+     "coverage": 0.9274,
+     "hole_frac": 0.0749
+    },
+    "g_ctrl_s2_cap150k_r768": {
+     "native_ssim": 0.6898,
+     "native_edge_f1": 0.2601,
+     "common768_ssim": 0.6898,
+     "common768_edge_f1": 0.2601,
+     "far_native_ssim": 0.5318,
+     "far_native_edge_f1": 0.0393,
+     "far_common768_ssim": 0.5318,
+     "far_common768_edge_f1": 0.0393,
+     "coverage": 0.9279,
+     "hole_frac": 0.0744
+    },
+    "g_ctrl_s2_cap300k_r768": {
+     "native_ssim": 0.6888,
+     "native_edge_f1": 0.2588,
+     "common768_ssim": 0.6888,
+     "common768_edge_f1": 0.2588,
+     "far_native_ssim": 0.5311,
+     "far_native_edge_f1": 0.0404,
+     "far_common768_ssim": 0.5311,
+     "far_common768_edge_f1": 0.0404,
+     "coverage": 0.9281,
+     "hole_frac": 0.0742
+    },
+    "g_ctrl_s2_cap75k_r1024": {
+     "native_ssim": 0.7081,
+     "native_edge_f1": 0.2161,
+     "common768_ssim": 0.6898,
+     "common768_edge_f1": 0.267,
+     "far_native_ssim": 0.5648,
+     "far_native_edge_f1": 0.0112,
+     "far_common768_ssim": 0.5334,
+     "far_common768_edge_f1": 0.0398,
+     "coverage": 0.9272,
+     "hole_frac": 0.0751
+    },
+    "g_ctrl_s2_cap75k_r1280": {
+     "native_ssim": 0.7289,
+     "native_edge_f1": 0.2022,
+     "common768_ssim": 0.69,
+     "common768_edge_f1": 0.2717,
+     "far_native_ssim": 0.5977,
+     "far_native_edge_f1": 0.004,
+     "far_common768_ssim": 0.5338,
+     "far_common768_edge_f1": 0.0409,
+     "coverage": 0.9271,
+     "hole_frac": 0.0753
+    },
+    "g_ctrl_s2_cap75k_r768": {
+     "native_ssim": 0.6889,
+     "native_edge_f1": 0.2634,
+     "common768_ssim": 0.6889,
+     "common768_edge_f1": 0.2634,
+     "far_native_ssim": 0.5325,
+     "far_native_edge_f1": 0.0405,
+     "far_common768_ssim": 0.5325,
+     "far_common768_edge_f1": 0.0405,
+     "coverage": 0.9276,
+     "hole_frac": 0.0747
+    },
+    "l_tan_cap150_s0_cap150k_r768": {
+     "native_ssim": 0.6884,
+     "native_edge_f1": 0.2519,
+     "common768_ssim": 0.6884,
+     "common768_edge_f1": 0.2519,
+     "far_native_ssim": 0.5305,
+     "far_native_edge_f1": 0.0361,
+     "far_common768_ssim": 0.5305,
+     "far_common768_edge_f1": 0.0361,
+     "coverage": 0.9271,
+     "hole_frac": 0.0752
+    },
+    "l_tan_cap150_s0_cap75k_r768": {
+     "native_ssim": 0.6874,
+     "native_edge_f1": 0.2532,
+     "common768_ssim": 0.6874,
+     "common768_edge_f1": 0.2532,
+     "far_native_ssim": 0.531,
+     "far_native_edge_f1": 0.036,
+     "far_common768_ssim": 0.531,
+     "far_common768_edge_f1": 0.036,
+     "coverage": 0.9268,
+     "hole_frac": 0.0755
+    },
+    "l_tan_cap150_s1_cap150k_r768": {
+     "native_ssim": 0.6903,
+     "native_edge_f1": 0.2511,
+     "common768_ssim": 0.6903,
+     "common768_edge_f1": 0.2511,
+     "far_native_ssim": 0.5317,
+     "far_native_edge_f1": 0.0367,
+     "far_common768_ssim": 0.5317,
+     "far_common768_edge_f1": 0.0367,
+     "coverage": 0.9271,
+     "hole_frac": 0.0753
+    },
+    "l_tan_cap150_s2_cap150k_r768": {
+     "native_ssim": 0.6904,
+     "native_edge_f1": 0.2532,
+     "common768_ssim": 0.6904,
+     "common768_edge_f1": 0.2532,
+     "far_native_ssim": 0.5316,
+     "far_native_edge_f1": 0.0391,
+     "far_common768_ssim": 0.5316,
+     "far_common768_edge_f1": 0.0391,
+     "coverage": 0.9274,
+     "hole_frac": 0.0749
+    },
+    "l_tan_r768_s0_cap75k_r1024": {
+     "native_ssim": 0.7008,
+     "native_edge_f1": 0.2118,
+     "common768_ssim": 0.6814,
+     "common768_edge_f1": 0.2608,
+     "far_native_ssim": 0.5599,
+     "far_native_edge_f1": 0.0125,
+     "far_common768_ssim": 0.5275,
+     "far_common768_edge_f1": 0.046,
+     "coverage": 0.9278,
+     "hole_frac": 0.0745
+    },
+    "l_tan_r768_s0_cap75k_r1280": {
+     "native_ssim": 0.7229,
+     "native_edge_f1": 0.1961,
+     "common768_ssim": 0.6821,
+     "common768_edge_f1": 0.2641,
+     "far_native_ssim": 0.5935,
+     "far_native_edge_f1": 0.0043,
+     "far_common768_ssim": 0.528,
+     "far_common768_edge_f1": 0.0448,
+     "coverage": 0.9276,
+     "hole_frac": 0.0747
+    },
+    "l_tan_r768_s0_cap75k_r768": {
+     "native_ssim": 0.6798,
+     "native_edge_f1": 0.2568,
+     "common768_ssim": 0.6798,
+     "common768_edge_f1": 0.2568,
+     "far_native_ssim": 0.5266,
+     "far_native_edge_f1": 0.0433,
+     "far_common768_ssim": 0.5266,
+     "far_common768_edge_f1": 0.0433,
+     "coverage": 0.9282,
+     "hole_frac": 0.0741
+    },
+    "l_tan_r768_s1_cap75k_r1024": {
+     "native_ssim": 0.7013,
+     "native_edge_f1": 0.2118,
+     "common768_ssim": 0.6818,
+     "common768_edge_f1": 0.2616,
+     "far_native_ssim": 0.5607,
+     "far_native_edge_f1": 0.0134,
+     "far_common768_ssim": 0.5283,
+     "far_common768_edge_f1": 0.0445,
+     "coverage": 0.9278,
+     "hole_frac": 0.0745
+    },
+    "l_tan_r768_s1_cap75k_r1280": {
+     "native_ssim": 0.7234,
+     "native_edge_f1": 0.1968,
+     "common768_ssim": 0.6825,
+     "common768_edge_f1": 0.2635,
+     "far_native_ssim": 0.5942,
+     "far_native_edge_f1": 0.0042,
+     "far_common768_ssim": 0.5288,
+     "far_common768_edge_f1": 0.0453,
+     "coverage": 0.9276,
+     "hole_frac": 0.0747
+    },
+    "l_tan_r768_s1_cap75k_r768": {
+     "native_ssim": 0.6802,
+     "native_edge_f1": 0.257,
+     "common768_ssim": 0.6802,
+     "common768_edge_f1": 0.257,
+     "far_native_ssim": 0.5274,
+     "far_native_edge_f1": 0.0411,
+     "far_common768_ssim": 0.5274,
+     "far_common768_edge_f1": 0.0411,
+     "coverage": 0.9282,
+     "hole_frac": 0.0741
+    },
+    "l_tan_r768_s2_cap75k_r1024": {
+     "native_ssim": 0.7033,
+     "native_edge_f1": 0.2135,
+     "common768_ssim": 0.6843,
+     "common768_edge_f1": 0.2626,
+     "far_native_ssim": 0.5613,
+     "far_native_edge_f1": 0.0132,
+     "far_common768_ssim": 0.5292,
+     "far_common768_edge_f1": 0.0455,
+     "coverage": 0.9277,
+     "hole_frac": 0.0746
+    },
+    "l_tan_r768_s2_cap75k_r1280": {
+     "native_ssim": 0.7251,
+     "native_edge_f1": 0.1979,
+     "common768_ssim": 0.6849,
+     "common768_edge_f1": 0.2663,
+     "far_native_ssim": 0.5948,
+     "far_native_edge_f1": 0.0045,
+     "far_common768_ssim": 0.5297,
+     "far_common768_edge_f1": 0.0462,
+     "coverage": 0.9275,
+     "hole_frac": 0.0748
+    },
+    "l_tan_r768_s2_cap75k_r768": {
+     "native_ssim": 0.6826,
+     "native_edge_f1": 0.2563,
+     "common768_ssim": 0.6826,
+     "common768_edge_f1": 0.2563,
+     "far_native_ssim": 0.5282,
+     "far_native_edge_f1": 0.0426,
+     "far_common768_ssim": 0.5282,
+     "far_common768_edge_f1": 0.0426,
+     "coverage": 0.9281,
+     "hole_frac": 0.0742
+    },
+    "l_tan_s0_cap150k_r768": {
+     "native_ssim": 0.6869,
+     "native_edge_f1": 0.2541,
+     "common768_ssim": 0.6869,
+     "common768_edge_f1": 0.2541,
+     "far_native_ssim": 0.5302,
+     "far_native_edge_f1": 0.0392,
+     "far_common768_ssim": 0.5302,
+     "far_common768_edge_f1": 0.0392,
+     "coverage": 0.9274,
+     "hole_frac": 0.075
+    },
+    "l_tan_s0_cap300k_r768": {
+     "native_ssim": 0.6853,
+     "native_edge_f1": 0.2531,
+     "common768_ssim": 0.6853,
+     "common768_edge_f1": 0.2531,
+     "far_native_ssim": 0.5295,
+     "far_native_edge_f1": 0.0395,
+     "far_common768_ssim": 0.5295,
+     "far_common768_edge_f1": 0.0395,
+     "coverage": 0.9275,
+     "hole_frac": 0.0748
+    },
+    "l_tan_s0_cap75k_r1024": {
+     "native_ssim": 0.7063,
+     "native_edge_f1": 0.2114,
+     "common768_ssim": 0.6879,
+     "common768_edge_f1": 0.2564,
+     "far_native_ssim": 0.5633,
+     "far_native_edge_f1": 0.0127,
+     "far_common768_ssim": 0.5317,
+     "far_common768_edge_f1": 0.0427,
+     "coverage": 0.9266,
+     "hole_frac": 0.0757
+    },
+    "l_tan_s0_cap75k_r1280": {
+     "native_ssim": 0.7273,
+     "native_edge_f1": 0.1949,
+     "common768_ssim": 0.6882,
+     "common768_edge_f1": 0.2589,
+     "far_native_ssim": 0.5962,
+     "far_native_edge_f1": 0.0045,
+     "far_common768_ssim": 0.5321,
+     "far_common768_edge_f1": 0.0426,
+     "coverage": 0.9264,
+     "hole_frac": 0.0759
+    },
+    "l_tan_s0_cap75k_r768": {
+     "native_ssim": 0.6867,
+     "native_edge_f1": 0.2529,
+     "common768_ssim": 0.6867,
+     "common768_edge_f1": 0.2529,
+     "far_native_ssim": 0.5309,
+     "far_native_edge_f1": 0.0396,
+     "far_common768_ssim": 0.5309,
+     "far_common768_edge_f1": 0.0396,
+     "coverage": 0.927,
+     "hole_frac": 0.0753
+    },
+    "l_tan_s1_cap150k_r768": {
+     "native_ssim": 0.688,
+     "native_edge_f1": 0.2515,
+     "common768_ssim": 0.688,
+     "common768_edge_f1": 0.2515,
+     "far_native_ssim": 0.5311,
+     "far_native_edge_f1": 0.0363,
+     "far_common768_ssim": 0.5311,
+     "far_common768_edge_f1": 0.0363,
+     "coverage": 0.9272,
+     "hole_frac": 0.0751
+    },
+    "l_tan_s1_cap300k_r768": {
+     "native_ssim": 0.6865,
+     "native_edge_f1": 0.2505,
+     "common768_ssim": 0.6865,
+     "common768_edge_f1": 0.2505,
+     "far_native_ssim": 0.5303,
+     "far_native_edge_f1": 0.0364,
+     "far_common768_ssim": 0.5303,
+     "far_common768_edge_f1": 0.0364,
+     "coverage": 0.9274,
+     "hole_frac": 0.0749
+    },
+    "l_tan_s1_cap75k_r1024": {
+     "native_ssim": 0.7071,
+     "native_edge_f1": 0.2099,
+     "common768_ssim": 0.6888,
+     "common768_edge_f1": 0.2562,
+     "far_native_ssim": 0.5641,
+     "far_native_edge_f1": 0.012,
+     "far_common768_ssim": 0.5327,
+     "far_common768_edge_f1": 0.0387,
+     "coverage": 0.9265,
+     "hole_frac": 0.0759
+    },
+    "l_tan_s1_cap75k_r1280": {
+     "native_ssim": 0.728,
+     "native_edge_f1": 0.1963,
+     "common768_ssim": 0.689,
+     "common768_edge_f1": 0.2595,
+     "far_native_ssim": 0.597,
+     "far_native_edge_f1": 0.0044,
+     "far_common768_ssim": 0.533,
+     "far_common768_edge_f1": 0.0391,
+     "coverage": 0.9263,
+     "hole_frac": 0.0761
+    },
+    "l_tan_s1_cap75k_r768": {
+     "native_ssim": 0.6876,
+     "native_edge_f1": 0.2515,
+     "common768_ssim": 0.6876,
+     "common768_edge_f1": 0.2515,
+     "far_native_ssim": 0.5317,
+     "far_native_edge_f1": 0.0365,
+     "far_common768_ssim": 0.5317,
+     "far_common768_edge_f1": 0.0365,
+     "coverage": 0.9269,
+     "hole_frac": 0.0755
+    },
+    "l_tan_s2_cap150k_r768": {
+     "native_ssim": 0.6893,
+     "native_edge_f1": 0.254,
+     "common768_ssim": 0.6893,
+     "common768_edge_f1": 0.254,
+     "far_native_ssim": 0.5314,
+     "far_native_edge_f1": 0.0397,
+     "far_common768_ssim": 0.5314,
+     "far_common768_edge_f1": 0.0397,
+     "coverage": 0.9275,
+     "hole_frac": 0.0748
+    },
+    "l_tan_s2_cap300k_r768": {
+     "native_ssim": 0.6879,
+     "native_edge_f1": 0.2517,
+     "common768_ssim": 0.6879,
+     "common768_edge_f1": 0.2517,
+     "far_native_ssim": 0.5307,
+     "far_native_edge_f1": 0.0404,
+     "far_common768_ssim": 0.5307,
+     "far_common768_edge_f1": 0.0404,
+     "coverage": 0.9277,
+     "hole_frac": 0.0746
+    },
+    "l_tan_s2_cap75k_r1024": {
+     "native_ssim": 0.708,
+     "native_edge_f1": 0.2091,
+     "common768_ssim": 0.6898,
+     "common768_edge_f1": 0.2564,
+     "far_native_ssim": 0.5644,
+     "far_native_edge_f1": 0.0132,
+     "far_common768_ssim": 0.533,
+     "far_common768_edge_f1": 0.0403,
+     "coverage": 0.9268,
+     "hole_frac": 0.0756
+    },
+    "l_tan_s2_cap75k_r1280": {
+     "native_ssim": 0.7288,
+     "native_edge_f1": 0.1967,
+     "common768_ssim": 0.69,
+     "common768_edge_f1": 0.2622,
+     "far_native_ssim": 0.5973,
+     "far_native_edge_f1": 0.0045,
+     "far_common768_ssim": 0.5334,
+     "far_common768_edge_f1": 0.0423,
+     "coverage": 0.9266,
+     "hole_frac": 0.0757
+    },
+    "l_tan_s2_cap75k_r768": {
+     "native_ssim": 0.6887,
+     "native_edge_f1": 0.2549,
+     "common768_ssim": 0.6887,
+     "common768_edge_f1": 0.2549,
+     "far_native_ssim": 0.5321,
+     "far_native_edge_f1": 0.0395,
+     "far_common768_ssim": 0.5321,
+     "far_common768_edge_f1": 0.0395,
+     "coverage": 0.9272,
+     "hole_frac": 0.0751
+    }
+   }
+  }
+ },
+ "seed_groups_common768_ssim": {
+  "g_ctrl_cap75k_infer": {
+   "eval15": {
+    "vals": [
+     0.6451,
+     0.6455,
+     0.6453
+    ],
+    "mean": 0.6453,
+    "std": 0.0002
+   },
+   "clear9": {
+    "vals": [
+     0.6705,
+     0.6707,
+     0.6712
+    ],
+    "mean": 0.6708,
+    "std": 0.0003
+   },
+   "rain6": {
+    "vals": [
+     0.607,
+     0.6076,
+     0.6065
+    ],
+    "mean": 0.607,
+    "std": 0.0004
+   },
+   "disp50": {
+    "vals": [
+     0.6239,
+     0.6249,
+     0.629
+    ],
+    "mean": 0.6259,
+    "std": 0.0022
+   },
+   "val29": {
+    "vals": [
+     0.6867,
+     0.6876,
+     0.6889
+    ],
+    "mean": 0.6877,
+    "std": 0.0009
+   }
+  },
+  "g_ctrl_cap150k_infer": {
+   "eval15": {
+    "vals": [
+     0.6487,
+     0.6491,
+     0.6492
+    ],
+    "mean": 0.649,
+    "std": 0.0002
+   },
+   "clear9": {
+    "vals": [
+     0.6708,
+     0.671,
+     0.6718
+    ],
+    "mean": 0.6712,
+    "std": 0.0004
+   },
+   "rain6": {
+    "vals": [
+     0.6155,
+     0.6161,
+     0.6152
+    ],
+    "mean": 0.6156,
+    "std": 0.0004
+   },
+   "disp50": {
+    "vals": [
+     0.6214,
+     0.6225,
+     0.6274
+    ],
+    "mean": 0.6238,
+    "std": 0.0026
+   },
+   "val29": {
+    "vals": [
+     0.6872,
+     0.688,
+     0.6898
+    ],
+    "mean": 0.6883,
+    "std": 0.0011
+   }
+  },
+  "g_ctrl_cap300k_infer": {
+   "eval15": {
+    "vals": [
+     0.6492,
+     0.6495,
+     0.6499
+    ],
+    "mean": 0.6495,
+    "std": 0.0003
+   },
+   "clear9": {
+    "vals": [
+     0.6697,
+     0.6699,
+     0.6709
+    ],
+    "mean": 0.6702,
+    "std": 0.0005
+   },
+   "rain6": {
+    "vals": [
+     0.6185,
+     0.619,
+     0.6184
+    ],
+    "mean": 0.6186,
+    "std": 0.0003
+   },
+   "disp50": {
+    "vals": [
+     0.618,
+     0.6193,
+     0.6246
+    ],
+    "mean": 0.6206,
+    "std": 0.0029
+   },
+   "val29": {
+    "vals": [
+     0.6859,
+     0.6867,
+     0.6888
+    ],
+    "mean": 0.6871,
+    "std": 0.0012
+   }
+  },
+  "g_ctrl_cap150k_retrain": {
+   "eval15": {
+    "vals": [
+     0.6491,
+     0.6493,
+     0.6493
+    ],
+    "mean": 0.6492,
+    "std": 0.0001
+   },
+   "clear9": {
+    "vals": [
+     0.6714,
+     0.6713,
+     0.672
+    ],
+    "mean": 0.6716,
+    "std": 0.0003
+   },
+   "rain6": {
+    "vals": [
+     0.6158,
+     0.6162,
+     0.6152
+    ],
+    "mean": 0.6157,
+    "std": 0.0004
+   },
+   "disp50": {
+    "vals": [
+     0.6257,
+     0.6286,
+     0.6295
+    ],
+    "mean": 0.6279,
+    "std": 0.0016
+   },
+   "val29": {
+    "vals": [
+     0.6886,
+     0.6902,
+     0.6904
+    ],
+    "mean": 0.6897,
+    "std": 0.0008
+   }
+  },
+  "g_ctrl_render768": {
+   "eval15": {
+    "vals": [
+     0.6451,
+     0.6455,
+     0.6453
+    ],
+    "mean": 0.6453,
+    "std": 0.0002
+   },
+   "clear9": {
+    "vals": [
+     0.6705,
+     0.6707,
+     0.6712
+    ],
+    "mean": 0.6708,
+    "std": 0.0003
+   },
+   "rain6": {
+    "vals": [
+     0.607,
+     0.6076,
+     0.6065
+    ],
+    "mean": 0.607,
+    "std": 0.0004
+   },
+   "disp50": {
+    "vals": [
+     0.6239,
+     0.6249,
+     0.629
+    ],
+    "mean": 0.6259,
+    "std": 0.0022
+   },
+   "val29": {
+    "vals": [
+     0.6867,
+     0.6876,
+     0.6889
+    ],
+    "mean": 0.6877,
+    "std": 0.0009
+   }
+  },
+  "g_ctrl_train768_render768": {
+   "eval15": {
+    "vals": [
+     0.6365,
+     0.6362,
+     0.6371
+    ],
+    "mean": 0.6366,
+    "std": 0.0004
+   },
+   "clear9": {
+    "vals": [
+     0.6595,
+     0.6588,
+     0.661
+    ],
+    "mean": 0.6598,
+    "std": 0.0009
+   },
+   "rain6": {
+    "vals": [
+     0.6019,
+     0.6022,
+     0.6012
+    ],
+    "mean": 0.6018,
+    "std": 0.0004
+   },
+   "disp50": {
+    "vals": [
+     0.6095,
+     0.6092,
+     0.6154
+    ],
+    "mean": 0.6114,
+    "std": 0.0029
+   },
+   "val29": {
+    "vals": [
+     0.6786,
+     0.6789,
+     0.6813
+    ],
+    "mean": 0.6796,
+    "std": 0.0012
+   }
+  },
+  "g_ctrl_render1024": {
+   "eval15": {
+    "vals": [
+     0.6454,
+     0.6459,
+     0.6457
+    ],
+    "mean": 0.6457,
+    "std": 0.0002
+   },
+   "clear9": {
+    "vals": [
+     0.6712,
+     0.6715,
+     0.6719
+    ],
+    "mean": 0.6715,
+    "std": 0.0003
+   },
+   "rain6": {
+    "vals": [
+     0.6068,
+     0.6074,
+     0.6063
+    ],
+    "mean": 0.6068,
+    "std": 0.0004
+   },
+   "disp50": {
+    "vals": [
+     0.626,
+     0.627,
+     0.6309
+    ],
+    "mean": 0.628,
+    "std": 0.0021
+   },
+   "val29": {
+    "vals": [
+     0.6877,
+     0.6886,
+     0.6898
+    ],
+    "mean": 0.6887,
+    "std": 0.0009
+   }
+  },
+  "g_ctrl_train768_render1024": {
+   "eval15": {
+    "vals": [
+     0.6375,
+     0.6373,
+     0.6383
+    ],
+    "mean": 0.6377,
+    "std": 0.0004
+   },
+   "clear9": {
+    "vals": [
+     0.6612,
+     0.6606,
+     0.6629
+    ],
+    "mean": 0.6616,
+    "std": 0.001
+   },
+   "rain6": {
+    "vals": [
+     0.602,
+     0.6024,
+     0.6014
+    ],
+    "mean": 0.6019,
+    "std": 0.0004
+   },
+   "disp50": {
+    "vals": [
+     0.6123,
+     0.6121,
+     0.6183
+    ],
+    "mean": 0.6142,
+    "std": 0.0029
+   },
+   "val29": {
+    "vals": [
+     0.68,
+     0.6803,
+     0.6828
+    ],
+    "mean": 0.681,
+    "std": 0.0013
+   }
+  },
+  "g_ctrl_render1280": {
+   "eval15": {
+    "vals": [
+     0.6455,
+     0.646,
+     0.6457
+    ],
+    "mean": 0.6457,
+    "std": 0.0002
+   },
+   "clear9": {
+    "vals": [
+     0.6711,
+     0.6715,
+     0.6718
+    ],
+    "mean": 0.6715,
+    "std": 0.0003
+   },
+   "rain6": {
+    "vals": [
+     0.607,
+     0.6077,
+     0.6065
+    ],
+    "mean": 0.6071,
+    "std": 0.0005
+   },
+   "disp50": {
+    "vals": [
+     0.6266,
+     0.6275,
+     0.6313
+    ],
+    "mean": 0.6285,
+    "std": 0.002
+   },
+   "val29": {
+    "vals": [
+     0.6879,
+     0.6888,
+     0.69
+    ],
+    "mean": 0.6889,
+    "std": 0.0009
+   }
+  },
+  "g_ctrl_train768_render1280": {
+   "eval15": {
+    "vals": [
+     0.6381,
+     0.6379,
+     0.6389
+    ],
+    "mean": 0.6383,
+    "std": 0.0004
+   },
+   "clear9": {
+    "vals": [
+     0.6618,
+     0.6613,
+     0.6635
+    ],
+    "mean": 0.6622,
+    "std": 0.0009
+   },
+   "rain6": {
+    "vals": [
+     0.6025,
+     0.6029,
+     0.6019
+    ],
+    "mean": 0.6024,
+    "std": 0.0004
+   },
+   "disp50": {
+    "vals": [
+     0.6134,
+     0.6134,
+     0.6194
+    ],
+    "mean": 0.6154,
+    "std": 0.0028
+   },
+   "val29": {
+    "vals": [
+     0.6805,
+     0.6809,
+     0.6834
+    ],
+    "mean": 0.6816,
+    "std": 0.0013
+   }
+  },
+  "l_tan_cap75k_infer": {
+   "eval15": {
+    "vals": [
+     0.6451,
+     0.6445,
+     0.6444
+    ],
+    "mean": 0.6447,
+    "std": 0.0003
+   },
+   "clear9": {
+    "vals": [
+     0.6721,
+     0.6716,
+     0.672
+    ],
+    "mean": 0.6719,
+    "std": 0.0002
+   },
+   "rain6": {
+    "vals": [
+     0.6046,
+     0.6038,
+     0.603
+    ],
+    "mean": 0.6038,
+    "std": 0.0007
+   },
+   "disp50": {
+    "vals": [
+     0.6243,
+     0.626,
+     0.6287
+    ],
+    "mean": 0.6263,
+    "std": 0.0018
+   },
+   "val29": {
+    "vals": [
+     0.6867,
+     0.6876,
+     0.6887
+    ],
+    "mean": 0.6877,
+    "std": 0.0008
+   }
+  },
+  "l_tan_cap150k_infer": {
+   "eval15": {
+    "vals": [
+     0.6488,
+     0.6484,
+     0.6483
+    ],
+    "mean": 0.6485,
+    "std": 0.0002
+   },
+   "clear9": {
+    "vals": [
+     0.6719,
+     0.6717,
+     0.672
+    ],
+    "mean": 0.6719,
+    "std": 0.0001
+   },
+   "rain6": {
+    "vals": [
+     0.6141,
+     0.6134,
+     0.6127
+    ],
+    "mean": 0.6134,
+    "std": 0.0006
+   },
+   "disp50": {
+    "vals": [
+     0.6219,
+     0.6243,
+     0.627
+    ],
+    "mean": 0.6244,
+    "std": 0.0021
+   },
+   "val29": {
+    "vals": [
+     0.6869,
+     0.688,
+     0.6893
+    ],
+    "mean": 0.6881,
+    "std": 0.001
+   }
+  },
+  "l_tan_cap300k_infer": {
+   "eval15": {
+    "vals": [
+     0.6491,
+     0.6488,
+     0.6487
+    ],
+    "mean": 0.6489,
+    "std": 0.0002
+   },
+   "clear9": {
+    "vals": [
+     0.6703,
+     0.6702,
+     0.6704
+    ],
+    "mean": 0.6703,
+    "std": 0.0001
+   },
+   "rain6": {
+    "vals": [
+     0.6172,
+     0.6166,
+     0.616
+    ],
+    "mean": 0.6166,
+    "std": 0.0005
+   },
+   "disp50": {
+    "vals": [
+     0.6187,
+     0.6214,
+     0.6241
+    ],
+    "mean": 0.6214,
+    "std": 0.0022
+   },
+   "val29": {
+    "vals": [
+     0.6853,
+     0.6865,
+     0.6879
+    ],
+    "mean": 0.6866,
+    "std": 0.0011
+   }
+  },
+  "l_tan_cap150k_retrain": {
+   "eval15": {
+    "vals": [
+     0.6492,
+     0.6486,
+     0.6489
+    ],
+    "mean": 0.6489,
+    "std": 0.0002
+   },
+   "clear9": {
+    "vals": [
+     0.6729,
+     0.6722,
+     0.673
+    ],
+    "mean": 0.6727,
+    "std": 0.0004
+   },
+   "rain6": {
+    "vals": [
+     0.6137,
+     0.6133,
+     0.6127
+    ],
+    "mean": 0.6132,
+    "std": 0.0004
+   },
+   "disp50": {
+    "vals": [
+     0.6254,
+     0.6288,
+     0.6292
+    ],
+    "mean": 0.6278,
+    "std": 0.0017
+   },
+   "val29": {
+    "vals": [
+     0.6884,
+     0.6903,
+     0.6904
+    ],
+    "mean": 0.6897,
+    "std": 0.0009
+   }
+  },
+  "l_tan_render768": {
+   "eval15": {
+    "vals": [
+     0.6451,
+     0.6445,
+     0.6444
+    ],
+    "mean": 0.6447,
+    "std": 0.0003
+   },
+   "clear9": {
+    "vals": [
+     0.6721,
+     0.6716,
+     0.672
+    ],
+    "mean": 0.6719,
+    "std": 0.0002
+   },
+   "rain6": {
+    "vals": [
+     0.6046,
+     0.6038,
+     0.603
+    ],
+    "mean": 0.6038,
+    "std": 0.0007
+   },
+   "disp50": {
+    "vals": [
+     0.6243,
+     0.626,
+     0.6287
+    ],
+    "mean": 0.6263,
+    "std": 0.0018
+   },
+   "val29": {
+    "vals": [
+     0.6867,
+     0.6876,
+     0.6887
+    ],
+    "mean": 0.6877,
+    "std": 0.0008
+   }
+  },
+  "l_tan_train768_render768": {
+   "eval15": {
+    "vals": [
+     0.638,
+     0.6372,
+     0.6384
+    ],
+    "mean": 0.6379,
+    "std": 0.0005
+   },
+   "clear9": {
+    "vals": [
+     0.664,
+     0.6627,
+     0.6649
+    ],
+    "mean": 0.6639,
+    "std": 0.0009
+   },
+   "rain6": {
+    "vals": [
+     0.5989,
+     0.5988,
+     0.5988
+    ],
+    "mean": 0.5988,
+    "std": 0.0
+   },
+   "disp50": {
+    "vals": [
+     0.6146,
+     0.6156,
+     0.6198
+    ],
+    "mean": 0.6167,
+    "std": 0.0023
+   },
+   "val29": {
+    "vals": [
+     0.6798,
+     0.6802,
+     0.6826
+    ],
+    "mean": 0.6809,
+    "std": 0.0012
+   }
+  },
+  "l_tan_render1024": {
+   "eval15": {
+    "vals": [
+     0.6456,
+     0.6449,
+     0.6448
+    ],
+    "mean": 0.6451,
+    "std": 0.0004
+   },
+   "clear9": {
+    "vals": [
+     0.673,
+     0.6725,
+     0.6728
+    ],
+    "mean": 0.6728,
+    "std": 0.0002
+   },
+   "rain6": {
+    "vals": [
+     0.6045,
+     0.6036,
+     0.6028
+    ],
+    "mean": 0.6036,
+    "std": 0.0007
+   },
+   "disp50": {
+    "vals": [
+     0.6264,
+     0.6279,
+     0.6306
+    ],
+    "mean": 0.6283,
+    "std": 0.0017
+   },
+   "val29": {
+    "vals": [
+     0.6879,
+     0.6888,
+     0.6898
+    ],
+    "mean": 0.6888,
+    "std": 0.0008
+   }
+  },
+  "l_tan_train768_render1024": {
+   "eval15": {
+    "vals": [
+     0.6392,
+     0.6384,
+     0.6397
+    ],
+    "mean": 0.6391,
+    "std": 0.0005
+   },
+   "clear9": {
+    "vals": [
+     0.666,
+     0.6647,
+     0.6669
+    ],
+    "mean": 0.6659,
+    "std": 0.0009
+   },
+   "rain6": {
+    "vals": [
+     0.599,
+     0.5989,
+     0.5989
+    ],
+    "mean": 0.5989,
+    "std": 0.0
+   },
+   "disp50": {
+    "vals": [
+     0.6175,
+     0.6185,
+     0.6227
+    ],
+    "mean": 0.6196,
+    "std": 0.0023
+   },
+   "val29": {
+    "vals": [
+     0.6814,
+     0.6818,
+     0.6843
+    ],
+    "mean": 0.6825,
+    "std": 0.0013
+   }
+  },
+  "l_tan_render1280": {
+   "eval15": {
+    "vals": [
+     0.6457,
+     0.645,
+     0.6449
+    ],
+    "mean": 0.6452,
+    "std": 0.0004
+   },
+   "clear9": {
+    "vals": [
+     0.673,
+     0.6725,
+     0.6728
+    ],
+    "mean": 0.6728,
+    "std": 0.0002
+   },
+   "rain6": {
+    "vals": [
+     0.6047,
+     0.6039,
+     0.603
+    ],
+    "mean": 0.6039,
+    "std": 0.0007
+   },
+   "disp50": {
+    "vals": [
+     0.6269,
+     0.6283,
+     0.631
+    ],
+    "mean": 0.6287,
+    "std": 0.0017
+   },
+   "val29": {
+    "vals": [
+     0.6882,
+     0.689,
+     0.69
+    ],
+    "mean": 0.6891,
+    "std": 0.0007
+   }
+  },
+  "l_tan_train768_render1280": {
+   "eval15": {
+    "vals": [
+     0.6398,
+     0.639,
+     0.6403
+    ],
+    "mean": 0.6397,
+    "std": 0.0005
+   },
+   "clear9": {
+    "vals": [
+     0.6667,
+     0.6654,
+     0.6676
+    ],
+    "mean": 0.6666,
+    "std": 0.0009
+   },
+   "rain6": {
+    "vals": [
+     0.5995,
+     0.5994,
+     0.5993
+    ],
+    "mean": 0.5994,
+    "std": 0.0001
+   },
+   "disp50": {
+    "vals": [
+     0.6186,
+     0.6196,
+     0.6238
+    ],
+    "mean": 0.6207,
+    "std": 0.0023
+   },
+   "val29": {
+    "vals": [
+     0.6821,
+     0.6825,
+     0.6849
+    ],
+    "mean": 0.6832,
+    "std": 0.0012
+   }
+  }
+ },
+ "contrasts_common768_ssim": {
+  "eval15": {
+   "g_ctrl_cap150_infer_minus_base": 0.0037,
+   "g_ctrl_cap300_infer_minus_base": 0.0042,
+   "g_ctrl_cap150_retrain_minus_base": 0.0039,
+   "g_ctrl_render1024_minus_base": 0.0004,
+   "g_ctrl_render1280_minus_base": 0.0004,
+   "g_ctrl_train768_render768_minus_base": -0.0087,
+   "g_ctrl_train768_render1024_minus_base": -0.0076,
+   "g_ctrl_train768_render1280_minus_base": -0.007,
+   "l_tan_cap150_infer_minus_base": 0.0038,
+   "l_tan_cap300_infer_minus_base": 0.0042,
+   "l_tan_cap150_retrain_minus_base": 0.0042,
+   "l_tan_render1024_minus_base": 0.0004,
+   "l_tan_render1280_minus_base": 0.0005,
+   "l_tan_train768_render768_minus_base": -0.0068,
+   "l_tan_train768_render1024_minus_base": -0.0056,
+   "l_tan_train768_render1280_minus_base": -0.005,
+   "l_minus_g_cap75k_infer": -0.0006,
+   "l_minus_g_cap150k_infer": -0.0005,
+   "l_minus_g_cap300k_infer": -0.0006,
+   "l_minus_g_cap150k_retrain": -0.0003,
+   "l_minus_g_render1024": -0.0006,
+   "l_minus_g_render1280": -0.0005,
+   "l_minus_g_train768_render768": 0.0013,
+   "l_minus_g_train768_render1024": 0.0014,
+   "l_minus_g_train768_render1280": 0.0014,
+   "body_r768": 0.6331,
+   "g_ctrl_cap75k_infer_minus_body": 0.0122,
+   "g_ctrl_cap150k_infer_minus_body": 0.0159,
+   "g_ctrl_cap300k_infer_minus_body": 0.0164,
+   "g_ctrl_cap150k_retrain_minus_body": 0.0161,
+   "g_ctrl_render768_minus_body": 0.0122,
+   "g_ctrl_train768_render768_minus_body": 0.0035,
+   "g_ctrl_render1024_minus_body": 0.0126,
+   "g_ctrl_train768_render1024_minus_body": 0.0046,
+   "g_ctrl_render1280_minus_body": 0.0126,
+   "g_ctrl_train768_render1280_minus_body": 0.0052,
+   "l_tan_cap75k_infer_minus_body": 0.0116,
+   "l_tan_cap150k_infer_minus_body": 0.0154,
+   "l_tan_cap300k_infer_minus_body": 0.0158,
+   "l_tan_cap150k_retrain_minus_body": 0.0158,
+   "l_tan_render768_minus_body": 0.0116,
+   "l_tan_train768_render768_minus_body": 0.0048,
+   "l_tan_render1024_minus_body": 0.012,
+   "l_tan_train768_render1024_minus_body": 0.006,
+   "l_tan_render1280_minus_body": 0.0121,
+   "l_tan_train768_render1280_minus_body": 0.0066
+  },
+  "clear9": {
+   "g_ctrl_cap150_infer_minus_base": 0.0004,
+   "g_ctrl_cap300_infer_minus_base": -0.0006,
+   "g_ctrl_cap150_retrain_minus_base": 0.0008,
+   "g_ctrl_render1024_minus_base": 0.0007,
+   "g_ctrl_render1280_minus_base": 0.0007,
+   "g_ctrl_train768_render768_minus_base": -0.011,
+   "g_ctrl_train768_render1024_minus_base": -0.0092,
+   "g_ctrl_train768_render1280_minus_base": -0.0086,
+   "l_tan_cap150_infer_minus_base": 0.0,
+   "l_tan_cap300_infer_minus_base": -0.0016,
+   "l_tan_cap150_retrain_minus_base": 0.0008,
+   "l_tan_render1024_minus_base": 0.0009,
+   "l_tan_render1280_minus_base": 0.0009,
+   "l_tan_train768_render768_minus_base": -0.008,
+   "l_tan_train768_render1024_minus_base": -0.006,
+   "l_tan_train768_render1280_minus_base": -0.0053,
+   "l_minus_g_cap75k_infer": 0.0011,
+   "l_minus_g_cap150k_infer": 0.0007,
+   "l_minus_g_cap300k_infer": 0.0001,
+   "l_minus_g_cap150k_retrain": 0.0011,
+   "l_minus_g_render1024": 0.0013,
+   "l_minus_g_render1280": 0.0013,
+   "l_minus_g_train768_render768": 0.0041,
+   "l_minus_g_train768_render1024": 0.0043,
+   "l_minus_g_train768_render1280": 0.0044,
+   "body_r768": 0.6578,
+   "g_ctrl_cap75k_infer_minus_body": 0.013,
+   "g_ctrl_cap150k_infer_minus_body": 0.0134,
+   "g_ctrl_cap300k_infer_minus_body": 0.0124,
+   "g_ctrl_cap150k_retrain_minus_body": 0.0138,
+   "g_ctrl_render768_minus_body": 0.013,
+   "g_ctrl_train768_render768_minus_body": 0.002,
+   "g_ctrl_render1024_minus_body": 0.0137,
+   "g_ctrl_train768_render1024_minus_body": 0.0038,
+   "g_ctrl_render1280_minus_body": 0.0137,
+   "g_ctrl_train768_render1280_minus_body": 0.0044,
+   "l_tan_cap75k_infer_minus_body": 0.0141,
+   "l_tan_cap150k_infer_minus_body": 0.0141,
+   "l_tan_cap300k_infer_minus_body": 0.0125,
+   "l_tan_cap150k_retrain_minus_body": 0.0149,
+   "l_tan_render768_minus_body": 0.0141,
+   "l_tan_train768_render768_minus_body": 0.0061,
+   "l_tan_render1024_minus_body": 0.015,
+   "l_tan_train768_render1024_minus_body": 0.0081,
+   "l_tan_render1280_minus_body": 0.015,
+   "l_tan_train768_render1280_minus_body": 0.0088
+  },
+  "rain6": {
+   "g_ctrl_cap150_infer_minus_base": 0.0086,
+   "g_ctrl_cap300_infer_minus_base": 0.0116,
+   "g_ctrl_cap150_retrain_minus_base": 0.0087,
+   "g_ctrl_render1024_minus_base": -0.0002,
+   "g_ctrl_render1280_minus_base": 0.0001,
+   "g_ctrl_train768_render768_minus_base": -0.0052,
+   "g_ctrl_train768_render1024_minus_base": -0.0051,
+   "g_ctrl_train768_render1280_minus_base": -0.0046,
+   "l_tan_cap150_infer_minus_base": 0.0096,
+   "l_tan_cap300_infer_minus_base": 0.0128,
+   "l_tan_cap150_retrain_minus_base": 0.0094,
+   "l_tan_render1024_minus_base": -0.0002,
+   "l_tan_render1280_minus_base": 0.0001,
+   "l_tan_train768_render768_minus_base": -0.005,
+   "l_tan_train768_render1024_minus_base": -0.0049,
+   "l_tan_train768_render1280_minus_base": -0.0044,
+   "l_minus_g_cap75k_infer": -0.0032,
+   "l_minus_g_cap150k_infer": -0.0022,
+   "l_minus_g_cap300k_infer": -0.002,
+   "l_minus_g_cap150k_retrain": -0.0025,
+   "l_minus_g_render1024": -0.0032,
+   "l_minus_g_render1280": -0.0032,
+   "l_minus_g_train768_render768": -0.003,
+   "l_minus_g_train768_render1024": -0.003,
+   "l_minus_g_train768_render1280": -0.003,
+   "body_r768": 0.5961,
+   "g_ctrl_cap75k_infer_minus_body": 0.0109,
+   "g_ctrl_cap150k_infer_minus_body": 0.0195,
+   "g_ctrl_cap300k_infer_minus_body": 0.0225,
+   "g_ctrl_cap150k_retrain_minus_body": 0.0196,
+   "g_ctrl_render768_minus_body": 0.0109,
+   "g_ctrl_train768_render768_minus_body": 0.0057,
+   "g_ctrl_render1024_minus_body": 0.0107,
+   "g_ctrl_train768_render1024_minus_body": 0.0058,
+   "g_ctrl_render1280_minus_body": 0.011,
+   "g_ctrl_train768_render1280_minus_body": 0.0063,
+   "l_tan_cap75k_infer_minus_body": 0.0077,
+   "l_tan_cap150k_infer_minus_body": 0.0173,
+   "l_tan_cap300k_infer_minus_body": 0.0205,
+   "l_tan_cap150k_retrain_minus_body": 0.0171,
+   "l_tan_render768_minus_body": 0.0077,
+   "l_tan_train768_render768_minus_body": 0.0027,
+   "l_tan_render1024_minus_body": 0.0075,
+   "l_tan_train768_render1024_minus_body": 0.0028,
+   "l_tan_render1280_minus_body": 0.0078,
+   "l_tan_train768_render1280_minus_body": 0.0033
+  },
+  "disp50": {
+   "g_ctrl_cap150_infer_minus_base": -0.0021,
+   "g_ctrl_cap300_infer_minus_base": -0.0053,
+   "g_ctrl_cap150_retrain_minus_base": 0.002,
+   "g_ctrl_render1024_minus_base": 0.0021,
+   "g_ctrl_render1280_minus_base": 0.0026,
+   "g_ctrl_train768_render768_minus_base": -0.0145,
+   "g_ctrl_train768_render1024_minus_base": -0.0117,
+   "g_ctrl_train768_render1280_minus_base": -0.0105,
+   "l_tan_cap150_infer_minus_base": -0.0019,
+   "l_tan_cap300_infer_minus_base": -0.0049,
+   "l_tan_cap150_retrain_minus_base": 0.0015,
+   "l_tan_render1024_minus_base": 0.002,
+   "l_tan_render1280_minus_base": 0.0024,
+   "l_tan_train768_render768_minus_base": -0.0096,
+   "l_tan_train768_render1024_minus_base": -0.0067,
+   "l_tan_train768_render1280_minus_base": -0.0056,
+   "l_minus_g_cap75k_infer": 0.0004,
+   "l_minus_g_cap150k_infer": 0.0006,
+   "l_minus_g_cap300k_infer": 0.0008,
+   "l_minus_g_cap150k_retrain": -0.0001,
+   "l_minus_g_render1024": 0.0003,
+   "l_minus_g_render1280": 0.0002,
+   "l_minus_g_train768_render768": 0.0053,
+   "l_minus_g_train768_render1024": 0.0054,
+   "l_minus_g_train768_render1280": 0.0053,
+   "body_r768": 0.6047,
+   "g_ctrl_cap75k_infer_minus_body": 0.0212,
+   "g_ctrl_cap150k_infer_minus_body": 0.0191,
+   "g_ctrl_cap300k_infer_minus_body": 0.0159,
+   "g_ctrl_cap150k_retrain_minus_body": 0.0232,
+   "g_ctrl_render768_minus_body": 0.0212,
+   "g_ctrl_train768_render768_minus_body": 0.0067,
+   "g_ctrl_render1024_minus_body": 0.0233,
+   "g_ctrl_train768_render1024_minus_body": 0.0095,
+   "g_ctrl_render1280_minus_body": 0.0238,
+   "g_ctrl_train768_render1280_minus_body": 0.0107,
+   "l_tan_cap75k_infer_minus_body": 0.0216,
+   "l_tan_cap150k_infer_minus_body": 0.0197,
+   "l_tan_cap300k_infer_minus_body": 0.0167,
+   "l_tan_cap150k_retrain_minus_body": 0.0231,
+   "l_tan_render768_minus_body": 0.0216,
+   "l_tan_train768_render768_minus_body": 0.012,
+   "l_tan_render1024_minus_body": 0.0236,
+   "l_tan_train768_render1024_minus_body": 0.0149,
+   "l_tan_render1280_minus_body": 0.024,
+   "l_tan_train768_render1280_minus_body": 0.016
+  },
+  "val29": {
+   "g_ctrl_cap150_infer_minus_base": 0.0006,
+   "g_ctrl_cap300_infer_minus_base": -0.0006,
+   "g_ctrl_cap150_retrain_minus_base": 0.002,
+   "g_ctrl_render1024_minus_base": 0.001,
+   "g_ctrl_render1280_minus_base": 0.0012,
+   "g_ctrl_train768_render768_minus_base": -0.0081,
+   "g_ctrl_train768_render1024_minus_base": -0.0067,
+   "g_ctrl_train768_render1280_minus_base": -0.0061,
+   "l_tan_cap150_infer_minus_base": 0.0004,
+   "l_tan_cap300_infer_minus_base": -0.0011,
+   "l_tan_cap150_retrain_minus_base": 0.002,
+   "l_tan_render1024_minus_base": 0.0011,
+   "l_tan_render1280_minus_base": 0.0014,
+   "l_tan_train768_render768_minus_base": -0.0068,
+   "l_tan_train768_render1024_minus_base": -0.0052,
+   "l_tan_train768_render1280_minus_base": -0.0045,
+   "l_minus_g_cap75k_infer": 0.0,
+   "l_minus_g_cap150k_infer": -0.0002,
+   "l_minus_g_cap300k_infer": -0.0005,
+   "l_minus_g_cap150k_retrain": 0.0,
+   "l_minus_g_render1024": 0.0001,
+   "l_minus_g_render1280": 0.0002,
+   "l_minus_g_train768_render768": 0.0013,
+   "l_minus_g_train768_render1024": 0.0015,
+   "l_minus_g_train768_render1280": 0.0016,
+   "body_r768": 0.6751,
+   "g_ctrl_cap75k_infer_minus_body": 0.0126,
+   "g_ctrl_cap150k_infer_minus_body": 0.0132,
+   "g_ctrl_cap300k_infer_minus_body": 0.012,
+   "g_ctrl_cap150k_retrain_minus_body": 0.0146,
+   "g_ctrl_render768_minus_body": 0.0126,
+   "g_ctrl_train768_render768_minus_body": 0.0045,
+   "g_ctrl_render1024_minus_body": 0.0136,
+   "g_ctrl_train768_render1024_minus_body": 0.0059,
+   "g_ctrl_render1280_minus_body": 0.0138,
+   "g_ctrl_train768_render1280_minus_body": 0.0065,
+   "l_tan_cap75k_infer_minus_body": 0.0126,
+   "l_tan_cap150k_infer_minus_body": 0.013,
+   "l_tan_cap300k_infer_minus_body": 0.0115,
+   "l_tan_cap150k_retrain_minus_body": 0.0146,
+   "l_tan_render768_minus_body": 0.0126,
+   "l_tan_train768_render768_minus_body": 0.0058,
+   "l_tan_render1024_minus_body": 0.0137,
+   "l_tan_train768_render1024_minus_body": 0.0074,
+   "l_tan_render1280_minus_body": 0.014,
+   "l_tan_train768_render1280_minus_body": 0.0081
+  }
+ },
+ "pts_mean": {
+  "past0_cap75k": 1103292,
+  "past4_cap150k": 1608408,
+  "past4_cap300k": 1860964,
+  "past4_cap75k": 1356769
+ }
+}
