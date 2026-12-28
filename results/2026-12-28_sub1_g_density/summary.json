@@ -1,0 +1,91 @@
+{
+ "baseline": {
+  "head": "loss_alpha0 seeds0-2 (clear1301, 800 steps, edge_w8 alpha_w0)",
+  "past_cap_per_frame": 75000,
+  "scale": 0.9,
+  "seed_mean_ssim": {
+   "clear9": 0.6967,
+   "disp50": 0.6397,
+   "eval15": 0.6605,
+   "rain6": 0.6063,
+   "val29": 0.6983
+  }
+ },
+ "checked_at_kst": "2026-12-28T13:19:47+09:00 and 2026-12-28T13:20:19+09:00",
+ "code_audit": {
+  "current_cap": "depth960 raw max 4x960x540=2073600 points, build_gaussians max_gaussians=1500000 with voxel downsample from 0.03m x1.5 steps; current mean eval15 931319 / disp50 1269405, below cap on average",
+  "merge_voxel": "none in past merge (stride selection only)",
+  "past_cap": "merge_var cap applies per past frame (4 frames x cap); disp50 merged 1538163 - current 1269405 = past contribution ~268758 of max 300000, cap strongly binding"
+ },
+ "commit": null,
+ "condition": "fisheye4 RGB1920x1080+depth960 sensor, depth only, no semantic GT, ego Model3, GT rear8m up5m, sub1",
+ "design": {
+  "code": [
+   "geo_depth_g_density.py",
+   "run_g_density.sh"
+  ],
+  "eval": [
+   "eval15",
+   "clear9",
+   "rain6",
+   "disp50",
+   "val29",
+   "edge",
+   "coverage",
+   "far_top",
+   "pts",
+   "ms",
+   "vram"
+  ],
+  "gate": {
+   "coverage": 0.85,
+   "delta_ssim": 0.01,
+   "edge_retention": 0.8
+  },
+  "remote_out": "/mnt/data/suhlee/g-plan-20261227/out_g_density/",
+  "stages": [
+   "audit",
+   "infer caps75/150/300/600k seeds0-2",
+   "train cap150k seeds0-2",
+   "train cap300k seeds0-2",
+   "evaltrain matched+at75k",
+   "curcap 3M cache + inference",
+   "media"
+  ]
+ },
+ "experiment": "G density increase: past cap 75k/150k/300k/600k inference-only + cap150k/300k retrain seeds0-2 + current cap 1.5M->3M inference-only",
+ "gpu_state": {
+  "other_user": "jk, 2 GPU processes, elapsed 02:15:43 and 01:19:36 at 13:20 KST",
+  "util_pct": 100,
+  "vram_total_mib": 97887,
+  "vram_used_mib": 84437
+ },
+ "media": null,
+ "prior_evidence": {
+  "density_down": {
+   "half": -0.0075,
+   "quarter": -0.0271
+  },
+  "infer_only_candidate_head": {
+   "cap150k": {
+    "disp50": -0.0004,
+    "eval15": 0.0047,
+    "rain6": 0.0109
+   },
+   "cap300k": {
+    "disp50": -0.0024,
+    "eval15": 0.0057,
+    "rain6": 0.0147
+   }
+  },
+  "sub2_l_cap150k_retrain": "all segments positive, rain +0.0094"
+ },
+ "queue_order": [
+  "jk GPU work (other user, untouched)",
+  "run_g_depth1920_resume.sh (depth1920 seeds1/2 + alpha0 retrain, already waiting)",
+  "run_g_density.sh (this experiment, registered behind resume queue)"
+ ],
+ "space_log": null,
+ "status": "queued_not_run",
+ "queue_registered_kst": "2026-12-28T13:22:05+09:00 (first WAIT log), verified 13:23:49 KST, density queue pid 865714 waiting resume+jk, GPU 100% 84437MiB"
+}
