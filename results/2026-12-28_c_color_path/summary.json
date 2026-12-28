@@ -1,0 +1,14 @@
+{
+  "arm": "color72",
+  "condition": "depth-sensor, fisheye4 RGB1920x1080 + depth640x360 fixed, no semantic GT, Model3 ego, GT rear8m/height5m, generation 512x288",
+  "single_variable": "BEV color map RGB 3ch + observed mask 1ch appended to cam1920 68ch condition (72ch)",
+  "color_coverage_observed": 0.8058,
+  "baseline_cam1920": {"rep15_cond0": 0.4638, "rep15_cond0.6": 0.4898, "cond_gain": 0.026, "edge_cond0.6": 0.2914, "psnr_cond0.6": 17.46, "disp50_ssim": 0.4194},
+  "result": {"rep15_cond0": 0.4766, "rep15_cond0.6": 0.4926, "cond_gain": 0.0161, "edge_cond0.6": 0.2817, "psnr_cond0.6": 17.7867, "disp50_ssim": 0.4143, "disp50_edge_f1": 0.3883},
+  "delta_vs_cam1920": {"rep15_cond0.6": 0.0028, "cond_gain": -0.0099, "edge": -0.0097, "disp50": -0.0051},
+  "gate_pass": false,
+  "adopt_pass": false,
+  "verdict": "rejected: color path does not revive C; condition gain shrank, edge and disp50 fell",
+  "train": {"pairs": 303, "steps": 2424, "seed": 0, "cond_channels": 72, "loss_first100": 0.1444, "loss_last100": 0.1144, "elapsed_s": 2939.7, "peak_vram_mib": 5899},
+  "finished": "2026-12-28 21:44 KST"
+}
