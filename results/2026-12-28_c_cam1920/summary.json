@@ -1,0 +1,351 @@
+{
+ "state": "done",
+ "started": "2026-12-28 13:21:16 KST",
+ "arms": {
+  "cam1280": {
+   "rep15_cond0": 0.4688,
+   "rep15_cond0.6": 0.487,
+   "cond_gain": 0.0183,
+   "edge_cond0.6": 0.2612,
+   "psnr_cond0.6": 17.3243,
+   "disp50": {
+    "n": 50,
+    "ssim": 0.4246,
+    "psnr": 16.3142,
+    "edge_f1": 0.3517,
+    "hist_corr": 0.656,
+    "groups_ssim": {}
+   },
+   "evals": {
+    "cond0.0_seed0": {
+     "n": 15,
+     "ssim": 0.4674,
+     "psnr": 16.5953,
+     "edge_f1": 0.2094,
+     "hist_corr": 0.5436,
+     "groups_ssim": {
+      "town15": 0.4521,
+      "rain": 0.4872,
+      "train3": 0.4583
+     }
+    },
+    "cond0.0_seed1": {
+     "n": 15,
+     "ssim": 0.4701,
+     "psnr": 16.844,
+     "edge_f1": 0.1973,
+     "hist_corr": 0.562,
+     "groups_ssim": {
+      "town15": 0.4587,
+      "rain": 0.4865,
+      "train3": 0.4599
+     }
+    },
+    "cond0.6_seed0": {
+     "n": 15,
+     "ssim": 0.4913,
+     "psnr": 17.4667,
+     "edge_f1": 0.2875,
+     "hist_corr": 0.5519,
+     "groups_ssim": {
+      "town15": 0.4705,
+      "rain": 0.5093,
+      "train3": 0.497
+     }
+    },
+    "cond0.6_seed1": {
+     "n": 15,
+     "ssim": 0.4828,
+     "psnr": 17.182,
+     "edge_f1": 0.2349,
+     "hist_corr": 0.5398,
+     "groups_ssim": {
+      "town15": 0.47,
+      "rain": 0.4885,
+      "train3": 0.497
+     }
+    }
+   },
+   "train": {
+    "steps": 2424,
+    "lr_lora": 0.0002,
+    "lr_enc": 0.0005,
+    "warmup": 100,
+    "seed": 0,
+    "cond_mode": "stretch",
+    "inject": "all",
+    "head_init": "zero",
+    "init_encoder": null,
+    "train_pairs": 303,
+    "cond_channels": 68,
+    "loss_first100": 0.1443,
+    "loss_last100": 0.1143,
+    "elapsed_s": 2971.1,
+    "peak_vram_mib": 5898
+   },
+   "gate_pass": false
+  },
+  "cam1920": {
+   "rep15_cond0": 0.4638,
+   "rep15_cond0.6": 0.4898,
+   "cond_gain": 0.026,
+   "edge_cond0.6": 0.2914,
+   "psnr_cond0.6": 17.4627,
+   "disp50": {
+    "n": 50,
+    "ssim": 0.4194,
+    "psnr": 16.8698,
+    "edge_f1": 0.3776,
+    "hist_corr": 0.8056,
+    "groups_ssim": {}
+   },
+   "evals": {
+    "cond0.0_seed0": {
+     "n": 15,
+     "ssim": 0.4629,
+     "psnr": 16.4767,
+     "edge_f1": 0.2415,
+     "hist_corr": 0.6406,
+     "groups_ssim": {
+      "town15": 0.4371,
+      "rain": 0.4964,
+      "train3": 0.4477
+     }
+    },
+    "cond0.0_seed1": {
+     "n": 15,
+     "ssim": 0.4647,
+     "psnr": 16.6973,
+     "edge_f1": 0.1937,
+     "hist_corr": 0.6427,
+     "groups_ssim": {
+      "town15": 0.4385,
+      "rain": 0.4974,
+      "train3": 0.4514
+     }
+    },
+    "cond0.6_seed0": {
+     "n": 15,
+     "ssim": 0.4873,
+     "psnr": 17.3527,
+     "edge_f1": 0.3056,
+     "hist_corr": 0.6859,
+     "groups_ssim": {
+      "town15": 0.4549,
+      "rain": 0.5202,
+      "train3": 0.4863
+     }
+    },
+    "cond0.6_seed1": {
+     "n": 15,
+     "ssim": 0.4922,
+     "psnr": 17.5727,
+     "edge_f1": 0.2773,
+     "hist_corr": 0.6944,
+     "groups_ssim": {
+      "town15": 0.4683,
+      "rain": 0.5162,
+      "train3": 0.492
+     }
+    }
+   },
+   "train": {
+    "steps": 2424,
+    "lr_lora": 0.0002,
+    "lr_enc": 0.0005,
+    "warmup": 100,
+    "seed": 0,
+    "cond_mode": "stretch",
+    "inject": "all",
+    "head_init": "zero",
+    "init_encoder": null,
+    "train_pairs": 303,
+    "cond_channels": 68,
+    "loss_first100": 0.144,
+    "loss_last100": 0.1143,
+    "elapsed_s": 3009.0,
+    "peak_vram_mib": 5898
+   },
+   "gate_pass": true
+  }
+ },
+ "cond_diff": {
+  "cam1280_meta": {
+   "cond_channels": 68,
+   "method": "camera-res arm cam1280: RGB1920 source, pre_downscale=1280, DINO input 504x378 (36x27=972 patches/cam), depth fixed 640x360 (factor3 from 1920), fisheye-direct exact splat, bev_extra/canny shared across arms",
+   "camera_res": [
+    1280,
+    720
+   ],
+   "dino_input": [
+    504,
+    378
+   ],
+   "patches_per_cam": 972,
+   "depth_res": [
+    640,
+    360
+   ],
+   "feat_coverage_pre_fill": 0.0729,
+   "feat_coverage_post_fill": 0.2839,
+   "patch_in_bev_ratio": 0.5153,
+   "pca64_var_ratio": 0.8615,
+   "elapsed_s": 1163.6,
+   "height_depth_coverage": 0.8058,
+   "bev_coverage": 0.2497,
+   "canny_coverage": 0.0574
+  },
+  "cam1920_meta": {
+   "cond_channels": 68,
+   "method": "camera-res arm cam1920: RGB1920 source, pre_downscale=None, DINO input 756x560 (54x40=2160 patches/cam), depth fixed 640x360 (factor3 from 1920), fisheye-direct exact splat, bev_extra/canny shared across arms",
+   "camera_res": [
+    1920,
+    1080
+   ],
+   "dino_input": [
+    756,
+    560
+   ],
+   "patches_per_cam": 2160,
+   "depth_res": [
+    640,
+    360
+   ],
+   "feat_coverage_pre_fill": 0.1241,
+   "feat_coverage_post_fill": 0.4102,
+   "patch_in_bev_ratio": 0.5194,
+   "pca64_var_ratio": 0.8695,
+   "elapsed_s": 614.7
+  },
+  "cam1920d504_meta": {
+   "cond_channels": 68,
+   "method": "camera-res arm cam1920d504: RGB1920 source, pre_downscale=None, DINO input 504x378 (36x27=972 patches/cam), depth fixed 640x360 (factor3 from 1920), fisheye-direct exact splat, bev_extra/canny shared across arms",
+   "camera_res": [
+    1920,
+    1080
+   ],
+   "dino_input": [
+    504,
+    378
+   ],
+   "patches_per_cam": 972,
+   "depth_res": [
+    640,
+    360
+   ],
+   "feat_coverage_pre_fill": 0.0729,
+   "feat_coverage_post_fill": 0.2839,
+   "patch_in_bev_ratio": 0.5153,
+   "pca64_var_ratio": 0.8615,
+   "elapsed_s": 532.7
+  },
+  "cam1280_vs_cam1920": {
+   "feat_mean_abs_diff": 1.5573,
+   "feat_cell_changed_frac": 0.4697,
+   "coverage_a": 0.2847,
+   "coverage_b": 0.4114
+  },
+  "cam1280_vs_cam1920d504": {
+   "feat_mean_abs_diff": 0.104,
+   "feat_cell_changed_frac": 0.2847,
+   "coverage_a": 0.2847,
+   "coverage_b": 0.2847
+  }
+ },
+ "gpu_used_mib": 2894,
+ "waited_s": 2400,
+ "cross": {
+  "cam1280train_cam1920cond": {
+   "rep15_cond0.6": 0.4736,
+   "edge": 0.218,
+   "evals": [
+    {
+     "n": 15,
+     "ssim": 0.4688,
+     "psnr": 16.7913,
+     "edge_f1": 0.2257,
+     "hist_corr": 0.5132,
+     "groups_ssim": {
+      "town15": 0.4532,
+      "rain": 0.4912,
+      "train3": 0.4553
+     }
+    },
+    {
+     "n": 15,
+     "ssim": 0.4783,
+     "psnr": 17.076,
+     "edge_f1": 0.2102,
+     "hist_corr": 0.5284,
+     "groups_ssim": {
+      "town15": 0.4719,
+      "rain": 0.4925,
+      "train3": 0.4629
+     }
+    }
+   ]
+  },
+  "cam1920train_cam1280cond": {
+   "rep15_cond0.6": 0.4688,
+   "edge": 0.2392,
+   "evals": [
+    {
+     "n": 15,
+     "ssim": 0.4722,
+     "psnr": 17.0087,
+     "edge_f1": 0.2707,
+     "hist_corr": 0.6788,
+     "groups_ssim": {
+      "town15": 0.4369,
+      "rain": 0.5134,
+      "train3": 0.4604
+     }
+    },
+    {
+     "n": 15,
+     "ssim": 0.4655,
+     "psnr": 16.846,
+     "edge_f1": 0.2077,
+     "hist_corr": 0.6363,
+     "groups_ssim": {
+      "town15": 0.4444,
+      "rain": 0.4933,
+      "train3": 0.4522
+     }
+    }
+   ]
+  },
+  "cam1280train_cam1920d504cond": {
+   "rep15_cond0.6": 0.4843,
+   "edge": 0.2568,
+   "evals": [
+    {
+     "n": 15,
+     "ssim": 0.4888,
+     "psnr": 17.4087,
+     "edge_f1": 0.2809,
+     "hist_corr": 0.5534,
+     "groups_ssim": {
+      "town15": 0.4685,
+      "rain": 0.5074,
+      "train3": 0.4922
+     }
+    },
+    {
+     "n": 15,
+     "ssim": 0.4797,
+     "psnr": 17.1293,
+     "edge_f1": 0.2327,
+     "hist_corr": 0.5404,
+     "groups_ssim": {
+      "town15": 0.4667,
+      "rain": 0.4859,
+      "train3": 0.493
+     }
+    }
+   ]
+  }
+ },
+ "video_probe": "codec_name=h264\nwidth=1024\nheight=288\npix_fmt=yuv420p\nr_frame_rate=10/1\nnb_frames=50",
+ "finished": "2026-12-28 16:54:54 KST"
+}
