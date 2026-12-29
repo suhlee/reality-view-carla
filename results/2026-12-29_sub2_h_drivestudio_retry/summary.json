@@ -1,0 +1,308 @@
+{
+  "experiment": "sub2 H DriveStudio PVG enlargement retry screening",
+  "date": "2026-12-29",
+  "condition": "depth-sensor mode, fisheye4 RGB1920x1080 + depth1920x1080 only, no semantic GT, Model3 ego, rear8m above5m, eval768x432, per-scene optimization, eval frames inside train frames overlap100%",
+  "screen_runs": [
+    "town15_clear",
+    "town10_rain",
+    "town10_clear",
+    "town12_clear",
+    "town12_cloudy",
+    "town10_disp"
+  ],
+  "baseline_h_v2": {
+    "eval15_ssim": 0.5912,
+    "eval15_psnr": 18.53,
+    "eval15_edge": 0.2082,
+    "eval15_cov": 0.9986,
+    "clear9_ssim": 0.6013,
+    "rain6_ssim": 0.5759,
+    "disp50_ssim": 0.5104,
+    "motion_frame_ratio": 0.195,
+    "motion_first_last_ratio": 0.958
+  },
+  "o_reference": {
+    "eval15_ssim": 0.6746,
+    "eval15_edge": 0.5233,
+    "note": "O depth960 data vs H depth1920 recollected data; direct comparison caution"
+  },
+  "preregistered_termination": "best screening eval15 SSIM <0.64 -> recommend terminate H",
+  "arms": {
+    "density700": {
+      "summary": {
+        "eval15": {
+          "n": 15,
+          "ssim": 0.5849,
+          "psnr": 18.097,
+          "edge": 0.2555,
+          "cov": 1.0,
+          "base_ssim": 0.6858,
+          "base_edge": 0.5292,
+          "base_n": 6
+        },
+        "clear9": {
+          "n": 9,
+          "ssim": 0.6008,
+          "psnr": 18.546,
+          "edge": 0.231,
+          "cov": 1.0,
+          "base_ssim": 0.7051,
+          "base_edge": 0.5951,
+          "base_n": 4
+        },
+        "rain6": {
+          "n": 6,
+          "ssim": 0.5611,
+          "psnr": 17.423,
+          "edge": 0.2921,
+          "cov": 1.0,
+          "base_ssim": 0.6473,
+          "base_edge": 0.3975,
+          "base_n": 2
+        },
+        "disp50": {
+          "n": 50,
+          "ssim": 0.5025,
+          "psnr": 16.398,
+          "edge": 0.0939,
+          "cov": 1.0,
+          "base_ssim": 0.663,
+          "base_edge": 0.6009,
+          "base_n": 50
+        },
+        "val29": {
+          "n": 10,
+          "ssim": 0.6295,
+          "psnr": 17.552,
+          "edge": 0.1849,
+          "cov": 1.0,
+          "base_ssim": null,
+          "base_edge": null,
+          "base_n": 0
+        }
+      },
+      "motion_disp50": {
+        "gt_frame_diff": 8.851,
+        "h_frame_diff": 2.475,
+        "h_frame_diff_ratio": 0.2796,
+        "gt_first_last": 20.588,
+        "h_first_last": 24.136,
+        "h_first_last_ratio": 1.1723,
+        "base_frame_diff_ratio": 0.8446,
+        "base_first_last_ratio": 0.8676
+      },
+      "render_sec_mean": 0.0244,
+      "eval_sec": 46.7
+    },
+    "densify95": {
+      "summary": {
+        "eval15": {
+          "n": 15,
+          "ssim": 0.5816,
+          "psnr": 17.949,
+          "edge": 0.1817,
+          "cov": 0.9997,
+          "base_ssim": 0.6858,
+          "base_edge": 0.5292,
+          "base_n": 6
+        },
+        "clear9": {
+          "n": 9,
+          "ssim": 0.5883,
+          "psnr": 18.397,
+          "edge": 0.1521,
+          "cov": 1.0,
+          "base_ssim": 0.7051,
+          "base_edge": 0.5951,
+          "base_n": 4
+        },
+        "rain6": {
+          "n": 6,
+          "ssim": 0.5716,
+          "psnr": 17.278,
+          "edge": 0.2261,
+          "cov": 0.9993,
+          "base_ssim": 0.6473,
+          "base_edge": 0.3975,
+          "base_n": 2
+        },
+        "disp50": {
+          "n": 50,
+          "ssim": 0.4992,
+          "psnr": 16.574,
+          "edge": 0.0762,
+          "cov": 1.0,
+          "base_ssim": 0.663,
+          "base_edge": 0.6009,
+          "base_n": 50
+        },
+        "val29": {
+          "n": 10,
+          "ssim": 0.6115,
+          "psnr": 17.331,
+          "edge": 0.1976,
+          "cov": 1.0,
+          "base_ssim": null,
+          "base_edge": null,
+          "base_n": 0
+        }
+      },
+      "motion_disp50": {
+        "gt_frame_diff": 8.851,
+        "h_frame_diff": 5.868,
+        "h_frame_diff_ratio": 0.663,
+        "gt_first_last": 20.588,
+        "h_first_last": 9.332,
+        "h_first_last_ratio": 0.4533,
+        "base_frame_diff_ratio": 0.8446,
+        "base_first_last_ratio": 0.8676
+      },
+      "render_sec_mean": 0.0397,
+      "eval_sec": 49.3
+    },
+    "res1920": {
+      "summary": {
+        "eval15": {
+          "n": 15,
+          "ssim": 0.5844,
+          "psnr": 17.966,
+          "edge": 0.2608,
+          "cov": 0.9984,
+          "base_ssim": 0.6858,
+          "base_edge": 0.5292,
+          "base_n": 6
+        },
+        "clear9": {
+          "n": 9,
+          "ssim": 0.5982,
+          "psnr": 18.388,
+          "edge": 0.2147,
+          "cov": 1.0,
+          "base_ssim": 0.7051,
+          "base_edge": 0.5951,
+          "base_n": 4
+        },
+        "rain6": {
+          "n": 6,
+          "ssim": 0.5638,
+          "psnr": 17.333,
+          "edge": 0.33,
+          "cov": 0.996,
+          "base_ssim": 0.6473,
+          "base_edge": 0.3975,
+          "base_n": 2
+        },
+        "disp50": {
+          "n": 50,
+          "ssim": 0.505,
+          "psnr": 16.816,
+          "edge": 0.0992,
+          "cov": 1.0,
+          "base_ssim": 0.663,
+          "base_edge": 0.6009,
+          "base_n": 50
+        },
+        "val29": {
+          "n": 10,
+          "ssim": 0.6322,
+          "psnr": 17.941,
+          "edge": 0.1624,
+          "cov": 1.0,
+          "base_ssim": null,
+          "base_edge": null,
+          "base_n": 0
+        }
+      },
+      "motion_disp50": {
+        "gt_frame_diff": 8.851,
+        "h_frame_diff": 1.818,
+        "h_frame_diff_ratio": 0.2054,
+        "gt_first_last": 20.588,
+        "h_first_last": 10.32,
+        "h_first_last_ratio": 0.5013,
+        "base_frame_diff_ratio": 0.8446,
+        "base_first_last_ratio": 0.8676
+      },
+      "render_sec_mean": 0.027,
+      "eval_sec": 42.3
+    },
+    "steps40k": {
+      "summary": {
+        "eval15": {
+          "n": 15,
+          "ssim": 0.5873,
+          "psnr": 18.546,
+          "edge": 0.1868,
+          "cov": 1.0,
+          "base_ssim": 0.6858,
+          "base_edge": 0.5292,
+          "base_n": 6
+        },
+        "clear9": {
+          "n": 9,
+          "ssim": 0.5948,
+          "psnr": 18.9,
+          "edge": 0.1751,
+          "cov": 1.0,
+          "base_ssim": 0.7051,
+          "base_edge": 0.5951,
+          "base_n": 4
+        },
+        "rain6": {
+          "n": 6,
+          "ssim": 0.5762,
+          "psnr": 18.015,
+          "edge": 0.2043,
+          "cov": 1.0,
+          "base_ssim": 0.6473,
+          "base_edge": 0.3975,
+          "base_n": 2
+        },
+        "disp50": {
+          "n": 50,
+          "ssim": 0.4757,
+          "psnr": 15.028,
+          "edge": 0.0765,
+          "cov": 1.0,
+          "base_ssim": 0.663,
+          "base_edge": 0.6009,
+          "base_n": 50
+        },
+        "val29": {
+          "n": 10,
+          "ssim": 0.616,
+          "psnr": 17.211,
+          "edge": 0.1648,
+          "cov": 1.0,
+          "base_ssim": null,
+          "base_edge": null,
+          "base_n": 0
+        }
+      },
+      "motion_disp50": {
+        "gt_frame_diff": 8.851,
+        "h_frame_diff": 2.214,
+        "h_frame_diff_ratio": 0.2501,
+        "gt_first_last": 20.588,
+        "h_first_last": 24.15,
+        "h_first_last_ratio": 1.173,
+        "base_frame_diff_ratio": 0.8446,
+        "base_first_last_ratio": 0.8676
+      },
+      "render_sec_mean": 0.0297,
+      "eval_sec": 41.7
+    }
+  },
+  "best_arm": "steps40k",
+  "best_eval15_ssim": 0.5873,
+  "termination_criterion_met_for_recommendation": true,
+  "expansion_to_remaining_5_runs": false,
+  "resource": {
+    "initial_start": "2026-12-29T10:32:10+09:00 four arms parallel",
+    "vram_guard_yield": "2026-12-29T11:38:45+09:00 free6112MiB <6144MiB, stopped our H retry only",
+    "resume": "2026-12-29T11:51:43+09:00 after free>=38763MiB (39.6% override), two arms at a time, completed checkpoints skipped",
+    "end": "2026-12-29T14:01:35+09:00 all arms rc=0",
+    "disk_total": "4.5G",
+    "deletion": "none"
+  }
+}
