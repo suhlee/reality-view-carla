@@ -1,0 +1,1 @@
+{"baseline_cap75k":{"clear9":0.7061,"disp50":0.6467,"rain6":0.607,"rep15":0.6665,"val29":0.7017},"cap300k":{"clear9":0.7109,"disp50":0.6509,"rain6":0.6205,"rep15":0.6747,"val29":0.7068},"decision":"Lee 2026-12-29 16:45 KST default switch to cap300k","delta_rep15":0.0082,"experiment":"sub1 G depth1920+alpha0+scale08 cap300k","gate_delta_ssim_0.01":"miss, adopted by Lee decision"}
