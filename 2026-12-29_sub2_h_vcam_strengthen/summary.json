@@ -1,0 +1,277 @@
+{
+ "baseline_vcam": {
+  "eval15_ssim": 0.6161,
+  "disp50_ssim": 0.5837,
+  "edge": 0.3858
+ },
+ "termination_criterion_eval15": 0.64,
+ "best_arm": "vcam768",
+ "best_eval15_ssim": 0.6347,
+ "verdict": "termination_recommended_below_0.64",
+ "arms": {
+  "vcamw10": {
+   "summary": {
+    "eval15": {
+     "n": 15,
+     "ssim": 0.609,
+     "psnr": 19.596,
+     "edge": 0.4119,
+     "cov": 0.998,
+     "base_ssim": 0.6858,
+     "base_edge": 0.5292,
+     "base_n": 6
+    },
+    "clear9": {
+     "n": 9,
+     "ssim": 0.6391,
+     "psnr": 20.503,
+     "edge": 0.4568,
+     "cov": 1.0,
+     "base_ssim": 0.7051,
+     "base_edge": 0.5951,
+     "base_n": 4
+    },
+    "rain6": {
+     "n": 6,
+     "ssim": 0.5639,
+     "psnr": 18.235,
+     "edge": 0.3446,
+     "cov": 0.9951,
+     "base_ssim": 0.6473,
+     "base_edge": 0.3975,
+     "base_n": 2
+    },
+    "disp50": {
+     "n": 50,
+     "ssim": 0.5796,
+     "psnr": 18.706,
+     "edge": 0.4289,
+     "cov": 1.0,
+     "base_ssim": 0.663,
+     "base_edge": 0.6009,
+     "base_n": 50
+    },
+    "val29": {
+     "n": 10,
+     "ssim": 0.6769,
+     "psnr": 19.712,
+     "edge": 0.472,
+     "cov": 1.0,
+     "base_ssim": null,
+     "base_edge": null,
+     "base_n": 0
+    }
+   },
+   "motion_disp50": {
+    "gt_frame_diff": 8.851,
+    "h_frame_diff": 4.436,
+    "h_frame_diff_ratio": 0.5011,
+    "gt_first_last": 20.588,
+    "h_first_last": 14.928,
+    "h_first_last_ratio": 0.7251,
+    "base_frame_diff_ratio": 0.8446,
+    "base_first_last_ratio": 0.8676
+   },
+   "render_sec_mean": 0.0873,
+   "eval_sec": 95.0
+  },
+  "vcamevery": {
+   "summary": {
+    "eval15": {
+     "n": 15,
+     "ssim": 0.5783,
+     "psnr": 19.26,
+     "edge": 0.4885,
+     "cov": 0.9979,
+     "base_ssim": 0.6858,
+     "base_edge": 0.5292,
+     "base_n": 6
+    },
+    "clear9": {
+     "n": 9,
+     "ssim": 0.6203,
+     "psnr": 20.22,
+     "edge": 0.5242,
+     "cov": 1.0,
+     "base_ssim": 0.7051,
+     "base_edge": 0.5951,
+     "base_n": 4
+    },
+    "rain6": {
+     "n": 6,
+     "ssim": 0.5153,
+     "psnr": 17.82,
+     "edge": 0.4349,
+     "cov": 0.9948,
+     "base_ssim": 0.6473,
+     "base_edge": 0.3975,
+     "base_n": 2
+    },
+    "disp50": {
+     "n": 50,
+     "ssim": 0.5649,
+     "psnr": 18.7,
+     "edge": 0.5307,
+     "cov": 1.0,
+     "base_ssim": 0.663,
+     "base_edge": 0.6009,
+     "base_n": 50
+    },
+    "val29": {
+     "n": 10,
+     "ssim": 0.6626,
+     "psnr": 19.64,
+     "edge": 0.5395,
+     "cov": 0.9999,
+     "base_ssim": null,
+     "base_edge": null,
+     "base_n": 0
+    }
+   },
+   "motion_disp50": {
+    "gt_frame_diff": 8.851,
+    "h_frame_diff": 5.11,
+    "h_frame_diff_ratio": 0.5773,
+    "gt_first_last": 20.588,
+    "h_first_last": 15.83,
+    "h_first_last_ratio": 0.7689,
+    "base_frame_diff_ratio": 0.8446,
+    "base_first_last_ratio": 0.8676
+   },
+   "render_sec_mean": 0.037,
+   "eval_sec": 47.4
+  },
+  "vcam768": {
+   "summary": {
+    "eval15": {
+     "n": 15,
+     "ssim": 0.6347,
+     "psnr": 19.941,
+     "edge": 0.3885,
+     "cov": 0.9994,
+     "base_ssim": 0.6858,
+     "base_edge": 0.5292,
+     "base_n": 6
+    },
+    "clear9": {
+     "n": 9,
+     "ssim": 0.6603,
+     "psnr": 20.886,
+     "edge": 0.4362,
+     "cov": 1.0,
+     "base_ssim": 0.7051,
+     "base_edge": 0.5951,
+     "base_n": 4
+    },
+    "rain6": {
+     "n": 6,
+     "ssim": 0.5964,
+     "psnr": 18.523,
+     "edge": 0.3171,
+     "cov": 0.9985,
+     "base_ssim": 0.6473,
+     "base_edge": 0.3975,
+     "base_n": 2
+    },
+    "disp50": {
+     "n": 50,
+     "ssim": 0.6121,
+     "psnr": 18.929,
+     "edge": 0.4017,
+     "cov": 1.0,
+     "base_ssim": 0.663,
+     "base_edge": 0.6009,
+     "base_n": 50
+    },
+    "val29": {
+     "n": 10,
+     "ssim": 0.6949,
+     "psnr": 20.028,
+     "edge": 0.4608,
+     "cov": 1.0,
+     "base_ssim": null,
+     "base_edge": null,
+     "base_n": 0
+    }
+   },
+   "motion_disp50": {
+    "gt_frame_diff": 8.851,
+    "h_frame_diff": 4.282,
+    "h_frame_diff_ratio": 0.4838,
+    "gt_first_last": 20.588,
+    "h_first_last": 14.656,
+    "h_first_last_ratio": 0.7119,
+    "base_frame_diff_ratio": 0.8446,
+    "base_first_last_ratio": 0.8676
+   },
+   "render_sec_mean": 0.0786,
+   "eval_sec": 93.5
+  },
+  "vcamcap35": {
+   "summary": {
+    "eval15": {
+     "n": 15,
+     "ssim": 0.6072,
+     "psnr": 19.608,
+     "edge": 0.3976,
+     "cov": 0.9619,
+     "base_ssim": 0.6858,
+     "base_edge": 0.5292,
+     "base_n": 6
+    },
+    "clear9": {
+     "n": 9,
+     "ssim": 0.6333,
+     "psnr": 20.304,
+     "edge": 0.4569,
+     "cov": 0.9564,
+     "base_ssim": 0.7051,
+     "base_edge": 0.5951,
+     "base_n": 4
+    },
+    "rain6": {
+     "n": 6,
+     "ssim": 0.5681,
+     "psnr": 18.563,
+     "edge": 0.3087,
+     "cov": 0.9703,
+     "base_ssim": 0.6473,
+     "base_edge": 0.3975,
+     "base_n": 2
+    },
+    "disp50": {
+     "n": 50,
+     "ssim": 0.5812,
+     "psnr": 18.582,
+     "edge": 0.443,
+     "cov": 0.8615,
+     "base_ssim": 0.663,
+     "base_edge": 0.6009,
+     "base_n": 50
+    },
+    "val29": {
+     "n": 10,
+     "ssim": 0.6769,
+     "psnr": 20.285,
+     "edge": 0.4734,
+     "cov": 0.9202,
+     "base_ssim": null,
+     "base_edge": null,
+     "base_n": 0
+    }
+   },
+   "motion_disp50": {
+    "gt_frame_diff": 8.851,
+    "h_frame_diff": 4.459,
+    "h_frame_diff_ratio": 0.5037,
+    "gt_first_last": 20.588,
+    "h_first_last": 15.263,
+    "h_first_last_ratio": 0.7414,
+    "base_frame_diff_ratio": 0.8446,
+    "base_first_last_ratio": 0.8676
+   },
+   "render_sec_mean": 0.0851,
+   "eval_sec": 95.0
+  }
+ }
+}
