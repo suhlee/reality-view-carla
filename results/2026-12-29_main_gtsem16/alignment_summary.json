@@ -1,0 +1,5397 @@
+{
+ "pairs": 530,
+ "pos_max_m": 0.0832,
+ "pos_mean_m": 0.0058,
+ "yaw_max_deg": 0.0946,
+ "gt_diff_max": 14.763425827026367,
+ "gt_diff_mean": 1.655,
+ "by_run": {
+  "town10_clear": {
+   "n": 53,
+   "pos_max_m": 0.0,
+   "pos_mean_m": 0.0,
+   "yaw_max_deg": 0.0,
+   "gt_diff_max": 1.851,
+   "gt_diff_mean": 1.048,
+   "sources": [
+    "d-depth-data"
+   ]
+  },
+  "town10_disp": {
+   "n": 110,
+   "pos_max_m": 0.0,
+   "pos_mean_m": 0.0,
+   "yaw_max_deg": 0.0,
+   "gt_diff_max": 1.968,
+   "gt_diff_mean": 1.798,
+   "sources": [
+    "d-depth-data"
+   ]
+  },
+  "town10_rain": {
+   "n": 47,
+   "pos_max_m": 0.0,
+   "pos_mean_m": 0.0,
+   "yaw_max_deg": 0.0,
+   "gt_diff_max": 2.403,
+   "gt_diff_mean": 1.732,
+   "sources": [
+    "d-depth-data"
+   ]
+  },
+  "town10_sunset": {
+   "n": 91,
+   "pos_max_m": 0.0,
+   "pos_mean_m": 0.0,
+   "yaw_max_deg": 0.0,
+   "gt_diff_max": 2.0,
+   "gt_diff_mean": 1.093,
+   "sources": [
+    "d-depth-data",
+    "town10_sunset_replay_hold0_a1"
+   ]
+  },
+  "town12_clear": {
+   "n": 96,
+   "pos_max_m": 0.0832,
+   "pos_mean_m": 0.015,
+   "yaw_max_deg": 0.0946,
+   "gt_diff_max": 7.717,
+   "gt_diff_mean": 2.459,
+   "sources": [
+    "town12_clear_a1",
+    "town12_clear_bconfig128_a1",
+    "town12_clear_replay_hold0_a1",
+    "town12_clear_warm14_a1",
+    "town12_clear_warm16_a1",
+    "town12_clear_warm18_a1",
+    "town12_clear_warm20_a1",
+    "town12_clear_warm26_a1"
+   ]
+  },
+  "town12_cloudy": {
+   "n": 63,
+   "pos_max_m": 0.03,
+   "pos_mean_m": 0.026,
+   "yaw_max_deg": 0.0356,
+   "gt_diff_max": 5.834,
+   "gt_diff_mean": 1.993,
+   "sources": [
+    "town12_cloudy_afterwarm18_a1"
+   ]
+  },
+  "town15_clear": {
+   "n": 70,
+   "pos_max_m": 0.0,
+   "pos_mean_m": 0.0,
+   "yaw_max_deg": 0.0,
+   "gt_diff_max": 14.763,
+   "gt_diff_mean": 1.159,
+   "sources": [
+    "town15_warm23pre_a1"
+   ]
+  }
+ },
+ "rows": [
+  {
+   "id": "town10_clear_frame_000010",
+   "run": "town10_clear",
+   "idx": 10,
+   "source": "d-depth-data",
+   "source_tick": 10,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 0.3780960738658905
+  },
+  {
+   "id": "town10_clear_frame_000013",
+   "run": "town10_clear",
+   "idx": 13,
+   "source": "d-depth-data",
+   "source_tick": 13,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 0.38810762763023376
+  },
+  {
+   "id": "town10_clear_frame_000016",
+   "run": "town10_clear",
+   "idx": 16,
+   "source": "d-depth-data",
+   "source_tick": 16,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 0.3333796262741089
+  },
+  {
+   "id": "town10_clear_frame_000019",
+   "run": "town10_clear",
+   "idx": 19,
+   "source": "d-depth-data",
+   "source_tick": 19,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 0.3688194453716278
+  },
+  {
+   "id": "town10_clear_frame_000022",
+   "run": "town10_clear",
+   "idx": 22,
+   "source": "d-depth-data",
+   "source_tick": 22,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 0.36536458134651184
+  },
+  {
+   "id": "town10_clear_frame_000025",
+   "run": "town10_clear",
+   "idx": 25,
+   "source": "d-depth-data",
+   "source_tick": 25,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 0.40860533714294434
+  },
+  {
+   "id": "town10_clear_frame_000028",
+   "run": "town10_clear",
+   "idx": 28,
+   "source": "d-depth-data",
+   "source_tick": 28,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 0.45115160942077637
+  },
+  {
+   "id": "town10_clear_frame_000031",
+   "run": "town10_clear",
+   "idx": 31,
+   "source": "d-depth-data",
+   "source_tick": 31,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 0.46443864703178406
+  },
+  {
+   "id": "town10_clear_frame_000034",
+   "run": "town10_clear",
+   "idx": 34,
+   "source": "d-depth-data",
+   "source_tick": 34,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 0.46976274251937866
+  },
+  {
+   "id": "town10_clear_frame_000037",
+   "run": "town10_clear",
+   "idx": 37,
+   "source": "d-depth-data",
+   "source_tick": 37,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 0.4249074161052704
+  },
+  {
+   "id": "town10_clear_frame_000040",
+   "run": "town10_clear",
+   "idx": 40,
+   "source": "d-depth-data",
+   "source_tick": 40,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 0.37947916984558105
+  },
+  {
+   "id": "town10_clear_frame_000043",
+   "run": "town10_clear",
+   "idx": 43,
+   "source": "d-depth-data",
+   "source_tick": 43,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 0.43524885177612305
+  },
+  {
+   "id": "town10_clear_frame_000046",
+   "run": "town10_clear",
+   "idx": 46,
+   "source": "d-depth-data",
+   "source_tick": 46,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 0.455289363861084
+  },
+  {
+   "id": "town10_clear_frame_000049",
+   "run": "town10_clear",
+   "idx": 49,
+   "source": "d-depth-data",
+   "source_tick": 49,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 0.5027315020561218
+  },
+  {
+   "id": "town10_clear_frame_000052",
+   "run": "town10_clear",
+   "idx": 52,
+   "source": "d-depth-data",
+   "source_tick": 52,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 0.5207870602607727
+  },
+  {
+   "id": "town10_clear_frame_000055",
+   "run": "town10_clear",
+   "idx": 55,
+   "source": "d-depth-data",
+   "source_tick": 55,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 0.7878298759460449
+  },
+  {
+   "id": "town10_clear_frame_000058",
+   "run": "town10_clear",
+   "idx": 58,
+   "source": "d-depth-data",
+   "source_tick": 58,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 0.8760590553283691
+  },
+  {
+   "id": "town10_clear_frame_000061",
+   "run": "town10_clear",
+   "idx": 61,
+   "source": "d-depth-data",
+   "source_tick": 61,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 0.7954050898551941
+  },
+  {
+   "id": "town10_clear_frame_000064",
+   "run": "town10_clear",
+   "idx": 64,
+   "source": "d-depth-data",
+   "source_tick": 64,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 0.7340856194496155
+  },
+  {
+   "id": "town10_clear_frame_000067",
+   "run": "town10_clear",
+   "idx": 67,
+   "source": "d-depth-data",
+   "source_tick": 67,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 0.7614525556564331
+  },
+  {
+   "id": "town10_clear_frame_000070",
+   "run": "town10_clear",
+   "idx": 70,
+   "source": "d-depth-data",
+   "source_tick": 70,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 0.7861226797103882
+  },
+  {
+   "id": "town10_clear_frame_000073",
+   "run": "town10_clear",
+   "idx": 73,
+   "source": "d-depth-data",
+   "source_tick": 73,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 0.912227988243103
+  },
+  {
+   "id": "town10_clear_frame_000076",
+   "run": "town10_clear",
+   "idx": 76,
+   "source": "d-depth-data",
+   "source_tick": 76,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.1447337865829468
+  },
+  {
+   "id": "town10_clear_frame_000079",
+   "run": "town10_clear",
+   "idx": 79,
+   "source": "d-depth-data",
+   "source_tick": 79,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.2593576908111572
+  },
+  {
+   "id": "town10_clear_frame_000082",
+   "run": "town10_clear",
+   "idx": 82,
+   "source": "d-depth-data",
+   "source_tick": 82,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.3407407999038696
+  },
+  {
+   "id": "town10_clear_frame_000085",
+   "run": "town10_clear",
+   "idx": 85,
+   "source": "d-depth-data",
+   "source_tick": 85,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.3632465600967407
+  },
+  {
+   "id": "town10_clear_frame_000088",
+   "run": "town10_clear",
+   "idx": 88,
+   "source": "d-depth-data",
+   "source_tick": 88,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.418304443359375
+  },
+  {
+   "id": "town10_clear_frame_000091",
+   "run": "town10_clear",
+   "idx": 91,
+   "source": "d-depth-data",
+   "source_tick": 91,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.4285590648651123
+  },
+  {
+   "id": "town10_clear_frame_000094",
+   "run": "town10_clear",
+   "idx": 94,
+   "source": "d-depth-data",
+   "source_tick": 94,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.4741088151931763
+  },
+  {
+   "id": "town10_clear_frame_000097",
+   "run": "town10_clear",
+   "idx": 97,
+   "source": "d-depth-data",
+   "source_tick": 97,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.4972280263900757
+  },
+  {
+   "id": "town10_clear_frame_000100",
+   "run": "town10_clear",
+   "idx": 100,
+   "source": "d-depth-data",
+   "source_tick": 100,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.438645839691162
+  },
+  {
+   "id": "town10_clear_frame_000103",
+   "run": "town10_clear",
+   "idx": 103,
+   "source": "d-depth-data",
+   "source_tick": 103,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.3919559717178345
+  },
+  {
+   "id": "town10_clear_frame_000106",
+   "run": "town10_clear",
+   "idx": 106,
+   "source": "d-depth-data",
+   "source_tick": 106,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.4550694227218628
+  },
+  {
+   "id": "town10_clear_frame_000109",
+   "run": "town10_clear",
+   "idx": 109,
+   "source": "d-depth-data",
+   "source_tick": 109,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.4032002687454224
+  },
+  {
+   "id": "town10_clear_frame_000112",
+   "run": "town10_clear",
+   "idx": 112,
+   "source": "d-depth-data",
+   "source_tick": 112,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.4074941873550415
+  },
+  {
+   "id": "town10_clear_frame_000115",
+   "run": "town10_clear",
+   "idx": 115,
+   "source": "d-depth-data",
+   "source_tick": 115,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.1941145658493042
+  },
+  {
+   "id": "town10_clear_frame_000118",
+   "run": "town10_clear",
+   "idx": 118,
+   "source": "d-depth-data",
+   "source_tick": 118,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.13713538646698
+  },
+  {
+   "id": "town10_clear_frame_000121",
+   "run": "town10_clear",
+   "idx": 121,
+   "source": "d-depth-data",
+   "source_tick": 121,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.1207523345947266
+  },
+  {
+   "id": "town10_clear_frame_000124",
+   "run": "town10_clear",
+   "idx": 124,
+   "source": "d-depth-data",
+   "source_tick": 124,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.1147974729537964
+  },
+  {
+   "id": "town10_clear_frame_000127",
+   "run": "town10_clear",
+   "idx": 127,
+   "source": "d-depth-data",
+   "source_tick": 127,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.1201562881469727
+  },
+  {
+   "id": "town10_clear_frame_000130",
+   "run": "town10_clear",
+   "idx": 130,
+   "source": "d-depth-data",
+   "source_tick": 130,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.2087615728378296
+  },
+  {
+   "id": "town10_clear_frame_000133",
+   "run": "town10_clear",
+   "idx": 133,
+   "source": "d-depth-data",
+   "source_tick": 133,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.3192129135131836
+  },
+  {
+   "id": "town10_clear_frame_000136",
+   "run": "town10_clear",
+   "idx": 136,
+   "source": "d-depth-data",
+   "source_tick": 136,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.4377835988998413
+  },
+  {
+   "id": "town10_clear_frame_000139",
+   "run": "town10_clear",
+   "idx": 139,
+   "source": "d-depth-data",
+   "source_tick": 139,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.50041663646698
+  },
+  {
+   "id": "town10_clear_frame_000142",
+   "run": "town10_clear",
+   "idx": 142,
+   "source": "d-depth-data",
+   "source_tick": 142,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.6097511053085327
+  },
+  {
+   "id": "town10_clear_frame_000145",
+   "run": "town10_clear",
+   "idx": 145,
+   "source": "d-depth-data",
+   "source_tick": 145,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.563402771949768
+  },
+  {
+   "id": "town10_clear_frame_000148",
+   "run": "town10_clear",
+   "idx": 148,
+   "source": "d-depth-data",
+   "source_tick": 148,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.5410821437835693
+  },
+  {
+   "id": "town10_clear_frame_000151",
+   "run": "town10_clear",
+   "idx": 151,
+   "source": "d-depth-data",
+   "source_tick": 151,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.4685359001159668
+  },
+  {
+   "id": "town10_clear_frame_000154",
+   "run": "town10_clear",
+   "idx": 154,
+   "source": "d-depth-data",
+   "source_tick": 154,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.514369249343872
+  },
+  {
+   "id": "town10_clear_frame_000157",
+   "run": "town10_clear",
+   "idx": 157,
+   "source": "d-depth-data",
+   "source_tick": 157,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.5333912372589111
+  },
+  {
+   "id": "town10_clear_frame_000160",
+   "run": "town10_clear",
+   "idx": 160,
+   "source": "d-depth-data",
+   "source_tick": 160,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.5933970212936401
+  },
+  {
+   "id": "town10_clear_frame_000166",
+   "run": "town10_clear",
+   "idx": 166,
+   "source": "d-depth-data",
+   "source_tick": 166,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.676684021949768
+  },
+  {
+   "id": "town10_clear_frame_000172",
+   "run": "town10_clear",
+   "idx": 172,
+   "source": "d-depth-data",
+   "source_tick": 172,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.8514583110809326
+  },
+  {
+   "id": "town10_sunset_frame_000010",
+   "run": "town10_sunset",
+   "idx": 10,
+   "source": "d-depth-data",
+   "source_tick": 10,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.7696932554244995
+  },
+  {
+   "id": "town10_sunset_frame_000016",
+   "run": "town10_sunset",
+   "idx": 16,
+   "source": "d-depth-data",
+   "source_tick": 16,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.753819465637207
+  },
+  {
+   "id": "town10_sunset_frame_000022",
+   "run": "town10_sunset",
+   "idx": 22,
+   "source": "d-depth-data",
+   "source_tick": 22,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.8345717191696167
+  },
+  {
+   "id": "town10_sunset_frame_000028",
+   "run": "town10_sunset",
+   "idx": 28,
+   "source": "d-depth-data",
+   "source_tick": 28,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.8777835369110107
+  },
+  {
+   "id": "town10_sunset_frame_000034",
+   "run": "town10_sunset",
+   "idx": 34,
+   "source": "d-depth-data",
+   "source_tick": 34,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.757962942123413
+  },
+  {
+   "id": "town10_sunset_frame_000040",
+   "run": "town10_sunset",
+   "idx": 40,
+   "source": "d-depth-data",
+   "source_tick": 40,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.5219676494598389
+  },
+  {
+   "id": "town10_sunset_frame_000043",
+   "run": "town10_sunset",
+   "idx": 43,
+   "source": "d-depth-data",
+   "source_tick": 43,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.440902829170227
+  },
+  {
+   "id": "town10_sunset_frame_000046",
+   "run": "town10_sunset",
+   "idx": 46,
+   "source": "d-depth-data",
+   "source_tick": 46,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.4008854627609253
+  },
+  {
+   "id": "town10_sunset_frame_000049",
+   "run": "town10_sunset",
+   "idx": 49,
+   "source": "d-depth-data",
+   "source_tick": 49,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.3903762102127075
+  },
+  {
+   "id": "town10_sunset_frame_000052",
+   "run": "town10_sunset",
+   "idx": 52,
+   "source": "d-depth-data",
+   "source_tick": 52,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.382905125617981
+  },
+  {
+   "id": "town10_sunset_frame_000055",
+   "run": "town10_sunset",
+   "idx": 55,
+   "source": "d-depth-data",
+   "source_tick": 55,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.3827141523361206
+  },
+  {
+   "id": "town10_sunset_frame_000058",
+   "run": "town10_sunset",
+   "idx": 58,
+   "source": "d-depth-data",
+   "source_tick": 58,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.3866550922393799
+  },
+  {
+   "id": "town10_sunset_frame_000061",
+   "run": "town10_sunset",
+   "idx": 61,
+   "source": "d-depth-data",
+   "source_tick": 61,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.3943923711776733
+  },
+  {
+   "id": "town10_sunset_frame_000064",
+   "run": "town10_sunset",
+   "idx": 64,
+   "source": "d-depth-data",
+   "source_tick": 64,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.40384840965271
+  },
+  {
+   "id": "town10_sunset_frame_000067",
+   "run": "town10_sunset",
+   "idx": 67,
+   "source": "d-depth-data",
+   "source_tick": 67,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.4237616062164307
+  },
+  {
+   "id": "town10_sunset_frame_000070",
+   "run": "town10_sunset",
+   "idx": 70,
+   "source": "d-depth-data",
+   "source_tick": 70,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.4192650318145752
+  },
+  {
+   "id": "town10_sunset_frame_000073",
+   "run": "town10_sunset",
+   "idx": 73,
+   "source": "d-depth-data",
+   "source_tick": 73,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.3881886005401611
+  },
+  {
+   "id": "town10_sunset_frame_000079",
+   "run": "town10_sunset",
+   "idx": 79,
+   "source": "d-depth-data",
+   "source_tick": 79,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.053784728050232
+  },
+  {
+   "id": "town10_sunset_frame_000082",
+   "run": "town10_sunset",
+   "idx": 82,
+   "source": "d-depth-data",
+   "source_tick": 82,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 0.9065451622009277
+  },
+  {
+   "id": "town10_sunset_frame_000085",
+   "run": "town10_sunset",
+   "idx": 85,
+   "source": "d-depth-data",
+   "source_tick": 85,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 0.8776388764381409
+  },
+  {
+   "id": "town10_sunset_frame_000088",
+   "run": "town10_sunset",
+   "idx": 88,
+   "source": "d-depth-data",
+   "source_tick": 88,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 0.8865451216697693
+  },
+  {
+   "id": "town10_sunset_frame_000091",
+   "run": "town10_sunset",
+   "idx": 91,
+   "source": "d-depth-data",
+   "source_tick": 91,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 0.8721528053283691
+  },
+  {
+   "id": "town10_sunset_frame_000094",
+   "run": "town10_sunset",
+   "idx": 94,
+   "source": "d-depth-data",
+   "source_tick": 94,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 0.8626273274421692
+  },
+  {
+   "id": "town10_sunset_frame_000097",
+   "run": "town10_sunset",
+   "idx": 97,
+   "source": "d-depth-data",
+   "source_tick": 97,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 0.8971643447875977
+  },
+  {
+   "id": "town10_sunset_frame_000100",
+   "run": "town10_sunset",
+   "idx": 100,
+   "source": "d-depth-data",
+   "source_tick": 100,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 0.8776446580886841
+  },
+  {
+   "id": "town10_sunset_frame_000103",
+   "run": "town10_sunset",
+   "idx": 103,
+   "source": "d-depth-data",
+   "source_tick": 103,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 0.883807897567749
+  },
+  {
+   "id": "town10_sunset_frame_000106",
+   "run": "town10_sunset",
+   "idx": 106,
+   "source": "d-depth-data",
+   "source_tick": 106,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 0.8713136315345764
+  },
+  {
+   "id": "town10_sunset_frame_000109",
+   "run": "town10_sunset",
+   "idx": 109,
+   "source": "d-depth-data",
+   "source_tick": 109,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 0.8944618105888367
+  },
+  {
+   "id": "town10_sunset_frame_000112",
+   "run": "town10_sunset",
+   "idx": 112,
+   "source": "d-depth-data",
+   "source_tick": 112,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 0.9103472232818604
+  },
+  {
+   "id": "town10_sunset_frame_000115",
+   "run": "town10_sunset",
+   "idx": 115,
+   "source": "d-depth-data",
+   "source_tick": 115,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 0.986417829990387
+  },
+  {
+   "id": "town10_sunset_frame_000118",
+   "run": "town10_sunset",
+   "idx": 118,
+   "source": "d-depth-data",
+   "source_tick": 118,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 0.9419676065444946
+  },
+  {
+   "id": "town10_sunset_frame_000121",
+   "run": "town10_sunset",
+   "idx": 121,
+   "source": "d-depth-data",
+   "source_tick": 121,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 0.9325520992279053
+  },
+  {
+   "id": "town10_sunset_frame_000124",
+   "run": "town10_sunset",
+   "idx": 124,
+   "source": "d-depth-data",
+   "source_tick": 124,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 0.8861052989959717
+  },
+  {
+   "id": "town10_sunset_frame_000127",
+   "run": "town10_sunset",
+   "idx": 127,
+   "source": "d-depth-data",
+   "source_tick": 127,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 0.7389293909072876
+  },
+  {
+   "id": "town10_sunset_frame_000130",
+   "run": "town10_sunset",
+   "idx": 130,
+   "source": "d-depth-data",
+   "source_tick": 130,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 0.7233101725578308
+  },
+  {
+   "id": "town10_sunset_frame_000133",
+   "run": "town10_sunset",
+   "idx": 133,
+   "source": "d-depth-data",
+   "source_tick": 133,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 0.7486574053764343
+  },
+  {
+   "id": "town10_sunset_frame_000136",
+   "run": "town10_sunset",
+   "idx": 136,
+   "source": "d-depth-data",
+   "source_tick": 136,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 0.7451909780502319
+  },
+  {
+   "id": "town10_sunset_frame_000139",
+   "run": "town10_sunset",
+   "idx": 139,
+   "source": "d-depth-data",
+   "source_tick": 139,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 0.7511921525001526
+  },
+  {
+   "id": "town10_sunset_frame_000142",
+   "run": "town10_sunset",
+   "idx": 142,
+   "source": "d-depth-data",
+   "source_tick": 142,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 0.7469618320465088
+  },
+  {
+   "id": "town10_sunset_frame_000145",
+   "run": "town10_sunset",
+   "idx": 145,
+   "source": "d-depth-data",
+   "source_tick": 145,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 0.7257407307624817
+  },
+  {
+   "id": "town10_sunset_frame_000148",
+   "run": "town10_sunset",
+   "idx": 148,
+   "source": "d-depth-data",
+   "source_tick": 148,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 0.778304398059845
+  },
+  {
+   "id": "town10_sunset_frame_000151",
+   "run": "town10_sunset",
+   "idx": 151,
+   "source": "d-depth-data",
+   "source_tick": 151,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 0.8301215171813965
+  },
+  {
+   "id": "town10_sunset_frame_000154",
+   "run": "town10_sunset",
+   "idx": 154,
+   "source": "d-depth-data",
+   "source_tick": 154,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 0.8890798687934875
+  },
+  {
+   "id": "town10_sunset_frame_000157",
+   "run": "town10_sunset",
+   "idx": 157,
+   "source": "d-depth-data",
+   "source_tick": 157,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 0.9856481552124023
+  },
+  {
+   "id": "town10_sunset_frame_000160",
+   "run": "town10_sunset",
+   "idx": 160,
+   "source": "d-depth-data",
+   "source_tick": 160,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.0996065139770508
+  },
+  {
+   "id": "town10_sunset_frame_000163",
+   "run": "town10_sunset",
+   "idx": 163,
+   "source": "d-depth-data",
+   "source_tick": 163,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.1334896087646484
+  },
+  {
+   "id": "town10_sunset_frame_000166",
+   "run": "town10_sunset",
+   "idx": 166,
+   "source": "d-depth-data",
+   "source_tick": 166,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.1824594736099243
+  },
+  {
+   "id": "town10_sunset_frame_000169",
+   "run": "town10_sunset",
+   "idx": 169,
+   "source": "d-depth-data",
+   "source_tick": 169,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.2783912420272827
+  },
+  {
+   "id": "town10_sunset_frame_000172",
+   "run": "town10_sunset",
+   "idx": 172,
+   "source": "d-depth-data",
+   "source_tick": 172,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.2223553657531738
+  },
+  {
+   "id": "town10_sunset_frame_000175",
+   "run": "town10_sunset",
+   "idx": 175,
+   "source": "d-depth-data",
+   "source_tick": 175,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.1265509128570557
+  },
+  {
+   "id": "town10_sunset_frame_000178",
+   "run": "town10_sunset",
+   "idx": 178,
+   "source": "d-depth-data",
+   "source_tick": 178,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.040648102760315
+  },
+  {
+   "id": "town10_sunset_frame_000181",
+   "run": "town10_sunset",
+   "idx": 181,
+   "source": "d-depth-data",
+   "source_tick": 181,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 0.9717303514480591
+  },
+  {
+   "id": "town10_sunset_frame_000184",
+   "run": "town10_sunset",
+   "idx": 184,
+   "source": "d-depth-data",
+   "source_tick": 184,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 0.9619675874710083
+  },
+  {
+   "id": "town10_sunset_frame_000187",
+   "run": "town10_sunset",
+   "idx": 187,
+   "source": "d-depth-data",
+   "source_tick": 187,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 0.9512500166893005
+  },
+  {
+   "id": "town10_sunset_frame_000190",
+   "run": "town10_sunset",
+   "idx": 190,
+   "source": "d-depth-data",
+   "source_tick": 190,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 0.9410648345947266
+  },
+  {
+   "id": "town10_sunset_frame_000193",
+   "run": "town10_sunset",
+   "idx": 193,
+   "source": "d-depth-data",
+   "source_tick": 193,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 0.9145312309265137
+  },
+  {
+   "id": "town10_sunset_frame_000196",
+   "run": "town10_sunset",
+   "idx": 196,
+   "source": "d-depth-data",
+   "source_tick": 196,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 0.8595659732818604
+  },
+  {
+   "id": "town10_sunset_frame_000199",
+   "run": "town10_sunset",
+   "idx": 199,
+   "source": "d-depth-data",
+   "source_tick": 199,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 0.8217997550964355
+  },
+  {
+   "id": "town10_sunset_frame_000202",
+   "run": "town10_sunset",
+   "idx": 202,
+   "source": "d-depth-data",
+   "source_tick": 202,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 0.8023900389671326
+  },
+  {
+   "id": "town10_sunset_frame_000205",
+   "run": "town10_sunset",
+   "idx": 205,
+   "source": "d-depth-data",
+   "source_tick": 205,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 0.805260419845581
+  },
+  {
+   "id": "town10_sunset_frame_000208",
+   "run": "town10_sunset",
+   "idx": 208,
+   "source": "d-depth-data",
+   "source_tick": 208,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 0.8304745554924011
+  },
+  {
+   "id": "town10_sunset_frame_000211",
+   "run": "town10_sunset",
+   "idx": 211,
+   "source": "d-depth-data",
+   "source_tick": 211,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 0.8355382084846497
+  },
+  {
+   "id": "town10_sunset_frame_000214",
+   "run": "town10_sunset",
+   "idx": 214,
+   "source": "d-depth-data",
+   "source_tick": 214,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 0.8425636291503906
+  },
+  {
+   "id": "town10_sunset_frame_000217",
+   "run": "town10_sunset",
+   "idx": 217,
+   "source": "d-depth-data",
+   "source_tick": 217,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 0.8349016308784485
+  },
+  {
+   "id": "town10_sunset_frame_000220",
+   "run": "town10_sunset",
+   "idx": 220,
+   "source": "d-depth-data",
+   "source_tick": 220,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 0.8991146087646484
+  },
+  {
+   "id": "town10_sunset_frame_000223",
+   "run": "town10_sunset",
+   "idx": 223,
+   "source": "d-depth-data",
+   "source_tick": 223,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 0.982332170009613
+  },
+  {
+   "id": "town10_sunset_frame_000226",
+   "run": "town10_sunset",
+   "idx": 226,
+   "source": "d-depth-data",
+   "source_tick": 226,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.0599015951156616
+  },
+  {
+   "id": "town10_sunset_frame_000229",
+   "run": "town10_sunset",
+   "idx": 229,
+   "source": "d-depth-data",
+   "source_tick": 229,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.137714147567749
+  },
+  {
+   "id": "town10_sunset_frame_000232",
+   "run": "town10_sunset",
+   "idx": 232,
+   "source": "d-depth-data",
+   "source_tick": 232,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.0406423807144165
+  },
+  {
+   "id": "town10_sunset_frame_000235",
+   "run": "town10_sunset",
+   "idx": 235,
+   "source": "d-depth-data",
+   "source_tick": 235,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 0.9351041913032532
+  },
+  {
+   "id": "town10_sunset_frame_000238",
+   "run": "town10_sunset",
+   "idx": 238,
+   "source": "d-depth-data",
+   "source_tick": 238,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 0.9662905335426331
+  },
+  {
+   "id": "town10_sunset_frame_000241",
+   "run": "town10_sunset",
+   "idx": 241,
+   "source": "d-depth-data",
+   "source_tick": 241,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 0.9688830971717834
+  },
+  {
+   "id": "town10_sunset_frame_000244",
+   "run": "town10_sunset",
+   "idx": 244,
+   "source": "d-depth-data",
+   "source_tick": 244,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 0.9652199149131775
+  },
+  {
+   "id": "town10_sunset_frame_000247",
+   "run": "town10_sunset",
+   "idx": 247,
+   "source": "d-depth-data",
+   "source_tick": 247,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 0.973616898059845
+  },
+  {
+   "id": "town10_sunset_frame_000250",
+   "run": "town10_sunset",
+   "idx": 250,
+   "source": "d-depth-data",
+   "source_tick": 250,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.0057580471038818
+  },
+  {
+   "id": "town10_sunset_frame_000253",
+   "run": "town10_sunset",
+   "idx": 253,
+   "source": "d-depth-data",
+   "source_tick": 253,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.0065683126449585
+  },
+  {
+   "id": "town10_sunset_frame_000256",
+   "run": "town10_sunset",
+   "idx": 256,
+   "source": "d-depth-data",
+   "source_tick": 256,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 0.9752256870269775
+  },
+  {
+   "id": "town10_sunset_frame_000259",
+   "run": "town10_sunset",
+   "idx": 259,
+   "source": "d-depth-data",
+   "source_tick": 259,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 0.993269681930542
+  },
+  {
+   "id": "town10_sunset_frame_000262",
+   "run": "town10_sunset",
+   "idx": 262,
+   "source": "d-depth-data",
+   "source_tick": 262,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.0239351987838745
+  },
+  {
+   "id": "town10_sunset_frame_000265",
+   "run": "town10_sunset",
+   "idx": 265,
+   "source": "d-depth-data",
+   "source_tick": 265,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.0374653339385986
+  },
+  {
+   "id": "town10_sunset_frame_000268",
+   "run": "town10_sunset",
+   "idx": 268,
+   "source": "d-depth-data",
+   "source_tick": 268,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.0281771421432495
+  },
+  {
+   "id": "town10_sunset_frame_000271",
+   "run": "town10_sunset",
+   "idx": 271,
+   "source": "d-depth-data",
+   "source_tick": 271,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.0446354150772095
+  },
+  {
+   "id": "town10_sunset_frame_000274",
+   "run": "town10_sunset",
+   "idx": 274,
+   "source": "d-depth-data",
+   "source_tick": 274,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.09531831741333
+  },
+  {
+   "id": "town10_sunset_frame_000277",
+   "run": "town10_sunset",
+   "idx": 277,
+   "source": "d-depth-data",
+   "source_tick": 277,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.1506308317184448
+  },
+  {
+   "id": "town10_sunset_frame_000280",
+   "run": "town10_sunset",
+   "idx": 280,
+   "source": "d-depth-data",
+   "source_tick": 280,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.1674710512161255
+  },
+  {
+   "id": "town10_sunset_frame_000283",
+   "run": "town10_sunset",
+   "idx": 283,
+   "source": "town10_sunset_replay_hold0_a1",
+   "source_tick": 283,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.750329852104187
+  },
+  {
+   "id": "town10_sunset_frame_000286",
+   "run": "town10_sunset",
+   "idx": 286,
+   "source": "d-depth-data",
+   "source_tick": 286,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.229959487915039
+  },
+  {
+   "id": "town10_sunset_frame_000289",
+   "run": "town10_sunset",
+   "idx": 289,
+   "source": "town10_sunset_replay_hold0_a1",
+   "source_tick": 289,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.8908970355987549
+  },
+  {
+   "id": "town10_sunset_frame_000292",
+   "run": "town10_sunset",
+   "idx": 292,
+   "source": "d-depth-data",
+   "source_tick": 292,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.2493692636489868
+  },
+  {
+   "id": "town10_sunset_frame_000295",
+   "run": "town10_sunset",
+   "idx": 295,
+   "source": "town10_sunset_replay_hold0_a1",
+   "source_tick": 295,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 2.0002083778381348
+  },
+  {
+   "id": "town10_sunset_frame_000298",
+   "run": "town10_sunset",
+   "idx": 298,
+   "source": "d-depth-data",
+   "source_tick": 298,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.274033546447754
+  },
+  {
+   "id": "town12_clear_frame_000010",
+   "run": "town12_clear",
+   "idx": 10,
+   "source": "town12_clear_bconfig128_a1",
+   "source_tick": 11,
+   "pos_diff_m": 0.0368,
+   "yaw_diff_deg": 0.055,
+   "gt_diff": 3.962679386138916
+  },
+  {
+   "id": "town12_clear_frame_000013",
+   "run": "town12_clear",
+   "idx": 13,
+   "source": "town12_clear_replay_hold0_a1",
+   "source_tick": 13,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.8697279691696167
+  },
+  {
+   "id": "town12_clear_frame_000016",
+   "run": "town12_clear",
+   "idx": 16,
+   "source": "town12_clear_a1",
+   "source_tick": 18,
+   "pos_diff_m": 0.0015,
+   "yaw_diff_deg": 0.0353,
+   "gt_diff": 7.7172627449035645
+  },
+  {
+   "id": "town12_clear_frame_000019",
+   "run": "town12_clear",
+   "idx": 19,
+   "source": "town12_clear_warm16_a1",
+   "source_tick": 24,
+   "pos_diff_m": 0.0098,
+   "yaw_diff_deg": 0.0214,
+   "gt_diff": 2.655081033706665
+  },
+  {
+   "id": "town12_clear_frame_000025",
+   "run": "town12_clear",
+   "idx": 25,
+   "source": "town12_clear_warm16_a1",
+   "source_tick": 33,
+   "pos_diff_m": 0.0091,
+   "yaw_diff_deg": 0.0393,
+   "gt_diff": 3.200885534286499
+  },
+  {
+   "id": "town12_clear_frame_000028",
+   "run": "town12_clear",
+   "idx": 28,
+   "source": "town12_clear_warm16_a1",
+   "source_tick": 37,
+   "pos_diff_m": 0.0105,
+   "yaw_diff_deg": 0.0219,
+   "gt_diff": 3.2920312881469727
+  },
+  {
+   "id": "town12_clear_frame_000031",
+   "run": "town12_clear",
+   "idx": 31,
+   "source": "town12_clear_warm26_a1",
+   "source_tick": 39,
+   "pos_diff_m": 0.0162,
+   "yaw_diff_deg": 0.05,
+   "gt_diff": 3.517314910888672
+  },
+  {
+   "id": "town12_clear_frame_000034",
+   "run": "town12_clear",
+   "idx": 34,
+   "source": "town12_clear_warm18_a1",
+   "source_tick": 45,
+   "pos_diff_m": 0.0022,
+   "yaw_diff_deg": 0.0196,
+   "gt_diff": 2.931689739227295
+  },
+  {
+   "id": "town12_clear_frame_000037",
+   "run": "town12_clear",
+   "idx": 37,
+   "source": "town12_clear_warm14_a1",
+   "source_tick": 48,
+   "pos_diff_m": 0.0226,
+   "yaw_diff_deg": 0.0058,
+   "gt_diff": 3.274033546447754
+  },
+  {
+   "id": "town12_clear_frame_000040",
+   "run": "town12_clear",
+   "idx": 40,
+   "source": "town12_clear_warm16_a1",
+   "source_tick": 51,
+   "pos_diff_m": 0.0242,
+   "yaw_diff_deg": 0.0344,
+   "gt_diff": 3.486151695251465
+  },
+  {
+   "id": "town12_clear_frame_000043",
+   "run": "town12_clear",
+   "idx": 43,
+   "source": "town12_clear_warm20_a1",
+   "source_tick": 55,
+   "pos_diff_m": 0.016,
+   "yaw_diff_deg": 0.0654,
+   "gt_diff": 3.3371469974517822
+  },
+  {
+   "id": "town12_clear_frame_000046",
+   "run": "town12_clear",
+   "idx": 46,
+   "source": "town12_clear_warm20_a1",
+   "source_tick": 58,
+   "pos_diff_m": 0.007,
+   "yaw_diff_deg": 0.0451,
+   "gt_diff": 2.5186688899993896
+  },
+  {
+   "id": "town12_clear_frame_000049",
+   "run": "town12_clear",
+   "idx": 49,
+   "source": "town12_clear_warm20_a1",
+   "source_tick": 61,
+   "pos_diff_m": 0.0146,
+   "yaw_diff_deg": 0.0252,
+   "gt_diff": 2.058061361312866
+  },
+  {
+   "id": "town12_clear_frame_000052",
+   "run": "town12_clear",
+   "idx": 52,
+   "source": "town12_clear_warm20_a1",
+   "source_tick": 64,
+   "pos_diff_m": 0.0194,
+   "yaw_diff_deg": 0.0111,
+   "gt_diff": 2.0651967525482178
+  },
+  {
+   "id": "town12_clear_frame_000055",
+   "run": "town12_clear",
+   "idx": 55,
+   "source": "town12_clear_warm20_a1",
+   "source_tick": 67,
+   "pos_diff_m": 0.0222,
+   "yaw_diff_deg": 0.0069,
+   "gt_diff": 2.1062443256378174
+  },
+  {
+   "id": "town12_clear_frame_000058",
+   "run": "town12_clear",
+   "idx": 58,
+   "source": "town12_clear_warm20_a1",
+   "source_tick": 70,
+   "pos_diff_m": 0.024,
+   "yaw_diff_deg": 0.0191,
+   "gt_diff": 2.154693365097046
+  },
+  {
+   "id": "town12_clear_frame_000061",
+   "run": "town12_clear",
+   "idx": 61,
+   "source": "town12_clear_warm20_a1",
+   "source_tick": 73,
+   "pos_diff_m": 0.0251,
+   "yaw_diff_deg": 0.0251,
+   "gt_diff": 2.229438543319702
+  },
+  {
+   "id": "town12_clear_frame_000064",
+   "run": "town12_clear",
+   "idx": 64,
+   "source": "town12_clear_warm20_a1",
+   "source_tick": 76,
+   "pos_diff_m": 0.0259,
+   "yaw_diff_deg": 0.0289,
+   "gt_diff": 2.2393691539764404
+  },
+  {
+   "id": "town12_clear_frame_000067",
+   "run": "town12_clear",
+   "idx": 67,
+   "source": "town12_clear_warm20_a1",
+   "source_tick": 79,
+   "pos_diff_m": 0.0264,
+   "yaw_diff_deg": 0.0293,
+   "gt_diff": 2.250694513320923
+  },
+  {
+   "id": "town12_clear_frame_000070",
+   "run": "town12_clear",
+   "idx": 70,
+   "source": "town12_clear_warm20_a1",
+   "source_tick": 82,
+   "pos_diff_m": 0.0266,
+   "yaw_diff_deg": 0.0364,
+   "gt_diff": 2.2712037563323975
+  },
+  {
+   "id": "town12_clear_frame_000073",
+   "run": "town12_clear",
+   "idx": 73,
+   "source": "town12_clear_warm20_a1",
+   "source_tick": 85,
+   "pos_diff_m": 0.0263,
+   "yaw_diff_deg": 0.0343,
+   "gt_diff": 2.2572453022003174
+  },
+  {
+   "id": "town12_clear_frame_000076",
+   "run": "town12_clear",
+   "idx": 76,
+   "source": "town12_clear_warm20_a1",
+   "source_tick": 88,
+   "pos_diff_m": 0.0257,
+   "yaw_diff_deg": 0.0359,
+   "gt_diff": 2.2356886863708496
+  },
+  {
+   "id": "town12_clear_frame_000079",
+   "run": "town12_clear",
+   "idx": 79,
+   "source": "town12_clear_warm20_a1",
+   "source_tick": 91,
+   "pos_diff_m": 0.0248,
+   "yaw_diff_deg": 0.0355,
+   "gt_diff": 2.2589757442474365
+  },
+  {
+   "id": "town12_clear_frame_000082",
+   "run": "town12_clear",
+   "idx": 82,
+   "source": "town12_clear_warm20_a1",
+   "source_tick": 94,
+   "pos_diff_m": 0.024,
+   "yaw_diff_deg": 0.0378,
+   "gt_diff": 2.293987274169922
+  },
+  {
+   "id": "town12_clear_frame_000085",
+   "run": "town12_clear",
+   "idx": 85,
+   "source": "town12_clear_warm20_a1",
+   "source_tick": 97,
+   "pos_diff_m": 0.0235,
+   "yaw_diff_deg": 0.0369,
+   "gt_diff": 2.3649768829345703
+  },
+  {
+   "id": "town12_clear_frame_000088",
+   "run": "town12_clear",
+   "idx": 88,
+   "source": "town12_clear_warm20_a1",
+   "source_tick": 100,
+   "pos_diff_m": 0.0235,
+   "yaw_diff_deg": 0.0356,
+   "gt_diff": 2.3652141094207764
+  },
+  {
+   "id": "town12_clear_frame_000091",
+   "run": "town12_clear",
+   "idx": 91,
+   "source": "town12_clear_warm20_a1",
+   "source_tick": 103,
+   "pos_diff_m": 0.0237,
+   "yaw_diff_deg": 0.033,
+   "gt_diff": 2.4070544242858887
+  },
+  {
+   "id": "town12_clear_frame_000094",
+   "run": "town12_clear",
+   "idx": 94,
+   "source": "town12_clear_warm20_a1",
+   "source_tick": 106,
+   "pos_diff_m": 0.0245,
+   "yaw_diff_deg": 0.03,
+   "gt_diff": 2.511458396911621
+  },
+  {
+   "id": "town12_clear_frame_000097",
+   "run": "town12_clear",
+   "idx": 97,
+   "source": "town12_clear_warm20_a1",
+   "source_tick": 109,
+   "pos_diff_m": 0.0255,
+   "yaw_diff_deg": 0.0327,
+   "gt_diff": 2.564114570617676
+  },
+  {
+   "id": "town12_clear_frame_000100",
+   "run": "town12_clear",
+   "idx": 100,
+   "source": "town12_clear_warm20_a1",
+   "source_tick": 112,
+   "pos_diff_m": 0.026,
+   "yaw_diff_deg": 0.0546,
+   "gt_diff": 2.654357671737671
+  },
+  {
+   "id": "town12_clear_frame_000103",
+   "run": "town12_clear",
+   "idx": 103,
+   "source": "town12_clear_warm18_a1",
+   "source_tick": 115,
+   "pos_diff_m": 0.0367,
+   "yaw_diff_deg": 0.0595,
+   "gt_diff": 2.898287057876587
+  },
+  {
+   "id": "town12_clear_frame_000106",
+   "run": "town12_clear",
+   "idx": 106,
+   "source": "town12_clear_replay_hold0_a1",
+   "source_tick": 106,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 2.959045171737671
+  },
+  {
+   "id": "town12_clear_frame_000109",
+   "run": "town12_clear",
+   "idx": 109,
+   "source": "town12_clear_replay_hold0_a1",
+   "source_tick": 109,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 2.917407512664795
+  },
+  {
+   "id": "town12_clear_frame_000112",
+   "run": "town12_clear",
+   "idx": 112,
+   "source": "town12_clear_replay_hold0_a1",
+   "source_tick": 112,
+   "pos_diff_m": 0.0001,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 2.880758047103882
+  },
+  {
+   "id": "town12_clear_frame_000115",
+   "run": "town12_clear",
+   "idx": 115,
+   "source": "town12_clear_replay_hold0_a1",
+   "source_tick": 115,
+   "pos_diff_m": 0.0002,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 2.9149537086486816
+  },
+  {
+   "id": "town12_clear_frame_000118",
+   "run": "town12_clear",
+   "idx": 118,
+   "source": "town12_clear_replay_hold0_a1",
+   "source_tick": 118,
+   "pos_diff_m": 0.0002,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 3.062199115753174
+  },
+  {
+   "id": "town12_clear_frame_000121",
+   "run": "town12_clear",
+   "idx": 121,
+   "source": "town12_clear_replay_hold0_a1",
+   "source_tick": 121,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 3.1265451908111572
+  },
+  {
+   "id": "town12_clear_frame_000124",
+   "run": "town12_clear",
+   "idx": 124,
+   "source": "town12_clear_replay_hold0_a1",
+   "source_tick": 124,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 3.1318459510803223
+  },
+  {
+   "id": "town12_clear_frame_000127",
+   "run": "town12_clear",
+   "idx": 127,
+   "source": "town12_clear_replay_hold0_a1",
+   "source_tick": 127,
+   "pos_diff_m": 0.0001,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 3.120833396911621
+  },
+  {
+   "id": "town12_clear_frame_000130",
+   "run": "town12_clear",
+   "idx": 130,
+   "source": "town12_clear_replay_hold0_a1",
+   "source_tick": 130,
+   "pos_diff_m": 0.0002,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 3.1708216667175293
+  },
+  {
+   "id": "town12_clear_frame_000133",
+   "run": "town12_clear",
+   "idx": 133,
+   "source": "town12_clear_a1",
+   "source_tick": 144,
+   "pos_diff_m": 0.0278,
+   "yaw_diff_deg": 0.082,
+   "gt_diff": 3.638622760772705
+  },
+  {
+   "id": "town12_clear_frame_000136",
+   "run": "town12_clear",
+   "idx": 136,
+   "source": "town12_clear_bconfig128_a1",
+   "source_tick": 147,
+   "pos_diff_m": 0.0269,
+   "yaw_diff_deg": 0.0335,
+   "gt_diff": 3.4531538486480713
+  },
+  {
+   "id": "town12_clear_frame_000139",
+   "run": "town12_clear",
+   "idx": 139,
+   "source": "town12_clear_bconfig128_a1",
+   "source_tick": 150,
+   "pos_diff_m": 0.0485,
+   "yaw_diff_deg": 0.0157,
+   "gt_diff": 3.728304386138916
+  },
+  {
+   "id": "town12_clear_frame_000142",
+   "run": "town12_clear",
+   "idx": 142,
+   "source": "town12_clear_bconfig128_a1",
+   "source_tick": 153,
+   "pos_diff_m": 0.0744,
+   "yaw_diff_deg": 0.0007,
+   "gt_diff": 3.996342658996582
+  },
+  {
+   "id": "town12_clear_frame_000145",
+   "run": "town12_clear",
+   "idx": 145,
+   "source": "town12_clear_replay_hold0_a1",
+   "source_tick": 145,
+   "pos_diff_m": 0.0002,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 2.9209201335906982
+  },
+  {
+   "id": "town12_clear_frame_000148",
+   "run": "town12_clear",
+   "idx": 148,
+   "source": "town12_clear_replay_hold0_a1",
+   "source_tick": 148,
+   "pos_diff_m": 0.0001,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 2.9210879802703857
+  },
+  {
+   "id": "town12_clear_frame_000151",
+   "run": "town12_clear",
+   "idx": 151,
+   "source": "town12_clear_replay_hold0_a1",
+   "source_tick": 151,
+   "pos_diff_m": 0.0002,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 2.8484838008880615
+  },
+  {
+   "id": "town12_clear_frame_000154",
+   "run": "town12_clear",
+   "idx": 154,
+   "source": "town12_clear_replay_hold0_a1",
+   "source_tick": 154,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 2.774629592895508
+  },
+  {
+   "id": "town12_clear_frame_000157",
+   "run": "town12_clear",
+   "idx": 157,
+   "source": "town12_clear_replay_hold0_a1",
+   "source_tick": 157,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 2.6647510528564453
+  },
+  {
+   "id": "town12_clear_frame_000160",
+   "run": "town12_clear",
+   "idx": 160,
+   "source": "town12_clear_replay_hold0_a1",
+   "source_tick": 160,
+   "pos_diff_m": 0.0002,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 2.623321771621704
+  },
+  {
+   "id": "town12_clear_frame_000163",
+   "run": "town12_clear",
+   "idx": 163,
+   "source": "town12_clear_replay_hold0_a1",
+   "source_tick": 163,
+   "pos_diff_m": 0.0002,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 2.611799716949463
+  },
+  {
+   "id": "town12_clear_frame_000166",
+   "run": "town12_clear",
+   "idx": 166,
+   "source": "town12_clear_replay_hold0_a1",
+   "source_tick": 166,
+   "pos_diff_m": 0.0002,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 2.610543966293335
+  },
+  {
+   "id": "town12_clear_frame_000169",
+   "run": "town12_clear",
+   "idx": 169,
+   "source": "town12_clear_replay_hold0_a1",
+   "source_tick": 169,
+   "pos_diff_m": 0.0001,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 2.5762906074523926
+  },
+  {
+   "id": "town12_clear_frame_000172",
+   "run": "town12_clear",
+   "idx": 172,
+   "source": "town12_clear_replay_hold0_a1",
+   "source_tick": 172,
+   "pos_diff_m": 0.0001,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 2.5554802417755127
+  },
+  {
+   "id": "town12_clear_frame_000175",
+   "run": "town12_clear",
+   "idx": 175,
+   "source": "town12_clear_a1",
+   "source_tick": 187,
+   "pos_diff_m": 0.0832,
+   "yaw_diff_deg": 0.0946,
+   "gt_diff": 3.5483217239379883
+  },
+  {
+   "id": "town12_clear_frame_000178",
+   "run": "town12_clear",
+   "idx": 178,
+   "source": "town12_clear_a1",
+   "source_tick": 190,
+   "pos_diff_m": 0.0756,
+   "yaw_diff_deg": 0.0881,
+   "gt_diff": 3.41953706741333
+  },
+  {
+   "id": "town12_clear_frame_000181",
+   "run": "town12_clear",
+   "idx": 181,
+   "source": "town12_clear_a1",
+   "source_tick": 193,
+   "pos_diff_m": 0.0714,
+   "yaw_diff_deg": 0.0746,
+   "gt_diff": 3.257262706756592
+  },
+  {
+   "id": "town12_clear_frame_000184",
+   "run": "town12_clear",
+   "idx": 184,
+   "source": "town12_clear_a1",
+   "source_tick": 196,
+   "pos_diff_m": 0.0658,
+   "yaw_diff_deg": 0.0648,
+   "gt_diff": 3.1754746437072754
+  },
+  {
+   "id": "town12_clear_frame_000187",
+   "run": "town12_clear",
+   "idx": 187,
+   "source": "town12_clear_a1",
+   "source_tick": 199,
+   "pos_diff_m": 0.0526,
+   "yaw_diff_deg": 0.0408,
+   "gt_diff": 2.864189863204956
+  },
+  {
+   "id": "town12_clear_frame_000190",
+   "run": "town12_clear",
+   "idx": 190,
+   "source": "town12_clear_a1",
+   "source_tick": 202,
+   "pos_diff_m": 0.0451,
+   "yaw_diff_deg": 0.0336,
+   "gt_diff": 2.6532175540924072
+  },
+  {
+   "id": "town12_clear_frame_000193",
+   "run": "town12_clear",
+   "idx": 193,
+   "source": "town12_clear_a1",
+   "source_tick": 205,
+   "pos_diff_m": 0.0403,
+   "yaw_diff_deg": 0.0278,
+   "gt_diff": 2.569953680038452
+  },
+  {
+   "id": "town12_clear_frame_000196",
+   "run": "town12_clear",
+   "idx": 196,
+   "source": "town12_clear_a1",
+   "source_tick": 208,
+   "pos_diff_m": 0.0371,
+   "yaw_diff_deg": 0.023,
+   "gt_diff": 2.4944212436676025
+  },
+  {
+   "id": "town12_clear_frame_000199",
+   "run": "town12_clear",
+   "idx": 199,
+   "source": "town12_clear_a1",
+   "source_tick": 211,
+   "pos_diff_m": 0.0235,
+   "yaw_diff_deg": 0.0042,
+   "gt_diff": 2.2789063453674316
+  },
+  {
+   "id": "town12_clear_frame_000202",
+   "run": "town12_clear",
+   "idx": 202,
+   "source": "town12_clear_a1",
+   "source_tick": 214,
+   "pos_diff_m": 0.0145,
+   "yaw_diff_deg": 0.0014,
+   "gt_diff": 1.9292303323745728
+  },
+  {
+   "id": "town12_clear_frame_000205",
+   "run": "town12_clear",
+   "idx": 205,
+   "source": "town12_clear_a1",
+   "source_tick": 217,
+   "pos_diff_m": 0.0096,
+   "yaw_diff_deg": 0.0013,
+   "gt_diff": 1.8035821914672852
+  },
+  {
+   "id": "town12_clear_frame_000208",
+   "run": "town12_clear",
+   "idx": 208,
+   "source": "town12_clear_a1",
+   "source_tick": 220,
+   "pos_diff_m": 0.0065,
+   "yaw_diff_deg": 0.0028,
+   "gt_diff": 1.7134143114089966
+  },
+  {
+   "id": "town12_clear_frame_000211",
+   "run": "town12_clear",
+   "idx": 211,
+   "source": "town12_clear_a1",
+   "source_tick": 223,
+   "pos_diff_m": 0.0049,
+   "yaw_diff_deg": 0.0035,
+   "gt_diff": 1.7147338390350342
+  },
+  {
+   "id": "town12_clear_frame_000214",
+   "run": "town12_clear",
+   "idx": 214,
+   "source": "town12_clear_a1",
+   "source_tick": 226,
+   "pos_diff_m": 0.0046,
+   "yaw_diff_deg": 0.0044,
+   "gt_diff": 1.6959259510040283
+  },
+  {
+   "id": "town12_clear_frame_000217",
+   "run": "town12_clear",
+   "idx": 217,
+   "source": "town12_clear_a1",
+   "source_tick": 229,
+   "pos_diff_m": 0.0041,
+   "yaw_diff_deg": 0.0046,
+   "gt_diff": 1.7026273012161255
+  },
+  {
+   "id": "town12_clear_frame_000220",
+   "run": "town12_clear",
+   "idx": 220,
+   "source": "town12_clear_a1",
+   "source_tick": 232,
+   "pos_diff_m": 0.0041,
+   "yaw_diff_deg": 0.0038,
+   "gt_diff": 1.6929340362548828
+  },
+  {
+   "id": "town12_clear_frame_000223",
+   "run": "town12_clear",
+   "idx": 223,
+   "source": "town12_clear_a1",
+   "source_tick": 235,
+   "pos_diff_m": 0.0039,
+   "yaw_diff_deg": 0.0029,
+   "gt_diff": 1.695133090019226
+  },
+  {
+   "id": "town12_clear_frame_000226",
+   "run": "town12_clear",
+   "idx": 226,
+   "source": "town12_clear_a1",
+   "source_tick": 238,
+   "pos_diff_m": 0.0034,
+   "yaw_diff_deg": 0.0024,
+   "gt_diff": 1.6850868463516235
+  },
+  {
+   "id": "town12_clear_frame_000229",
+   "run": "town12_clear",
+   "idx": 229,
+   "source": "town12_clear_a1",
+   "source_tick": 241,
+   "pos_diff_m": 0.0032,
+   "yaw_diff_deg": 0.0027,
+   "gt_diff": 1.6760011911392212
+  },
+  {
+   "id": "town12_clear_frame_000232",
+   "run": "town12_clear",
+   "idx": 232,
+   "source": "town12_clear_a1",
+   "source_tick": 244,
+   "pos_diff_m": 0.0034,
+   "yaw_diff_deg": 0.0016,
+   "gt_diff": 1.6633217334747314
+  },
+  {
+   "id": "town12_clear_frame_000235",
+   "run": "town12_clear",
+   "idx": 235,
+   "source": "town12_clear_a1",
+   "source_tick": 247,
+   "pos_diff_m": 0.0039,
+   "yaw_diff_deg": 0.0009,
+   "gt_diff": 1.632962942123413
+  },
+  {
+   "id": "town12_clear_frame_000238",
+   "run": "town12_clear",
+   "idx": 238,
+   "source": "town12_clear_a1",
+   "source_tick": 250,
+   "pos_diff_m": 0.0039,
+   "yaw_diff_deg": 0.0008,
+   "gt_diff": 1.643298625946045
+  },
+  {
+   "id": "town12_clear_frame_000241",
+   "run": "town12_clear",
+   "idx": 241,
+   "source": "town12_clear_a1",
+   "source_tick": 253,
+   "pos_diff_m": 0.0042,
+   "yaw_diff_deg": 0.0001,
+   "gt_diff": 1.6447800397872925
+  },
+  {
+   "id": "town12_clear_frame_000244",
+   "run": "town12_clear",
+   "idx": 244,
+   "source": "town12_clear_a1",
+   "source_tick": 256,
+   "pos_diff_m": 0.0042,
+   "yaw_diff_deg": 0.0002,
+   "gt_diff": 1.6378066539764404
+  },
+  {
+   "id": "town12_clear_frame_000247",
+   "run": "town12_clear",
+   "idx": 247,
+   "source": "town12_clear_a1",
+   "source_tick": 259,
+   "pos_diff_m": 0.0044,
+   "yaw_diff_deg": 0.0008,
+   "gt_diff": 1.6187037229537964
+  },
+  {
+   "id": "town12_clear_frame_000250",
+   "run": "town12_clear",
+   "idx": 250,
+   "source": "town12_clear_a1",
+   "source_tick": 262,
+   "pos_diff_m": 0.0042,
+   "yaw_diff_deg": 0.0017,
+   "gt_diff": 1.621330976486206
+  },
+  {
+   "id": "town12_clear_frame_000253",
+   "run": "town12_clear",
+   "idx": 253,
+   "source": "town12_clear_a1",
+   "source_tick": 265,
+   "pos_diff_m": 0.0042,
+   "yaw_diff_deg": 0.0021,
+   "gt_diff": 1.612795114517212
+  },
+  {
+   "id": "town12_clear_frame_000256",
+   "run": "town12_clear",
+   "idx": 256,
+   "source": "town12_clear_a1",
+   "source_tick": 268,
+   "pos_diff_m": 0.0039,
+   "yaw_diff_deg": 0.0018,
+   "gt_diff": 1.6184316873550415
+  },
+  {
+   "id": "town12_clear_frame_000259",
+   "run": "town12_clear",
+   "idx": 259,
+   "source": "town12_clear_a1",
+   "source_tick": 271,
+   "pos_diff_m": 0.0036,
+   "yaw_diff_deg": 0.002,
+   "gt_diff": 1.62890625
+  },
+  {
+   "id": "town12_clear_frame_000262",
+   "run": "town12_clear",
+   "idx": 262,
+   "source": "town12_clear_a1",
+   "source_tick": 274,
+   "pos_diff_m": 0.0036,
+   "yaw_diff_deg": 0.0025,
+   "gt_diff": 1.6225173473358154
+  },
+  {
+   "id": "town12_clear_frame_000265",
+   "run": "town12_clear",
+   "idx": 265,
+   "source": "town12_clear_a1",
+   "source_tick": 277,
+   "pos_diff_m": 0.0036,
+   "yaw_diff_deg": 0.0024,
+   "gt_diff": 1.6272048950195312
+  },
+  {
+   "id": "town12_clear_frame_000268",
+   "run": "town12_clear",
+   "idx": 268,
+   "source": "town12_clear_a1",
+   "source_tick": 280,
+   "pos_diff_m": 0.0036,
+   "yaw_diff_deg": 0.0021,
+   "gt_diff": 1.629652738571167
+  },
+  {
+   "id": "town12_clear_frame_000271",
+   "run": "town12_clear",
+   "idx": 271,
+   "source": "town12_clear_a1",
+   "source_tick": 283,
+   "pos_diff_m": 0.0036,
+   "yaw_diff_deg": 0.0019,
+   "gt_diff": 1.6204571723937988
+  },
+  {
+   "id": "town12_clear_frame_000274",
+   "run": "town12_clear",
+   "idx": 274,
+   "source": "town12_clear_a1",
+   "source_tick": 286,
+   "pos_diff_m": 0.0038,
+   "yaw_diff_deg": 0.0033,
+   "gt_diff": 1.636875033378601
+  },
+  {
+   "id": "town12_clear_frame_000277",
+   "run": "town12_clear",
+   "idx": 277,
+   "source": "town12_clear_a1",
+   "source_tick": 289,
+   "pos_diff_m": 0.004,
+   "yaw_diff_deg": 0.0048,
+   "gt_diff": 1.619924783706665
+  },
+  {
+   "id": "town12_clear_frame_000280",
+   "run": "town12_clear",
+   "idx": 280,
+   "source": "town12_clear_a1",
+   "source_tick": 292,
+   "pos_diff_m": 0.004,
+   "yaw_diff_deg": 0.0037,
+   "gt_diff": 1.619178295135498
+  },
+  {
+   "id": "town12_clear_frame_000283",
+   "run": "town12_clear",
+   "idx": 283,
+   "source": "town12_clear_a1",
+   "source_tick": 295,
+   "pos_diff_m": 0.0035,
+   "yaw_diff_deg": 0.0025,
+   "gt_diff": 1.6093403100967407
+  },
+  {
+   "id": "town12_clear_frame_000286",
+   "run": "town12_clear",
+   "idx": 286,
+   "source": "town12_clear_a1",
+   "source_tick": 298,
+   "pos_diff_m": 0.0032,
+   "yaw_diff_deg": 0.0019,
+   "gt_diff": 1.6058217287063599
+  },
+  {
+   "id": "town12_clear_frame_000289",
+   "run": "town12_clear",
+   "idx": 289,
+   "source": "town12_clear_a1",
+   "source_tick": 301,
+   "pos_diff_m": 0.0027,
+   "yaw_diff_deg": 0.0014,
+   "gt_diff": 1.5943576097488403
+  },
+  {
+   "id": "town12_clear_frame_000292",
+   "run": "town12_clear",
+   "idx": 292,
+   "source": "town12_clear_a1",
+   "source_tick": 304,
+   "pos_diff_m": 0.0027,
+   "yaw_diff_deg": 0.0006,
+   "gt_diff": 1.6120370626449585
+  },
+  {
+   "id": "town12_clear_frame_000295",
+   "run": "town12_clear",
+   "idx": 295,
+   "source": "town12_clear_a1",
+   "source_tick": 307,
+   "pos_diff_m": 0.0025,
+   "yaw_diff_deg": 0.0003,
+   "gt_diff": 1.629809021949768
+  },
+  {
+   "id": "town12_clear_frame_000298",
+   "run": "town12_clear",
+   "idx": 298,
+   "source": "town12_clear_a1",
+   "source_tick": 310,
+   "pos_diff_m": 0.0027,
+   "yaw_diff_deg": 0.0006,
+   "gt_diff": 1.6195775270462036
+  },
+  {
+   "id": "town12_cloudy_frame_000010",
+   "run": "town12_cloudy",
+   "idx": 10,
+   "source": "town12_cloudy_afterwarm18_a1",
+   "source_tick": 11,
+   "pos_diff_m": 0.0299,
+   "yaw_diff_deg": 0.0189,
+   "gt_diff": 5.8344502449035645
+  },
+  {
+   "id": "town12_cloudy_frame_000013",
+   "run": "town12_cloudy",
+   "idx": 13,
+   "source": "town12_cloudy_afterwarm18_a1",
+   "source_tick": 14,
+   "pos_diff_m": 0.0294,
+   "yaw_diff_deg": 0.0172,
+   "gt_diff": 3.6753125190734863
+  },
+  {
+   "id": "town12_cloudy_frame_000016",
+   "run": "town12_cloudy",
+   "idx": 16,
+   "source": "town12_cloudy_afterwarm18_a1",
+   "source_tick": 17,
+   "pos_diff_m": 0.0291,
+   "yaw_diff_deg": 0.0151,
+   "gt_diff": 2.3141088485717773
+  },
+  {
+   "id": "town12_cloudy_frame_000019",
+   "run": "town12_cloudy",
+   "idx": 19,
+   "source": "town12_cloudy_afterwarm18_a1",
+   "source_tick": 20,
+   "pos_diff_m": 0.0291,
+   "yaw_diff_deg": 0.007,
+   "gt_diff": 2.03131365776062
+  },
+  {
+   "id": "town12_cloudy_frame_000022",
+   "run": "town12_cloudy",
+   "idx": 22,
+   "source": "town12_cloudy_afterwarm18_a1",
+   "source_tick": 23,
+   "pos_diff_m": 0.0291,
+   "yaw_diff_deg": 0.002,
+   "gt_diff": 2.0481886863708496
+  },
+  {
+   "id": "town12_cloudy_frame_000025",
+   "run": "town12_cloudy",
+   "idx": 25,
+   "source": "town12_cloudy_afterwarm18_a1",
+   "source_tick": 26,
+   "pos_diff_m": 0.0291,
+   "yaw_diff_deg": 0.0043,
+   "gt_diff": 2.127760410308838
+  },
+  {
+   "id": "town12_cloudy_frame_000028",
+   "run": "town12_cloudy",
+   "idx": 28,
+   "source": "town12_cloudy_afterwarm18_a1",
+   "source_tick": 29,
+   "pos_diff_m": 0.0291,
+   "yaw_diff_deg": 0.0106,
+   "gt_diff": 2.062164306640625
+  },
+  {
+   "id": "town12_cloudy_frame_000031",
+   "run": "town12_cloudy",
+   "idx": 31,
+   "source": "town12_cloudy_afterwarm18_a1",
+   "source_tick": 32,
+   "pos_diff_m": 0.0296,
+   "yaw_diff_deg": 0.0167,
+   "gt_diff": 1.9352314472198486
+  },
+  {
+   "id": "town12_cloudy_frame_000034",
+   "run": "town12_cloudy",
+   "idx": 34,
+   "source": "town12_cloudy_afterwarm18_a1",
+   "source_tick": 35,
+   "pos_diff_m": 0.0297,
+   "yaw_diff_deg": 0.0158,
+   "gt_diff": 1.898952603340149
+  },
+  {
+   "id": "town12_cloudy_frame_000037",
+   "run": "town12_cloudy",
+   "idx": 37,
+   "source": "town12_cloudy_afterwarm18_a1",
+   "source_tick": 38,
+   "pos_diff_m": 0.0295,
+   "yaw_diff_deg": 0.0048,
+   "gt_diff": 1.9509316682815552
+  },
+  {
+   "id": "town12_cloudy_frame_000040",
+   "run": "town12_cloudy",
+   "idx": 40,
+   "source": "town12_cloudy_afterwarm18_a1",
+   "source_tick": 41,
+   "pos_diff_m": 0.0297,
+   "yaw_diff_deg": 0.0077,
+   "gt_diff": 1.7511979341506958
+  },
+  {
+   "id": "town12_cloudy_frame_000043",
+   "run": "town12_cloudy",
+   "idx": 43,
+   "source": "town12_cloudy_afterwarm18_a1",
+   "source_tick": 44,
+   "pos_diff_m": 0.0296,
+   "yaw_diff_deg": 0.0203,
+   "gt_diff": 1.8139235973358154
+  },
+  {
+   "id": "town12_cloudy_frame_000046",
+   "run": "town12_cloudy",
+   "idx": 46,
+   "source": "town12_cloudy_afterwarm18_a1",
+   "source_tick": 47,
+   "pos_diff_m": 0.0295,
+   "yaw_diff_deg": 0.0275,
+   "gt_diff": 1.8948726654052734
+  },
+  {
+   "id": "town12_cloudy_frame_000049",
+   "run": "town12_cloudy",
+   "idx": 49,
+   "source": "town12_cloudy_afterwarm18_a1",
+   "source_tick": 50,
+   "pos_diff_m": 0.0297,
+   "yaw_diff_deg": 0.0274,
+   "gt_diff": 1.8022048473358154
+  },
+  {
+   "id": "town12_cloudy_frame_000052",
+   "run": "town12_cloudy",
+   "idx": 52,
+   "source": "town12_cloudy_afterwarm18_a1",
+   "source_tick": 53,
+   "pos_diff_m": 0.0296,
+   "yaw_diff_deg": 0.0236,
+   "gt_diff": 1.8193576335906982
+  },
+  {
+   "id": "town12_cloudy_frame_000055",
+   "run": "town12_cloudy",
+   "idx": 55,
+   "source": "town12_cloudy_afterwarm18_a1",
+   "source_tick": 56,
+   "pos_diff_m": 0.0298,
+   "yaw_diff_deg": 0.0085,
+   "gt_diff": 1.768032431602478
+  },
+  {
+   "id": "town12_cloudy_frame_000058",
+   "run": "town12_cloudy",
+   "idx": 58,
+   "source": "town12_cloudy_afterwarm18_a1",
+   "source_tick": 59,
+   "pos_diff_m": 0.0299,
+   "yaw_diff_deg": 0.008,
+   "gt_diff": 1.8390451669692993
+  },
+  {
+   "id": "town12_cloudy_frame_000061",
+   "run": "town12_cloudy",
+   "idx": 61,
+   "source": "town12_cloudy_afterwarm18_a1",
+   "source_tick": 62,
+   "pos_diff_m": 0.0297,
+   "yaw_diff_deg": 0.0245,
+   "gt_diff": 1.7572280168533325
+  },
+  {
+   "id": "town12_cloudy_frame_000064",
+   "run": "town12_cloudy",
+   "idx": 64,
+   "source": "town12_cloudy_afterwarm18_a1",
+   "source_tick": 65,
+   "pos_diff_m": 0.0298,
+   "yaw_diff_deg": 0.0314,
+   "gt_diff": 1.7655613422393799
+  },
+  {
+   "id": "town12_cloudy_frame_000067",
+   "run": "town12_cloudy",
+   "idx": 67,
+   "source": "town12_cloudy_afterwarm18_a1",
+   "source_tick": 68,
+   "pos_diff_m": 0.0294,
+   "yaw_diff_deg": 0.0341,
+   "gt_diff": 1.827465295791626
+  },
+  {
+   "id": "town12_cloudy_frame_000070",
+   "run": "town12_cloudy",
+   "idx": 70,
+   "source": "town12_cloudy_afterwarm18_a1",
+   "source_tick": 71,
+   "pos_diff_m": 0.0295,
+   "yaw_diff_deg": 0.0262,
+   "gt_diff": 1.7291145324707031
+  },
+  {
+   "id": "town12_cloudy_frame_000073",
+   "run": "town12_cloudy",
+   "idx": 73,
+   "source": "town12_cloudy_afterwarm18_a1",
+   "source_tick": 74,
+   "pos_diff_m": 0.0296,
+   "yaw_diff_deg": 0.0169,
+   "gt_diff": 1.762141227722168
+  },
+  {
+   "id": "town12_cloudy_frame_000076",
+   "run": "town12_cloudy",
+   "idx": 76,
+   "source": "town12_cloudy_afterwarm18_a1",
+   "source_tick": 77,
+   "pos_diff_m": 0.0296,
+   "yaw_diff_deg": 0.0076,
+   "gt_diff": 1.7839120626449585
+  },
+  {
+   "id": "town12_cloudy_frame_000079",
+   "run": "town12_cloudy",
+   "idx": 79,
+   "source": "town12_cloudy_afterwarm18_a1",
+   "source_tick": 80,
+   "pos_diff_m": 0.0296,
+   "yaw_diff_deg": 0.0001,
+   "gt_diff": 1.7696354389190674
+  },
+  {
+   "id": "town12_cloudy_frame_000082",
+   "run": "town12_cloudy",
+   "idx": 82,
+   "source": "town12_cloudy_afterwarm18_a1",
+   "source_tick": 83,
+   "pos_diff_m": 0.0296,
+   "yaw_diff_deg": 0.002,
+   "gt_diff": 1.9165393114089966
+  },
+  {
+   "id": "town12_cloudy_frame_000085",
+   "run": "town12_cloudy",
+   "idx": 85,
+   "source": "town12_cloudy_afterwarm18_a1",
+   "source_tick": 86,
+   "pos_diff_m": 0.0296,
+   "yaw_diff_deg": 0.0059,
+   "gt_diff": 1.9457234144210815
+  },
+  {
+   "id": "town12_cloudy_frame_000088",
+   "run": "town12_cloudy",
+   "idx": 88,
+   "source": "town12_cloudy_afterwarm18_a1",
+   "source_tick": 89,
+   "pos_diff_m": 0.0297,
+   "yaw_diff_deg": 0.009,
+   "gt_diff": 2.1303067207336426
+  },
+  {
+   "id": "town12_cloudy_frame_000091",
+   "run": "town12_cloudy",
+   "idx": 91,
+   "source": "town12_cloudy_afterwarm18_a1",
+   "source_tick": 92,
+   "pos_diff_m": 0.0295,
+   "yaw_diff_deg": 0.0112,
+   "gt_diff": 2.0780787467956543
+  },
+  {
+   "id": "town12_cloudy_frame_000094",
+   "run": "town12_cloudy",
+   "idx": 94,
+   "source": "town12_cloudy_afterwarm18_a1",
+   "source_tick": 95,
+   "pos_diff_m": 0.0296,
+   "yaw_diff_deg": 0.0133,
+   "gt_diff": 2.087656259536743
+  },
+  {
+   "id": "town12_cloudy_frame_000097",
+   "run": "town12_cloudy",
+   "idx": 97,
+   "source": "town12_cloudy_afterwarm18_a1",
+   "source_tick": 98,
+   "pos_diff_m": 0.03,
+   "yaw_diff_deg": 0.0155,
+   "gt_diff": 2.0302951335906982
+  },
+  {
+   "id": "town12_cloudy_frame_000100",
+   "run": "town12_cloudy",
+   "idx": 100,
+   "source": "town12_cloudy_afterwarm18_a1",
+   "source_tick": 101,
+   "pos_diff_m": 0.0299,
+   "yaw_diff_deg": 0.0177,
+   "gt_diff": 1.9179397821426392
+  },
+  {
+   "id": "town12_cloudy_frame_000103",
+   "run": "town12_cloudy",
+   "idx": 103,
+   "source": "town12_cloudy_afterwarm18_a1",
+   "source_tick": 104,
+   "pos_diff_m": 0.0297,
+   "yaw_diff_deg": 0.0179,
+   "gt_diff": 2.0124363899230957
+  },
+  {
+   "id": "town12_cloudy_frame_000106",
+   "run": "town12_cloudy",
+   "idx": 106,
+   "source": "town12_cloudy_afterwarm18_a1",
+   "source_tick": 107,
+   "pos_diff_m": 0.03,
+   "yaw_diff_deg": 0.0075,
+   "gt_diff": 2.084322929382324
+  },
+  {
+   "id": "town12_cloudy_frame_000109",
+   "run": "town12_cloudy",
+   "idx": 109,
+   "source": "town12_cloudy_afterwarm18_a1",
+   "source_tick": 110,
+   "pos_diff_m": 0.0298,
+   "yaw_diff_deg": 0.0044,
+   "gt_diff": 2.0623669624328613
+  },
+  {
+   "id": "town12_cloudy_frame_000112",
+   "run": "town12_cloudy",
+   "idx": 112,
+   "source": "town12_cloudy_afterwarm18_a1",
+   "source_tick": 113,
+   "pos_diff_m": 0.0297,
+   "yaw_diff_deg": 0.0163,
+   "gt_diff": 2.564392328262329
+  },
+  {
+   "id": "town12_cloudy_frame_000115",
+   "run": "town12_cloudy",
+   "idx": 115,
+   "source": "town12_cloudy_afterwarm18_a1",
+   "source_tick": 116,
+   "pos_diff_m": 0.0292,
+   "yaw_diff_deg": 0.0281,
+   "gt_diff": 3.7401390075683594
+  },
+  {
+   "id": "town12_cloudy_frame_000118",
+   "run": "town12_cloudy",
+   "idx": 118,
+   "source": "town12_cloudy_afterwarm18_a1",
+   "source_tick": 119,
+   "pos_diff_m": 0.0285,
+   "yaw_diff_deg": 0.03,
+   "gt_diff": 2.903813600540161
+  },
+  {
+   "id": "town12_cloudy_frame_000121",
+   "run": "town12_cloudy",
+   "idx": 121,
+   "source": "town12_cloudy_afterwarm18_a1",
+   "source_tick": 122,
+   "pos_diff_m": 0.0279,
+   "yaw_diff_deg": 0.0275,
+   "gt_diff": 1.7878124713897705
+  },
+  {
+   "id": "town12_cloudy_frame_000124",
+   "run": "town12_cloudy",
+   "idx": 124,
+   "source": "town12_cloudy_afterwarm18_a1",
+   "source_tick": 125,
+   "pos_diff_m": 0.0268,
+   "yaw_diff_deg": 0.0244,
+   "gt_diff": 1.8385937213897705
+  },
+  {
+   "id": "town12_cloudy_frame_000127",
+   "run": "town12_cloudy",
+   "idx": 127,
+   "source": "town12_cloudy_afterwarm18_a1",
+   "source_tick": 128,
+   "pos_diff_m": 0.0259,
+   "yaw_diff_deg": 0.0213,
+   "gt_diff": 1.855474591255188
+  },
+  {
+   "id": "town12_cloudy_frame_000130",
+   "run": "town12_cloudy",
+   "idx": 130,
+   "source": "town12_cloudy_afterwarm18_a1",
+   "source_tick": 131,
+   "pos_diff_m": 0.0249,
+   "yaw_diff_deg": 0.0182,
+   "gt_diff": 1.7448205947875977
+  },
+  {
+   "id": "town12_cloudy_frame_000133",
+   "run": "town12_cloudy",
+   "idx": 133,
+   "source": "town12_cloudy_afterwarm18_a1",
+   "source_tick": 134,
+   "pos_diff_m": 0.0249,
+   "yaw_diff_deg": 0.0151,
+   "gt_diff": 1.6833738088607788
+  },
+  {
+   "id": "town12_cloudy_frame_000136",
+   "run": "town12_cloudy",
+   "idx": 136,
+   "source": "town12_cloudy_afterwarm18_a1",
+   "source_tick": 137,
+   "pos_diff_m": 0.0243,
+   "yaw_diff_deg": 0.012,
+   "gt_diff": 1.7028414011001587
+  },
+  {
+   "id": "town12_cloudy_frame_000139",
+   "run": "town12_cloudy",
+   "idx": 139,
+   "source": "town12_cloudy_afterwarm18_a1",
+   "source_tick": 140,
+   "pos_diff_m": 0.0238,
+   "yaw_diff_deg": 0.009,
+   "gt_diff": 1.720729112625122
+  },
+  {
+   "id": "town12_cloudy_frame_000142",
+   "run": "town12_cloudy",
+   "idx": 142,
+   "source": "town12_cloudy_afterwarm18_a1",
+   "source_tick": 143,
+   "pos_diff_m": 0.0241,
+   "yaw_diff_deg": 0.0088,
+   "gt_diff": 1.6332175731658936
+  },
+  {
+   "id": "town12_cloudy_frame_000145",
+   "run": "town12_cloudy",
+   "idx": 145,
+   "source": "town12_cloudy_afterwarm18_a1",
+   "source_tick": 146,
+   "pos_diff_m": 0.024,
+   "yaw_diff_deg": 0.0269,
+   "gt_diff": 1.6750868558883667
+  },
+  {
+   "id": "town12_cloudy_frame_000148",
+   "run": "town12_cloudy",
+   "idx": 148,
+   "source": "town12_cloudy_afterwarm18_a1",
+   "source_tick": 149,
+   "pos_diff_m": 0.0236,
+   "yaw_diff_deg": 0.028,
+   "gt_diff": 1.7021064758300781
+  },
+  {
+   "id": "town12_cloudy_frame_000151",
+   "run": "town12_cloudy",
+   "idx": 151,
+   "source": "town12_cloudy_afterwarm18_a1",
+   "source_tick": 152,
+   "pos_diff_m": 0.0227,
+   "yaw_diff_deg": 0.024,
+   "gt_diff": 1.6844733953475952
+  },
+  {
+   "id": "town12_cloudy_frame_000154",
+   "run": "town12_cloudy",
+   "idx": 154,
+   "source": "town12_cloudy_afterwarm18_a1",
+   "source_tick": 155,
+   "pos_diff_m": 0.0219,
+   "yaw_diff_deg": 0.0031,
+   "gt_diff": 1.7339352369308472
+  },
+  {
+   "id": "town12_cloudy_frame_000157",
+   "run": "town12_cloudy",
+   "idx": 157,
+   "source": "town12_cloudy_afterwarm18_a1",
+   "source_tick": 158,
+   "pos_diff_m": 0.0216,
+   "yaw_diff_deg": 0.0098,
+   "gt_diff": 1.6646875143051147
+  },
+  {
+   "id": "town12_cloudy_frame_000160",
+   "run": "town12_cloudy",
+   "idx": 160,
+   "source": "town12_cloudy_afterwarm18_a1",
+   "source_tick": 161,
+   "pos_diff_m": 0.0213,
+   "yaw_diff_deg": 0.0121,
+   "gt_diff": 1.6988483667373657
+  },
+  {
+   "id": "town12_cloudy_frame_000163",
+   "run": "town12_cloudy",
+   "idx": 163,
+   "source": "town12_cloudy_afterwarm18_a1",
+   "source_tick": 164,
+   "pos_diff_m": 0.0208,
+   "yaw_diff_deg": 0.0131,
+   "gt_diff": 1.7060705423355103
+  },
+  {
+   "id": "town12_cloudy_frame_000166",
+   "run": "town12_cloudy",
+   "idx": 166,
+   "source": "town12_cloudy_afterwarm18_a1",
+   "source_tick": 167,
+   "pos_diff_m": 0.02,
+   "yaw_diff_deg": 0.014,
+   "gt_diff": 1.6764352321624756
+  },
+  {
+   "id": "town12_cloudy_frame_000169",
+   "run": "town12_cloudy",
+   "idx": 169,
+   "source": "town12_cloudy_afterwarm18_a1",
+   "source_tick": 170,
+   "pos_diff_m": 0.0192,
+   "yaw_diff_deg": 0.0149,
+   "gt_diff": 1.718483805656433
+  },
+  {
+   "id": "town12_cloudy_frame_000172",
+   "run": "town12_cloudy",
+   "idx": 172,
+   "source": "town12_cloudy_afterwarm18_a1",
+   "source_tick": 173,
+   "pos_diff_m": 0.0187,
+   "yaw_diff_deg": 0.0001,
+   "gt_diff": 1.640358805656433
+  },
+  {
+   "id": "town12_cloudy_frame_000175",
+   "run": "town12_cloudy",
+   "idx": 175,
+   "source": "town12_cloudy_afterwarm18_a1",
+   "source_tick": 176,
+   "pos_diff_m": 0.0183,
+   "yaw_diff_deg": 0.0179,
+   "gt_diff": 1.692638874053955
+  },
+  {
+   "id": "town12_cloudy_frame_000178",
+   "run": "town12_cloudy",
+   "idx": 178,
+   "source": "town12_cloudy_afterwarm18_a1",
+   "source_tick": 179,
+   "pos_diff_m": 0.0177,
+   "yaw_diff_deg": 0.0356,
+   "gt_diff": 1.8133796453475952
+  },
+  {
+   "id": "town12_cloudy_frame_000181",
+   "run": "town12_cloudy",
+   "idx": 181,
+   "source": "town12_cloudy_afterwarm18_a1",
+   "source_tick": 182,
+   "pos_diff_m": 0.017,
+   "yaw_diff_deg": 0.0229,
+   "gt_diff": 1.7838020324707031
+  },
+  {
+   "id": "town12_cloudy_frame_000184",
+   "run": "town12_cloudy",
+   "idx": 184,
+   "source": "town12_cloudy_afterwarm18_a1",
+   "source_tick": 185,
+   "pos_diff_m": 0.0164,
+   "yaw_diff_deg": 0.0044,
+   "gt_diff": 1.759826421737671
+  },
+  {
+   "id": "town12_cloudy_frame_000187",
+   "run": "town12_cloudy",
+   "idx": 187,
+   "source": "town12_cloudy_afterwarm18_a1",
+   "source_tick": 188,
+   "pos_diff_m": 0.0157,
+   "yaw_diff_deg": 0.0106,
+   "gt_diff": 1.8058390617370605
+  },
+  {
+   "id": "town12_cloudy_frame_000190",
+   "run": "town12_cloudy",
+   "idx": 190,
+   "source": "town12_cloudy_afterwarm18_a1",
+   "source_tick": 191,
+   "pos_diff_m": 0.0159,
+   "yaw_diff_deg": 0.0132,
+   "gt_diff": 1.7641724348068237
+  },
+  {
+   "id": "town12_cloudy_frame_000193",
+   "run": "town12_cloudy",
+   "idx": 193,
+   "source": "town12_cloudy_afterwarm18_a1",
+   "source_tick": 194,
+   "pos_diff_m": 0.0159,
+   "yaw_diff_deg": 0.0132,
+   "gt_diff": 1.8396759033203125
+  },
+  {
+   "id": "town12_cloudy_frame_000199",
+   "run": "town12_cloudy",
+   "idx": 199,
+   "source": "town12_cloudy_afterwarm18_a1",
+   "source_tick": 200,
+   "pos_diff_m": 0.0116,
+   "yaw_diff_deg": 0.0071,
+   "gt_diff": 1.7718344926834106
+  },
+  {
+   "id": "town15_clear_frame_000010",
+   "run": "town15_clear",
+   "idx": 10,
+   "source": "town15_warm23pre_a1",
+   "source_tick": -3,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 14.763425827026367
+  },
+  {
+   "id": "town15_clear_frame_000022",
+   "run": "town15_clear",
+   "idx": 22,
+   "source": "town15_warm23pre_a1",
+   "source_tick": 9,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 2.110792875289917
+  },
+  {
+   "id": "town15_clear_frame_000031",
+   "run": "town15_clear",
+   "idx": 31,
+   "source": "town15_warm23pre_a1",
+   "source_tick": 18,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.0481597185134888
+  },
+  {
+   "id": "town15_clear_frame_000037",
+   "run": "town15_clear",
+   "idx": 37,
+   "source": "town15_warm23pre_a1",
+   "source_tick": 24,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 0.9288078546524048
+  },
+  {
+   "id": "town15_clear_frame_000043",
+   "run": "town15_clear",
+   "idx": 43,
+   "source": "town15_warm23pre_a1",
+   "source_tick": 30,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 0.8208796381950378
+  },
+  {
+   "id": "town15_clear_frame_000049",
+   "run": "town15_clear",
+   "idx": 49,
+   "source": "town15_warm23pre_a1",
+   "source_tick": 36,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 0.7434953451156616
+  },
+  {
+   "id": "town15_clear_frame_000055",
+   "run": "town15_clear",
+   "idx": 55,
+   "source": "town15_warm23pre_a1",
+   "source_tick": 42,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 0.6865856647491455
+  },
+  {
+   "id": "town15_clear_frame_000061",
+   "run": "town15_clear",
+   "idx": 61,
+   "source": "town15_warm23pre_a1",
+   "source_tick": 48,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 0.7333043813705444
+  },
+  {
+   "id": "town15_clear_frame_000064",
+   "run": "town15_clear",
+   "idx": 64,
+   "source": "town15_warm23pre_a1",
+   "source_tick": 51,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 0.7769618034362793
+  },
+  {
+   "id": "town15_clear_frame_000067",
+   "run": "town15_clear",
+   "idx": 67,
+   "source": "town15_warm23pre_a1",
+   "source_tick": 54,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 0.8647164106369019
+  },
+  {
+   "id": "town15_clear_frame_000070",
+   "run": "town15_clear",
+   "idx": 70,
+   "source": "town15_warm23pre_a1",
+   "source_tick": 57,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 0.973530113697052
+  },
+  {
+   "id": "town15_clear_frame_000073",
+   "run": "town15_clear",
+   "idx": 73,
+   "source": "town15_warm23pre_a1",
+   "source_tick": 60,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.1461111307144165
+  },
+  {
+   "id": "town15_clear_frame_000076",
+   "run": "town15_clear",
+   "idx": 76,
+   "source": "town15_warm23pre_a1",
+   "source_tick": 63,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.4283159971237183
+  },
+  {
+   "id": "town15_clear_frame_000079",
+   "run": "town15_clear",
+   "idx": 79,
+   "source": "town15_warm23pre_a1",
+   "source_tick": 66,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 2.3994040489196777
+  },
+  {
+   "id": "town15_clear_frame_000082",
+   "run": "town15_clear",
+   "idx": 82,
+   "source": "town15_warm23pre_a1",
+   "source_tick": 69,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.7219213247299194
+  },
+  {
+   "id": "town15_clear_frame_000085",
+   "run": "town15_clear",
+   "idx": 85,
+   "source": "town15_warm23pre_a1",
+   "source_tick": 72,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 0.7366840243339539
+  },
+  {
+   "id": "town15_clear_frame_000088",
+   "run": "town15_clear",
+   "idx": 88,
+   "source": "town15_warm23pre_a1",
+   "source_tick": 75,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 0.7155439853668213
+  },
+  {
+   "id": "town15_clear_frame_000091",
+   "run": "town15_clear",
+   "idx": 91,
+   "source": "town15_warm23pre_a1",
+   "source_tick": 78,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 0.7476446628570557
+  },
+  {
+   "id": "town15_clear_frame_000094",
+   "run": "town15_clear",
+   "idx": 94,
+   "source": "town15_warm23pre_a1",
+   "source_tick": 81,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 0.754357635974884
+  },
+  {
+   "id": "town15_clear_frame_000097",
+   "run": "town15_clear",
+   "idx": 97,
+   "source": "town15_warm23pre_a1",
+   "source_tick": 84,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 0.7701851725578308
+  },
+  {
+   "id": "town15_clear_frame_000100",
+   "run": "town15_clear",
+   "idx": 100,
+   "source": "town15_warm23pre_a1",
+   "source_tick": 87,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 0.7835648059844971
+  },
+  {
+   "id": "town15_clear_frame_000103",
+   "run": "town15_clear",
+   "idx": 103,
+   "source": "town15_warm23pre_a1",
+   "source_tick": 90,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 0.7216377258300781
+  },
+  {
+   "id": "town15_clear_frame_000106",
+   "run": "town15_clear",
+   "idx": 106,
+   "source": "town15_warm23pre_a1",
+   "source_tick": 93,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 0.7003124952316284
+  },
+  {
+   "id": "town15_clear_frame_000109",
+   "run": "town15_clear",
+   "idx": 109,
+   "source": "town15_warm23pre_a1",
+   "source_tick": 96,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 0.6796932816505432
+  },
+  {
+   "id": "town15_clear_frame_000112",
+   "run": "town15_clear",
+   "idx": 112,
+   "source": "town15_warm23pre_a1",
+   "source_tick": 99,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 0.6985416412353516
+  },
+  {
+   "id": "town15_clear_frame_000115",
+   "run": "town15_clear",
+   "idx": 115,
+   "source": "town15_warm23pre_a1",
+   "source_tick": 102,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 0.8465104103088379
+  },
+  {
+   "id": "town15_clear_frame_000118",
+   "run": "town15_clear",
+   "idx": 118,
+   "source": "town15_warm23pre_a1",
+   "source_tick": 105,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 0.9003993272781372
+  },
+  {
+   "id": "town15_clear_frame_000121",
+   "run": "town15_clear",
+   "idx": 121,
+   "source": "town15_warm23pre_a1",
+   "source_tick": 108,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 0.8319791555404663
+  },
+  {
+   "id": "town15_clear_frame_000124",
+   "run": "town15_clear",
+   "idx": 124,
+   "source": "town15_warm23pre_a1",
+   "source_tick": 111,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.1410647630691528
+  },
+  {
+   "id": "town15_clear_frame_000127",
+   "run": "town15_clear",
+   "idx": 127,
+   "source": "town15_warm23pre_a1",
+   "source_tick": 114,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 0.9331308007240295
+  },
+  {
+   "id": "town15_clear_frame_000130",
+   "run": "town15_clear",
+   "idx": 130,
+   "source": "town15_warm23pre_a1",
+   "source_tick": 117,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 0.9393923878669739
+  },
+  {
+   "id": "town15_clear_frame_000133",
+   "run": "town15_clear",
+   "idx": 133,
+   "source": "town15_warm23pre_a1",
+   "source_tick": 120,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.0611516237258911
+  },
+  {
+   "id": "town15_clear_frame_000136",
+   "run": "town15_clear",
+   "idx": 136,
+   "source": "town15_warm23pre_a1",
+   "source_tick": 123,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.1822859048843384
+  },
+  {
+   "id": "town15_clear_frame_000139",
+   "run": "town15_clear",
+   "idx": 139,
+   "source": "town15_warm23pre_a1",
+   "source_tick": 126,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.51796293258667
+  },
+  {
+   "id": "town15_clear_frame_000142",
+   "run": "town15_clear",
+   "idx": 142,
+   "source": "town15_warm23pre_a1",
+   "source_tick": 129,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 2.0630555152893066
+  },
+  {
+   "id": "town15_clear_frame_000145",
+   "run": "town15_clear",
+   "idx": 145,
+   "source": "town15_warm23pre_a1",
+   "source_tick": 132,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 3.509230375289917
+  },
+  {
+   "id": "town15_clear_frame_000148",
+   "run": "town15_clear",
+   "idx": 148,
+   "source": "town15_warm23pre_a1",
+   "source_tick": 135,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 3.31317138671875
+  },
+  {
+   "id": "town15_clear_frame_000151",
+   "run": "town15_clear",
+   "idx": 151,
+   "source": "town15_warm23pre_a1",
+   "source_tick": 138,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.6661111116409302
+  },
+  {
+   "id": "town15_clear_frame_000154",
+   "run": "town15_clear",
+   "idx": 154,
+   "source": "town15_warm23pre_a1",
+   "source_tick": 141,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 0.9932581186294556
+  },
+  {
+   "id": "town15_clear_frame_000157",
+   "run": "town15_clear",
+   "idx": 157,
+   "source": "town15_warm23pre_a1",
+   "source_tick": 144,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 0.9026909470558167
+  },
+  {
+   "id": "town15_clear_frame_000160",
+   "run": "town15_clear",
+   "idx": 160,
+   "source": "town15_warm23pre_a1",
+   "source_tick": 147,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 0.8632870316505432
+  },
+  {
+   "id": "town15_clear_frame_000163",
+   "run": "town15_clear",
+   "idx": 163,
+   "source": "town15_warm23pre_a1",
+   "source_tick": 150,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 0.8345949053764343
+  },
+  {
+   "id": "town15_clear_frame_000166",
+   "run": "town15_clear",
+   "idx": 166,
+   "source": "town15_warm23pre_a1",
+   "source_tick": 153,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 0.8121007084846497
+  },
+  {
+   "id": "town15_clear_frame_000169",
+   "run": "town15_clear",
+   "idx": 169,
+   "source": "town15_warm23pre_a1",
+   "source_tick": 156,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 0.795879602432251
+  },
+  {
+   "id": "town15_clear_frame_000172",
+   "run": "town15_clear",
+   "idx": 172,
+   "source": "town15_warm23pre_a1",
+   "source_tick": 159,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 0.7166029810905457
+  },
+  {
+   "id": "town15_clear_frame_000175",
+   "run": "town15_clear",
+   "idx": 175,
+   "source": "town15_warm23pre_a1",
+   "source_tick": 162,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 0.7380613684654236
+  },
+  {
+   "id": "town15_clear_frame_000178",
+   "run": "town15_clear",
+   "idx": 178,
+   "source": "town15_warm23pre_a1",
+   "source_tick": 165,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 0.7294907569885254
+  },
+  {
+   "id": "town15_clear_frame_000181",
+   "run": "town15_clear",
+   "idx": 181,
+   "source": "town15_warm23pre_a1",
+   "source_tick": 168,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 0.7142361402511597
+  },
+  {
+   "id": "town15_clear_frame_000184",
+   "run": "town15_clear",
+   "idx": 184,
+   "source": "town15_warm23pre_a1",
+   "source_tick": 171,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 0.6745544075965881
+  },
+  {
+   "id": "town15_clear_frame_000187",
+   "run": "town15_clear",
+   "idx": 187,
+   "source": "town15_warm23pre_a1",
+   "source_tick": 174,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 0.6257349252700806
+  },
+  {
+   "id": "town15_clear_frame_000190",
+   "run": "town15_clear",
+   "idx": 190,
+   "source": "town15_warm23pre_a1",
+   "source_tick": 177,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 0.5974189639091492
+  },
+  {
+   "id": "town15_clear_frame_000193",
+   "run": "town15_clear",
+   "idx": 193,
+   "source": "town15_warm23pre_a1",
+   "source_tick": 180,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 0.6046122908592224
+  },
+  {
+   "id": "town15_clear_frame_000196",
+   "run": "town15_clear",
+   "idx": 196,
+   "source": "town15_warm23pre_a1",
+   "source_tick": 183,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 0.6057928204536438
+  },
+  {
+   "id": "town15_clear_frame_000199",
+   "run": "town15_clear",
+   "idx": 199,
+   "source": "town15_warm23pre_a1",
+   "source_tick": 186,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 0.5962963104248047
+  },
+  {
+   "id": "town15_clear_frame_000202",
+   "run": "town15_clear",
+   "idx": 202,
+   "source": "town15_warm23pre_a1",
+   "source_tick": 189,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 0.6280034780502319
+  },
+  {
+   "id": "town15_clear_frame_000205",
+   "run": "town15_clear",
+   "idx": 205,
+   "source": "town15_warm23pre_a1",
+   "source_tick": 192,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 0.6439756751060486
+  },
+  {
+   "id": "town15_clear_frame_000208",
+   "run": "town15_clear",
+   "idx": 208,
+   "source": "town15_warm23pre_a1",
+   "source_tick": 195,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 0.6154224276542664
+  },
+  {
+   "id": "town15_clear_frame_000211",
+   "run": "town15_clear",
+   "idx": 211,
+   "source": "town15_warm23pre_a1",
+   "source_tick": 198,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 0.6269618272781372
+  },
+  {
+   "id": "town15_clear_frame_000214",
+   "run": "town15_clear",
+   "idx": 214,
+   "source": "town15_warm23pre_a1",
+   "source_tick": 201,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 0.6762962937355042
+  },
+  {
+   "id": "town15_clear_frame_000217",
+   "run": "town15_clear",
+   "idx": 217,
+   "source": "town15_warm23pre_a1",
+   "source_tick": 204,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 0.761753499507904
+  },
+  {
+   "id": "town15_clear_frame_000220",
+   "run": "town15_clear",
+   "idx": 220,
+   "source": "town15_warm23pre_a1",
+   "source_tick": 207,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 0.7515740990638733
+  },
+  {
+   "id": "town15_clear_frame_000223",
+   "run": "town15_clear",
+   "idx": 223,
+   "source": "town15_warm23pre_a1",
+   "source_tick": 210,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 0.6852893233299255
+  },
+  {
+   "id": "town15_clear_frame_000226",
+   "run": "town15_clear",
+   "idx": 226,
+   "source": "town15_warm23pre_a1",
+   "source_tick": 213,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 0.6936284899711609
+  },
+  {
+   "id": "town15_clear_frame_000229",
+   "run": "town15_clear",
+   "idx": 229,
+   "source": "town15_warm23pre_a1",
+   "source_tick": 216,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 0.6707581281661987
+  },
+  {
+   "id": "town15_clear_frame_000232",
+   "run": "town15_clear",
+   "idx": 232,
+   "source": "town15_warm23pre_a1",
+   "source_tick": 219,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 0.6583043932914734
+  },
+  {
+   "id": "town15_clear_frame_000235",
+   "run": "town15_clear",
+   "idx": 235,
+   "source": "town15_warm23pre_a1",
+   "source_tick": 222,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 0.7091840505599976
+  },
+  {
+   "id": "town15_clear_frame_000238",
+   "run": "town15_clear",
+   "idx": 238,
+   "source": "town15_warm23pre_a1",
+   "source_tick": 225,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 0.7498379349708557
+  },
+  {
+   "id": "town15_clear_frame_000241",
+   "run": "town15_clear",
+   "idx": 241,
+   "source": "town15_warm23pre_a1",
+   "source_tick": 228,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 0.7352372407913208
+  },
+  {
+   "id": "town15_clear_frame_000244",
+   "run": "town15_clear",
+   "idx": 244,
+   "source": "town15_warm23pre_a1",
+   "source_tick": 231,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 0.6871353983879089
+  },
+  {
+   "id": "town15_clear_frame_000247",
+   "run": "town15_clear",
+   "idx": 247,
+   "source": "town15_warm23pre_a1",
+   "source_tick": 234,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 0.6974478960037231
+  },
+  {
+   "id": "town10_rain_frame_000010",
+   "run": "town10_rain",
+   "idx": 10,
+   "source": "d-depth-data",
+   "source_tick": 10,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 2.128657341003418
+  },
+  {
+   "id": "town10_rain_frame_000013",
+   "run": "town10_rain",
+   "idx": 13,
+   "source": "d-depth-data",
+   "source_tick": 13,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 2.0790393352508545
+  },
+  {
+   "id": "town10_rain_frame_000016",
+   "run": "town10_rain",
+   "idx": 16,
+   "source": "d-depth-data",
+   "source_tick": 16,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.9726736545562744
+  },
+  {
+   "id": "town10_rain_frame_000019",
+   "run": "town10_rain",
+   "idx": 19,
+   "source": "d-depth-data",
+   "source_tick": 19,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.98239004611969
+  },
+  {
+   "id": "town10_rain_frame_000022",
+   "run": "town10_rain",
+   "idx": 22,
+   "source": "d-depth-data",
+   "source_tick": 22,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.9158217906951904
+  },
+  {
+   "id": "town10_rain_frame_000025",
+   "run": "town10_rain",
+   "idx": 25,
+   "source": "d-depth-data",
+   "source_tick": 25,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.8818750381469727
+  },
+  {
+   "id": "town10_rain_frame_000028",
+   "run": "town10_rain",
+   "idx": 28,
+   "source": "d-depth-data",
+   "source_tick": 28,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.9101736545562744
+  },
+  {
+   "id": "town10_rain_frame_000031",
+   "run": "town10_rain",
+   "idx": 31,
+   "source": "d-depth-data",
+   "source_tick": 31,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.8817418813705444
+  },
+  {
+   "id": "town10_rain_frame_000034",
+   "run": "town10_rain",
+   "idx": 34,
+   "source": "d-depth-data",
+   "source_tick": 34,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.8092303276062012
+  },
+  {
+   "id": "town10_rain_frame_000037",
+   "run": "town10_rain",
+   "idx": 37,
+   "source": "d-depth-data",
+   "source_tick": 37,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.9340219497680664
+  },
+  {
+   "id": "town10_rain_frame_000040",
+   "run": "town10_rain",
+   "idx": 40,
+   "source": "d-depth-data",
+   "source_tick": 40,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.9068750143051147
+  },
+  {
+   "id": "town10_rain_frame_000043",
+   "run": "town10_rain",
+   "idx": 43,
+   "source": "d-depth-data",
+   "source_tick": 43,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.8422106504440308
+  },
+  {
+   "id": "town10_rain_frame_000046",
+   "run": "town10_rain",
+   "idx": 46,
+   "source": "d-depth-data",
+   "source_tick": 46,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.8018171787261963
+  },
+  {
+   "id": "town10_rain_frame_000049",
+   "run": "town10_rain",
+   "idx": 49,
+   "source": "d-depth-data",
+   "source_tick": 49,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.8175289630889893
+  },
+  {
+   "id": "town10_rain_frame_000052",
+   "run": "town10_rain",
+   "idx": 52,
+   "source": "d-depth-data",
+   "source_tick": 52,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.7775578498840332
+  },
+  {
+   "id": "town10_rain_frame_000055",
+   "run": "town10_rain",
+   "idx": 55,
+   "source": "d-depth-data",
+   "source_tick": 55,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.764809012413025
+  },
+  {
+   "id": "town10_rain_frame_000058",
+   "run": "town10_rain",
+   "idx": 58,
+   "source": "d-depth-data",
+   "source_tick": 58,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.6642650365829468
+  },
+  {
+   "id": "town10_rain_frame_000061",
+   "run": "town10_rain",
+   "idx": 61,
+   "source": "d-depth-data",
+   "source_tick": 61,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.5828588008880615
+  },
+  {
+   "id": "town10_rain_frame_000064",
+   "run": "town10_rain",
+   "idx": 64,
+   "source": "d-depth-data",
+   "source_tick": 64,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.5146816968917847
+  },
+  {
+   "id": "town10_rain_frame_000067",
+   "run": "town10_rain",
+   "idx": 67,
+   "source": "d-depth-data",
+   "source_tick": 67,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.5157002210617065
+  },
+  {
+   "id": "town10_rain_frame_000070",
+   "run": "town10_rain",
+   "idx": 70,
+   "source": "d-depth-data",
+   "source_tick": 70,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.533414363861084
+  },
+  {
+   "id": "town10_rain_frame_000073",
+   "run": "town10_rain",
+   "idx": 73,
+   "source": "d-depth-data",
+   "source_tick": 73,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.5586515665054321
+  },
+  {
+   "id": "town10_rain_frame_000076",
+   "run": "town10_rain",
+   "idx": 76,
+   "source": "d-depth-data",
+   "source_tick": 76,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.6035012006759644
+  },
+  {
+   "id": "town10_rain_frame_000079",
+   "run": "town10_rain",
+   "idx": 79,
+   "source": "d-depth-data",
+   "source_tick": 79,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.622922420501709
+  },
+  {
+   "id": "town10_rain_frame_000082",
+   "run": "town10_rain",
+   "idx": 82,
+   "source": "d-depth-data",
+   "source_tick": 82,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.6184663772583008
+  },
+  {
+   "id": "town10_rain_frame_000085",
+   "run": "town10_rain",
+   "idx": 85,
+   "source": "d-depth-data",
+   "source_tick": 85,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.5837326049804688
+  },
+  {
+   "id": "town10_rain_frame_000088",
+   "run": "town10_rain",
+   "idx": 88,
+   "source": "d-depth-data",
+   "source_tick": 88,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.5836342573165894
+  },
+  {
+   "id": "town10_rain_frame_000091",
+   "run": "town10_rain",
+   "idx": 91,
+   "source": "d-depth-data",
+   "source_tick": 91,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.5650752782821655
+  },
+  {
+   "id": "town10_rain_frame_000094",
+   "run": "town10_rain",
+   "idx": 94,
+   "source": "d-depth-data",
+   "source_tick": 94,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.5660532712936401
+  },
+  {
+   "id": "town10_rain_frame_000097",
+   "run": "town10_rain",
+   "idx": 97,
+   "source": "d-depth-data",
+   "source_tick": 97,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.548049807548523
+  },
+  {
+   "id": "town10_rain_frame_000100",
+   "run": "town10_rain",
+   "idx": 100,
+   "source": "d-depth-data",
+   "source_tick": 100,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.515538215637207
+  },
+  {
+   "id": "town10_rain_frame_000103",
+   "run": "town10_rain",
+   "idx": 103,
+   "source": "d-depth-data",
+   "source_tick": 103,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.5277372598648071
+  },
+  {
+   "id": "town10_rain_frame_000106",
+   "run": "town10_rain",
+   "idx": 106,
+   "source": "d-depth-data",
+   "source_tick": 106,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.5490798950195312
+  },
+  {
+   "id": "town10_rain_frame_000109",
+   "run": "town10_rain",
+   "idx": 109,
+   "source": "d-depth-data",
+   "source_tick": 109,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.571238398551941
+  },
+  {
+   "id": "town10_rain_frame_000112",
+   "run": "town10_rain",
+   "idx": 112,
+   "source": "d-depth-data",
+   "source_tick": 112,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.5832523107528687
+  },
+  {
+   "id": "town10_rain_frame_000115",
+   "run": "town10_rain",
+   "idx": 115,
+   "source": "d-depth-data",
+   "source_tick": 115,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.544866919517517
+  },
+  {
+   "id": "town10_rain_frame_000118",
+   "run": "town10_rain",
+   "idx": 118,
+   "source": "d-depth-data",
+   "source_tick": 118,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.5457812547683716
+  },
+  {
+   "id": "town10_rain_frame_000121",
+   "run": "town10_rain",
+   "idx": 121,
+   "source": "d-depth-data",
+   "source_tick": 121,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.5762383937835693
+  },
+  {
+   "id": "town10_rain_frame_000124",
+   "run": "town10_rain",
+   "idx": 124,
+   "source": "d-depth-data",
+   "source_tick": 124,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.574305534362793
+  },
+  {
+   "id": "town10_rain_frame_000127",
+   "run": "town10_rain",
+   "idx": 127,
+   "source": "d-depth-data",
+   "source_tick": 127,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.6152199506759644
+  },
+  {
+   "id": "town10_rain_frame_000130",
+   "run": "town10_rain",
+   "idx": 130,
+   "source": "d-depth-data",
+   "source_tick": 130,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.6311689615249634
+  },
+  {
+   "id": "town10_rain_frame_000133",
+   "run": "town10_rain",
+   "idx": 133,
+   "source": "d-depth-data",
+   "source_tick": 133,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.739600658416748
+  },
+  {
+   "id": "town10_rain_frame_000136",
+   "run": "town10_rain",
+   "idx": 136,
+   "source": "d-depth-data",
+   "source_tick": 136,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.793119192123413
+  },
+  {
+   "id": "town10_rain_frame_000139",
+   "run": "town10_rain",
+   "idx": 139,
+   "source": "d-depth-data",
+   "source_tick": 139,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.8172048330307007
+  },
+  {
+   "id": "town10_rain_frame_000142",
+   "run": "town10_rain",
+   "idx": 142,
+   "source": "d-depth-data",
+   "source_tick": 142,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.8327951431274414
+  },
+  {
+   "id": "town10_rain_frame_000148",
+   "run": "town10_rain",
+   "idx": 148,
+   "source": "d-depth-data",
+   "source_tick": 148,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 2.112870454788208
+  },
+  {
+   "id": "town10_rain_frame_000154",
+   "run": "town10_rain",
+   "idx": 154,
+   "source": "d-depth-data",
+   "source_tick": 154,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 2.403437614440918
+  },
+  {
+   "id": "town10_disp_frame_000000",
+   "run": "town10_disp",
+   "idx": 0,
+   "source": "d-depth-data",
+   "source_tick": 0,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.7830324172973633
+  },
+  {
+   "id": "town10_disp_frame_000001",
+   "run": "town10_disp",
+   "idx": 1,
+   "source": "d-depth-data",
+   "source_tick": 1,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.8096179962158203
+  },
+  {
+   "id": "town10_disp_frame_000002",
+   "run": "town10_disp",
+   "idx": 2,
+   "source": "d-depth-data",
+   "source_tick": 2,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.8290740251541138
+  },
+  {
+   "id": "town10_disp_frame_000003",
+   "run": "town10_disp",
+   "idx": 3,
+   "source": "d-depth-data",
+   "source_tick": 3,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.816643476486206
+  },
+  {
+   "id": "town10_disp_frame_000004",
+   "run": "town10_disp",
+   "idx": 4,
+   "source": "d-depth-data",
+   "source_tick": 4,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.8187962770462036
+  },
+  {
+   "id": "town10_disp_frame_000005",
+   "run": "town10_disp",
+   "idx": 5,
+   "source": "d-depth-data",
+   "source_tick": 5,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.844328761100769
+  },
+  {
+   "id": "town10_disp_frame_000006",
+   "run": "town10_disp",
+   "idx": 6,
+   "source": "d-depth-data",
+   "source_tick": 6,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.8466261625289917
+  },
+  {
+   "id": "town10_disp_frame_000007",
+   "run": "town10_disp",
+   "idx": 7,
+   "source": "d-depth-data",
+   "source_tick": 7,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.835028886795044
+  },
+  {
+   "id": "town10_disp_frame_000008",
+   "run": "town10_disp",
+   "idx": 8,
+   "source": "d-depth-data",
+   "source_tick": 8,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.822962999343872
+  },
+  {
+   "id": "town10_disp_frame_000009",
+   "run": "town10_disp",
+   "idx": 9,
+   "source": "d-depth-data",
+   "source_tick": 9,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.8047627210617065
+  },
+  {
+   "id": "town10_disp_frame_000010",
+   "run": "town10_disp",
+   "idx": 10,
+   "source": "d-depth-data",
+   "source_tick": 10,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.7907522916793823
+  },
+  {
+   "id": "town10_disp_frame_000011",
+   "run": "town10_disp",
+   "idx": 11,
+   "source": "d-depth-data",
+   "source_tick": 11,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.7868634462356567
+  },
+  {
+   "id": "town10_disp_frame_000012",
+   "run": "town10_disp",
+   "idx": 12,
+   "source": "d-depth-data",
+   "source_tick": 12,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.785758137702942
+  },
+  {
+   "id": "town10_disp_frame_000013",
+   "run": "town10_disp",
+   "idx": 13,
+   "source": "d-depth-data",
+   "source_tick": 13,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.796545147895813
+  },
+  {
+   "id": "town10_disp_frame_000014",
+   "run": "town10_disp",
+   "idx": 14,
+   "source": "d-depth-data",
+   "source_tick": 14,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.7996759414672852
+  },
+  {
+   "id": "town10_disp_frame_000015",
+   "run": "town10_disp",
+   "idx": 15,
+   "source": "d-depth-data",
+   "source_tick": 15,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.8072048425674438
+  },
+  {
+   "id": "town10_disp_frame_000016",
+   "run": "town10_disp",
+   "idx": 16,
+   "source": "d-depth-data",
+   "source_tick": 16,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.8006654977798462
+  },
+  {
+   "id": "town10_disp_frame_000017",
+   "run": "town10_disp",
+   "idx": 17,
+   "source": "d-depth-data",
+   "source_tick": 17,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.830792784690857
+  },
+  {
+   "id": "town10_disp_frame_000018",
+   "run": "town10_disp",
+   "idx": 18,
+   "source": "d-depth-data",
+   "source_tick": 18,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.8416898250579834
+  },
+  {
+   "id": "town10_disp_frame_000019",
+   "run": "town10_disp",
+   "idx": 19,
+   "source": "d-depth-data",
+   "source_tick": 19,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.865844964981079
+  },
+  {
+   "id": "town10_disp_frame_000020",
+   "run": "town10_disp",
+   "idx": 20,
+   "source": "d-depth-data",
+   "source_tick": 20,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.870827555656433
+  },
+  {
+   "id": "town10_disp_frame_000021",
+   "run": "town10_disp",
+   "idx": 21,
+   "source": "d-depth-data",
+   "source_tick": 21,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.883807897567749
+  },
+  {
+   "id": "town10_disp_frame_000022",
+   "run": "town10_disp",
+   "idx": 22,
+   "source": "d-depth-data",
+   "source_tick": 22,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.9062962532043457
+  },
+  {
+   "id": "town10_disp_frame_000023",
+   "run": "town10_disp",
+   "idx": 23,
+   "source": "d-depth-data",
+   "source_tick": 23,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.9090856313705444
+  },
+  {
+   "id": "town10_disp_frame_000024",
+   "run": "town10_disp",
+   "idx": 24,
+   "source": "d-depth-data",
+   "source_tick": 24,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.9192593097686768
+  },
+  {
+   "id": "town10_disp_frame_000025",
+   "run": "town10_disp",
+   "idx": 25,
+   "source": "d-depth-data",
+   "source_tick": 25,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.9218171834945679
+  },
+  {
+   "id": "town10_disp_frame_000026",
+   "run": "town10_disp",
+   "idx": 26,
+   "source": "d-depth-data",
+   "source_tick": 26,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.9103703498840332
+  },
+  {
+   "id": "town10_disp_frame_000027",
+   "run": "town10_disp",
+   "idx": 27,
+   "source": "d-depth-data",
+   "source_tick": 27,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.9140162467956543
+  },
+  {
+   "id": "town10_disp_frame_000028",
+   "run": "town10_disp",
+   "idx": 28,
+   "source": "d-depth-data",
+   "source_tick": 28,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.8937557935714722
+  },
+  {
+   "id": "town10_disp_frame_000029",
+   "run": "town10_disp",
+   "idx": 29,
+   "source": "d-depth-data",
+   "source_tick": 29,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.8851852416992188
+  },
+  {
+   "id": "town10_disp_frame_000030",
+   "run": "town10_disp",
+   "idx": 30,
+   "source": "d-depth-data",
+   "source_tick": 30,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.8785358667373657
+  },
+  {
+   "id": "town10_disp_frame_000031",
+   "run": "town10_disp",
+   "idx": 31,
+   "source": "d-depth-data",
+   "source_tick": 31,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.8453240394592285
+  },
+  {
+   "id": "town10_disp_frame_000032",
+   "run": "town10_disp",
+   "idx": 32,
+   "source": "d-depth-data",
+   "source_tick": 32,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.8194849491119385
+  },
+  {
+   "id": "town10_disp_frame_000033",
+   "run": "town10_disp",
+   "idx": 33,
+   "source": "d-depth-data",
+   "source_tick": 33,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.8051562309265137
+  },
+  {
+   "id": "town10_disp_frame_000034",
+   "run": "town10_disp",
+   "idx": 34,
+   "source": "d-depth-data",
+   "source_tick": 34,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.7967939376831055
+  },
+  {
+   "id": "town10_disp_frame_000035",
+   "run": "town10_disp",
+   "idx": 35,
+   "source": "d-depth-data",
+   "source_tick": 35,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.7668750286102295
+  },
+  {
+   "id": "town10_disp_frame_000036",
+   "run": "town10_disp",
+   "idx": 36,
+   "source": "d-depth-data",
+   "source_tick": 36,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.7294907569885254
+  },
+  {
+   "id": "town10_disp_frame_000037",
+   "run": "town10_disp",
+   "idx": 37,
+   "source": "d-depth-data",
+   "source_tick": 37,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.7196412086486816
+  },
+  {
+   "id": "town10_disp_frame_000038",
+   "run": "town10_disp",
+   "idx": 38,
+   "source": "d-depth-data",
+   "source_tick": 38,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.6977083683013916
+  },
+  {
+   "id": "town10_disp_frame_000039",
+   "run": "town10_disp",
+   "idx": 39,
+   "source": "d-depth-data",
+   "source_tick": 39,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.6891725063323975
+  },
+  {
+   "id": "town10_disp_frame_000040",
+   "run": "town10_disp",
+   "idx": 40,
+   "source": "d-depth-data",
+   "source_tick": 40,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.670619249343872
+  },
+  {
+   "id": "town10_disp_frame_000041",
+   "run": "town10_disp",
+   "idx": 41,
+   "source": "d-depth-data",
+   "source_tick": 41,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.6500983238220215
+  },
+  {
+   "id": "town10_disp_frame_000042",
+   "run": "town10_disp",
+   "idx": 42,
+   "source": "d-depth-data",
+   "source_tick": 42,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.62733793258667
+  },
+  {
+   "id": "town10_disp_frame_000043",
+   "run": "town10_disp",
+   "idx": 43,
+   "source": "d-depth-data",
+   "source_tick": 43,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.620856523513794
+  },
+  {
+   "id": "town10_disp_frame_000044",
+   "run": "town10_disp",
+   "idx": 44,
+   "source": "d-depth-data",
+   "source_tick": 44,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.618512749671936
+  },
+  {
+   "id": "town10_disp_frame_000045",
+   "run": "town10_disp",
+   "idx": 45,
+   "source": "d-depth-data",
+   "source_tick": 45,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.6437963247299194
+  },
+  {
+   "id": "town10_disp_frame_000046",
+   "run": "town10_disp",
+   "idx": 46,
+   "source": "d-depth-data",
+   "source_tick": 46,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.6463541984558105
+  },
+  {
+   "id": "town10_disp_frame_000047",
+   "run": "town10_disp",
+   "idx": 47,
+   "source": "d-depth-data",
+   "source_tick": 47,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.6278471946716309
+  },
+  {
+   "id": "town10_disp_frame_000048",
+   "run": "town10_disp",
+   "idx": 48,
+   "source": "d-depth-data",
+   "source_tick": 48,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.6369733810424805
+  },
+  {
+   "id": "town10_disp_frame_000049",
+   "run": "town10_disp",
+   "idx": 49,
+   "source": "d-depth-data",
+   "source_tick": 49,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.6467766761779785
+  },
+  {
+   "id": "town10_disp_frame_000050",
+   "run": "town10_disp",
+   "idx": 50,
+   "source": "d-depth-data",
+   "source_tick": 50,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.6359606981277466
+  },
+  {
+   "id": "town10_disp_frame_000051",
+   "run": "town10_disp",
+   "idx": 51,
+   "source": "d-depth-data",
+   "source_tick": 51,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.631637692451477
+  },
+  {
+   "id": "town10_disp_frame_000052",
+   "run": "town10_disp",
+   "idx": 52,
+   "source": "d-depth-data",
+   "source_tick": 52,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.643269658088684
+  },
+  {
+   "id": "town10_disp_frame_000053",
+   "run": "town10_disp",
+   "idx": 53,
+   "source": "d-depth-data",
+   "source_tick": 53,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.6824305057525635
+  },
+  {
+   "id": "town10_disp_frame_000054",
+   "run": "town10_disp",
+   "idx": 54,
+   "source": "d-depth-data",
+   "source_tick": 54,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.6836920976638794
+  },
+  {
+   "id": "town10_disp_frame_000055",
+   "run": "town10_disp",
+   "idx": 55,
+   "source": "d-depth-data",
+   "source_tick": 55,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.697737216949463
+  },
+  {
+   "id": "town10_disp_frame_000056",
+   "run": "town10_disp",
+   "idx": 56,
+   "source": "d-depth-data",
+   "source_tick": 56,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.716261625289917
+  },
+  {
+   "id": "town10_disp_frame_000057",
+   "run": "town10_disp",
+   "idx": 57,
+   "source": "d-depth-data",
+   "source_tick": 57,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.711927056312561
+  },
+  {
+   "id": "town10_disp_frame_000058",
+   "run": "town10_disp",
+   "idx": 58,
+   "source": "d-depth-data",
+   "source_tick": 58,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.737465262413025
+  },
+  {
+   "id": "town10_disp_frame_000059",
+   "run": "town10_disp",
+   "idx": 59,
+   "source": "d-depth-data",
+   "source_tick": 59,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.7502546310424805
+  },
+  {
+   "id": "town10_disp_frame_000060",
+   "run": "town10_disp",
+   "idx": 60,
+   "source": "d-depth-data",
+   "source_tick": 60,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.752500057220459
+  },
+  {
+   "id": "town10_disp_frame_000061",
+   "run": "town10_disp",
+   "idx": 61,
+   "source": "d-depth-data",
+   "source_tick": 61,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.7657870054244995
+  },
+  {
+   "id": "town10_disp_frame_000062",
+   "run": "town10_disp",
+   "idx": 62,
+   "source": "d-depth-data",
+   "source_tick": 62,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.7501968145370483
+  },
+  {
+   "id": "town10_disp_frame_000063",
+   "run": "town10_disp",
+   "idx": 63,
+   "source": "d-depth-data",
+   "source_tick": 63,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.7638484239578247
+  },
+  {
+   "id": "town10_disp_frame_000064",
+   "run": "town10_disp",
+   "idx": 64,
+   "source": "d-depth-data",
+   "source_tick": 64,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.7982754707336426
+  },
+  {
+   "id": "town10_disp_frame_000065",
+   "run": "town10_disp",
+   "idx": 65,
+   "source": "d-depth-data",
+   "source_tick": 65,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.8206828832626343
+  },
+  {
+   "id": "town10_disp_frame_000066",
+   "run": "town10_disp",
+   "idx": 66,
+   "source": "d-depth-data",
+   "source_tick": 66,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.8342071771621704
+  },
+  {
+   "id": "town10_disp_frame_000067",
+   "run": "town10_disp",
+   "idx": 67,
+   "source": "d-depth-data",
+   "source_tick": 67,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.848651647567749
+  },
+  {
+   "id": "town10_disp_frame_000068",
+   "run": "town10_disp",
+   "idx": 68,
+   "source": "d-depth-data",
+   "source_tick": 68,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.8678646087646484
+  },
+  {
+   "id": "town10_disp_frame_000069",
+   "run": "town10_disp",
+   "idx": 69,
+   "source": "d-depth-data",
+   "source_tick": 69,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.8864063024520874
+  },
+  {
+   "id": "town10_disp_frame_000070",
+   "run": "town10_disp",
+   "idx": 70,
+   "source": "d-depth-data",
+   "source_tick": 70,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.9019097089767456
+  },
+  {
+   "id": "town10_disp_frame_000071",
+   "run": "town10_disp",
+   "idx": 71,
+   "source": "d-depth-data",
+   "source_tick": 71,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.9025057554244995
+  },
+  {
+   "id": "town10_disp_frame_000072",
+   "run": "town10_disp",
+   "idx": 72,
+   "source": "d-depth-data",
+   "source_tick": 72,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.9235763549804688
+  },
+  {
+   "id": "town10_disp_frame_000073",
+   "run": "town10_disp",
+   "idx": 73,
+   "source": "d-depth-data",
+   "source_tick": 73,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.9268691539764404
+  },
+  {
+   "id": "town10_disp_frame_000074",
+   "run": "town10_disp",
+   "idx": 74,
+   "source": "d-depth-data",
+   "source_tick": 74,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.9145312309265137
+  },
+  {
+   "id": "town10_disp_frame_000075",
+   "run": "town10_disp",
+   "idx": 75,
+   "source": "d-depth-data",
+   "source_tick": 75,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.9149421453475952
+  },
+  {
+   "id": "town10_disp_frame_000076",
+   "run": "town10_disp",
+   "idx": 76,
+   "source": "d-depth-data",
+   "source_tick": 76,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.8864235877990723
+  },
+  {
+   "id": "town10_disp_frame_000077",
+   "run": "town10_disp",
+   "idx": 77,
+   "source": "d-depth-data",
+   "source_tick": 77,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.8969964981079102
+  },
+  {
+   "id": "town10_disp_frame_000078",
+   "run": "town10_disp",
+   "idx": 78,
+   "source": "d-depth-data",
+   "source_tick": 78,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.901857614517212
+  },
+  {
+   "id": "town10_disp_frame_000079",
+   "run": "town10_disp",
+   "idx": 79,
+   "source": "d-depth-data",
+   "source_tick": 79,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.92927086353302
+  },
+  {
+   "id": "town10_disp_frame_000080",
+   "run": "town10_disp",
+   "idx": 80,
+   "source": "d-depth-data",
+   "source_tick": 80,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.92776620388031
+  },
+  {
+   "id": "town10_disp_frame_000081",
+   "run": "town10_disp",
+   "idx": 81,
+   "source": "d-depth-data",
+   "source_tick": 81,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.9421470165252686
+  },
+  {
+   "id": "town10_disp_frame_000082",
+   "run": "town10_disp",
+   "idx": 82,
+   "source": "d-depth-data",
+   "source_tick": 82,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.955619215965271
+  },
+  {
+   "id": "town10_disp_frame_000083",
+   "run": "town10_disp",
+   "idx": 83,
+   "source": "d-depth-data",
+   "source_tick": 83,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.9548958539962769
+  },
+  {
+   "id": "town10_disp_frame_000084",
+   "run": "town10_disp",
+   "idx": 84,
+   "source": "d-depth-data",
+   "source_tick": 84,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.9507522583007812
+  },
+  {
+   "id": "town10_disp_frame_000085",
+   "run": "town10_disp",
+   "idx": 85,
+   "source": "d-depth-data",
+   "source_tick": 85,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.968153953552246
+  },
+  {
+   "id": "town10_disp_frame_000086",
+   "run": "town10_disp",
+   "idx": 86,
+   "source": "d-depth-data",
+   "source_tick": 86,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.955769658088684
+  },
+  {
+   "id": "town10_disp_frame_000087",
+   "run": "town10_disp",
+   "idx": 87,
+   "source": "d-depth-data",
+   "source_tick": 87,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.9469850063323975
+  },
+  {
+   "id": "town10_disp_frame_000088",
+   "run": "town10_disp",
+   "idx": 88,
+   "source": "d-depth-data",
+   "source_tick": 88,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.9441492557525635
+  },
+  {
+   "id": "town10_disp_frame_000089",
+   "run": "town10_disp",
+   "idx": 89,
+   "source": "d-depth-data",
+   "source_tick": 89,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.9411342144012451
+  },
+  {
+   "id": "town10_disp_frame_000090",
+   "run": "town10_disp",
+   "idx": 90,
+   "source": "d-depth-data",
+   "source_tick": 90,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.9362499713897705
+  },
+  {
+   "id": "town10_disp_frame_000091",
+   "run": "town10_disp",
+   "idx": 91,
+   "source": "d-depth-data",
+   "source_tick": 91,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.9093286991119385
+  },
+  {
+   "id": "town10_disp_frame_000092",
+   "run": "town10_disp",
+   "idx": 92,
+   "source": "d-depth-data",
+   "source_tick": 92,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.896278977394104
+  },
+  {
+   "id": "town10_disp_frame_000093",
+   "run": "town10_disp",
+   "idx": 93,
+   "source": "d-depth-data",
+   "source_tick": 93,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.8967245817184448
+  },
+  {
+   "id": "town10_disp_frame_000094",
+   "run": "town10_disp",
+   "idx": 94,
+   "source": "d-depth-data",
+   "source_tick": 94,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.8400405645370483
+  },
+  {
+   "id": "town10_disp_frame_000095",
+   "run": "town10_disp",
+   "idx": 95,
+   "source": "d-depth-data",
+   "source_tick": 95,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.8157870769500732
+  },
+  {
+   "id": "town10_disp_frame_000096",
+   "run": "town10_disp",
+   "idx": 96,
+   "source": "d-depth-data",
+   "source_tick": 96,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.8033912181854248
+  },
+  {
+   "id": "town10_disp_frame_000097",
+   "run": "town10_disp",
+   "idx": 97,
+   "source": "d-depth-data",
+   "source_tick": 97,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.7653703689575195
+  },
+  {
+   "id": "town10_disp_frame_000098",
+   "run": "town10_disp",
+   "idx": 98,
+   "source": "d-depth-data",
+   "source_tick": 98,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.7420717477798462
+  },
+  {
+   "id": "town10_disp_frame_000099",
+   "run": "town10_disp",
+   "idx": 99,
+   "source": "d-depth-data",
+   "source_tick": 99,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.7211979627609253
+  },
+  {
+   "id": "town10_disp_frame_000100",
+   "run": "town10_disp",
+   "idx": 100,
+   "source": "d-depth-data",
+   "source_tick": 100,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.6977083683013916
+  },
+  {
+   "id": "town10_disp_frame_000101",
+   "run": "town10_disp",
+   "idx": 101,
+   "source": "d-depth-data",
+   "source_tick": 101,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.689178228378296
+  },
+  {
+   "id": "town10_disp_frame_000102",
+   "run": "town10_disp",
+   "idx": 102,
+   "source": "d-depth-data",
+   "source_tick": 102,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.6722627878189087
+  },
+  {
+   "id": "town10_disp_frame_000103",
+   "run": "town10_disp",
+   "idx": 103,
+   "source": "d-depth-data",
+   "source_tick": 103,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.6617302894592285
+  },
+  {
+   "id": "town10_disp_frame_000104",
+   "run": "town10_disp",
+   "idx": 104,
+   "source": "d-depth-data",
+   "source_tick": 104,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.6486979722976685
+  },
+  {
+   "id": "town10_disp_frame_000105",
+   "run": "town10_disp",
+   "idx": 105,
+   "source": "d-depth-data",
+   "source_tick": 105,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.6329976320266724
+  },
+  {
+   "id": "town10_disp_frame_000106",
+   "run": "town10_disp",
+   "idx": 106,
+   "source": "d-depth-data",
+   "source_tick": 106,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.615115761756897
+  },
+  {
+   "id": "town10_disp_frame_000107",
+   "run": "town10_disp",
+   "idx": 107,
+   "source": "d-depth-data",
+   "source_tick": 107,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.602974534034729
+  },
+  {
+   "id": "town10_disp_frame_000108",
+   "run": "town10_disp",
+   "idx": 108,
+   "source": "d-depth-data",
+   "source_tick": 108,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.6094502210617065
+  },
+  {
+   "id": "town10_disp_frame_000109",
+   "run": "town10_disp",
+   "idx": 109,
+   "source": "d-depth-data",
+   "source_tick": 109,
+   "pos_diff_m": 0.0,
+   "yaw_diff_deg": 0.0,
+   "gt_diff": 1.608385443687439
+  }
+ ]
+}

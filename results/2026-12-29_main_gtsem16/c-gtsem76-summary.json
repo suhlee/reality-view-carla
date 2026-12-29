@@ -1,0 +1,137 @@
+{
+ "state": "done",
+ "item": 16,
+ "name": "시맨틱 GT 주는 실험 (진단 전용)",
+ "diagnostic_only": true,
+ "started": "2026-12-29 21:14:52 KST",
+ "baseline_cam1920": {
+  "rep15_cond0": 0.4638,
+  "rep15_cond0.6": 0.4898,
+  "cond_gain": 0.026,
+  "edge_cond0.6": 0.2914,
+  "psnr_cond0.6": 17.46,
+  "disp50_ssim": 0.4194
+ },
+ "queue13_predsem": {
+  "rep15_cond0": 0.469,
+  "rep15_cond0.6": 0.4881,
+  "cond_gain": 0.0191,
+  "edge_cond0.6": 0.3019,
+  "psnr_cond0.6": 17.689,
+  "disp50_ssim": 0.4117
+ },
+ "alignment_gate": {
+  "ok": true,
+  "semantic_root": "/mnt/data/c-gtsem1920-data",
+  "pairs": 530,
+  "checked": 530,
+  "missing_count": 0,
+  "missing_first20": [],
+  "max_pos_diff_m": 0.0832,
+  "max_yaw_diff_deg": 0.0946,
+  "tolerance": {
+   "pos_m": 0.1,
+   "yaw_deg": 0.1
+  }
+ },
+ "waited_s": 0,
+ "result": {
+  "rep15_cond0": 0.4627,
+  "rep15_cond0.6": 0.4906,
+  "cond_gain": 0.028,
+  "edge_cond0.6": 0.2843,
+  "psnr_cond0.6": 17.567,
+  "disp50": {
+   "n": 50,
+   "ssim": 0.4226,
+   "psnr": 16.2926,
+   "edge_f1": 0.3757,
+   "hist_corr": 0.6672,
+   "groups_ssim": {}
+  },
+  "evals": {
+   "cond0.0_seed0": {
+    "n": 15,
+    "ssim": 0.4545,
+    "psnr": 16.4933,
+    "edge_f1": 0.2466,
+    "hist_corr": 0.5904,
+    "groups_ssim": {
+     "town15": 0.4318,
+     "rain": 0.4849,
+     "train3": 0.4388
+    }
+   },
+   "cond0.0_seed1": {
+    "n": 15,
+    "ssim": 0.4708,
+    "psnr": 17.076,
+    "edge_f1": 0.1918,
+    "hist_corr": 0.5536,
+    "groups_ssim": {
+     "town15": 0.4579,
+     "rain": 0.491,
+     "train3": 0.4564
+    }
+   },
+   "cond0.6_seed0": {
+    "n": 15,
+    "ssim": 0.4853,
+    "psnr": 17.406,
+    "edge_f1": 0.29,
+    "hist_corr": 0.5759,
+    "groups_ssim": {
+     "town15": 0.4618,
+     "rain": 0.5141,
+     "train3": 0.4746
+    }
+   },
+   "cond0.6_seed1": {
+    "n": 15,
+    "ssim": 0.4959,
+    "psnr": 17.728,
+    "edge_f1": 0.2786,
+    "hist_corr": 0.5978,
+    "groups_ssim": {
+     "town15": 0.4767,
+     "rain": 0.513,
+     "train3": 0.5003
+    }
+   }
+  },
+  "delta_vs_cam1920": {
+   "rep15_cond0.6": 0.0008,
+   "cond_gain": 0.002,
+   "edge": -0.0071,
+   "disp50": 0.0032
+  },
+  "delta_vs_queue13_predsem": {
+   "rep15_cond0.6": 0.0025,
+   "cond_gain": 0.0089,
+   "edge": -0.0176,
+   "disp50": 0.0109
+  },
+  "diagnostic_only": true,
+  "adopt_pass": null,
+  "train": {
+   "steps": 2424,
+   "lr_lora": 0.0002,
+   "lr_enc": 0.0005,
+   "warmup": 100,
+   "seed": 0,
+   "cond_mode": "stretch",
+   "inject": "all",
+   "head_init": "zero",
+   "init_encoder": null,
+   "train_pairs": 303,
+   "cond_channels": 76,
+   "loss_first100": 0.1442,
+   "loss_last100": 0.1145,
+   "elapsed_s": 2941.4,
+   "peak_vram_mib": 5898
+  },
+  "prep_gtsem_coverage": 0.8058,
+  "video_probe": "codec_name=h264\nwidth=1024\nheight=288\npix_fmt=yuv420p\nr_frame_rate=10/1\nnb_frames=50"
+ },
+ "finished": "2026-12-29 22:18:37 KST"
+}
