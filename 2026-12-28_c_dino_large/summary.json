@@ -1,0 +1,140 @@
+{
+ "state": "done",
+ "started": "2026-12-29 11:50:58 KST",
+ "baseline_cam1920_vits14": {
+  "rep15_cond0": 0.4638,
+  "rep15_cond0.6": 0.4898,
+  "cond_gain": 0.026,
+  "edge_cond0.6": 0.2914,
+  "psnr_cond0.6": 17.46,
+  "disp50_ssim": 0.4194
+ },
+ "waited_s": 0,
+ "prep_meta": {
+  "cond_channels": 68,
+  "method": "DINO ViT-L arm dinol1920: RGB1920 source, DINOv2 vitl14 dim1024 (baseline cam1920 vits14 dim384), pre_downscale=None, DINO input 756x560 (54x40=2160 patches/cam), depth fixed 640x360 (factor3 from 1920), fisheye-direct exact splat, bev_extra/canny shared across arms",
+  "camera_res": [
+   1920,
+   1080
+  ],
+  "dino_input": [
+   756,
+   560
+  ],
+  "patches_per_cam": 2160,
+  "depth_res": [
+   640,
+   360
+  ],
+  "feat_coverage_pre_fill": 0.1241,
+  "feat_coverage_post_fill": 0.4102,
+  "patch_in_bev_ratio": 0.5194,
+  "pca64_var_ratio": 0.7517,
+  "elapsed_s": 1010.6
+ },
+ "arm_dinol1920": {
+  "rep15_cond0": 0.4777,
+  "rep15_cond0.6": 0.4942,
+  "cond_gain": 0.0166,
+  "edge_cond0.6": 0.2772,
+  "psnr_cond0.6": 17.433,
+  "disp50": {
+   "n": 50,
+   "ssim": 0.4149,
+   "psnr": 16.3298,
+   "edge_f1": 0.3295,
+   "hist_corr": 0.7515,
+   "groups_ssim": {}
+  },
+  "evals": {
+   "cond0.0_seed0": {
+    "n": 15,
+    "ssim": 0.4758,
+    "psnr": 17.122,
+    "edge_f1": 0.2255,
+    "hist_corr": 0.5972,
+    "groups_ssim": {
+     "town15": 0.4579,
+     "rain": 0.5016,
+     "train3": 0.4602
+    }
+   },
+   "cond0.0_seed1": {
+    "n": 15,
+    "ssim": 0.4795,
+    "psnr": 16.892,
+    "edge_f1": 0.2074,
+    "hist_corr": 0.5424,
+    "groups_ssim": {
+     "town15": 0.458,
+     "rain": 0.5068,
+     "train3": 0.4677
+    }
+   },
+   "cond0.6_seed0": {
+    "n": 15,
+    "ssim": 0.4942,
+    "psnr": 17.496,
+    "edge_f1": 0.271,
+    "hist_corr": 0.5982,
+    "groups_ssim": {
+     "town15": 0.4711,
+     "rain": 0.5249,
+     "train3": 0.4793
+    }
+   },
+   "cond0.6_seed1": {
+    "n": 15,
+    "ssim": 0.4943,
+    "psnr": 17.37,
+    "edge_f1": 0.2835,
+    "hist_corr": 0.627,
+    "groups_ssim": {
+     "town15": 0.4843,
+     "rain": 0.5066,
+     "train3": 0.4898
+    }
+   }
+  },
+  "train": {
+   "steps": 2424,
+   "lr_lora": 0.0002,
+   "lr_enc": 0.0005,
+   "warmup": 100,
+   "seed": 0,
+   "cond_mode": "stretch",
+   "inject": "all",
+   "head_init": "zero",
+   "init_encoder": null,
+   "train_pairs": 303,
+   "cond_channels": 68,
+   "loss_first100": 0.1442,
+   "loss_last100": 0.1146,
+   "elapsed_s": 2973.2,
+   "peak_vram_mib": 5898
+  },
+  "delta_vs_baseline": {
+   "rep15_cond0.6": 0.0044,
+   "cond_gain": -0.0094,
+   "disp50_ssim": -0.0045
+  },
+  "gate_pass": false
+ },
+ "video_probe": "codec_name=h264\nwidth=1024\nheight=288\npix_fmt=yuv420p\nr_frame_rate=10/1\nnb_frames=50",
+ "finished": "2026-12-29 13:07:25 KST",
+ "background_motion": {
+  "dinol1920": {
+   "definition": "display50 GT|result video halves, RGB mean abs diff, ego rect x180-332 y150-288 (per 512x288 half) excluded; reference only, not an adoption gate",
+   "gate": "reference_only_not_adoption_gate",
+   "video": "gt_vs_c_dinol1920.mp4",
+   "frames": 50,
+   "gt_frame_change": 7.4359,
+   "result_frame_change": 4.2159,
+   "frame_change_ratio_pct": 56.7,
+   "gt_first_last_diff": 18.6289,
+   "result_first_last_diff": 5.601,
+   "first_last_ratio_pct": 30.1
+  }
+ },
+ "background_motion_note": "배경 움직임 지표(프레임간 변화·처음-마지막 차이 GT 대비 %, 판정 참고·게이트 아님)"
+}
