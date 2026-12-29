@@ -1,0 +1,740 @@
+{
+ "town10_clear": {
+  "frames": 97,
+  "first": 10,
+  "last": 298,
+  "sizes": {
+   "front": [
+    1920,
+    1080
+   ],
+   "front_depth": [
+    1920,
+    1080
+   ],
+   "rear": [
+    1920,
+    1080
+   ],
+   "rear_depth": [
+    1920,
+    1080
+   ],
+   "left": [
+    1920,
+    1080
+   ],
+   "left_depth": [
+    1920,
+    1080
+   ],
+   "right": [
+    1920,
+    1080
+   ],
+   "right_depth": [
+    1920,
+    1080
+   ],
+   "gt": [
+    1280,
+    720
+   ]
+  },
+  "semantic": false,
+  "depth": true,
+  "fisheye_fov": 190.0,
+  "eval_idx": [
+   10,
+   70,
+   130
+  ],
+  "eval_in_train": [
+   true,
+   true,
+   true
+  ]
+ },
+ "town10_cloudy": {
+  "frames": 97,
+  "first": 10,
+  "last": 298,
+  "sizes": {
+   "front": [
+    1920,
+    1080
+   ],
+   "front_depth": [
+    1920,
+    1080
+   ],
+   "rear": [
+    1920,
+    1080
+   ],
+   "rear_depth": [
+    1920,
+    1080
+   ],
+   "left": [
+    1920,
+    1080
+   ],
+   "left_depth": [
+    1920,
+    1080
+   ],
+   "right": [
+    1920,
+    1080
+   ],
+   "right_depth": [
+    1920,
+    1080
+   ],
+   "gt": [
+    1280,
+    720
+   ]
+  },
+  "semantic": false,
+  "depth": true,
+  "fisheye_fov": 190.0,
+  "eval_idx": [
+   19,
+   79,
+   139,
+   199
+  ],
+  "eval_in_train": [
+   true,
+   true,
+   true,
+   true
+  ]
+ },
+ "town10_disp": {
+  "frames": 110,
+  "first": 0,
+  "last": 109,
+  "sizes": {
+   "front": [
+    1920,
+    1080
+   ],
+   "front_depth": [
+    1920,
+    1080
+   ],
+   "rear": [
+    1920,
+    1080
+   ],
+   "rear_depth": [
+    1920,
+    1080
+   ],
+   "left": [
+    1920,
+    1080
+   ],
+   "left_depth": [
+    1920,
+    1080
+   ],
+   "right": [
+    1920,
+    1080
+   ],
+   "right_depth": [
+    1920,
+    1080
+   ],
+   "gt": [
+    1280,
+    720
+   ]
+  },
+  "semantic": false,
+  "depth": true,
+  "fisheye_fov": 190.0,
+  "eval_idx": [
+   30,
+   31,
+   32,
+   33,
+   34,
+   35,
+   36,
+   37,
+   38,
+   39,
+   40,
+   41,
+   42,
+   43,
+   44,
+   45,
+   46,
+   47,
+   48,
+   49,
+   50,
+   51,
+   52,
+   53,
+   54,
+   55,
+   56,
+   57,
+   58,
+   59,
+   60,
+   61,
+   62,
+   63,
+   64,
+   65,
+   66,
+   67,
+   68,
+   69,
+   70,
+   71,
+   72,
+   73,
+   74,
+   75,
+   76,
+   77,
+   78,
+   79
+  ],
+  "eval_in_train": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ]
+ },
+ "town10_rain": {
+  "frames": 80,
+  "first": 10,
+  "last": 247,
+  "sizes": {
+   "front": [
+    1920,
+    1080
+   ],
+   "front_depth": [
+    1920,
+    1080
+   ],
+   "rear": [
+    1920,
+    1080
+   ],
+   "rear_depth": [
+    1920,
+    1080
+   ],
+   "left": [
+    1920,
+    1080
+   ],
+   "left_depth": [
+    1920,
+    1080
+   ],
+   "right": [
+    1920,
+    1080
+   ],
+   "right_depth": [
+    1920,
+    1080
+   ],
+   "gt": [
+    1280,
+    720
+   ]
+  },
+  "semantic": false,
+  "depth": true,
+  "fisheye_fov": 190.0,
+  "eval_idx": [
+   10,
+   37,
+   64,
+   94,
+   121,
+   154
+  ],
+  "eval_in_train": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ]
+ },
+ "town10_rain_tr": {
+  "frames": 80,
+  "first": 10,
+  "last": 247,
+  "sizes": {
+   "front": [
+    1920,
+    1080
+   ],
+   "front_depth": [
+    1920,
+    1080
+   ],
+   "rear": [
+    1920,
+    1080
+   ],
+   "rear_depth": [
+    1920,
+    1080
+   ],
+   "left": [
+    1920,
+    1080
+   ],
+   "left_depth": [
+    1920,
+    1080
+   ],
+   "right": [
+    1920,
+    1080
+   ],
+   "right_depth": [
+    1920,
+    1080
+   ],
+   "gt": [
+    1280,
+    720
+   ]
+  },
+  "semantic": false,
+  "depth": true,
+  "fisheye_fov": 190.0,
+  "eval_idx": [
+   67,
+   127
+  ],
+  "eval_in_train": [
+   true,
+   true
+  ]
+ },
+ "town10_sunset": {
+  "frames": 97,
+  "first": 10,
+  "last": 298,
+  "sizes": {
+   "front": [
+    1920,
+    1080
+   ],
+   "front_depth": [
+    1920,
+    1080
+   ],
+   "rear": [
+    1920,
+    1080
+   ],
+   "rear_depth": [
+    1920,
+    1080
+   ],
+   "left": [
+    1920,
+    1080
+   ],
+   "left_depth": [
+    1920,
+    1080
+   ],
+   "right": [
+    1920,
+    1080
+   ],
+   "right_depth": [
+    1920,
+    1080
+   ],
+   "gt": [
+    1280,
+    720
+   ]
+  },
+  "semantic": false,
+  "depth": true,
+  "fisheye_fov": 190.0,
+  "eval_idx": [
+   10,
+   88,
+   148,
+   208,
+   268
+  ],
+  "eval_in_train": [
+   true,
+   true,
+   true,
+   true,
+   true
+  ]
+ },
+ "town12_clear": {
+  "frames": 97,
+  "first": 10,
+  "last": 298,
+  "sizes": {
+   "front": [
+    1920,
+    1080
+   ],
+   "front_depth": [
+    1920,
+    1080
+   ],
+   "rear": [
+    1920,
+    1080
+   ],
+   "rear_depth": [
+    1920,
+    1080
+   ],
+   "left": [
+    1920,
+    1080
+   ],
+   "left_depth": [
+    1920,
+    1080
+   ],
+   "right": [
+    1920,
+    1080
+   ],
+   "right_depth": [
+    1920,
+    1080
+   ],
+   "gt": [
+    1280,
+    720
+   ]
+  },
+  "semantic": false,
+  "depth": true,
+  "fisheye_fov": 190.0,
+  "eval_idx": [
+   34,
+   55,
+   115,
+   175,
+   235,
+   295
+  ],
+  "eval_in_train": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ]
+ },
+ "town12_cloudy": {
+  "frames": 97,
+  "first": 10,
+  "last": 298,
+  "sizes": {
+   "front": [
+    1920,
+    1080
+   ],
+   "front_depth": [
+    1920,
+    1080
+   ],
+   "rear": [
+    1920,
+    1080
+   ],
+   "rear_depth": [
+    1920,
+    1080
+   ],
+   "left": [
+    1920,
+    1080
+   ],
+   "left_depth": [
+    1920,
+    1080
+   ],
+   "right": [
+    1920,
+    1080
+   ],
+   "right_depth": [
+    1920,
+    1080
+   ],
+   "gt": [
+    1280,
+    720
+   ]
+  },
+  "semantic": false,
+  "depth": true,
+  "fisheye_fov": 190.0,
+  "eval_idx": [
+   199,
+   64,
+   124,
+   184
+  ],
+  "eval_in_train": [
+   true,
+   true,
+   true,
+   true
+  ]
+ },
+ "town12_rain_tr": {
+  "frames": 80,
+  "first": 10,
+  "last": 247,
+  "sizes": {
+   "front": [
+    1920,
+    1080
+   ],
+   "front_depth": [
+    1920,
+    1080
+   ],
+   "rear": [
+    1920,
+    1080
+   ],
+   "rear_depth": [
+    1920,
+    1080
+   ],
+   "left": [
+    1920,
+    1080
+   ],
+   "left_depth": [
+    1920,
+    1080
+   ],
+   "right": [
+    1920,
+    1080
+   ],
+   "right_depth": [
+    1920,
+    1080
+   ],
+   "gt": [
+    1280,
+    720
+   ]
+  },
+  "semantic": false,
+  "depth": true,
+  "fisheye_fov": 190.0,
+  "eval_idx": [
+   25,
+   85,
+   145,
+   205
+  ],
+  "eval_in_train": [
+   true,
+   true,
+   true,
+   true
+  ]
+ },
+ "town12_sunset": {
+  "frames": 97,
+  "first": 10,
+  "last": 298,
+  "sizes": {
+   "front": [
+    1920,
+    1080
+   ],
+   "front_depth": [
+    1920,
+    1080
+   ],
+   "rear": [
+    1920,
+    1080
+   ],
+   "rear_depth": [
+    1920,
+    1080
+   ],
+   "left": [
+    1920,
+    1080
+   ],
+   "left_depth": [
+    1920,
+    1080
+   ],
+   "right": [
+    1920,
+    1080
+   ],
+   "right_depth": [
+    1920,
+    1080
+   ],
+   "gt": [
+    1280,
+    720
+   ]
+  },
+  "semantic": false,
+  "depth": true,
+  "fisheye_fov": 190.0,
+  "eval_idx": [
+   31,
+   91,
+   151,
+   298
+  ],
+  "eval_in_train": [
+   true,
+   true,
+   true,
+   true
+  ]
+ },
+ "town15_clear": {
+  "frames": 80,
+  "first": 10,
+  "last": 247,
+  "sizes": {
+   "front": [
+    1920,
+    1080
+   ],
+   "front_depth": [
+    1920,
+    1080
+   ],
+   "rear": [
+    1920,
+    1080
+   ],
+   "rear_depth": [
+    1920,
+    1080
+   ],
+   "left": [
+    1920,
+    1080
+   ],
+   "left_depth": [
+    1920,
+    1080
+   ],
+   "right": [
+    1920,
+    1080
+   ],
+   "right_depth": [
+    1920,
+    1080
+   ],
+   "gt": [
+    1280,
+    720
+   ]
+  },
+  "semantic": false,
+  "depth": true,
+  "fisheye_fov": 190.0,
+  "eval_idx": [
+   10,
+   82,
+   124,
+   163,
+   205,
+   247
+  ],
+  "eval_in_train": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ]
+ }
+}

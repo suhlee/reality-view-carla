@@ -1,0 +1,58 @@
+{
+ "front_fisheye": {
+  "ssim": 0.7197,
+  "ssim_masked_valid": 0.9367,
+  "cov": 0.564,
+  "valid_frac": 0.5644,
+  "points": 129272
+ },
+ "front_pinhole": {
+  "ssim": 0.7365,
+  "ssim_masked_valid": 0.8673,
+  "cov": 0.8155,
+  "valid_frac": 0.5644,
+  "points": 129272
+ },
+ "rear_fisheye": {
+  "ssim": 0.7122,
+  "ssim_masked_valid": 0.9352,
+  "cov": 0.5633,
+  "valid_frac": 0.552,
+  "points": 126522
+ },
+ "rear_pinhole": {
+  "ssim": 0.7144,
+  "ssim_masked_valid": 0.8622,
+  "cov": 0.8812,
+  "valid_frac": 0.552,
+  "points": 126522
+ },
+ "left_fisheye": {
+  "ssim": 0.7339,
+  "ssim_masked_valid": 0.9422,
+  "cov": 0.5711,
+  "valid_frac": 0.5651,
+  "points": 129465
+ },
+ "left_pinhole": {
+  "ssim": 0.7223,
+  "ssim_masked_valid": 0.8603,
+  "cov": 0.829,
+  "valid_frac": 0.5651,
+  "points": 129465
+ },
+ "right_fisheye": {
+  "ssim": 0.745,
+  "ssim_masked_valid": 0.9385,
+  "cov": 0.6444,
+  "valid_frac": 0.6202,
+  "points": 142034
+ },
+ "right_pinhole": {
+  "ssim": 0.7295,
+  "ssim_masked_valid": 0.8496,
+  "cov": 0.9208,
+  "valid_frac": 0.6202,
+  "points": 142034
+ }
+}
