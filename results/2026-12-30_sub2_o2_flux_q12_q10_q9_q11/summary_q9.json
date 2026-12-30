@@ -1,0 +1,176 @@
+{
+ "arms": {
+  "empty": {
+   "eval15": {
+    "feather48_a30": {
+     "ssim_gt": 0.6785,
+     "psnr_gt": 19.8653,
+     "edge_f1_gt": 0.5209
+    },
+    "blend25": {
+     "ssim_gt": 0.678,
+     "psnr_gt": 19.8787,
+     "edge_f1_gt": 0.5164
+    },
+    "fixed": {
+     "ssim_gt": 0.6405,
+     "psnr_gt": 19.5487,
+     "edge_f1_gt": 0.5738
+    }
+   },
+   "disp50": {
+    "feather48_a30": {
+     "ssim_gt": 0.6638,
+     "psnr_gt": 19.2926,
+     "edge_f1_gt": 0.5969
+    },
+    "blend25": {
+     "ssim_gt": 0.6637,
+     "psnr_gt": 19.3394,
+     "edge_f1_gt": 0.5965
+    },
+    "fixed": {
+     "ssim_gt": 0.6222,
+     "psnr_gt": 19.0634,
+     "edge_f1_gt": 0.638
+    }
+   },
+   "bg_motion": {
+    "frame_change_ratio": 0.8464,
+    "first_last_ratio": 0.8627
+   }
+  },
+  "std": {
+   "eval15": {
+    "feather48_a30": {
+     "ssim_gt": 0.6786,
+     "psnr_gt": 19.8693,
+     "edge_f1_gt": 0.5188
+    },
+    "blend25": {
+     "ssim_gt": 0.6784,
+     "psnr_gt": 19.8893,
+     "edge_f1_gt": 0.5132
+    },
+    "fixed": {
+     "ssim_gt": 0.6424,
+     "psnr_gt": 19.6187,
+     "edge_f1_gt": 0.5645
+    }
+   },
+   "disp50": {
+    "feather48_a30": {
+     "ssim_gt": 0.6637,
+     "psnr_gt": 19.288,
+     "edge_f1_gt": 0.5966
+    },
+    "blend25": {
+     "ssim_gt": 0.6637,
+     "psnr_gt": 19.3248,
+     "edge_f1_gt": 0.5947
+    },
+    "fixed": {
+     "ssim_gt": 0.623,
+     "psnr_gt": 19.0376,
+     "edge_f1_gt": 0.6291
+    }
+   },
+   "bg_motion": {
+    "frame_change_ratio": 0.8456,
+    "first_last_ratio": 0.8617
+   }
+  },
+  "continuity": {
+   "eval15": {
+    "feather48_a30": {
+     "ssim_gt": 0.6786,
+     "psnr_gt": 19.8727,
+     "edge_f1_gt": 0.5203
+    },
+    "blend25": {
+     "ssim_gt": 0.6784,
+     "psnr_gt": 19.892,
+     "edge_f1_gt": 0.5149
+    },
+    "fixed": {
+     "ssim_gt": 0.642,
+     "psnr_gt": 19.6213,
+     "edge_f1_gt": 0.5642
+    }
+   },
+   "disp50": {
+    "feather48_a30": {
+     "ssim_gt": 0.6637,
+     "psnr_gt": 19.2868,
+     "edge_f1_gt": 0.5965
+    },
+    "blend25": {
+     "ssim_gt": 0.6637,
+     "psnr_gt": 19.3212,
+     "edge_f1_gt": 0.5947
+    },
+    "fixed": {
+     "ssim_gt": 0.6225,
+     "psnr_gt": 19.022,
+     "edge_f1_gt": 0.6296
+    }
+   },
+   "bg_motion": {
+    "frame_change_ratio": 0.8453,
+    "first_last_ratio": 0.8612
+   }
+  },
+  "suppress": {
+   "eval15": {
+    "feather48_a30": {
+     "ssim_gt": 0.6784,
+     "psnr_gt": 19.8673,
+     "edge_f1_gt": 0.5188
+    },
+    "blend25": {
+     "ssim_gt": 0.6781,
+     "psnr_gt": 19.8887,
+     "edge_f1_gt": 0.515
+    },
+    "fixed": {
+     "ssim_gt": 0.6401,
+     "psnr_gt": 19.608,
+     "edge_f1_gt": 0.5634
+    }
+   },
+   "disp50": {
+    "feather48_a30": {
+     "ssim_gt": 0.6637,
+     "psnr_gt": 19.29,
+     "edge_f1_gt": 0.5964
+    },
+    "blend25": {
+     "ssim_gt": 0.6635,
+     "psnr_gt": 19.3288,
+     "edge_f1_gt": 0.5943
+    },
+    "fixed": {
+     "ssim_gt": 0.6217,
+     "psnr_gt": 19.052,
+     "edge_f1_gt": 0.632
+    }
+   },
+   "bg_motion": {
+    "frame_change_ratio": 0.8459,
+    "first_last_ratio": 0.8623
+   }
+  }
+ },
+ "input": {
+  "eval15": {
+   "ssim_gt": 0.6746,
+   "psnr_gt": 19.8287,
+   "edge_f1_gt": 0.5233
+  },
+  "disp50": {
+   "ssim_gt": 0.6632,
+   "psnr_gt": 19.2768,
+   "edge_f1_gt": 0.6007
+  }
+ }
+}

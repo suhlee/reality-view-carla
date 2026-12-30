@@ -1,0 +1,134 @@
+{
+ "arms": {
+  "mean4": {
+   "eval15": {
+    "feather48_a30": {
+     "ssim_gt": 0.6816,
+     "psnr_gt": 19.9233,
+     "edge_f1_gt": 0.5085
+    },
+    "blend25": {
+     "ssim_gt": 0.6805,
+     "psnr_gt": 19.954,
+     "edge_f1_gt": 0.4895
+    },
+    "fixed": {
+     "ssim_gt": 0.6467,
+     "psnr_gt": 19.802,
+     "edge_f1_gt": 0.4629
+    }
+   },
+   "disp50": {
+    "feather48_a30": {
+     "ssim_gt": 0.6631,
+     "psnr_gt": 19.2868,
+     "edge_f1_gt": 0.5938
+    },
+    "blend25": {
+     "ssim_gt": 0.6625,
+     "psnr_gt": 19.3254,
+     "edge_f1_gt": 0.5778
+    },
+    "fixed": {
+     "ssim_gt": 0.615,
+     "psnr_gt": 19.0438,
+     "edge_f1_gt": 0.5605
+    }
+   },
+   "bg_motion": {
+    "frame_change_ratio": 0.8365,
+    "first_last_ratio": 0.8525
+   }
+  },
+  "median4": {
+   "eval15": {
+    "feather48_a30": {
+     "ssim_gt": 0.6819,
+     "psnr_gt": 19.9267,
+     "edge_f1_gt": 0.5102
+    },
+    "blend25": {
+     "ssim_gt": 0.6809,
+     "psnr_gt": 19.9567,
+     "edge_f1_gt": 0.4919
+    },
+    "fixed": {
+     "ssim_gt": 0.649,
+     "psnr_gt": 19.776,
+     "edge_f1_gt": 0.4844
+    }
+   },
+   "disp50": {
+    "feather48_a30": {
+     "ssim_gt": 0.6633,
+     "psnr_gt": 19.2836,
+     "edge_f1_gt": 0.5939
+    },
+    "blend25": {
+     "ssim_gt": 0.6627,
+     "psnr_gt": 19.3096,
+     "edge_f1_gt": 0.5785
+    },
+    "fixed": {
+     "ssim_gt": 0.6154,
+     "psnr_gt": 18.9592,
+     "edge_f1_gt": 0.5736
+    }
+   },
+   "bg_motion": {
+    "frame_change_ratio": 0.8366,
+    "first_last_ratio": 0.8523
+   }
+  },
+  "mean8": {
+   "eval15": {
+    "feather48_a30": {
+     "ssim_gt": 0.6824,
+     "psnr_gt": 19.9327,
+     "edge_f1_gt": 0.5081
+    },
+    "blend25": {
+     "ssim_gt": 0.6817,
+     "psnr_gt": 19.9627,
+     "edge_f1_gt": 0.4875
+    },
+    "fixed": {
+     "ssim_gt": 0.6597,
+     "psnr_gt": 19.9393,
+     "edge_f1_gt": 0.4359
+    }
+   }
+  },
+  "median8": {
+   "eval15": {
+    "feather48_a30": {
+     "ssim_gt": 0.6827,
+     "psnr_gt": 19.934,
+     "edge_f1_gt": 0.5109
+    },
+    "blend25": {
+     "ssim_gt": 0.6821,
+     "psnr_gt": 19.9647,
+     "edge_f1_gt": 0.491
+    },
+    "fixed": {
+     "ssim_gt": 0.6604,
+     "psnr_gt": 19.8993,
+     "edge_f1_gt": 0.4595
+    }
+   }
+  }
+ },
+ "input": {
+  "eval15": {
+   "ssim_gt": 0.6746,
+   "psnr_gt": 19.8287,
+   "edge_f1_gt": 0.5233
+  },
+  "disp50": {
+   "ssim_gt": 0.6632,
+   "psnr_gt": 19.2768,
+   "edge_f1_gt": 0.6007
+  }
+ }
+}

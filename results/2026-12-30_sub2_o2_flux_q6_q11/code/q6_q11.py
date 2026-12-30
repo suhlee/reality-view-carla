@@ -79,6 +79,16 @@ def prompt_for(name, variant="std"):
 
 
 def load_pipe(torch):
+    # FLUX bf16 needs ~33GB; wait until comfortably free (others share GPU)
+    import time
+    while True:
+        free = int(subprocess.check_output(
+            ["nvidia-smi", "--query-gpu=memory.free",
+             "--format=csv,noheader"], text=True).split()[0])
+        if free >= 45000:
+            break
+        print("LOAD_WAIT free", free, flush=True)
+        time.sleep(60)
     from diffusers import FluxInpaintPipeline
     pipe = FluxInpaintPipeline.from_pretrained(
         "unsloth/FLUX.1-schnell", torch_dtype=torch.bfloat16).to("cuda")

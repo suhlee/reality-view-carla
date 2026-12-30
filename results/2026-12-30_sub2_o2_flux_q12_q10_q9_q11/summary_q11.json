@@ -1,0 +1,6 @@
+{
+ "model": "stabilityai/stable-diffusion-3.5-medium",
+ "license": "Stability AI Community License, commercial free below USD1M revenue, Enterprise above",
+ "error": "GatedRepoError: 401 Client Error. (Request ID: Root=1-6b34b1e6-59b9b59a473008f805d2ef5f;6a342b5d-5c4a-4936-8966-edc6ef8b07a1)\n\nCannot access gated repo for url https://huggingface.co/stabilityai/stable-diffusion-3.5-medium/resolve/176701ef482b98425535f17ec987630f110c313c/model_index.json.\nAccess to model stabilityai/stable-diffusion-3.5-medium is restricted. You must have access to it and be authenticated to access it. Please log in.",
+ "verdict": "blocked: official weights gated/license consent required; no bypass download"
+}
