@@ -1,0 +1,383 @@
+{
+ "arms": {
+  "cond_s0": {
+   "eval15": {
+    "fixed": {
+     "ssim_gt": 0.6711,
+     "psnr_gt": 20.174,
+     "edge_f1_gt": 0.5229
+    },
+    "blend25": {
+     "ssim_gt": 0.6808,
+     "psnr_gt": 20.096,
+     "edge_f1_gt": 0.5205
+    },
+    "feather48_a30": {
+     "ssim_gt": 0.6804,
+     "psnr_gt": 20.028,
+     "edge_f1_gt": 0.5248
+    },
+    "core_a25": {
+     "ssim_gt": 0.68,
+     "psnr_gt": 20.0587,
+     "edge_f1_gt": 0.5295
+    }
+   },
+   "disp50": {
+    "fixed": {
+     "ssim_gt": 0.6561,
+     "psnr_gt": 19.7574,
+     "edge_f1_gt": 0.566
+    },
+    "blend25": {
+     "ssim_gt": 0.6647,
+     "psnr_gt": 19.4416,
+     "edge_f1_gt": 0.5906
+    },
+    "feather48_a30": {
+     "ssim_gt": 0.664,
+     "psnr_gt": 19.3592,
+     "edge_f1_gt": 0.5979
+    },
+    "core_a25": {
+     "ssim_gt": 0.6639,
+     "psnr_gt": 19.3884,
+     "edge_f1_gt": 0.5991
+    }
+   }
+  },
+  "cond_s1": {
+   "eval15": {
+    "fixed": {
+     "ssim_gt": 0.6622,
+     "psnr_gt": 19.716,
+     "edge_f1_gt": 0.5161
+    },
+    "blend25": {
+     "ssim_gt": 0.6811,
+     "psnr_gt": 20.024,
+     "edge_f1_gt": 0.5115
+    },
+    "feather48_a30": {
+     "ssim_gt": 0.6802,
+     "psnr_gt": 19.9453,
+     "edge_f1_gt": 0.5181
+    },
+    "core_a25": {
+     "ssim_gt": 0.6802,
+     "psnr_gt": 19.99,
+     "edge_f1_gt": 0.5243
+    }
+   },
+   "disp50": {
+    "fixed": {
+     "ssim_gt": 0.6597,
+     "psnr_gt": 19.6584,
+     "edge_f1_gt": 0.5733
+    },
+    "blend25": {
+     "ssim_gt": 0.6647,
+     "psnr_gt": 19.406,
+     "edge_f1_gt": 0.593
+    },
+    "feather48_a30": {
+     "ssim_gt": 0.6639,
+     "psnr_gt": 19.3438,
+     "edge_f1_gt": 0.5984
+    },
+    "core_a25": {
+     "ssim_gt": 0.6638,
+     "psnr_gt": 19.3698,
+     "edge_f1_gt": 0.599
+    }
+   }
+  },
+  "ctrl_s0": {
+   "eval15": {
+    "fixed": {
+     "ssim_gt": 0.6708,
+     "psnr_gt": 20.19,
+     "edge_f1_gt": 0.4838
+    },
+    "blend25": {
+     "ssim_gt": 0.6805,
+     "psnr_gt": 20.1107,
+     "edge_f1_gt": 0.5076
+    },
+    "feather48_a30": {
+     "ssim_gt": 0.6803,
+     "psnr_gt": 20.0587,
+     "edge_f1_gt": 0.5176
+    },
+    "core_a25": {
+     "ssim_gt": 0.6797,
+     "psnr_gt": 20.072,
+     "edge_f1_gt": 0.5256
+    }
+   },
+   "disp50": {
+    "fixed": {
+     "ssim_gt": 0.6627,
+     "psnr_gt": 19.5794,
+     "edge_f1_gt": 0.5451
+    },
+    "blend25": {
+     "ssim_gt": 0.6658,
+     "psnr_gt": 19.3972,
+     "edge_f1_gt": 0.5898
+    },
+    "feather48_a30": {
+     "ssim_gt": 0.664,
+     "psnr_gt": 19.3244,
+     "edge_f1_gt": 0.5989
+    },
+    "core_a25": {
+     "ssim_gt": 0.6638,
+     "psnr_gt": 19.3436,
+     "edge_f1_gt": 0.5996
+    }
+   }
+  },
+  "ctrl_s1": {
+   "eval15": {
+    "fixed": {
+     "ssim_gt": 0.6689,
+     "psnr_gt": 20.122,
+     "edge_f1_gt": 0.494
+    },
+    "blend25": {
+     "ssim_gt": 0.6793,
+     "psnr_gt": 20.0807,
+     "edge_f1_gt": 0.5106
+    },
+    "feather48_a30": {
+     "ssim_gt": 0.679,
+     "psnr_gt": 20.0287,
+     "edge_f1_gt": 0.5181
+    },
+    "core_a25": {
+     "ssim_gt": 0.6784,
+     "psnr_gt": 20.0413,
+     "edge_f1_gt": 0.5271
+    }
+   },
+   "disp50": {
+    "fixed": {
+     "ssim_gt": 0.6592,
+     "psnr_gt": 19.6628,
+     "edge_f1_gt": 0.5381
+    },
+    "blend25": {
+     "ssim_gt": 0.6656,
+     "psnr_gt": 19.427,
+     "edge_f1_gt": 0.5881
+    },
+    "feather48_a30": {
+     "ssim_gt": 0.664,
+     "psnr_gt": 19.3396,
+     "edge_f1_gt": 0.5979
+    },
+    "core_a25": {
+     "ssim_gt": 0.6636,
+     "psnr_gt": 19.3602,
+     "edge_f1_gt": 0.5995
+    }
+   }
+  }
+ },
+ "input": {
+  "eval15": {
+   "ssim_gt": 0.6746,
+   "psnr_gt": 19.8287,
+   "edge_f1_gt": 0.5233
+  },
+  "disp50": {
+   "ssim_gt": 0.6632,
+   "psnr_gt": 19.2768,
+   "edge_f1_gt": 0.6007
+  }
+ },
+ "seed_avg_primary": {
+  "cond": {
+   "eval15": 0.6803,
+   "disp50": 0.664
+  },
+  "ctrl": {
+   "eval15": 0.6797,
+   "disp50": 0.664
+  }
+ },
+ "hist": {
+  "cond_s0": [
+   {
+    "step": 500,
+    "loss": 0.19775,
+    "sec": 15.3
+   },
+   {
+    "step": 1000,
+    "loss": 0.21883,
+    "sec": 29.8
+   },
+   {
+    "step": 1500,
+    "loss": 0.1753,
+    "sec": 48.2
+   },
+   {
+    "step": 2000,
+    "loss": 0.16613,
+    "sec": 66.2
+   },
+   {
+    "step": 2500,
+    "loss": 0.17321,
+    "sec": 85.2
+   },
+   {
+    "step": 3000,
+    "loss": 0.16682,
+    "sec": 104.9
+   },
+   {
+    "step": 3500,
+    "loss": 0.18359,
+    "sec": 119.1
+   },
+   {
+    "step": 4000,
+    "loss": 0.16968,
+    "sec": 135.0
+   }
+  ],
+  "cond_s1": [
+   {
+    "step": 500,
+    "loss": 0.30716,
+    "sec": 14.4
+   },
+   {
+    "step": 1000,
+    "loss": 0.2096,
+    "sec": 28.4
+   },
+   {
+    "step": 1500,
+    "loss": 0.32308,
+    "sec": 40.9
+   },
+   {
+    "step": 2000,
+    "loss": 0.1873,
+    "sec": 55.5
+   },
+   {
+    "step": 2500,
+    "loss": 0.14864,
+    "sec": 70.8
+   },
+   {
+    "step": 3000,
+    "loss": 0.13611,
+    "sec": 86.0
+   },
+   {
+    "step": 3500,
+    "loss": 0.1762,
+    "sec": 100.1
+   },
+   {
+    "step": 4000,
+    "loss": 0.19071,
+    "sec": 113.9
+   }
+  ],
+  "ctrl_s0": [
+   {
+    "step": 500,
+    "loss": 0.19844,
+    "sec": 13.5
+   },
+   {
+    "step": 1000,
+    "loss": 0.21487,
+    "sec": 26.9
+   },
+   {
+    "step": 1500,
+    "loss": 0.17016,
+    "sec": 36.9
+   },
+   {
+    "step": 2000,
+    "loss": 0.16429,
+    "sec": 45.0
+   },
+   {
+    "step": 2500,
+    "loss": 0.17123,
+    "sec": 59.4
+   },
+   {
+    "step": 3000,
+    "loss": 0.16053,
+    "sec": 70.2
+   },
+   {
+    "step": 3500,
+    "loss": 0.18114,
+    "sec": 83.6
+   },
+   {
+    "step": 4000,
+    "loss": 0.16298,
+    "sec": 97.6
+   }
+  ],
+  "ctrl_s1": [
+   {
+    "step": 500,
+    "loss": 0.33353,
+    "sec": 12.4
+   },
+   {
+    "step": 1000,
+    "loss": 0.2505,
+    "sec": 24.2
+   },
+   {
+    "step": 1500,
+    "loss": 0.31456,
+    "sec": 36.9
+   },
+   {
+    "step": 2000,
+    "loss": 0.22263,
+    "sec": 48.5
+   },
+   {
+    "step": 2500,
+    "loss": 0.16276,
+    "sec": 61.0
+   },
+   {
+    "step": 3000,
+    "loss": 0.1344,
+    "sec": 73.2
+   },
+   {
+    "step": 3500,
+    "loss": 0.17732,
+    "sec": 85.4
+   },
+   {
+    "step": 4000,
+    "loss": 0.19155,
+    "sec": 97.1
+   }
+  ]
+ },
+ "steps": 4000,
+ "elapsed_s": 463.4,
+ "train": "o2best clear 2-zone 600, disjoint from eval"
+}
