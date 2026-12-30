@@ -1,0 +1,165 @@
+{
+ "condition": "fisheye4 RGB1920x1080+depth1920x1080 depth only, no semantic GT, CARLA Model3 ego, GT rear8m up5m, feat_view_s1 feedforward (no retrain), past4 merge cap300k scale0.8, GT|feat_view 2-split, all ClearNoon",
+ "note_maps": "CARLA 1.0 on sub1 get_available_maps = Town10HD_Opt/Town12/Town15/EmptyMap only; 6 distinct maps impossible, used 2 far-apart zones per map",
+ "sub1_videos": "/mnt/data/suhlee/g-plan-20261227/out_g_headfeat_data/clear6_videos_feat_view/",
+ "sub1_data": "/mnt/data/suhlee/g-plan-20261227/b-depth-data-rgb1920-depth1920/clear6_* (330 saved frames each, stride3 skip10, window start index10, 300 frames)",
+ "rejected": "04 first attempt Town12 spawn1000 ego stuck at intersection (first_last_mae 6.74, mid_last 2.1, 1.2MB) replaced by spawn3000; rejected file logs/rejected_04_town12_s1000_stuck.mp4, sub1 original kept",
+ "rows": [
+  {
+   "file": "01_clear6_town15_s0_gt_feat_view_30s.mp4",
+   "map": "Town15",
+   "weather": "ClearNoon",
+   "spawn_index": 0,
+   "spawn_xy": [
+    -721,
+    232
+   ],
+   "traffic": 15,
+   "traffic_seed": 42,
+   "bytes": 8275114,
+   "sha256": "8c5cd97eee61ad1f6942443775fef5a8f61443889fe5189d7324ce2a27b1c923",
+   "ffprobe": {
+    "codec_name": "h264",
+    "width": 1024,
+    "height": 288,
+    "pix_fmt": "yuv420p",
+    "r_frame_rate": "10/1",
+    "duration": "30.000000",
+    "nb_frames": "300"
+   },
+   "first_last_mae": 29.7,
+   "first_mid_mae": 31.98,
+   "mid_last_mae": 39.1
+  },
+  {
+   "file": "02_clear6_town15_s500_gt_feat_view_30s.mp4",
+   "map": "Town15",
+   "weather": "ClearNoon",
+   "spawn_index": 500,
+   "spawn_xy": [
+    464,
+    568
+   ],
+   "traffic": 15,
+   "traffic_seed": 43,
+   "bytes": 7902577,
+   "sha256": "90deef074451f5d0938ca2fb89bd02538052edb01fe683518f2d08540dbe60e8",
+   "ffprobe": {
+    "codec_name": "h264",
+    "width": 1024,
+    "height": 288,
+    "pix_fmt": "yuv420p",
+    "r_frame_rate": "10/1",
+    "duration": "30.000000",
+    "nb_frames": "300"
+   },
+   "first_last_mae": 42.85,
+   "first_mid_mae": 24.24,
+   "mid_last_mae": 40.64
+  },
+  {
+   "file": "03_clear6_town12_s100_gt_feat_view_30s.mp4",
+   "map": "Town12",
+   "weather": "ClearNoon",
+   "spawn_index": 100,
+   "spawn_xy": [
+    -820,
+    3203
+   ],
+   "traffic": 15,
+   "traffic_seed": 44,
+   "bytes": 7978688,
+   "sha256": "8ff7ceb1ca930e663d6ecd12f1db3475fea5d9096a3018a0d3c6684d59cbe9e1",
+   "ffprobe": {
+    "codec_name": "h264",
+    "width": 1024,
+    "height": 288,
+    "pix_fmt": "yuv420p",
+    "r_frame_rate": "10/1",
+    "duration": "30.000000",
+    "nb_frames": "300"
+   },
+   "first_last_mae": 34.64,
+   "first_mid_mae": 20.67,
+   "mid_last_mae": 35.99
+  },
+  {
+   "file": "04_clear6_town12_s3000_gt_feat_view_30s.mp4",
+   "map": "Town12",
+   "weather": "ClearNoon",
+   "spawn_index": 3000,
+   "spawn_xy": [
+    1056,
+    3103
+   ],
+   "traffic": 15,
+   "traffic_seed": 48,
+   "bytes": 7615041,
+   "sha256": "7e5340e5ed2c9a49b3dccd4e8373856f7f66512ff4a23a54b5d2f9854763486c",
+   "ffprobe": {
+    "codec_name": "h264",
+    "width": 1024,
+    "height": 288,
+    "pix_fmt": "yuv420p",
+    "r_frame_rate": "10/1",
+    "duration": "30.000000",
+    "nb_frames": "300"
+   },
+   "first_last_mae": 13.87,
+   "first_mid_mae": 12.33,
+   "mid_last_mae": 11.59
+  },
+  {
+   "file": "05_clear6_town10_s14_gt_feat_view_30s.mp4",
+   "map": "Town10HD_Opt",
+   "weather": "ClearNoon",
+   "spawn_index": 14,
+   "spawn_xy": [
+    -113,
+    -26
+   ],
+   "traffic": 12,
+   "traffic_seed": 46,
+   "bytes": 6182847,
+   "sha256": "6d1602241ea5bc69d39e5062ad255522df9327cb5d146ce07b402fd5d1bb6ffd",
+   "ffprobe": {
+    "codec_name": "h264",
+    "width": 1024,
+    "height": 288,
+    "pix_fmt": "yuv420p",
+    "r_frame_rate": "10/1",
+    "duration": "30.000000",
+    "nb_frames": "300"
+   },
+   "first_last_mae": 26.9,
+   "first_mid_mae": 30.32,
+   "mid_last_mae": 20.39
+  },
+  {
+   "file": "06_clear6_town10_s44_gt_feat_view_30s.mp4",
+   "map": "Town10HD_Opt",
+   "weather": "ClearNoon",
+   "spawn_index": 44,
+   "spawn_xy": [
+    110,
+    90
+   ],
+   "traffic": 12,
+   "traffic_seed": 47,
+   "bytes": 6482459,
+   "sha256": "b2d8b92fac0c866c6780db0138875fee9b35815b311d7810a2a7bc4d8ce710a9",
+   "ffprobe": {
+    "codec_name": "h264",
+    "width": 1024,
+    "height": 288,
+    "pix_fmt": "yuv420p",
+    "r_frame_rate": "10/1",
+    "duration": "30.000000",
+    "nb_frames": "300"
+   },
+   "first_last_mae": 34.11,
+   "first_mid_mae": 22.5,
+   "mid_last_mae": 36.04
+  }
+ ]
+}

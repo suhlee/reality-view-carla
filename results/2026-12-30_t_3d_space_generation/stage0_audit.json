@@ -1,0 +1,571 @@
+{
+  "stage": "T stage0 data audit",
+  "created_unix": 1798566656.268548,
+  "elapsed_sec": 20.894545793533325,
+  "data_root": "/mnt/data/suhlee/g-plan-20261227/b-depth-data-rgb1920-depth1920",
+  "required_files": [
+    "front.png",
+    "rear.png",
+    "left.png",
+    "right.png",
+    "front_depth.png",
+    "rear_depth.png",
+    "left_depth.png",
+    "right_depth.png",
+    "gt.png",
+    "meta.json"
+  ],
+  "totals": {
+    "runs": 29,
+    "frames": 6202,
+    "complete_frames": 6202,
+    "meta_errors": 0
+  },
+  "runs": [
+    {
+      "run": "big_town10_clear_s20",
+      "frames": 270,
+      "complete_frames": 270,
+      "missing": {},
+      "meta_errors": 0,
+      "first_frame": "frame_000000",
+      "last_frame": "frame_000269"
+    },
+    {
+      "run": "big_town10_cloudy_s40",
+      "frames": 270,
+      "complete_frames": 270,
+      "missing": {},
+      "meta_errors": 0,
+      "first_frame": "frame_000000",
+      "last_frame": "frame_000269"
+    },
+    {
+      "run": "big_town12_clear_s150",
+      "frames": 270,
+      "complete_frames": 270,
+      "missing": {},
+      "meta_errors": 0,
+      "first_frame": "frame_000000",
+      "last_frame": "frame_000269"
+    },
+    {
+      "run": "big_town12_cloudy_s200",
+      "frames": 270,
+      "complete_frames": 270,
+      "missing": {},
+      "meta_errors": 0,
+      "first_frame": "frame_000000",
+      "last_frame": "frame_000269"
+    },
+    {
+      "run": "more_town10_clear_s140",
+      "frames": 270,
+      "complete_frames": 270,
+      "missing": {},
+      "meta_errors": 0,
+      "first_frame": "frame_000000",
+      "last_frame": "frame_000269"
+    },
+    {
+      "run": "more_town10_clear_s80",
+      "frames": 270,
+      "complete_frames": 270,
+      "missing": {},
+      "meta_errors": 0,
+      "first_frame": "frame_000000",
+      "last_frame": "frame_000269"
+    },
+    {
+      "run": "more_town10_cloudy_s100",
+      "frames": 270,
+      "complete_frames": 270,
+      "missing": {},
+      "meta_errors": 0,
+      "first_frame": "frame_000000",
+      "last_frame": "frame_000269"
+    },
+    {
+      "run": "more_town10_cloudy_s20",
+      "frames": 270,
+      "complete_frames": 270,
+      "missing": {},
+      "meta_errors": 0,
+      "first_frame": "frame_000000",
+      "last_frame": "frame_000269"
+    },
+    {
+      "run": "more_town12_clear_s10",
+      "frames": 270,
+      "complete_frames": 270,
+      "missing": {},
+      "meta_errors": 0,
+      "first_frame": "frame_000000",
+      "last_frame": "frame_000269"
+    },
+    {
+      "run": "more_town12_clear_s220",
+      "frames": 270,
+      "complete_frames": 270,
+      "missing": {},
+      "meta_errors": 0,
+      "first_frame": "frame_000000",
+      "last_frame": "frame_000269"
+    },
+    {
+      "run": "more_town12_clear_s350",
+      "frames": 270,
+      "complete_frames": 270,
+      "missing": {},
+      "meta_errors": 0,
+      "first_frame": "frame_000000",
+      "last_frame": "frame_000269"
+    },
+    {
+      "run": "more_town12_cloudy_s80",
+      "frames": 270,
+      "complete_frames": 270,
+      "missing": {},
+      "meta_errors": 0,
+      "first_frame": "frame_000000",
+      "last_frame": "frame_000269"
+    },
+    {
+      "run": "row30_town10_rain",
+      "frames": 330,
+      "complete_frames": 330,
+      "missing": {},
+      "meta_errors": 0,
+      "first_frame": "frame_000010",
+      "last_frame": "frame_000997"
+    },
+    {
+      "run": "row30_town10_rain_b",
+      "frames": 330,
+      "complete_frames": 330,
+      "missing": {},
+      "meta_errors": 0,
+      "first_frame": "frame_000010",
+      "last_frame": "frame_000997"
+    },
+    {
+      "run": "row30_town12_clear",
+      "frames": 330,
+      "complete_frames": 330,
+      "missing": {},
+      "meta_errors": 0,
+      "first_frame": "frame_000010",
+      "last_frame": "frame_000997"
+    },
+    {
+      "run": "row30_town12_cloudy",
+      "frames": 330,
+      "complete_frames": 330,
+      "missing": {},
+      "meta_errors": 0,
+      "first_frame": "frame_000010",
+      "last_frame": "frame_000997"
+    },
+    {
+      "run": "row30_town15_clear",
+      "frames": 491,
+      "complete_frames": 491,
+      "missing": {},
+      "meta_errors": 0,
+      "first_frame": "frame_000010",
+      "last_frame": "frame_001480"
+    },
+    {
+      "run": "row30_town15_clear_b",
+      "frames": 330,
+      "complete_frames": 330,
+      "missing": {},
+      "meta_errors": 0,
+      "first_frame": "frame_000010",
+      "last_frame": "frame_000997"
+    },
+    {
+      "run": "town10_clear",
+      "frames": 53,
+      "complete_frames": 53,
+      "missing": {},
+      "meta_errors": 0,
+      "first_frame": "frame_000010",
+      "last_frame": "frame_000172"
+    },
+    {
+      "run": "town10_cloudy",
+      "frames": 81,
+      "complete_frames": 81,
+      "missing": {},
+      "meta_errors": 0,
+      "first_frame": "frame_000010",
+      "last_frame": "frame_000256"
+    },
+    {
+      "run": "town10_disp",
+      "frames": 110,
+      "complete_frames": 110,
+      "missing": {},
+      "meta_errors": 0,
+      "first_frame": "frame_000000",
+      "last_frame": "frame_000109"
+    },
+    {
+      "run": "town10_rain",
+      "frames": 47,
+      "complete_frames": 47,
+      "missing": {},
+      "meta_errors": 0,
+      "first_frame": "frame_000010",
+      "last_frame": "frame_000154"
+    },
+    {
+      "run": "town10_rain_tr",
+      "frames": 56,
+      "complete_frames": 56,
+      "missing": {},
+      "meta_errors": 0,
+      "first_frame": "frame_000010",
+      "last_frame": "frame_000178"
+    },
+    {
+      "run": "town10_sunset",
+      "frames": 89,
+      "complete_frames": 89,
+      "missing": {},
+      "meta_errors": 0,
+      "first_frame": "frame_000010",
+      "last_frame": "frame_000298"
+    },
+    {
+      "run": "town12_clear",
+      "frames": 97,
+      "complete_frames": 97,
+      "missing": {},
+      "meta_errors": 0,
+      "first_frame": "frame_000010",
+      "last_frame": "frame_000298"
+    },
+    {
+      "run": "town12_cloudy",
+      "frames": 63,
+      "complete_frames": 63,
+      "missing": {},
+      "meta_errors": 0,
+      "first_frame": "frame_000010",
+      "last_frame": "frame_000199"
+    },
+    {
+      "run": "town12_rain_tr",
+      "frames": 80,
+      "complete_frames": 80,
+      "missing": {},
+      "meta_errors": 0,
+      "first_frame": "frame_000010",
+      "last_frame": "frame_000247"
+    },
+    {
+      "run": "town12_sunset",
+      "frames": 65,
+      "complete_frames": 65,
+      "missing": {},
+      "meta_errors": 0,
+      "first_frame": "frame_000010",
+      "last_frame": "frame_000298"
+    },
+    {
+      "run": "town15_clear",
+      "frames": 80,
+      "complete_frames": 80,
+      "missing": {},
+      "meta_errors": 0,
+      "first_frame": "frame_000010",
+      "last_frame": "frame_000247"
+    }
+  ],
+  "sample_image_sizes": {
+    "front.png": {
+      "size": [
+        1920,
+        1080
+      ],
+      "mode": "RGBA"
+    },
+    "rear.png": {
+      "size": [
+        1920,
+        1080
+      ],
+      "mode": "RGBA"
+    },
+    "left.png": {
+      "size": [
+        1920,
+        1080
+      ],
+      "mode": "RGBA"
+    },
+    "right.png": {
+      "size": [
+        1920,
+        1080
+      ],
+      "mode": "RGBA"
+    },
+    "front_depth.png": {
+      "size": [
+        1920,
+        1080
+      ],
+      "mode": "RGBA"
+    },
+    "rear_depth.png": {
+      "size": [
+        1920,
+        1080
+      ],
+      "mode": "RGBA"
+    },
+    "left_depth.png": {
+      "size": [
+        1920,
+        1080
+      ],
+      "mode": "RGBA"
+    },
+    "right_depth.png": {
+      "size": [
+        1920,
+        1080
+      ],
+      "mode": "RGBA"
+    },
+    "gt.png": {
+      "size": [
+        1280,
+        720
+      ],
+      "mode": "RGBA"
+    }
+  },
+  "meta_key_sets": [
+    {
+      "keys": [
+        "camera_height_delta",
+        "camera_mode",
+        "camera_pitch_delta",
+        "cameras",
+        "depth",
+        "depth_face_size",
+        "depth_size",
+        "ego_desired_speed",
+        "ego_ignore_lights",
+        "ego_location",
+        "ego_rotation",
+        "ego_speed_pct",
+        "ego_velocity",
+        "face_size",
+        "fisheye_attrs",
+        "fisheye_fov",
+        "frame",
+        "index",
+        "map",
+        "pedestrian_ai",
+        "pedestrians",
+        "rgb_size",
+        "rig",
+        "save_mode",
+        "semantic",
+        "spawn_index",
+        "traffic",
+        "weather"
+      ],
+      "count": 6202
+    }
+  ],
+  "sample_meta": {
+    "run": "big_town10_clear_s20",
+    "frame": "frame_000000",
+    "meta": {
+      "frame": 515614,
+      "index": 0,
+      "camera_mode": "fisheye10",
+      "rig": "surface",
+      "fisheye_fov": 190.0,
+      "camera_height_delta": 0.0,
+      "camera_pitch_delta": 0.0,
+      "save_mode": "async",
+      "semantic": false,
+      "depth": true,
+      "rgb_size": [
+        1920,
+        1080
+      ],
+      "depth_size": [
+        1920,
+        1080
+      ],
+      "face_size": 768,
+      "depth_face_size": 768,
+      "traffic": 20,
+      "pedestrians": 0,
+      "pedestrian_ai": false,
+      "fisheye_attrs": {},
+      "ego_desired_speed": null,
+      "ego_speed_pct": null,
+      "ego_ignore_lights": null,
+      "map": "Carla/Maps/Town10HD_Opt",
+      "weather": "ClearNoon",
+      "spawn_index": 20,
+      "ego_location": {
+        "x": 70.59432983398438,
+        "y": 140.54725646972656,
+        "z": 0.07304245978593826
+      },
+      "ego_rotation": {
+        "pitch": -7.707613985985518e-05,
+        "yaw": -7.056277275085449,
+        "roll": 0.4940100908279419
+      },
+      "ego_velocity": {
+        "x": 8.155645370483398,
+        "y": -1.1744381189346313,
+        "z": 0.0044844914227724075
+      },
+      "cameras": {
+        "front": {
+          "location": {
+            "x": 72.97694396972656,
+            "y": 140.25885009765625,
+            "z": 0.8230113387107849
+          },
+          "rotation": {
+            "pitch": -9.999701499938965,
+            "yaw": -7.143383502960205,
+            "roll": 0.5016307234764099
+          }
+        },
+        "rear": {
+          "location": {
+            "x": 68.2134017944336,
+            "y": 140.84934997558594,
+            "z": 0.9230141043663025
+          },
+          "rotation": {
+            "pitch": -9.999547004699707,
+            "yaw": 173.03082275390625,
+            "roll": -0.5016304850578308
+          }
+        },
+        "left": {
+          "location": {
+            "x": 70.47307586669922,
+            "y": 139.5677032470703,
+            "z": 1.5816086530685425
+          },
+          "rotation": {
+            "pitch": -14.505990028381348,
+            "yaw": -97.0562973022461,
+            "roll": 7.961412484291941e-05
+          }
+        },
+        "right": {
+          "location": {
+            "x": 70.71875762939453,
+            "y": 141.55247497558594,
+            "z": 1.5643646717071533
+          },
+          "rotation": {
+            "pitch": -15.494009971618652,
+            "yaw": 82.94374084472656,
+            "roll": -7.998284854693338e-05
+          }
+        },
+        "gt": {
+          "location": {
+            "x": 62.660221099853516,
+            "y": 141.5727996826172,
+            "z": 5.072867393493652
+          },
+          "rotation": {
+            "pitch": -24.99908447265625,
+            "yaw": -7.28663444519043,
+            "roll": 0.5450772643089294
+          }
+        },
+        "front_depth": {
+          "location": {
+            "x": 72.97694396972656,
+            "y": 140.25885009765625,
+            "z": 0.8230113387107849
+          },
+          "rotation": {
+            "pitch": -9.999701499938965,
+            "yaw": -7.143383502960205,
+            "roll": 0.5016307234764099
+          }
+        },
+        "rear_depth": {
+          "location": {
+            "x": 68.2134017944336,
+            "y": 140.84934997558594,
+            "z": 0.9230141043663025
+          },
+          "rotation": {
+            "pitch": -9.999547004699707,
+            "yaw": 173.03082275390625,
+            "roll": -0.5016304850578308
+          }
+        },
+        "left_depth": {
+          "location": {
+            "x": 70.47307586669922,
+            "y": 139.5677032470703,
+            "z": 1.5816086530685425
+          },
+          "rotation": {
+            "pitch": -14.505990028381348,
+            "yaw": -97.0562973022461,
+            "roll": 7.961412484291941e-05
+          }
+        },
+        "right_depth": {
+          "location": {
+            "x": 70.71875762939453,
+            "y": 141.55247497558594,
+            "z": 1.5643646717071533
+          },
+          "rotation": {
+            "pitch": -15.494009971618652,
+            "yaw": 82.94374084472656,
+            "roll": -7.998284854693338e-05
+          }
+        }
+      }
+    }
+  },
+  "atlas_candidates": [
+    {
+      "range_m": [
+        -15,
+        15
+      ],
+      "resolution": 512,
+      "cell_cm": 5.859375
+    },
+    {
+      "range_m": [
+        -15,
+        15
+      ],
+      "resolution": 768,
+      "cell_cm": 3.90625
+    }
+  ],
+  "stage1_ready": true,
+  "notes": [
+    "Semantic GT is not required or read by this audit.",
+    "Stage 1 still needs projection/oracle implementation and evaluation-frame mapping verification."
+  ]
+}
