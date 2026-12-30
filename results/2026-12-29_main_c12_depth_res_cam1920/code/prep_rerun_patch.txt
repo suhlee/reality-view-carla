@@ -1,0 +1,4 @@
+메인에서 cp c_depthres_cam1920_prep.py c_depthres_cam1920_rerun_prep.py 후
+raw_patch_feat 하드링크 부분의 os.remove(dst) 삭제 코드를 제거:
+이미 존재하면 그대로 두고(FileExistsError -> pass) 삭제하지 않는다.
+diff는 해당 블록뿐이며 py_compile 통과 확인(2026-12-29 20:02 KST).
