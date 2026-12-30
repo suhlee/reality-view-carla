@@ -1,0 +1,71 @@
+{
+ "core_s015": {
+  "composite": "hole_a30",
+  "disp50": {
+   "n": 50,
+   "ssim": 0.6643,
+   "psnr": 19.323,
+   "edge": 0.6009,
+   "hole_psnr": 16.8708,
+   "input_ssim": 0.6632
+  },
+  "seconds": 113.0,
+  "media": {
+   "gpu_media_core_s015_hole_a30_contact.jpg": {
+    "bytes": 322538,
+    "sha256": "ff7c75ad2ba7f22a50c28998de87346fbdb27e4001636a7a5c4dba0374c36b28"
+   },
+   "gpu_media_core_s015_hole_a30_video.mp4": {
+    "bytes": 634876,
+    "sha256": "bc1800a93925c4067a7441264e437e88225f8aef3c2f500d109a5beffbba4575"
+   },
+   "disp_frames": 50
+  }
+ },
+ "core_s03": {
+  "composite": "feather48_a30",
+  "disp50": {
+   "n": 50,
+   "ssim": 0.6636,
+   "psnr": 19.2874,
+   "edge": 0.5978,
+   "hole_psnr": 16.7919,
+   "input_ssim": 0.6632
+  },
+  "seconds": 150.2,
+  "media": {
+   "gpu_media_core_s03_feather48_a30_contact.jpg": {
+    "bytes": 322929,
+    "sha256": "a81e6cb5577e8e20788271cdd12d8f94028b49ed1f5fd2016b52cb3a4423a22e"
+   },
+   "gpu_media_core_s03_feather48_a30_video.mp4": {
+    "bytes": 629765,
+    "sha256": "3657d035c6f5fbba51627c9e460f88630b9690dd4a1f6a265bca80a2f0903477"
+   },
+   "disp_frames": 50
+  }
+ },
+ "hires_s07": {
+  "composite": "feather48_a30",
+  "disp50": {
+   "n": 50,
+   "ssim": 0.6615,
+   "psnr": 19.2494,
+   "edge": 0.5944,
+   "hole_psnr": 16.71,
+   "input_ssim": 0.6632
+  },
+  "seconds": 195.2,
+  "media": {
+   "gpu_media_hires_s07_feather48_a30_contact.jpg": {
+    "bytes": 323350,
+    "sha256": "173ebf9f043a84037fa306d2234d132beac6c220fa1341b3521e70bbc195f642"
+   },
+   "gpu_media_hires_s07_feather48_a30_video.mp4": {
+    "bytes": 630950,
+    "sha256": "5d7ad267576f45a7096301a902eb3afa03fb76d0b09038767752c3a1153fbc81"
+   },
+   "disp_frames": 50
+  }
+ }
+}

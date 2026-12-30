@@ -1,0 +1,477 @@
+{
+ "arms": {
+  "s005": {
+   "dist_w16_a25": {
+    "n": 15,
+    "ssim": 0.676,
+    "psnr": 19.844,
+    "edge": 0.5238,
+    "input_ssim": 0.6746
+   },
+   "dist_w16_a40": {
+    "n": 15,
+    "ssim": 0.6765,
+    "psnr": 19.854,
+    "edge": 0.525,
+    "input_ssim": 0.6746
+   },
+   "dist_w16_a60": {
+    "n": 15,
+    "ssim": 0.6763,
+    "psnr": 19.8627,
+    "edge": 0.524,
+    "input_ssim": 0.6746
+   },
+   "dist_w32_a25": {
+    "n": 15,
+    "ssim": 0.6756,
+    "psnr": 19.838,
+    "edge": 0.5234,
+    "input_ssim": 0.6746
+   },
+   "dist_w32_a40": {
+    "n": 15,
+    "ssim": 0.676,
+    "psnr": 19.8433,
+    "edge": 0.5238,
+    "input_ssim": 0.6746
+   },
+   "dist_w32_a60": {
+    "n": 15,
+    "ssim": 0.6759,
+    "psnr": 19.8473,
+    "edge": 0.5239,
+    "input_ssim": 0.6746
+   },
+   "dist_w64_a25": {
+    "n": 15,
+    "ssim": 0.6752,
+    "psnr": 19.832,
+    "edge": 0.5231,
+    "input_ssim": 0.6746
+   },
+   "dist_w64_a40": {
+    "n": 15,
+    "ssim": 0.6755,
+    "psnr": 19.834,
+    "edge": 0.5239,
+    "input_ssim": 0.6746
+   },
+   "dist_w64_a60": {
+    "n": 15,
+    "ssim": 0.6755,
+    "psnr": 19.836,
+    "edge": 0.5233,
+    "input_ssim": 0.6746
+   },
+   "core_a15": {
+    "n": 15,
+    "ssim": 0.6763,
+    "psnr": 19.85,
+    "edge": 0.5242,
+    "input_ssim": 0.6746
+   },
+   "core_a25": {
+    "n": 15,
+    "ssim": 0.6772,
+    "psnr": 19.862,
+    "edge": 0.5256,
+    "input_ssim": 0.6746
+   },
+   "core_a40": {
+    "n": 15,
+    "ssim": 0.6774,
+    "psnr": 19.8753,
+    "edge": 0.5278,
+    "input_ssim": 0.6746
+   },
+   "unc_a30": {
+    "n": 15,
+    "ssim": 0.6752,
+    "psnr": 19.8327,
+    "edge": 0.5237,
+    "input_ssim": 0.6746
+   },
+   "uncinv_a30": {
+    "n": 15,
+    "ssim": 0.6758,
+    "psnr": 19.84,
+    "edge": 0.524,
+    "input_ssim": 0.6746
+   },
+   "unc_a50": {
+    "n": 15,
+    "ssim": 0.6756,
+    "psnr": 19.838,
+    "edge": 0.5234,
+    "input_ssim": 0.6746
+   },
+   "uncinv_a50": {
+    "n": 15,
+    "ssim": 0.676,
+    "psnr": 19.846,
+    "edge": 0.5242,
+    "input_ssim": 0.6746
+   },
+   "dyn_a30": {
+    "n": 15,
+    "ssim": 0.6757,
+    "psnr": 19.8387,
+    "edge": 0.5233,
+    "input_ssim": 0.6746
+   },
+   "dynhole_a30": {
+    "n": 15,
+    "ssim": 0.6751,
+    "psnr": 19.8293,
+    "edge": 0.5237,
+    "input_ssim": 0.6746
+   },
+   "dyn_a50": {
+    "n": 15,
+    "ssim": 0.6763,
+    "psnr": 19.844,
+    "edge": 0.523,
+    "input_ssim": 0.6746
+   },
+   "dynhole_a50": {
+    "n": 15,
+    "ssim": 0.6754,
+    "psnr": 19.8333,
+    "edge": 0.5236,
+    "input_ssim": 0.6746
+   },
+   "blend25_ref": {
+    "n": 15,
+    "ssim": 0.678,
+    "psnr": 19.8707,
+    "edge": 0.5186,
+    "input_ssim": 0.6746
+   },
+   "feather48_a30_ref": {
+    "n": 15,
+    "ssim": 0.6771,
+    "psnr": 19.8593,
+    "edge": 0.5217,
+    "input_ssim": 0.6746
+   }
+  },
+  "s030": {
+   "dist_w16_a25": {
+    "n": 15,
+    "ssim": 0.6775,
+    "psnr": 19.854,
+    "edge": 0.524,
+    "input_ssim": 0.6746
+   },
+   "dist_w16_a40": {
+    "n": 15,
+    "ssim": 0.678,
+    "psnr": 19.8613,
+    "edge": 0.5252,
+    "input_ssim": 0.6746
+   },
+   "dist_w16_a60": {
+    "n": 15,
+    "ssim": 0.6768,
+    "psnr": 19.8627,
+    "edge": 0.5268,
+    "input_ssim": 0.6746
+   },
+   "dist_w32_a25": {
+    "n": 15,
+    "ssim": 0.677,
+    "psnr": 19.8447,
+    "edge": 0.5247,
+    "input_ssim": 0.6746
+   },
+   "dist_w32_a40": {
+    "n": 15,
+    "ssim": 0.6776,
+    "psnr": 19.85,
+    "edge": 0.5247,
+    "input_ssim": 0.6746
+   },
+   "dist_w32_a60": {
+    "n": 15,
+    "ssim": 0.6771,
+    "psnr": 19.8513,
+    "edge": 0.5246,
+    "input_ssim": 0.6746
+   },
+   "dist_w64_a25": {
+    "n": 15,
+    "ssim": 0.6764,
+    "psnr": 19.8367,
+    "edge": 0.5236,
+    "input_ssim": 0.6746
+   },
+   "dist_w64_a40": {
+    "n": 15,
+    "ssim": 0.6769,
+    "psnr": 19.842,
+    "edge": 0.525,
+    "input_ssim": 0.6746
+   },
+   "dist_w64_a60": {
+    "n": 15,
+    "ssim": 0.6768,
+    "psnr": 19.8433,
+    "edge": 0.526,
+    "input_ssim": 0.6746
+   },
+   "core_a15": {
+    "n": 15,
+    "ssim": 0.6775,
+    "psnr": 19.8647,
+    "edge": 0.526,
+    "input_ssim": 0.6746
+   },
+   "core_a25": {
+    "n": 15,
+    "ssim": 0.6781,
+    "psnr": 19.878,
+    "edge": 0.5293,
+    "input_ssim": 0.6746
+   },
+   "core_a40": {
+    "n": 15,
+    "ssim": 0.6768,
+    "psnr": 19.8793,
+    "edge": 0.5383,
+    "input_ssim": 0.6746
+   },
+   "unc_a30": {
+    "n": 15,
+    "ssim": 0.6762,
+    "psnr": 19.838,
+    "edge": 0.5232,
+    "input_ssim": 0.6746
+   },
+   "uncinv_a30": {
+    "n": 15,
+    "ssim": 0.6773,
+    "psnr": 19.8473,
+    "edge": 0.5251,
+    "input_ssim": 0.6746
+   },
+   "unc_a50": {
+    "n": 15,
+    "ssim": 0.677,
+    "psnr": 19.8447,
+    "edge": 0.5247,
+    "input_ssim": 0.6746
+   },
+   "uncinv_a50": {
+    "n": 15,
+    "ssim": 0.6775,
+    "psnr": 19.8527,
+    "edge": 0.525,
+    "input_ssim": 0.6746
+   },
+   "dyn_a30": {
+    "n": 15,
+    "ssim": 0.6771,
+    "psnr": 19.85,
+    "edge": 0.5212,
+    "input_ssim": 0.6746
+   },
+   "dynhole_a30": {
+    "n": 15,
+    "ssim": 0.6761,
+    "psnr": 19.8373,
+    "edge": 0.5236,
+    "input_ssim": 0.6746
+   },
+   "dyn_a50": {
+    "n": 15,
+    "ssim": 0.6779,
+    "psnr": 19.858,
+    "edge": 0.5215,
+    "input_ssim": 0.6746
+   },
+   "dynhole_a50": {
+    "n": 15,
+    "ssim": 0.6767,
+    "psnr": 19.8407,
+    "edge": 0.5244,
+    "input_ssim": 0.6746
+   },
+   "blend25_ref": {
+    "n": 15,
+    "ssim": 0.6784,
+    "psnr": 19.8893,
+    "edge": 0.5132,
+    "input_ssim": 0.6746
+   },
+   "feather48_a30_ref": {
+    "n": 15,
+    "ssim": 0.6786,
+    "psnr": 19.8693,
+    "edge": 0.5188,
+    "input_ssim": 0.6746
+   }
+  }
+ },
+ "best_eval15": {
+  "arm": "s030",
+  "composite": "core_a25",
+  "ssim": 0.6781
+ },
+ "disp50_s005": {
+  "dist_w16_a25": {
+   "n": 50,
+   "ssim": 0.6635,
+   "psnr": 19.2934,
+   "edge": 0.6,
+   "input_ssim": 0.6632
+  },
+  "dist_w16_a40": {
+   "n": 50,
+   "ssim": 0.6637,
+   "psnr": 19.3048,
+   "edge": 0.5998,
+   "input_ssim": 0.6632
+  },
+  "dist_w16_a60": {
+   "n": 50,
+   "ssim": 0.6637,
+   "psnr": 19.3174,
+   "edge": 0.5995,
+   "input_ssim": 0.6632
+  },
+  "dist_w32_a25": {
+   "n": 50,
+   "ssim": 0.6633,
+   "psnr": 19.2868,
+   "edge": 0.6004,
+   "input_ssim": 0.6632
+  },
+  "dist_w32_a40": {
+   "n": 50,
+   "ssim": 0.6634,
+   "psnr": 19.2926,
+   "edge": 0.6002,
+   "input_ssim": 0.6632
+  },
+  "dist_w32_a60": {
+   "n": 50,
+   "ssim": 0.6635,
+   "psnr": 19.3014,
+   "edge": 0.6,
+   "input_ssim": 0.6632
+  },
+  "dist_w64_a25": {
+   "n": 50,
+   "ssim": 0.6632,
+   "psnr": 19.28,
+   "edge": 0.6005,
+   "input_ssim": 0.6632
+  },
+  "dist_w64_a40": {
+   "n": 50,
+   "ssim": 0.6633,
+   "psnr": 19.2842,
+   "edge": 0.6005,
+   "input_ssim": 0.6632
+  },
+  "dist_w64_a60": {
+   "n": 50,
+   "ssim": 0.6634,
+   "psnr": 19.2894,
+   "edge": 0.6003,
+   "input_ssim": 0.6632
+  },
+  "core_a15": {
+   "n": 50,
+   "ssim": 0.6641,
+   "psnr": 19.3014,
+   "edge": 0.6002,
+   "input_ssim": 0.6632
+  },
+  "core_a25": {
+   "n": 50,
+   "ssim": 0.6643,
+   "psnr": 19.3168,
+   "edge": 0.6011,
+   "input_ssim": 0.6632
+  },
+  "core_a40": {
+   "n": 50,
+   "ssim": 0.6642,
+   "psnr": 19.335,
+   "edge": 0.6032,
+   "input_ssim": 0.6632
+  },
+  "unc_a30": {
+   "n": 50,
+   "ssim": 0.6633,
+   "psnr": 19.2812,
+   "edge": 0.6005,
+   "input_ssim": 0.6632
+  },
+  "uncinv_a30": {
+   "n": 50,
+   "ssim": 0.6634,
+   "psnr": 19.289,
+   "edge": 0.6003,
+   "input_ssim": 0.6632
+  },
+  "unc_a50": {
+   "n": 50,
+   "ssim": 0.6633,
+   "psnr": 19.2868,
+   "edge": 0.6004,
+   "input_ssim": 0.6632
+  },
+  "uncinv_a50": {
+   "n": 50,
+   "ssim": 0.6635,
+   "psnr": 19.2984,
+   "edge": 0.6001,
+   "input_ssim": 0.6632
+  },
+  "dyn_a30": {
+   "n": 50,
+   "ssim": 0.6634,
+   "psnr": 19.2864,
+   "edge": 0.5997,
+   "input_ssim": 0.6632
+  },
+  "dynhole_a30": {
+   "n": 50,
+   "ssim": 0.6633,
+   "psnr": 19.2832,
+   "edge": 0.6005,
+   "input_ssim": 0.6632
+  },
+  "dyn_a50": {
+   "n": 50,
+   "ssim": 0.6637,
+   "psnr": 19.2932,
+   "edge": 0.5991,
+   "input_ssim": 0.6632
+  },
+  "dynhole_a50": {
+   "n": 50,
+   "ssim": 0.6633,
+   "psnr": 19.288,
+   "edge": 0.6005,
+   "input_ssim": 0.6632
+  },
+  "blend25_ref": {
+   "n": 50,
+   "ssim": 0.666,
+   "psnr": 19.3448,
+   "edge": 0.5974,
+   "input_ssim": 0.6632
+  },
+  "feather48_a30_ref": {
+   "n": 50,
+   "ssim": 0.6641,
+   "psnr": 19.3,
+   "edge": 0.5978,
+   "input_ssim": 0.6632
+  }
+ }
+}

@@ -1,0 +1,596 @@
+{
+ "arms": {
+  "s005": {
+   "strength": 0.05,
+   "composites": {
+    "mask": {
+     "n": 15,
+     "ssim": 0.6661,
+     "psnr": 19.8493,
+     "edge": 0.5455,
+     "input_ssim": 0.6746,
+     "gen_s": 2.3107
+    },
+    "blend25": {
+     "n": 15,
+     "ssim": 0.678,
+     "psnr": 19.8707,
+     "edge": 0.5186,
+     "input_ssim": 0.6746,
+     "gen_s": 2.38
+    },
+    "blend50": {
+     "n": 15,
+     "ssim": 0.6775,
+     "psnr": 19.89,
+     "edge": 0.5204,
+     "input_ssim": 0.6746,
+     "gen_s": 2.4487
+    },
+    "feather48_a30": {
+     "n": 15,
+     "ssim": 0.6771,
+     "psnr": 19.8593,
+     "edge": 0.5217,
+     "input_ssim": 0.6746,
+     "gen_s": 2.5153
+    },
+    "holefeather32_a30": {
+     "n": 15,
+     "ssim": 0.6758,
+     "psnr": 19.84,
+     "edge": 0.524,
+     "input_ssim": 0.6746,
+     "gen_s": 2.5833
+    },
+    "q1winner": {
+     "n": 15,
+     "ssim": 0.677,
+     "psnr": 19.8473,
+     "edge": 0.5207,
+     "input_ssim": 0.6746,
+     "gen_s": 2.6513
+    }
+   }
+  },
+  "s008": {
+   "strength": 0.08,
+   "composites": {
+    "mask": {
+     "n": 15,
+     "ssim": 0.6661,
+     "psnr": 19.8493,
+     "edge": 0.5455,
+     "input_ssim": 0.6746,
+     "gen_s": 1.948
+    },
+    "blend25": {
+     "n": 15,
+     "ssim": 0.678,
+     "psnr": 19.8707,
+     "edge": 0.5186,
+     "input_ssim": 0.6746,
+     "gen_s": 2.0147
+    },
+    "blend50": {
+     "n": 15,
+     "ssim": 0.6775,
+     "psnr": 19.89,
+     "edge": 0.5204,
+     "input_ssim": 0.6746,
+     "gen_s": 2.0813
+    },
+    "feather48_a30": {
+     "n": 15,
+     "ssim": 0.6771,
+     "psnr": 19.8593,
+     "edge": 0.5217,
+     "input_ssim": 0.6746,
+     "gen_s": 2.146
+    },
+    "holefeather32_a30": {
+     "n": 15,
+     "ssim": 0.6758,
+     "psnr": 19.84,
+     "edge": 0.524,
+     "input_ssim": 0.6746,
+     "gen_s": 2.214
+    },
+    "q1winner": {
+     "n": 15,
+     "ssim": 0.677,
+     "psnr": 19.8473,
+     "edge": 0.5207,
+     "input_ssim": 0.6746,
+     "gen_s": 2.2793
+    }
+   }
+  },
+  "s010": {
+   "strength": 0.1,
+   "composites": {
+    "mask": {
+     "n": 15,
+     "ssim": 0.6661,
+     "psnr": 19.8493,
+     "edge": 0.5455,
+     "input_ssim": 0.6746,
+     "gen_s": 1.94
+    },
+    "blend25": {
+     "n": 15,
+     "ssim": 0.678,
+     "psnr": 19.8707,
+     "edge": 0.5186,
+     "input_ssim": 0.6746,
+     "gen_s": 2.0067
+    },
+    "blend50": {
+     "n": 15,
+     "ssim": 0.6775,
+     "psnr": 19.89,
+     "edge": 0.5204,
+     "input_ssim": 0.6746,
+     "gen_s": 2.0727
+    },
+    "feather48_a30": {
+     "n": 15,
+     "ssim": 0.6771,
+     "psnr": 19.8593,
+     "edge": 0.5217,
+     "input_ssim": 0.6746,
+     "gen_s": 2.1393
+    },
+    "holefeather32_a30": {
+     "n": 15,
+     "ssim": 0.6758,
+     "psnr": 19.84,
+     "edge": 0.524,
+     "input_ssim": 0.6746,
+     "gen_s": 2.206
+    },
+    "q1winner": {
+     "n": 15,
+     "ssim": 0.677,
+     "psnr": 19.8473,
+     "edge": 0.5207,
+     "input_ssim": 0.6746,
+     "gen_s": 2.2733
+    }
+   }
+  },
+  "s012": {
+   "strength": 0.12,
+   "composites": {
+    "mask": {
+     "n": 15,
+     "ssim": 0.6661,
+     "psnr": 19.8493,
+     "edge": 0.5455,
+     "input_ssim": 0.6746,
+     "gen_s": 1.914
+    },
+    "blend25": {
+     "n": 15,
+     "ssim": 0.678,
+     "psnr": 19.8707,
+     "edge": 0.5186,
+     "input_ssim": 0.6746,
+     "gen_s": 1.9807
+    },
+    "blend50": {
+     "n": 15,
+     "ssim": 0.6775,
+     "psnr": 19.89,
+     "edge": 0.5204,
+     "input_ssim": 0.6746,
+     "gen_s": 2.0487
+    },
+    "feather48_a30": {
+     "n": 15,
+     "ssim": 0.6771,
+     "psnr": 19.8593,
+     "edge": 0.5217,
+     "input_ssim": 0.6746,
+     "gen_s": 2.116
+    },
+    "holefeather32_a30": {
+     "n": 15,
+     "ssim": 0.6758,
+     "psnr": 19.84,
+     "edge": 0.524,
+     "input_ssim": 0.6746,
+     "gen_s": 2.1847
+    },
+    "q1winner": {
+     "n": 15,
+     "ssim": 0.677,
+     "psnr": 19.8473,
+     "edge": 0.5207,
+     "input_ssim": 0.6746,
+     "gen_s": 2.252
+    }
+   }
+  },
+  "s015": {
+   "strength": 0.15,
+   "composites": {
+    "mask": {
+     "n": 15,
+     "ssim": 0.6661,
+     "psnr": 19.8493,
+     "edge": 0.5455,
+     "input_ssim": 0.6746,
+     "gen_s": 1.944
+    },
+    "blend25": {
+     "n": 15,
+     "ssim": 0.678,
+     "psnr": 19.8707,
+     "edge": 0.5186,
+     "input_ssim": 0.6746,
+     "gen_s": 2.0127
+    },
+    "blend50": {
+     "n": 15,
+     "ssim": 0.6775,
+     "psnr": 19.89,
+     "edge": 0.5204,
+     "input_ssim": 0.6746,
+     "gen_s": 2.0813
+    },
+    "feather48_a30": {
+     "n": 15,
+     "ssim": 0.6771,
+     "psnr": 19.8593,
+     "edge": 0.5217,
+     "input_ssim": 0.6746,
+     "gen_s": 2.148
+    },
+    "holefeather32_a30": {
+     "n": 15,
+     "ssim": 0.6758,
+     "psnr": 19.84,
+     "edge": 0.524,
+     "input_ssim": 0.6746,
+     "gen_s": 2.216
+    },
+    "q1winner": {
+     "n": 15,
+     "ssim": 0.677,
+     "psnr": 19.8473,
+     "edge": 0.5207,
+     "input_ssim": 0.6746,
+     "gen_s": 2.2813
+    }
+   }
+  },
+  "s018": {
+   "strength": 0.18,
+   "composites": {
+    "mask": {
+     "n": 15,
+     "ssim": 0.6661,
+     "psnr": 19.8493,
+     "edge": 0.5455,
+     "input_ssim": 0.6746,
+     "gen_s": 1.942
+    },
+    "blend25": {
+     "n": 15,
+     "ssim": 0.678,
+     "psnr": 19.8707,
+     "edge": 0.5186,
+     "input_ssim": 0.6746,
+     "gen_s": 2.0087
+    },
+    "blend50": {
+     "n": 15,
+     "ssim": 0.6775,
+     "psnr": 19.89,
+     "edge": 0.5204,
+     "input_ssim": 0.6746,
+     "gen_s": 2.0753
+    },
+    "feather48_a30": {
+     "n": 15,
+     "ssim": 0.6771,
+     "psnr": 19.8593,
+     "edge": 0.5217,
+     "input_ssim": 0.6746,
+     "gen_s": 2.1427
+    },
+    "holefeather32_a30": {
+     "n": 15,
+     "ssim": 0.6758,
+     "psnr": 19.84,
+     "edge": 0.524,
+     "input_ssim": 0.6746,
+     "gen_s": 2.2093
+    },
+    "q1winner": {
+     "n": 15,
+     "ssim": 0.677,
+     "psnr": 19.8473,
+     "edge": 0.5207,
+     "input_ssim": 0.6746,
+     "gen_s": 2.2747
+    }
+   }
+  },
+  "s022": {
+   "strength": 0.22,
+   "composites": {
+    "mask": {
+     "n": 15,
+     "ssim": 0.6661,
+     "psnr": 19.8493,
+     "edge": 0.5455,
+     "input_ssim": 0.6746,
+     "gen_s": 1.9507
+    },
+    "blend25": {
+     "n": 15,
+     "ssim": 0.678,
+     "psnr": 19.8707,
+     "edge": 0.5186,
+     "input_ssim": 0.6746,
+     "gen_s": 2.0167
+    },
+    "blend50": {
+     "n": 15,
+     "ssim": 0.6775,
+     "psnr": 19.89,
+     "edge": 0.5204,
+     "input_ssim": 0.6746,
+     "gen_s": 2.0833
+    },
+    "feather48_a30": {
+     "n": 15,
+     "ssim": 0.6771,
+     "psnr": 19.8593,
+     "edge": 0.5217,
+     "input_ssim": 0.6746,
+     "gen_s": 2.15
+    },
+    "holefeather32_a30": {
+     "n": 15,
+     "ssim": 0.6758,
+     "psnr": 19.84,
+     "edge": 0.524,
+     "input_ssim": 0.6746,
+     "gen_s": 2.2173
+    },
+    "q1winner": {
+     "n": 15,
+     "ssim": 0.677,
+     "psnr": 19.8473,
+     "edge": 0.5207,
+     "input_ssim": 0.6746,
+     "gen_s": 2.2827
+    }
+   }
+  },
+  "s025": {
+   "strength": 0.25,
+   "composites": {
+    "mask": {
+     "n": 15,
+     "ssim": 0.6661,
+     "psnr": 19.8493,
+     "edge": 0.5455,
+     "input_ssim": 0.6746,
+     "gen_s": 1.9247
+    },
+    "blend25": {
+     "n": 15,
+     "ssim": 0.678,
+     "psnr": 19.8707,
+     "edge": 0.5186,
+     "input_ssim": 0.6746,
+     "gen_s": 1.9933
+    },
+    "blend50": {
+     "n": 15,
+     "ssim": 0.6775,
+     "psnr": 19.89,
+     "edge": 0.5204,
+     "input_ssim": 0.6746,
+     "gen_s": 2.058
+    },
+    "feather48_a30": {
+     "n": 15,
+     "ssim": 0.6771,
+     "psnr": 19.8593,
+     "edge": 0.5217,
+     "input_ssim": 0.6746,
+     "gen_s": 2.126
+    },
+    "holefeather32_a30": {
+     "n": 15,
+     "ssim": 0.6758,
+     "psnr": 19.84,
+     "edge": 0.524,
+     "input_ssim": 0.6746,
+     "gen_s": 2.1933
+    },
+    "q1winner": {
+     "n": 15,
+     "ssim": 0.677,
+     "psnr": 19.8473,
+     "edge": 0.5207,
+     "input_ssim": 0.6746,
+     "gen_s": 2.262
+    }
+   }
+  },
+  "s030": {
+   "strength": 0.3,
+   "composites": {
+    "mask": {
+     "n": 15,
+     "ssim": 0.6424,
+     "psnr": 19.6187,
+     "edge": 0.5645,
+     "input_ssim": 0.6746,
+     "gen_s": 2.8087
+    },
+    "blend25": {
+     "n": 15,
+     "ssim": 0.6784,
+     "psnr": 19.8893,
+     "edge": 0.5132,
+     "input_ssim": 0.6746,
+     "gen_s": 2.8747
+    },
+    "blend50": {
+     "n": 15,
+     "ssim": 0.6731,
+     "psnr": 19.8753,
+     "edge": 0.5196,
+     "input_ssim": 0.6746,
+     "gen_s": 2.9427
+    },
+    "feather48_a30": {
+     "n": 15,
+     "ssim": 0.6786,
+     "psnr": 19.8693,
+     "edge": 0.5188,
+     "input_ssim": 0.6746,
+     "gen_s": 3.01
+    },
+    "holefeather32_a30": {
+     "n": 15,
+     "ssim": 0.6773,
+     "psnr": 19.8473,
+     "edge": 0.5251,
+     "input_ssim": 0.6746,
+     "gen_s": 3.0767
+    },
+    "q1winner": {
+     "n": 15,
+     "ssim": 0.6786,
+     "psnr": 19.856,
+     "edge": 0.5191,
+     "input_ssim": 0.6746,
+     "gen_s": 3.1433
+    }
+   }
+  },
+  "s050": {
+   "strength": 0.5,
+   "composites": {
+    "mask": {
+     "n": 15,
+     "ssim": 0.6424,
+     "psnr": 19.6187,
+     "edge": 0.5645,
+     "input_ssim": 0.6746,
+     "gen_s": 2.8173
+    },
+    "blend25": {
+     "n": 15,
+     "ssim": 0.6784,
+     "psnr": 19.8893,
+     "edge": 0.5132,
+     "input_ssim": 0.6746,
+     "gen_s": 2.8833
+    },
+    "blend50": {
+     "n": 15,
+     "ssim": 0.6731,
+     "psnr": 19.8753,
+     "edge": 0.5196,
+     "input_ssim": 0.6746,
+     "gen_s": 2.9507
+    },
+    "feather48_a30": {
+     "n": 15,
+     "ssim": 0.6786,
+     "psnr": 19.8693,
+     "edge": 0.5188,
+     "input_ssim": 0.6746,
+     "gen_s": 3.0187
+    },
+    "holefeather32_a30": {
+     "n": 15,
+     "ssim": 0.6773,
+     "psnr": 19.8473,
+     "edge": 0.5251,
+     "input_ssim": 0.6746,
+     "gen_s": 3.084
+    },
+    "q1winner": {
+     "n": 15,
+     "ssim": 0.6786,
+     "psnr": 19.856,
+     "edge": 0.5191,
+     "input_ssim": 0.6746,
+     "gen_s": 3.1493
+    }
+   }
+  }
+ },
+ "s030_s050_identical": "15/15",
+ "best_eval15": {
+  "arm": "s005",
+  "composite": "blend25",
+  "ssim": 0.678,
+  "strength": 0.05
+ },
+ "disp50": {
+  "arm": "s005",
+  "composite": "blend25",
+  "composites": {
+   "mask": {
+    "n": 50,
+    "ssim": 0.6541,
+    "psnr": 19.3902,
+    "edge": 0.6152,
+    "input_ssim": 0.6632,
+    "gen_s": 1.931
+   },
+   "blend25": {
+    "n": 50,
+    "ssim": 0.666,
+    "psnr": 19.3448,
+    "edge": 0.5974,
+    "input_ssim": 0.6632,
+    "gen_s": 2.0852
+   },
+   "blend50": {
+    "n": 50,
+    "ssim": 0.6653,
+    "psnr": 19.387,
+    "edge": 0.5997,
+    "input_ssim": 0.6632,
+    "gen_s": 2.241
+   },
+   "feather48_a30": {
+    "n": 50,
+    "ssim": 0.6641,
+    "psnr": 19.3,
+    "edge": 0.5978,
+    "input_ssim": 0.6632,
+    "gen_s": 2.399
+   },
+   "holefeather32_a30": {
+    "n": 50,
+    "ssim": 0.6634,
+    "psnr": 19.289,
+    "edge": 0.6003,
+    "input_ssim": 0.6632,
+    "gen_s": 2.553
+   },
+   "q1winner": {
+    "n": 50,
+    "ssim": 0.664,
+    "psnr": 19.2902,
+    "edge": 0.5979,
+    "input_ssim": 0.6632,
+    "gen_s": 2.7046
+   }
+  }
+ },
+ "elapsed_s": 1835.4
+}

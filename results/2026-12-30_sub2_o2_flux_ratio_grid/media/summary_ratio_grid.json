@@ -1,0 +1,2317 @@
+{
+ "arms": {
+  "input": {
+   "eval15": {
+    "n": 15,
+    "ssim": 0.6746,
+    "psnr": 19.8287,
+    "edge": 0.5233,
+    "hole_psnr": 18.4485
+   },
+   "disp36": {
+    "n": 36,
+    "ssim": 0.6675,
+    "psnr": 19.3281,
+    "edge": 0.5991,
+    "hole_psnr": 16.704
+   },
+   "motion_disp36": {
+    "ratio_vs_gt": 0.8572,
+    "diff_err_vs_gt": 6.1334
+   },
+   "balanced": 0.671
+  },
+  "s07_orig": {
+   "eval15": {
+    "n": 15,
+    "ssim": 0.6177,
+    "psnr": 19.1747,
+    "edge": 0.5527,
+    "hole_psnr": 17.875
+   },
+   "disp36": {
+    "n": 36,
+    "ssim": 0.5866,
+    "psnr": 18.4244,
+    "edge": 0.615,
+    "hole_psnr": 15.611
+   },
+   "motion_disp36": {
+    "ratio_vs_gt": 1.0187,
+    "diff_err_vs_gt": 7.4575
+   },
+   "balanced": 0.6021
+  },
+  "mask_a02": {
+   "eval15": {
+    "n": 15,
+    "ssim": 0.6749,
+    "psnr": 19.8387,
+    "edge": 0.5201,
+    "hole_psnr": 18.4603
+   },
+   "disp36": {
+    "n": 36,
+    "ssim": 0.6676,
+    "psnr": 19.3319,
+    "edge": 0.597,
+    "hole_psnr": 16.7039
+   },
+   "motion_disp36": {
+    "ratio_vs_gt": 0.8531,
+    "diff_err_vs_gt": 6.1182
+   },
+   "balanced": 0.6713
+  },
+  "mask_a03": {
+   "eval15": {
+    "n": 15,
+    "ssim": 0.6753,
+    "psnr": 19.8467,
+    "edge": 0.5191,
+    "hole_psnr": 18.4685
+   },
+   "disp36": {
+    "n": 36,
+    "ssim": 0.6676,
+    "psnr": 19.3344,
+    "edge": 0.5952,
+    "hole_psnr": 16.7031
+   },
+   "motion_disp36": {
+    "ratio_vs_gt": 0.8503,
+    "diff_err_vs_gt": 6.111
+   },
+   "balanced": 0.6714
+  },
+  "mask_a04": {
+   "eval15": {
+    "n": 15,
+    "ssim": 0.6757,
+    "psnr": 19.852,
+    "edge": 0.5183,
+    "hole_psnr": 18.4757
+   },
+   "disp36": {
+    "n": 36,
+    "ssim": 0.6676,
+    "psnr": 19.3372,
+    "edge": 0.5944,
+    "hole_psnr": 16.7035
+   },
+   "motion_disp36": {
+    "ratio_vs_gt": 0.848,
+    "diff_err_vs_gt": 6.1043
+   },
+   "balanced": 0.6716
+  },
+  "mask_a05": {
+   "eval15": {
+    "n": 15,
+    "ssim": 0.6761,
+    "psnr": 19.8593,
+    "edge": 0.5162,
+    "hole_psnr": 18.4824
+   },
+   "disp36": {
+    "n": 36,
+    "ssim": 0.6676,
+    "psnr": 19.3381,
+    "edge": 0.5937,
+    "hole_psnr": 16.703
+   },
+   "motion_disp36": {
+    "ratio_vs_gt": 0.846,
+    "diff_err_vs_gt": 6.0981
+   },
+   "balanced": 0.6719
+  },
+  "mask_a06": {
+   "eval15": {
+    "n": 15,
+    "ssim": 0.6764,
+    "psnr": 19.8647,
+    "edge": 0.5166,
+    "hole_psnr": 18.4888
+   },
+   "disp36": {
+    "n": 36,
+    "ssim": 0.6675,
+    "psnr": 19.3389,
+    "edge": 0.5923,
+    "hole_psnr": 16.7019
+   },
+   "motion_disp36": {
+    "ratio_vs_gt": 0.8442,
+    "diff_err_vs_gt": 6.0922
+   },
+   "balanced": 0.672
+  },
+  "mask_a07": {
+   "eval15": {
+    "n": 15,
+    "ssim": 0.6766,
+    "psnr": 19.87,
+    "edge": 0.5144,
+    "hole_psnr": 18.4949
+   },
+   "disp36": {
+    "n": 36,
+    "ssim": 0.6674,
+    "psnr": 19.3394,
+    "edge": 0.5913,
+    "hole_psnr": 16.7006
+   },
+   "motion_disp36": {
+    "ratio_vs_gt": 0.8425,
+    "diff_err_vs_gt": 6.0871
+   },
+   "balanced": 0.672
+  },
+  "mask_a08": {
+   "eval15": {
+    "n": 15,
+    "ssim": 0.6768,
+    "psnr": 19.876,
+    "edge": 0.5129,
+    "hole_psnr": 18.5009
+   },
+   "disp36": {
+    "n": 36,
+    "ssim": 0.6672,
+    "psnr": 19.3406,
+    "edge": 0.5904,
+    "hole_psnr": 16.699
+   },
+   "motion_disp36": {
+    "ratio_vs_gt": 0.8409,
+    "diff_err_vs_gt": 6.0827
+   },
+   "balanced": 0.672
+  },
+  "mask_a09": {
+   "eval15": {
+    "n": 15,
+    "ssim": 0.677,
+    "psnr": 19.8807,
+    "edge": 0.5118,
+    "hole_psnr": 18.5071
+   },
+   "disp36": {
+    "n": 36,
+    "ssim": 0.6671,
+    "psnr": 19.3408,
+    "edge": 0.5894,
+    "hole_psnr": 16.6972
+   },
+   "motion_disp36": {
+    "ratio_vs_gt": 0.8393,
+    "diff_err_vs_gt": 6.0788
+   },
+   "balanced": 0.6721
+  },
+  "mask_a10": {
+   "eval15": {
+    "n": 15,
+    "ssim": 0.6771,
+    "psnr": 19.884,
+    "edge": 0.5107,
+    "hole_psnr": 18.5119
+   },
+   "disp36": {
+    "n": 36,
+    "ssim": 0.6669,
+    "psnr": 19.3406,
+    "edge": 0.5888,
+    "hole_psnr": 16.6955
+   },
+   "motion_disp36": {
+    "ratio_vs_gt": 0.8381,
+    "diff_err_vs_gt": 6.0756
+   },
+   "balanced": 0.672
+  },
+  "mask_a11": {
+   "eval15": {
+    "n": 15,
+    "ssim": 0.6772,
+    "psnr": 19.8887,
+    "edge": 0.5102,
+    "hole_psnr": 18.5171
+   },
+   "disp36": {
+    "n": 36,
+    "ssim": 0.6666,
+    "psnr": 19.3411,
+    "edge": 0.5878,
+    "hole_psnr": 16.693
+   },
+   "motion_disp36": {
+    "ratio_vs_gt": 0.8369,
+    "diff_err_vs_gt": 6.0725
+   },
+   "balanced": 0.6719
+  },
+  "mask_a12": {
+   "eval15": {
+    "n": 15,
+    "ssim": 0.6772,
+    "psnr": 19.892,
+    "edge": 0.5094,
+    "hole_psnr": 18.5211
+   },
+   "disp36": {
+    "n": 36,
+    "ssim": 0.6664,
+    "psnr": 19.3403,
+    "edge": 0.587,
+    "hole_psnr": 16.6908
+   },
+   "motion_disp36": {
+    "ratio_vs_gt": 0.8359,
+    "diff_err_vs_gt": 6.0703
+   },
+   "balanced": 0.6718
+  },
+  "mask_a13": {
+   "eval15": {
+    "n": 15,
+    "ssim": 0.6773,
+    "psnr": 19.898,
+    "edge": 0.5089,
+    "hole_psnr": 18.5259
+   },
+   "disp36": {
+    "n": 36,
+    "ssim": 0.6661,
+    "psnr": 19.34,
+    "edge": 0.5864,
+    "hole_psnr": 16.688
+   },
+   "motion_disp36": {
+    "ratio_vs_gt": 0.8349,
+    "diff_err_vs_gt": 6.0689
+   },
+   "balanced": 0.6717
+  },
+  "mask_a14": {
+   "eval15": {
+    "n": 15,
+    "ssim": 0.6773,
+    "psnr": 19.9,
+    "edge": 0.5083,
+    "hole_psnr": 18.5297
+   },
+   "disp36": {
+    "n": 36,
+    "ssim": 0.6658,
+    "psnr": 19.3397,
+    "edge": 0.5861,
+    "hole_psnr": 16.6851
+   },
+   "motion_disp36": {
+    "ratio_vs_gt": 0.8341,
+    "diff_err_vs_gt": 6.068
+   },
+   "balanced": 0.6715
+  },
+  "mask_a15": {
+   "eval15": {
+    "n": 15,
+    "ssim": 0.6773,
+    "psnr": 19.9013,
+    "edge": 0.506,
+    "hole_psnr": 18.5333
+   },
+   "disp36": {
+    "n": 36,
+    "ssim": 0.6655,
+    "psnr": 19.3389,
+    "edge": 0.5853,
+    "hole_psnr": 16.6818
+   },
+   "motion_disp36": {
+    "ratio_vs_gt": 0.8334,
+    "diff_err_vs_gt": 6.0676
+   },
+   "balanced": 0.6714
+  },
+  "mask_a16": {
+   "eval15": {
+    "n": 15,
+    "ssim": 0.6772,
+    "psnr": 19.9053,
+    "edge": 0.5045,
+    "hole_psnr": 18.5366
+   },
+   "disp36": {
+    "n": 36,
+    "ssim": 0.6652,
+    "psnr": 19.3367,
+    "edge": 0.584,
+    "hole_psnr": 16.6782
+   },
+   "motion_disp36": {
+    "ratio_vs_gt": 0.8328,
+    "diff_err_vs_gt": 6.0675
+   },
+   "balanced": 0.6712
+  },
+  "mask_a18": {
+   "eval15": {
+    "n": 15,
+    "ssim": 0.6771,
+    "psnr": 19.9093,
+    "edge": 0.5018,
+    "hole_psnr": 18.5429
+   },
+   "disp36": {
+    "n": 36,
+    "ssim": 0.6644,
+    "psnr": 19.3333,
+    "edge": 0.5826,
+    "hole_psnr": 16.6704
+   },
+   "motion_disp36": {
+    "ratio_vs_gt": 0.8318,
+    "diff_err_vs_gt": 6.0698
+   },
+   "balanced": 0.6707
+  },
+  "mask_a20": {
+   "eval15": {
+    "n": 15,
+    "ssim": 0.6768,
+    "psnr": 19.912,
+    "edge": 0.4996,
+    "hole_psnr": 18.5478
+   },
+   "disp36": {
+    "n": 36,
+    "ssim": 0.6635,
+    "psnr": 19.3286,
+    "edge": 0.5807,
+    "hole_psnr": 16.6616
+   },
+   "motion_disp36": {
+    "ratio_vs_gt": 0.8312,
+    "diff_err_vs_gt": 6.0738
+   },
+   "balanced": 0.6702
+  },
+  "mask_a22": {
+   "eval15": {
+    "n": 15,
+    "ssim": 0.6764,
+    "psnr": 19.9147,
+    "edge": 0.4992,
+    "hole_psnr": 18.5519
+   },
+   "disp36": {
+    "n": 36,
+    "ssim": 0.6625,
+    "psnr": 19.3231,
+    "edge": 0.5799,
+    "hole_psnr": 16.6517
+   },
+   "motion_disp36": {
+    "ratio_vs_gt": 0.831,
+    "diff_err_vs_gt": 6.0806
+   },
+   "balanced": 0.6694
+  },
+  "mask_a25": {
+   "eval15": {
+    "n": 15,
+    "ssim": 0.6757,
+    "psnr": 19.9167,
+    "edge": 0.4966,
+    "hole_psnr": 18.5553
+   },
+   "disp36": {
+    "n": 36,
+    "ssim": 0.6609,
+    "psnr": 19.3131,
+    "edge": 0.579,
+    "hole_psnr": 16.6351
+   },
+   "motion_disp36": {
+    "ratio_vs_gt": 0.8313,
+    "diff_err_vs_gt": 6.0952
+   },
+   "balanced": 0.6683
+  },
+  "feather4_a05": {
+   "eval15": {
+    "n": 15,
+    "ssim": 0.6761,
+    "psnr": 19.8587,
+    "edge": 0.5169,
+    "hole_psnr": 18.4824
+   },
+   "disp36": {
+    "n": 36,
+    "ssim": 0.6675,
+    "psnr": 19.3369,
+    "edge": 0.5943,
+    "hole_psnr": 16.703
+   },
+   "motion_disp36": {
+    "ratio_vs_gt": 0.8472,
+    "diff_err_vs_gt": 6.1019
+   },
+   "balanced": 0.6718
+  },
+  "feather4_a10": {
+   "eval15": {
+    "n": 15,
+    "ssim": 0.6771,
+    "psnr": 19.8833,
+    "edge": 0.5117,
+    "hole_psnr": 18.5119
+   },
+   "disp36": {
+    "n": 36,
+    "ssim": 0.6669,
+    "psnr": 19.3381,
+    "edge": 0.5899,
+    "hole_psnr": 16.6955
+   },
+   "motion_disp36": {
+    "ratio_vs_gt": 0.84,
+    "diff_err_vs_gt": 6.0816
+   },
+   "balanced": 0.672
+  },
+  "feather4_a15": {
+   "eval15": {
+    "n": 15,
+    "ssim": 0.6774,
+    "psnr": 19.9007,
+    "edge": 0.5078,
+    "hole_psnr": 18.5333
+   },
+   "disp36": {
+    "n": 36,
+    "ssim": 0.6657,
+    "psnr": 19.335,
+    "edge": 0.5863,
+    "hole_psnr": 16.6818
+   },
+   "motion_disp36": {
+    "ratio_vs_gt": 0.8357,
+    "diff_err_vs_gt": 6.0743
+   },
+   "balanced": 0.6715
+  },
+  "feather4_a20": {
+   "eval15": {
+    "n": 15,
+    "ssim": 0.677,
+    "psnr": 19.912,
+    "edge": 0.5015,
+    "hole_psnr": 18.5478
+   },
+   "disp36": {
+    "n": 36,
+    "ssim": 0.664,
+    "psnr": 19.3261,
+    "edge": 0.5829,
+    "hole_psnr": 16.6616
+   },
+   "motion_disp36": {
+    "ratio_vs_gt": 0.8336,
+    "diff_err_vs_gt": 6.0796
+   },
+   "balanced": 0.6705
+  },
+  "feather4_a30": {
+   "eval15": {
+    "n": 15,
+    "ssim": 0.6747,
+    "psnr": 19.914,
+    "edge": 0.4987,
+    "hole_psnr": 18.5556
+   },
+   "disp36": {
+    "n": 36,
+    "ssim": 0.659,
+    "psnr": 19.2911,
+    "edge": 0.5792,
+    "hole_psnr": 16.6026
+   },
+   "motion_disp36": {
+    "ratio_vs_gt": 0.8355,
+    "diff_err_vs_gt": 6.1257
+   },
+   "balanced": 0.6668
+  },
+  "feather8_a05": {
+   "eval15": {
+    "n": 15,
+    "ssim": 0.6761,
+    "psnr": 19.8567,
+    "edge": 0.518,
+    "hole_psnr": 18.4822
+   },
+   "disp36": {
+    "n": 36,
+    "ssim": 0.6675,
+    "psnr": 19.3347,
+    "edge": 0.595,
+    "hole_psnr": 16.7028
+   },
+   "motion_disp36": {
+    "ratio_vs_gt": 0.8491,
+    "diff_err_vs_gt": 6.1071
+   },
+   "balanced": 0.6718
+  },
+  "feather8_a10": {
+   "eval15": {
+    "n": 15,
+    "ssim": 0.6772,
+    "psnr": 19.8813,
+    "edge": 0.5134,
+    "hole_psnr": 18.5114
+   },
+   "disp36": {
+    "n": 36,
+    "ssim": 0.667,
+    "psnr": 19.3353,
+    "edge": 0.5915,
+    "hole_psnr": 16.6956
+   },
+   "motion_disp36": {
+    "ratio_vs_gt": 0.843,
+    "diff_err_vs_gt": 6.0898
+   },
+   "balanced": 0.6721
+  },
+  "feather8_a15": {
+   "eval15": {
+    "n": 15,
+    "ssim": 0.6776,
+    "psnr": 19.8987,
+    "edge": 0.5098,
+    "hole_psnr": 18.533
+   },
+   "disp36": {
+    "n": 36,
+    "ssim": 0.666,
+    "psnr": 19.3319,
+    "edge": 0.5876,
+    "hole_psnr": 16.6823
+   },
+   "motion_disp36": {
+    "ratio_vs_gt": 0.8394,
+    "diff_err_vs_gt": 6.0831
+   },
+   "balanced": 0.6718
+  },
+  "feather8_a20": {
+   "eval15": {
+    "n": 15,
+    "ssim": 0.6774,
+    "psnr": 19.9113,
+    "edge": 0.5036,
+    "hole_psnr": 18.548
+   },
+   "disp36": {
+    "n": 36,
+    "ssim": 0.6646,
+    "psnr": 19.3233,
+    "edge": 0.5858,
+    "hole_psnr": 16.6629
+   },
+   "motion_disp36": {
+    "ratio_vs_gt": 0.8377,
+    "diff_err_vs_gt": 6.0871
+   },
+   "balanced": 0.671
+  },
+  "feather8_a30": {
+   "eval15": {
+    "n": 15,
+    "ssim": 0.6757,
+    "psnr": 19.9147,
+    "edge": 0.502,
+    "hole_psnr": 18.557
+   },
+   "disp36": {
+    "n": 36,
+    "ssim": 0.6606,
+    "psnr": 19.2933,
+    "edge": 0.5837,
+    "hole_psnr": 16.6066
+   },
+   "motion_disp36": {
+    "ratio_vs_gt": 0.8394,
+    "diff_err_vs_gt": 6.1244
+   },
+   "balanced": 0.6682
+  },
+  "feather12_a05": {
+   "eval15": {
+    "n": 15,
+    "ssim": 0.676,
+    "psnr": 19.856,
+    "edge": 0.5183,
+    "hole_psnr": 18.4811
+   },
+   "disp36": {
+    "n": 36,
+    "ssim": 0.6675,
+    "psnr": 19.3322,
+    "edge": 0.596,
+    "hole_psnr": 16.7018
+   },
+   "motion_disp36": {
+    "ratio_vs_gt": 0.8505,
+    "diff_err_vs_gt": 6.1108
+   },
+   "balanced": 0.6718
+  },
+  "feather12_a10": {
+   "eval15": {
+    "n": 15,
+    "ssim": 0.6772,
+    "psnr": 19.8807,
+    "edge": 0.5154,
+    "hole_psnr": 18.5098
+   },
+   "disp36": {
+    "n": 36,
+    "ssim": 0.6671,
+    "psnr": 19.3331,
+    "edge": 0.5927,
+    "hole_psnr": 16.695
+   },
+   "motion_disp36": {
+    "ratio_vs_gt": 0.8452,
+    "diff_err_vs_gt": 6.0956
+   },
+   "balanced": 0.6722
+  },
+  "feather12_a15": {
+   "eval15": {
+    "n": 15,
+    "ssim": 0.6776,
+    "psnr": 19.8967,
+    "edge": 0.5117,
+    "hole_psnr": 18.5316
+   },
+   "disp36": {
+    "n": 36,
+    "ssim": 0.6662,
+    "psnr": 19.3289,
+    "edge": 0.5898,
+    "hole_psnr": 16.6828
+   },
+   "motion_disp36": {
+    "ratio_vs_gt": 0.842,
+    "diff_err_vs_gt": 6.0894
+   },
+   "balanced": 0.6719
+  },
+  "feather12_a20": {
+   "eval15": {
+    "n": 15,
+    "ssim": 0.6776,
+    "psnr": 19.91,
+    "edge": 0.5063,
+    "hole_psnr": 18.5469
+   },
+   "disp36": {
+    "n": 36,
+    "ssim": 0.6651,
+    "psnr": 19.3225,
+    "edge": 0.5872,
+    "hole_psnr": 16.6649
+   },
+   "motion_disp36": {
+    "ratio_vs_gt": 0.8405,
+    "diff_err_vs_gt": 6.0919
+   },
+   "balanced": 0.6714
+  },
+  "feather12_a30": {
+   "eval15": {
+    "n": 15,
+    "ssim": 0.6763,
+    "psnr": 19.916,
+    "edge": 0.5029,
+    "hole_psnr": 18.5585
+   },
+   "disp36": {
+    "n": 36,
+    "ssim": 0.6618,
+    "psnr": 19.2958,
+    "edge": 0.5853,
+    "hole_psnr": 16.6141
+   },
+   "motion_disp36": {
+    "ratio_vs_gt": 0.8417,
+    "diff_err_vs_gt": 6.122
+   },
+   "balanced": 0.6691
+  },
+  "feather16_a05": {
+   "eval15": {
+    "n": 15,
+    "ssim": 0.676,
+    "psnr": 19.8547,
+    "edge": 0.5186,
+    "hole_psnr": 18.4799
+   },
+   "disp36": {
+    "n": 36,
+    "ssim": 0.6674,
+    "psnr": 19.3311,
+    "edge": 0.5965,
+    "hole_psnr": 16.7009
+   },
+   "motion_disp36": {
+    "ratio_vs_gt": 0.8516,
+    "diff_err_vs_gt": 6.1138
+   },
+   "balanced": 0.6717
+  },
+  "feather16_a10": {
+   "eval15": {
+    "n": 15,
+    "ssim": 0.6771,
+    "psnr": 19.8773,
+    "edge": 0.5162,
+    "hole_psnr": 18.5079
+   },
+   "disp36": {
+    "n": 36,
+    "ssim": 0.6671,
+    "psnr": 19.3308,
+    "edge": 0.5933,
+    "hole_psnr": 16.694
+   },
+   "motion_disp36": {
+    "ratio_vs_gt": 0.8469,
+    "diff_err_vs_gt": 6.1001
+   },
+   "balanced": 0.6721
+  },
+  "feather16_a15": {
+   "eval15": {
+    "n": 15,
+    "ssim": 0.6777,
+    "psnr": 19.894,
+    "edge": 0.5128,
+    "hole_psnr": 18.5291
+   },
+   "disp36": {
+    "n": 36,
+    "ssim": 0.6664,
+    "psnr": 19.3275,
+    "edge": 0.5913,
+    "hole_psnr": 16.6823
+   },
+   "motion_disp36": {
+    "ratio_vs_gt": 0.844,
+    "diff_err_vs_gt": 6.0944
+   },
+   "balanced": 0.6721
+  },
+  "feather16_a20": {
+   "eval15": {
+    "n": 15,
+    "ssim": 0.6778,
+    "psnr": 19.9067,
+    "edge": 0.5078,
+    "hole_psnr": 18.5451
+   },
+   "disp36": {
+    "n": 36,
+    "ssim": 0.6654,
+    "psnr": 19.3206,
+    "edge": 0.5888,
+    "hole_psnr": 16.6657
+   },
+   "motion_disp36": {
+    "ratio_vs_gt": 0.8426,
+    "diff_err_vs_gt": 6.0961
+   },
+   "balanced": 0.6716
+  },
+  "feather16_a30": {
+   "eval15": {
+    "n": 15,
+    "ssim": 0.6768,
+    "psnr": 19.916,
+    "edge": 0.5054,
+    "hole_psnr": 18.5587
+   },
+   "disp36": {
+    "n": 36,
+    "ssim": 0.6627,
+    "psnr": 19.2975,
+    "edge": 0.5855,
+    "hole_psnr": 16.6189
+   },
+   "motion_disp36": {
+    "ratio_vs_gt": 0.8434,
+    "diff_err_vs_gt": 6.1204
+   },
+   "balanced": 0.6697
+  },
+  "feather24_a05": {
+   "eval15": {
+    "n": 15,
+    "ssim": 0.676,
+    "psnr": 19.852,
+    "edge": 0.52,
+    "hole_psnr": 18.477
+   },
+   "disp36": {
+    "n": 36,
+    "ssim": 0.6674,
+    "psnr": 19.3286,
+    "edge": 0.5971,
+    "hole_psnr": 16.6994
+   },
+   "motion_disp36": {
+    "ratio_vs_gt": 0.8531,
+    "diff_err_vs_gt": 6.1178
+   },
+   "balanced": 0.6717
+  },
+  "feather24_a10": {
+   "eval15": {
+    "n": 15,
+    "ssim": 0.6771,
+    "psnr": 19.8727,
+    "edge": 0.5178,
+    "hole_psnr": 18.5038
+   },
+   "disp36": {
+    "n": 36,
+    "ssim": 0.6671,
+    "psnr": 19.3278,
+    "edge": 0.5948,
+    "hole_psnr": 16.6917
+   },
+   "motion_disp36": {
+    "ratio_vs_gt": 0.8493,
+    "diff_err_vs_gt": 6.1066
+   },
+   "balanced": 0.6721
+  },
+  "feather24_a15": {
+   "eval15": {
+    "n": 15,
+    "ssim": 0.6778,
+    "psnr": 19.89,
+    "edge": 0.5152,
+    "hole_psnr": 18.5241
+   },
+   "disp36": {
+    "n": 36,
+    "ssim": 0.6666,
+    "psnr": 19.3228,
+    "edge": 0.5926,
+    "hole_psnr": 16.6808
+   },
+   "motion_disp36": {
+    "ratio_vs_gt": 0.8469,
+    "diff_err_vs_gt": 6.1011
+   },
+   "balanced": 0.6722
+  },
+  "feather24_a20": {
+   "eval15": {
+    "n": 15,
+    "ssim": 0.6781,
+    "psnr": 19.9013,
+    "edge": 0.5109,
+    "hole_psnr": 18.5397
+   },
+   "disp36": {
+    "n": 36,
+    "ssim": 0.6659,
+    "psnr": 19.3175,
+    "edge": 0.5913,
+    "hole_psnr": 16.6659
+   },
+   "motion_disp36": {
+    "ratio_vs_gt": 0.8455,
+    "diff_err_vs_gt": 6.1016
+   },
+   "balanced": 0.672
+  },
+  "feather24_a30": {
+   "eval15": {
+    "n": 15,
+    "ssim": 0.6776,
+    "psnr": 19.914,
+    "edge": 0.5072,
+    "hole_psnr": 18.5559
+   },
+   "disp36": {
+    "n": 36,
+    "ssim": 0.6639,
+    "psnr": 19.2983,
+    "edge": 0.5881,
+    "hole_psnr": 16.6248
+   },
+   "motion_disp36": {
+    "ratio_vs_gt": 0.8456,
+    "diff_err_vs_gt": 6.1182
+   },
+   "balanced": 0.6707
+  },
+  "feather32_a05": {
+   "eval15": {
+    "n": 15,
+    "ssim": 0.6759,
+    "psnr": 19.85,
+    "edge": 0.5206,
+    "hole_psnr": 18.4743
+   },
+   "disp36": {
+    "n": 36,
+    "ssim": 0.6674,
+    "psnr": 19.3275,
+    "edge": 0.5973,
+    "hole_psnr": 16.6983
+   },
+   "motion_disp36": {
+    "ratio_vs_gt": 0.854,
+    "diff_err_vs_gt": 6.1207
+   },
+   "balanced": 0.6716
+  },
+  "feather32_a10": {
+   "eval15": {
+    "n": 15,
+    "ssim": 0.6771,
+    "psnr": 19.8693,
+    "edge": 0.5184,
+    "hole_psnr": 18.4993
+   },
+   "disp36": {
+    "n": 36,
+    "ssim": 0.6672,
+    "psnr": 19.3244,
+    "edge": 0.5955,
+    "hole_psnr": 16.6899
+   },
+   "motion_disp36": {
+    "ratio_vs_gt": 0.8508,
+    "diff_err_vs_gt": 6.1108
+   },
+   "balanced": 0.6722
+  },
+  "feather32_a15": {
+   "eval15": {
+    "n": 15,
+    "ssim": 0.6779,
+    "psnr": 19.886,
+    "edge": 0.5166,
+    "hole_psnr": 18.5187
+   },
+   "disp36": {
+    "n": 36,
+    "ssim": 0.6668,
+    "psnr": 19.3211,
+    "edge": 0.5938,
+    "hole_psnr": 16.6793
+   },
+   "motion_disp36": {
+    "ratio_vs_gt": 0.8487,
+    "diff_err_vs_gt": 6.1055
+   },
+   "balanced": 0.6724
+  },
+  "feather32_a20": {
+   "eval15": {
+    "n": 15,
+    "ssim": 0.6783,
+    "psnr": 19.8967,
+    "edge": 0.513,
+    "hole_psnr": 18.534
+   },
+   "disp36": {
+    "n": 36,
+    "ssim": 0.6662,
+    "psnr": 19.3147,
+    "edge": 0.5923,
+    "hole_psnr": 16.6653
+   },
+   "motion_disp36": {
+    "ratio_vs_gt": 0.8474,
+    "diff_err_vs_gt": 6.1048
+   },
+   "balanced": 0.6723
+  },
+  "feather32_a30": {
+   "eval15": {
+    "n": 15,
+    "ssim": 0.6782,
+    "psnr": 19.9093,
+    "edge": 0.5093,
+    "hole_psnr": 18.5511
+   },
+   "disp36": {
+    "n": 36,
+    "ssim": 0.6648,
+    "psnr": 19.2978,
+    "edge": 0.5902,
+    "hole_psnr": 16.6284
+   },
+   "motion_disp36": {
+    "ratio_vs_gt": 0.8468,
+    "diff_err_vs_gt": 6.1158
+   },
+   "balanced": 0.6715
+  },
+  "feather48_a05": {
+   "eval15": {
+    "n": 15,
+    "ssim": 0.6758,
+    "psnr": 19.8467,
+    "edge": 0.5215,
+    "hole_psnr": 18.4699
+   },
+   "disp36": {
+    "n": 36,
+    "ssim": 0.6674,
+    "psnr": 19.3267,
+    "edge": 0.5979,
+    "hole_psnr": 16.697
+   },
+   "motion_disp36": {
+    "ratio_vs_gt": 0.8552,
+    "diff_err_vs_gt": 6.1249
+   },
+   "balanced": 0.6716
+  },
+  "feather48_a10": {
+   "eval15": {
+    "n": 15,
+    "ssim": 0.6771,
+    "psnr": 19.862,
+    "edge": 0.5206,
+    "hole_psnr": 18.492
+   },
+   "disp36": {
+    "n": 36,
+    "ssim": 0.6672,
+    "psnr": 19.3239,
+    "edge": 0.5964,
+    "hole_psnr": 16.6887
+   },
+   "motion_disp36": {
+    "ratio_vs_gt": 0.8528,
+    "diff_err_vs_gt": 6.1163
+   },
+   "balanced": 0.6722
+  },
+  "feather48_a15": {
+   "eval15": {
+    "n": 15,
+    "ssim": 0.6779,
+    "psnr": 19.878,
+    "edge": 0.5183,
+    "hole_psnr": 18.5098
+   },
+   "disp36": {
+    "n": 36,
+    "ssim": 0.667,
+    "psnr": 19.3186,
+    "edge": 0.5953,
+    "hole_psnr": 16.6784
+   },
+   "motion_disp36": {
+    "ratio_vs_gt": 0.851,
+    "diff_err_vs_gt": 6.1117
+   },
+   "balanced": 0.6724
+  },
+  "feather48_a20": {
+   "eval15": {
+    "n": 15,
+    "ssim": 0.6786,
+    "psnr": 19.8893,
+    "edge": 0.5161,
+    "hole_psnr": 18.5242
+   },
+   "disp36": {
+    "n": 36,
+    "ssim": 0.6667,
+    "psnr": 19.3139,
+    "edge": 0.5942,
+    "hole_psnr": 16.6662
+   },
+   "motion_disp36": {
+    "ratio_vs_gt": 0.8497,
+    "diff_err_vs_gt": 6.1097
+   },
+   "balanced": 0.6726
+  },
+  "feather48_a30": {
+   "eval15": {
+    "n": 15,
+    "ssim": 0.679,
+    "psnr": 19.904,
+    "edge": 0.5127,
+    "hole_psnr": 18.5427
+   },
+   "disp36": {
+    "n": 36,
+    "ssim": 0.6658,
+    "psnr": 19.2997,
+    "edge": 0.5918,
+    "hole_psnr": 16.6357
+   },
+   "motion_disp36": {
+    "ratio_vs_gt": 0.8486,
+    "diff_err_vs_gt": 6.1138
+   },
+   "balanced": 0.6724
+  },
+  "hole_a05": {
+   "eval15": {
+    "n": 15,
+    "ssim": 0.676,
+    "psnr": 19.8527,
+    "edge": 0.523,
+    "hole_psnr": 18.4824
+   },
+   "disp36": {
+    "n": 36,
+    "ssim": 0.6674,
+    "psnr": 19.3281,
+    "edge": 0.5978,
+    "hole_psnr": 16.703
+   },
+   "motion_disp36": {
+    "ratio_vs_gt": 0.8541,
+    "diff_err_vs_gt": 6.1249
+   },
+   "balanced": 0.6717
+  },
+  "hole_a08": {
+   "eval15": {
+    "n": 15,
+    "ssim": 0.6767,
+    "psnr": 19.866,
+    "edge": 0.5227,
+    "hole_psnr": 18.5009
+   },
+   "disp36": {
+    "n": 36,
+    "ssim": 0.667,
+    "psnr": 19.3258,
+    "edge": 0.5974,
+    "hole_psnr": 16.699
+   },
+   "motion_disp36": {
+    "ratio_vs_gt": 0.8532,
+    "diff_err_vs_gt": 6.1238
+   },
+   "balanced": 0.6719
+  },
+  "hole_a10": {
+   "eval15": {
+    "n": 15,
+    "ssim": 0.677,
+    "psnr": 19.8733,
+    "edge": 0.5237,
+    "hole_psnr": 18.5119
+   },
+   "disp36": {
+    "n": 36,
+    "ssim": 0.6667,
+    "psnr": 19.3247,
+    "edge": 0.5972,
+    "hole_psnr": 16.6955
+   },
+   "motion_disp36": {
+    "ratio_vs_gt": 0.853,
+    "diff_err_vs_gt": 6.1251
+   },
+   "balanced": 0.6719
+  },
+  "hole_a12": {
+   "eval15": {
+    "n": 15,
+    "ssim": 0.6772,
+    "psnr": 19.8793,
+    "edge": 0.5248,
+    "hole_psnr": 18.5211
+   },
+   "disp36": {
+    "n": 36,
+    "ssim": 0.6663,
+    "psnr": 19.3219,
+    "edge": 0.5973,
+    "hole_psnr": 16.6908
+   },
+   "motion_disp36": {
+    "ratio_vs_gt": 0.8532,
+    "diff_err_vs_gt": 6.1276
+   },
+   "balanced": 0.6718
+  },
+  "hole_a15": {
+   "eval15": {
+    "n": 15,
+    "ssim": 0.6774,
+    "psnr": 19.8873,
+    "edge": 0.5253,
+    "hole_psnr": 18.5333
+   },
+   "disp36": {
+    "n": 36,
+    "ssim": 0.6656,
+    "psnr": 19.3169,
+    "edge": 0.5977,
+    "hole_psnr": 16.6818
+   },
+   "motion_disp36": {
+    "ratio_vs_gt": 0.8539,
+    "diff_err_vs_gt": 6.1344
+   },
+   "balanced": 0.6715
+  },
+  "hole_a18": {
+   "eval15": {
+    "n": 15,
+    "ssim": 0.6775,
+    "psnr": 19.894,
+    "edge": 0.5264,
+    "hole_psnr": 18.5429
+   },
+   "disp36": {
+    "n": 36,
+    "ssim": 0.6648,
+    "psnr": 19.3114,
+    "edge": 0.5981,
+    "hole_psnr": 16.6704
+   },
+   "motion_disp36": {
+    "ratio_vs_gt": 0.8553,
+    "diff_err_vs_gt": 6.1443
+   },
+   "balanced": 0.6711
+  },
+  "hole_a20": {
+   "eval15": {
+    "n": 15,
+    "ssim": 0.6773,
+    "psnr": 19.8987,
+    "edge": 0.5272,
+    "hole_psnr": 18.5478
+   },
+   "disp36": {
+    "n": 36,
+    "ssim": 0.6641,
+    "psnr": 19.3072,
+    "edge": 0.5989,
+    "hole_psnr": 16.6616
+   },
+   "motion_disp36": {
+    "ratio_vs_gt": 0.8564,
+    "diff_err_vs_gt": 6.1525
+   },
+   "balanced": 0.6707
+  },
+  "hole_a25": {
+   "eval15": {
+    "n": 15,
+    "ssim": 0.6768,
+    "psnr": 19.9033,
+    "edge": 0.5292,
+    "hole_psnr": 18.5553
+   },
+   "disp36": {
+    "n": 36,
+    "ssim": 0.6623,
+    "psnr": 19.2931,
+    "edge": 0.601,
+    "hole_psnr": 16.6351
+   },
+   "motion_disp36": {
+    "ratio_vs_gt": 0.8603,
+    "diff_err_vs_gt": 6.18
+   },
+   "balanced": 0.6695
+  },
+  "hole_a30": {
+   "eval15": {
+    "n": 15,
+    "ssim": 0.6758,
+    "psnr": 19.9033,
+    "edge": 0.5339,
+    "hole_psnr": 18.5556
+   },
+   "disp36": {
+    "n": 36,
+    "ssim": 0.6602,
+    "psnr": 19.2764,
+    "edge": 0.6032,
+    "hole_psnr": 16.6026
+   },
+   "motion_disp36": {
+    "ratio_vs_gt": 0.8654,
+    "diff_err_vs_gt": 6.2134
+   },
+   "balanced": 0.668
+  },
+  "hole_a40": {
+   "eval15": {
+    "n": 15,
+    "ssim": 0.6729,
+    "psnr": 19.8893,
+    "edge": 0.5423,
+    "hole_psnr": 18.5349
+   },
+   "disp36": {
+    "n": 36,
+    "ssim": 0.6553,
+    "psnr": 19.2336,
+    "edge": 0.6112,
+    "hole_psnr": 16.5196
+   },
+   "motion_disp36": {
+    "ratio_vs_gt": 0.8786,
+    "diff_err_vs_gt": 6.3013
+   },
+   "balanced": 0.6641
+  },
+  "holefeather4_a10": {
+   "eval15": {
+    "n": 15,
+    "ssim": 0.6772,
+    "psnr": 19.868,
+    "edge": 0.5237,
+    "hole_psnr": 18.5052
+   },
+   "disp36": {
+    "n": 36,
+    "ssim": 0.6672,
+    "psnr": 19.3267,
+    "edge": 0.5977,
+    "hole_psnr": 16.7005
+   },
+   "motion_disp36": {
+    "ratio_vs_gt": 0.8539,
+    "diff_err_vs_gt": 6.125
+   },
+   "balanced": 0.6722
+  },
+  "holefeather4_a15": {
+   "eval15": {
+    "n": 15,
+    "ssim": 0.6779,
+    "psnr": 19.8827,
+    "edge": 0.525,
+    "hole_psnr": 18.5268
+   },
+   "disp36": {
+    "n": 36,
+    "ssim": 0.6667,
+    "psnr": 19.3231,
+    "edge": 0.5975,
+    "hole_psnr": 16.693
+   },
+   "motion_disp36": {
+    "ratio_vs_gt": 0.8539,
+    "diff_err_vs_gt": 6.1286
+   },
+   "balanced": 0.6723
+  },
+  "holefeather4_a20": {
+   "eval15": {
+    "n": 15,
+    "ssim": 0.6783,
+    "psnr": 19.8953,
+    "edge": 0.5243,
+    "hole_psnr": 18.5435
+   },
+   "disp36": {
+    "n": 36,
+    "ssim": 0.6661,
+    "psnr": 19.3175,
+    "edge": 0.5973,
+    "hole_psnr": 16.6818
+   },
+   "motion_disp36": {
+    "ratio_vs_gt": 0.8548,
+    "diff_err_vs_gt": 6.1371
+   },
+   "balanced": 0.6722
+  },
+  "holefeather4_a30": {
+   "eval15": {
+    "n": 15,
+    "ssim": 0.6782,
+    "psnr": 19.9067,
+    "edge": 0.5238,
+    "hole_psnr": 18.562
+   },
+   "disp36": {
+    "n": 36,
+    "ssim": 0.6642,
+    "psnr": 19.3003,
+    "edge": 0.5983,
+    "hole_psnr": 16.6491
+   },
+   "motion_disp36": {
+    "ratio_vs_gt": 0.8588,
+    "diff_err_vs_gt": 6.1682
+   },
+   "balanced": 0.6712
+  },
+  "holefeather8_a10": {
+   "eval15": {
+    "n": 15,
+    "ssim": 0.677,
+    "psnr": 19.8633,
+    "edge": 0.5236,
+    "hole_psnr": 18.496
+   },
+   "disp36": {
+    "n": 36,
+    "ssim": 0.6674,
+    "psnr": 19.3275,
+    "edge": 0.598,
+    "hole_psnr": 16.7026
+   },
+   "motion_disp36": {
+    "ratio_vs_gt": 0.8547,
+    "diff_err_vs_gt": 6.1267
+   },
+   "balanced": 0.6722
+  },
+  "holefeather8_a15": {
+   "eval15": {
+    "n": 15,
+    "ssim": 0.6778,
+    "psnr": 19.874,
+    "edge": 0.5232,
+    "hole_psnr": 18.515
+   },
+   "disp36": {
+    "n": 36,
+    "ssim": 0.6672,
+    "psnr": 19.3256,
+    "edge": 0.5977,
+    "hole_psnr": 16.6979
+   },
+   "motion_disp36": {
+    "ratio_vs_gt": 0.8544,
+    "diff_err_vs_gt": 6.1285
+   },
+   "balanced": 0.6725
+  },
+  "holefeather8_a20": {
+   "eval15": {
+    "n": 15,
+    "ssim": 0.6783,
+    "psnr": 19.886,
+    "edge": 0.5223,
+    "hole_psnr": 18.5303
+   },
+   "disp36": {
+    "n": 36,
+    "ssim": 0.6668,
+    "psnr": 19.3219,
+    "edge": 0.5974,
+    "hole_psnr": 16.6909
+   },
+   "motion_disp36": {
+    "ratio_vs_gt": 0.8546,
+    "diff_err_vs_gt": 6.1339
+   },
+   "balanced": 0.6725
+  },
+  "holefeather8_a30": {
+   "eval15": {
+    "n": 15,
+    "ssim": 0.6786,
+    "psnr": 19.8993,
+    "edge": 0.5229,
+    "hole_psnr": 18.5501
+   },
+   "disp36": {
+    "n": 36,
+    "ssim": 0.6657,
+    "psnr": 19.3111,
+    "edge": 0.5975,
+    "hole_psnr": 16.6703
+   },
+   "motion_disp36": {
+    "ratio_vs_gt": 0.8567,
+    "diff_err_vs_gt": 6.1542
+   },
+   "balanced": 0.6722
+  },
+  "holefeather16_a10": {
+   "eval15": {
+    "n": 15,
+    "ssim": 0.6767,
+    "psnr": 19.8533,
+    "edge": 0.5229,
+    "hole_psnr": 18.4845
+   },
+   "disp36": {
+    "n": 36,
+    "ssim": 0.6675,
+    "psnr": 19.3283,
+    "edge": 0.5983,
+    "hole_psnr": 16.7031
+   },
+   "motion_disp36": {
+    "ratio_vs_gt": 0.8556,
+    "diff_err_vs_gt": 6.1292
+   },
+   "balanced": 0.6721
+  },
+  "holefeather16_a15": {
+   "eval15": {
+    "n": 15,
+    "ssim": 0.6775,
+    "psnr": 19.864,
+    "edge": 0.5238,
+    "hole_psnr": 18.4995
+   },
+   "disp36": {
+    "n": 36,
+    "ssim": 0.6674,
+    "psnr": 19.3267,
+    "edge": 0.598,
+    "hole_psnr": 16.7012
+   },
+   "motion_disp36": {
+    "ratio_vs_gt": 0.8551,
+    "diff_err_vs_gt": 6.1299
+   },
+   "balanced": 0.6724
+  },
+  "holefeather16_a20": {
+   "eval15": {
+    "n": 15,
+    "ssim": 0.6781,
+    "psnr": 19.8727,
+    "edge": 0.5229,
+    "hole_psnr": 18.5121
+   },
+   "disp36": {
+    "n": 36,
+    "ssim": 0.6672,
+    "psnr": 19.3258,
+    "edge": 0.5978,
+    "hole_psnr": 16.6975
+   },
+   "motion_disp36": {
+    "ratio_vs_gt": 0.855,
+    "diff_err_vs_gt": 6.1328
+   },
+   "balanced": 0.6726
+  },
+  "holefeather16_a30": {
+   "eval15": {
+    "n": 15,
+    "ssim": 0.6788,
+    "psnr": 19.8853,
+    "edge": 0.5216,
+    "hole_psnr": 18.5305
+   },
+   "disp36": {
+    "n": 36,
+    "ssim": 0.6667,
+    "psnr": 19.32,
+    "edge": 0.5975,
+    "hole_psnr": 16.6863
+   },
+   "motion_disp36": {
+    "ratio_vs_gt": 0.8557,
+    "diff_err_vs_gt": 6.1446
+   },
+   "balanced": 0.6727
+  },
+  "holefeather24_a10": {
+   "eval15": {
+    "n": 15,
+    "ssim": 0.6765,
+    "psnr": 19.848,
+    "edge": 0.5227,
+    "hole_psnr": 18.477
+   },
+   "disp36": {
+    "n": 36,
+    "ssim": 0.6675,
+    "psnr": 19.3283,
+    "edge": 0.5985,
+    "hole_psnr": 16.7033
+   },
+   "motion_disp36": {
+    "ratio_vs_gt": 0.856,
+    "diff_err_vs_gt": 6.1304
+   },
+   "balanced": 0.672
+  },
+  "holefeather24_a15": {
+   "eval15": {
+    "n": 15,
+    "ssim": 0.6773,
+    "psnr": 19.8573,
+    "edge": 0.5228,
+    "hole_psnr": 18.4899
+   },
+   "disp36": {
+    "n": 36,
+    "ssim": 0.6674,
+    "psnr": 19.3278,
+    "edge": 0.5983,
+    "hole_psnr": 16.7023
+   },
+   "motion_disp36": {
+    "ratio_vs_gt": 0.8556,
+    "diff_err_vs_gt": 6.1307
+   },
+   "balanced": 0.6724
+  },
+  "holefeather24_a20": {
+   "eval15": {
+    "n": 15,
+    "ssim": 0.678,
+    "psnr": 19.8667,
+    "edge": 0.5234,
+    "hole_psnr": 18.5009
+   },
+   "disp36": {
+    "n": 36,
+    "ssim": 0.6673,
+    "psnr": 19.3267,
+    "edge": 0.5981,
+    "hole_psnr": 16.7003
+   },
+   "motion_disp36": {
+    "ratio_vs_gt": 0.8554,
+    "diff_err_vs_gt": 6.1325
+   },
+   "balanced": 0.6726
+  },
+  "holefeather24_a30": {
+   "eval15": {
+    "n": 15,
+    "ssim": 0.6788,
+    "psnr": 19.8767,
+    "edge": 0.522,
+    "hole_psnr": 18.5171
+   },
+   "disp36": {
+    "n": 36,
+    "ssim": 0.667,
+    "psnr": 19.3233,
+    "edge": 0.5978,
+    "hole_psnr": 16.6937
+   },
+   "motion_disp36": {
+    "ratio_vs_gt": 0.8555,
+    "diff_err_vs_gt": 6.1399
+   },
+   "balanced": 0.6729
+  },
+  "holefeather32_a10": {
+   "eval15": {
+    "n": 15,
+    "ssim": 0.6764,
+    "psnr": 19.846,
+    "edge": 0.5227,
+    "hole_psnr": 18.4717
+   },
+   "disp36": {
+    "n": 36,
+    "ssim": 0.6675,
+    "psnr": 19.3289,
+    "edge": 0.5986,
+    "hole_psnr": 16.7035
+   },
+   "motion_disp36": {
+    "ratio_vs_gt": 0.8563,
+    "diff_err_vs_gt": 6.1311
+   },
+   "balanced": 0.672
+  },
+  "holefeather32_a15": {
+   "eval15": {
+    "n": 15,
+    "ssim": 0.6772,
+    "psnr": 19.854,
+    "edge": 0.5229,
+    "hole_psnr": 18.483
+   },
+   "disp36": {
+    "n": 36,
+    "ssim": 0.6675,
+    "psnr": 19.3283,
+    "edge": 0.5984,
+    "hole_psnr": 16.7026
+   },
+   "motion_disp36": {
+    "ratio_vs_gt": 0.8559,
+    "diff_err_vs_gt": 6.131
+   },
+   "balanced": 0.6724
+  },
+  "holefeather32_a20": {
+   "eval15": {
+    "n": 15,
+    "ssim": 0.6778,
+    "psnr": 19.8607,
+    "edge": 0.5225,
+    "hole_psnr": 18.4927
+   },
+   "disp36": {
+    "n": 36,
+    "ssim": 0.6674,
+    "psnr": 19.3272,
+    "edge": 0.5982,
+    "hole_psnr": 16.7016
+   },
+   "motion_disp36": {
+    "ratio_vs_gt": 0.8556,
+    "diff_err_vs_gt": 6.132
+   },
+   "balanced": 0.6726
+  },
+  "holefeather32_a30": {
+   "eval15": {
+    "n": 15,
+    "ssim": 0.6788,
+    "psnr": 19.8707,
+    "edge": 0.5227,
+    "hole_psnr": 18.5075
+   },
+   "disp36": {
+    "n": 36,
+    "ssim": 0.6672,
+    "psnr": 19.3253,
+    "edge": 0.5979,
+    "hole_psnr": 16.6975
+   },
+   "motion_disp36": {
+    "ratio_vs_gt": 0.8555,
+    "diff_err_vs_gt": 6.1367
+   },
+   "balanced": 0.673
+  },
+  "twozone_h05_r02": {
+   "eval15": {
+    "n": 15,
+    "ssim": 0.676,
+    "psnr": 19.8553,
+    "edge": 0.5199,
+    "hole_psnr": 18.4824
+   },
+   "disp36": {
+    "n": 36,
+    "ssim": 0.6675,
+    "psnr": 19.3328,
+    "edge": 0.5961,
+    "hole_psnr": 16.703
+   },
+   "motion_disp36": {
+    "ratio_vs_gt": 0.851,
+    "diff_err_vs_gt": 6.1137
+   },
+   "balanced": 0.6718
+  },
+  "twozone_h05_r05": {
+   "eval15": {
+    "n": 15,
+    "ssim": 0.6761,
+    "psnr": 19.8593,
+    "edge": 0.5162,
+    "hole_psnr": 18.4824
+   },
+   "disp36": {
+    "n": 36,
+    "ssim": 0.6676,
+    "psnr": 19.3381,
+    "edge": 0.5937,
+    "hole_psnr": 16.703
+   },
+   "motion_disp36": {
+    "ratio_vs_gt": 0.846,
+    "diff_err_vs_gt": 6.0981
+   },
+   "balanced": 0.6719
+  },
+  "twozone_h10_r02": {
+   "eval15": {
+    "n": 15,
+    "ssim": 0.6771,
+    "psnr": 19.8747,
+    "edge": 0.521,
+    "hole_psnr": 18.5119
+   },
+   "disp36": {
+    "n": 36,
+    "ssim": 0.6669,
+    "psnr": 19.3283,
+    "edge": 0.5951,
+    "hole_psnr": 16.6955
+   },
+   "motion_disp36": {
+    "ratio_vs_gt": 0.8499,
+    "diff_err_vs_gt": 6.1133
+   },
+   "balanced": 0.672
+  },
+  "twozone_h10_r05": {
+   "eval15": {
+    "n": 15,
+    "ssim": 0.6772,
+    "psnr": 19.8807,
+    "edge": 0.5164,
+    "hole_psnr": 18.5119
+   },
+   "disp36": {
+    "n": 36,
+    "ssim": 0.667,
+    "psnr": 19.3344,
+    "edge": 0.5923,
+    "hole_psnr": 16.6955
+   },
+   "motion_disp36": {
+    "ratio_vs_gt": 0.8446,
+    "diff_err_vs_gt": 6.0969
+   },
+   "balanced": 0.6721
+  },
+  "twozone_h15_r02": {
+   "eval15": {
+    "n": 15,
+    "ssim": 0.6775,
+    "psnr": 19.89,
+    "edge": 0.5221,
+    "hole_psnr": 18.5333
+   },
+   "disp36": {
+    "n": 36,
+    "ssim": 0.6658,
+    "psnr": 19.3219,
+    "edge": 0.5957,
+    "hole_psnr": 16.6818
+   },
+   "motion_disp36": {
+    "ratio_vs_gt": 0.8507,
+    "diff_err_vs_gt": 6.1221
+   },
+   "balanced": 0.6716
+  },
+  "twozone_h15_r05": {
+   "eval15": {
+    "n": 15,
+    "ssim": 0.6777,
+    "psnr": 19.8947,
+    "edge": 0.5175,
+    "hole_psnr": 18.5333
+   },
+   "disp36": {
+    "n": 36,
+    "ssim": 0.666,
+    "psnr": 19.3267,
+    "edge": 0.5928,
+    "hole_psnr": 16.6818
+   },
+   "motion_disp36": {
+    "ratio_vs_gt": 0.8452,
+    "diff_err_vs_gt": 6.1047
+   },
+   "balanced": 0.6719
+  },
+  "twozone_h20_r02": {
+   "eval15": {
+    "n": 15,
+    "ssim": 0.6774,
+    "psnr": 19.9013,
+    "edge": 0.5237,
+    "hole_psnr": 18.5478
+   },
+   "disp36": {
+    "n": 36,
+    "ssim": 0.6643,
+    "psnr": 19.3117,
+    "edge": 0.5969,
+    "hole_psnr": 16.6616
+   },
+   "motion_disp36": {
+    "ratio_vs_gt": 0.8531,
+    "diff_err_vs_gt": 6.1397
+   },
+   "balanced": 0.6708
+  },
+  "twozone_h20_r05": {
+   "eval15": {
+    "n": 15,
+    "ssim": 0.6777,
+    "psnr": 19.9047,
+    "edge": 0.5183,
+    "hole_psnr": 18.5478
+   },
+   "disp36": {
+    "n": 36,
+    "ssim": 0.6646,
+    "psnr": 19.3164,
+    "edge": 0.5937,
+    "hole_psnr": 16.6616
+   },
+   "motion_disp36": {
+    "ratio_vs_gt": 0.8475,
+    "diff_err_vs_gt": 6.1214
+   },
+   "balanced": 0.6711
+  },
+  "twozone_h30_r02": {
+   "eval15": {
+    "n": 15,
+    "ssim": 0.6759,
+    "psnr": 19.9067,
+    "edge": 0.5299,
+    "hole_psnr": 18.5556
+   },
+   "disp36": {
+    "n": 36,
+    "ssim": 0.6604,
+    "psnr": 19.2806,
+    "edge": 0.6013,
+    "hole_psnr": 16.6026
+   },
+   "motion_disp36": {
+    "ratio_vs_gt": 0.862,
+    "diff_err_vs_gt": 6.1996
+   },
+   "balanced": 0.6682
+  },
+  "twozone_h30_r05": {
+   "eval15": {
+    "n": 15,
+    "ssim": 0.6763,
+    "psnr": 19.91,
+    "edge": 0.5254,
+    "hole_psnr": 18.5556
+   },
+   "disp36": {
+    "n": 36,
+    "ssim": 0.6609,
+    "psnr": 19.2861,
+    "edge": 0.5979,
+    "hole_psnr": 16.6026
+   },
+   "motion_disp36": {
+    "ratio_vs_gt": 0.8561,
+    "diff_err_vs_gt": 6.1796
+   },
+   "balanced": 0.6686
+  },
+  "feather16pow0.5_a15": {
+   "eval15": {
+    "n": 15,
+    "ssim": 0.6777,
+    "psnr": 19.8987,
+    "edge": 0.5107,
+    "hole_psnr": 18.5313
+   },
+   "disp36": {
+    "n": 36,
+    "ssim": 0.6663,
+    "psnr": 19.3322,
+    "edge": 0.5885,
+    "hole_psnr": 16.6827
+   },
+   "motion_disp36": {
+    "ratio_vs_gt": 0.8396,
+    "diff_err_vs_gt": 6.0824
+   },
+   "balanced": 0.672
+  },
+  "feather16pow0.5_a30": {
+   "eval15": {
+    "n": 15,
+    "ssim": 0.6763,
+    "psnr": 19.918,
+    "edge": 0.5012,
+    "hole_psnr": 18.5591
+   },
+   "disp36": {
+    "n": 36,
+    "ssim": 0.6617,
+    "psnr": 19.3003,
+    "edge": 0.5831,
+    "hole_psnr": 16.6145
+   },
+   "motion_disp36": {
+    "ratio_vs_gt": 0.8376,
+    "diff_err_vs_gt": 6.1104
+   },
+   "balanced": 0.669
+  },
+  "feather16pow2.0_a15": {
+   "eval15": {
+    "n": 15,
+    "ssim": 0.6777,
+    "psnr": 19.8907,
+    "edge": 0.5153,
+    "hole_psnr": 18.5259
+   },
+   "disp36": {
+    "n": 36,
+    "ssim": 0.6664,
+    "psnr": 19.3222,
+    "edge": 0.5936,
+    "hole_psnr": 16.6804
+   },
+   "motion_disp36": {
+    "ratio_vs_gt": 0.8484,
+    "diff_err_vs_gt": 6.1064
+   },
+   "balanced": 0.6721
+  },
+  "feather16pow2.0_a30": {
+   "eval15": {
+    "n": 15,
+    "ssim": 0.6771,
+    "psnr": 19.91,
+    "edge": 0.5099,
+    "hole_psnr": 18.5555
+   },
+   "disp36": {
+    "n": 36,
+    "ssim": 0.6631,
+    "psnr": 19.2908,
+    "edge": 0.5898,
+    "hole_psnr": 16.6202
+   },
+   "motion_disp36": {
+    "ratio_vs_gt": 0.85,
+    "diff_err_vs_gt": 6.1359
+   },
+   "balanced": 0.6701
+  }
+ },
+ "gt_diff_mag": 8.07,
+ "n_arms": 100,
+ "ranked_eval15": [
+  "feather48_a30",
+  "holefeather16_a30",
+  "holefeather24_a30",
+  "holefeather32_a30",
+  "feather48_a20",
+  "holefeather8_a30",
+  "feather32_a20",
+  "holefeather4_a20",
+  "holefeather8_a20",
+  "feather32_a30",
+  "holefeather4_a30",
+  "feather24_a20",
+  "holefeather16_a20",
+  "holefeather24_a20",
+  "feather32_a15",
+  "feather48_a15",
+  "holefeather4_a15",
+  "feather16_a20",
+  "feather24_a15",
+  "holefeather8_a15",
+  "holefeather32_a20",
+  "feather16_a15",
+  "twozone_h15_r05",
+  "twozone_h20_r05",
+  "feather16pow0.5_a15",
+  "feather16pow2.0_a15",
+  "feather8_a15",
+  "feather12_a15",
+  "feather12_a20",
+  "feather24_a30",
+  "hole_a18",
+  "holefeather16_a15",
+  "twozone_h15_r02",
+  "feather4_a15",
+  "feather8_a20",
+  "hole_a15",
+  "twozone_h20_r02",
+  "mask_a13",
+  "mask_a14",
+  "mask_a15",
+  "hole_a20",
+  "holefeather24_a15",
+  "mask_a11",
+  "mask_a12",
+  "mask_a16",
+  "feather8_a10",
+  "feather12_a10",
+  "hole_a12",
+  "holefeather4_a10",
+  "holefeather32_a15",
+  "twozone_h10_r05",
+  "mask_a10",
+  "mask_a18",
+  "feather4_a10",
+  "feather16_a10",
+  "feather24_a10",
+  "feather32_a10",
+  "feather48_a10",
+  "twozone_h10_r02",
+  "feather16pow2.0_a30",
+  "mask_a09",
+  "feather4_a20",
+  "hole_a10",
+  "holefeather8_a10",
+  "mask_a08",
+  "mask_a20",
+  "feather16_a30",
+  "hole_a25",
+  "hole_a08",
+  "holefeather16_a10",
+  "mask_a07",
+  "holefeather24_a10",
+  "mask_a06",
+  "mask_a22",
+  "holefeather32_a10",
+  "feather12_a30",
+  "twozone_h30_r05",
+  "feather16pow0.5_a30",
+  "mask_a05",
+  "feather4_a05",
+  "feather8_a05",
+  "twozone_h05_r05",
+  "feather12_a05",
+  "feather16_a05",
+  "feather24_a05",
+  "hole_a05",
+  "twozone_h05_r02",
+  "feather32_a05",
+  "twozone_h30_r02",
+  "feather48_a05",
+  "hole_a30",
+  "mask_a04",
+  "mask_a25",
+  "feather8_a30",
+  "mask_a03",
+  "mask_a02",
+  "feather4_a30",
+  "input",
+  "hole_a40",
+  "s07_orig"
+ ],
+ "ranked_balanced": [
+  "holefeather32_a30",
+  "holefeather24_a30",
+  "holefeather16_a30",
+  "feather48_a20",
+  "holefeather16_a20",
+  "holefeather24_a20",
+  "holefeather32_a20",
+  "holefeather8_a15",
+  "holefeather8_a20",
+  "feather32_a15",
+  "feather48_a15",
+  "feather48_a30",
+  "holefeather16_a15",
+  "holefeather24_a15",
+  "holefeather32_a15",
+  "feather32_a20",
+  "holefeather4_a15",
+  "feather12_a10",
+  "feather24_a15",
+  "feather32_a10",
+  "feather48_a10",
+  "holefeather4_a10",
+  "holefeather4_a20",
+  "holefeather8_a10",
+  "holefeather8_a30",
+  "mask_a09",
+  "feather8_a10",
+  "feather16_a10",
+  "feather16_a15",
+  "feather24_a10",
+  "holefeather16_a10",
+  "twozone_h10_r05",
+  "feather16pow2.0_a15",
+  "mask_a06",
+  "mask_a07",
+  "mask_a08",
+  "mask_a10",
+  "feather4_a10",
+  "feather24_a20",
+  "holefeather24_a10",
+  "holefeather32_a10",
+  "twozone_h10_r02",
+  "feather16pow0.5_a15",
+  "mask_a05",
+  "mask_a11",
+  "feather12_a15",
+  "hole_a08",
+  "hole_a10",
+  "twozone_h05_r05",
+  "twozone_h15_r05",
+  "mask_a12",
+  "feather4_a05",
+  "feather8_a05",
+  "feather8_a15",
+  "feather12_a05",
+  "hole_a12",
+  "twozone_h05_r02",
+  "mask_a13",
+  "feather16_a05",
+  "feather24_a05",
+  "hole_a05",
+  "mask_a04",
+  "feather16_a20",
+  "feather32_a05",
+  "feather48_a05",
+  "twozone_h15_r02",
+  "mask_a14",
+  "feather4_a15",
+  "feather32_a30",
+  "hole_a15",
+  "mask_a03",
+  "mask_a15",
+  "feather12_a20",
+  "mask_a02",
+  "mask_a16",
+  "holefeather4_a30",
+  "hole_a18",
+  "twozone_h20_r05",
+  "input",
+  "feather8_a20",
+  "twozone_h20_r02",
+  "mask_a18",
+  "feather24_a30",
+  "hole_a20",
+  "feather4_a20",
+  "mask_a20",
+  "feather16pow2.0_a30",
+  "feather16_a30",
+  "hole_a25",
+  "mask_a22",
+  "feather12_a30",
+  "feather16pow0.5_a30",
+  "twozone_h30_r05",
+  "mask_a25",
+  "feather8_a30",
+  "twozone_h30_r02",
+  "hole_a30",
+  "feather4_a30",
+  "hole_a40",
+  "s07_orig"
+ ],
+ "media_arms": [
+  "feather48_a30",
+  "holefeather16_a30",
+  "holefeather24_a30",
+  "holefeather32_a30",
+  "input"
+ ]
+}
