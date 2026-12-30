@@ -1,0 +1,43 @@
+{
+ "experiment": "T 30s videos x4 (oracle/FLUX drive + orbit viewpoint)",
+ "run": "clear6_town15_s0",
+ "frames": [
+  40,
+  937
+ ],
+ "n": 300,
+ "orbit_frame": 490,
+ "condition": "fisheye4 RGB1920+depth1920 only, no semantic GT (oracle = GT diagnostic), Model3 ego, rear8m up5m, 768x432, mesh stride2, ground stride2",
+ "flux_video_arm": "flux_cur_s07_blend25 (stage2 eval15 best)",
+ "agg300": {
+  "base_harmonic": {
+   "ssim_gt": 0.6751,
+   "psnr_gt": 19.2265,
+   "edge_f1_gt": 0.4786,
+   "n": 300,
+   "motion_ratio_vs_gt": 0.7547
+  },
+  "oracle": {
+   "ssim_gt": 0.6856,
+   "psnr_gt": 19.6975,
+   "edge_f1_gt": 0.5385,
+   "n": 300,
+   "motion_ratio_vs_gt": 0.8172
+  },
+  "flux_cur_s07_blend25": {
+   "ssim_gt": 0.6667,
+   "psnr_gt": 19.1861,
+   "edge_f1_gt": 0.4928,
+   "n": 300,
+   "motion_ratio_vs_gt": 0.753
+  },
+  "flux_accum_conf_s07_fixed_near10": {
+   "ssim_gt": 0.6988,
+   "psnr_gt": 19.0264,
+   "edge_f1_gt": 0.4792,
+   "n": 210,
+   "motion_ratio_vs_gt": 0.766
+  }
+ },
+ "total_sec": 301.5
+}
