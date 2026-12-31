@@ -1,0 +1,345 @@
+{
+  "probe": "V2 previous generated frame noise-mixed input (Tesla-style temporal continuity)",
+  "conditions": {
+    "server": "sub2",
+    "vram_free_start_mib": 55226,
+    "vram_total_mib": 97887,
+    "steps": 2000,
+    "batch": 8,
+    "train_frames": 600,
+    "init": "probe3 parallel checkpoint, prev stem channels zero-init",
+    "prev_train": "frozen probe3 residual of previous sampled frame in same run",
+    "prev_eval15": "frozen probe3 residual of previous cached frame in same run if available else zeros",
+    "prev_disp50": "sequential own previous generated residual",
+    "noise_alpha_train": "uniform 0.1-0.5, noise std 0.5",
+    "noise_alpha_eval": 0.3,
+    "branch_dropout": 0.15,
+    "contrastive": "prev shuffle hard-negative margin0.02 weight2.0",
+    "supervision_render": "768x432 cache continuity",
+    "composite": "feather48_a30 + Model3 ego",
+    "train_sec": 1091.3,
+    "prev_available": {
+      "train": 598,
+      "eval15": 10,
+      "disp50": 49
+    }
+  },
+  "hist": [
+    {
+      "step": 250,
+      "loss": 0.10717,
+      "l1": 0.07329,
+      "contrast": 0.00889,
+      "gap": 0.01979,
+      "planner": 0.00181,
+      "sec": 128.0
+    },
+    {
+      "step": 500,
+      "loss": 0.09892,
+      "l1": 0.07492,
+      "contrast": 0.0,
+      "gap": 0.0653,
+      "planner": 0.00518,
+      "sec": 264.0
+    },
+    {
+      "step": 750,
+      "loss": 0.09923,
+      "l1": 0.0747,
+      "contrast": 0.0008,
+      "gap": 0.06274,
+      "planner": 0.00276,
+      "sec": 399.2
+    },
+    {
+      "step": 1000,
+      "loss": 0.09086,
+      "l1": 0.06976,
+      "contrast": 0.0,
+      "gap": 0.06569,
+      "planner": 0.00256,
+      "sec": 533.8
+    },
+    {
+      "step": 1250,
+      "loss": 0.09089,
+      "l1": 0.06884,
+      "contrast": 0.0,
+      "gap": 0.06783,
+      "planner": 0.01381,
+      "sec": 670.4
+    },
+    {
+      "step": 1500,
+      "loss": 0.09171,
+      "l1": 0.06799,
+      "contrast": 0.0032,
+      "gap": 0.03372,
+      "planner": 0.00201,
+      "sec": 808.2
+    },
+    {
+      "step": 1750,
+      "loss": 0.09015,
+      "l1": 0.06917,
+      "contrast": 0.0,
+      "gap": 0.05288,
+      "planner": 0.00048,
+      "sec": 945.6
+    },
+    {
+      "step": 2000,
+      "loss": 0.09054,
+      "l1": 0.06995,
+      "contrast": 0.0,
+      "gap": 0.07476,
+      "planner": 0.0017,
+      "sec": 1091.2
+    }
+  ],
+  "arms": {
+    "eval15": {
+      "input": {
+        "ssim": 0.6788,
+        "psnr": 20.013,
+        "edge_f1": 0.5237,
+        "hole_mae": 22.8467,
+        "hole_psnr": 18.51
+      },
+      "v2": {
+        "ssim": 0.6802,
+        "psnr": 20.2003,
+        "edge_f1": 0.5242,
+        "hole_mae": 22.0798,
+        "hole_psnr": 18.7422
+      },
+      "v2_remove_prev": {
+        "ssim": 0.6795,
+        "psnr": 20.1675,
+        "edge_f1": 0.5237,
+        "hole_mae": 22.2206,
+        "hole_psnr": 18.681
+      },
+      "v2_shuffle_prev": {
+        "ssim": 0.6802,
+        "psnr": 20.2003,
+        "edge_f1": 0.5242,
+        "hole_mae": 22.0798,
+        "hole_psnr": 18.7422
+      },
+      "v2_noise0": {
+        "ssim": 0.6801,
+        "psnr": 20.1907,
+        "edge_f1": 0.5237,
+        "hole_mae": 22.0998,
+        "hole_psnr": 18.7309
+      },
+      "v2_noise05": {
+        "ssim": 0.6802,
+        "psnr": 20.2057,
+        "edge_f1": 0.5234,
+        "hole_mae": 22.0757,
+        "hole_psnr": 18.7477
+      },
+      "v2_all_remove": {
+        "ssim": 0.6802,
+        "psnr": 20.2141,
+        "edge_f1": 0.5237,
+        "hole_mae": 22.0664,
+        "hole_psnr": 18.7545
+      },
+      "v2_all_shuffle": {
+        "ssim": 0.6802,
+        "psnr": 20.2013,
+        "edge_f1": 0.5242,
+        "hole_mae": 22.084,
+        "hole_psnr": 18.7437
+      },
+      "v2_remove_rgb": {
+        "ssim": 0.6801,
+        "psnr": 20.2046,
+        "edge_f1": 0.5235,
+        "hole_mae": 22.1002,
+        "hole_psnr": 18.7436
+      },
+      "v2_shuffle_rgb": {
+        "ssim": 0.6802,
+        "psnr": 20.1999,
+        "edge_f1": 0.5242,
+        "hole_mae": 22.0882,
+        "hole_psnr": 18.7419
+      },
+      "v2_remove_depth_geom": {
+        "ssim": 0.6802,
+        "psnr": 20.2046,
+        "edge_f1": 0.5241,
+        "hole_mae": 22.0606,
+        "hole_psnr": 18.7478
+      },
+      "v2_shuffle_depth_geom": {
+        "ssim": 0.6802,
+        "psnr": 20.1998,
+        "edge_f1": 0.5241,
+        "hole_mae": 22.0812,
+        "hole_psnr": 18.7415
+      },
+      "v2_remove_temporal": {
+        "ssim": 0.6802,
+        "psnr": 20.2017,
+        "edge_f1": 0.5245,
+        "hole_mae": 22.0738,
+        "hole_psnr": 18.744
+      },
+      "v2_shuffle_temporal": {
+        "ssim": 0.6802,
+        "psnr": 20.2002,
+        "edge_f1": 0.5241,
+        "hole_mae": 22.08,
+        "hole_psnr": 18.7421
+      }
+    },
+    "disp50": {
+      "input": {
+        "ssim": 0.6891,
+        "psnr": 20.1511,
+        "edge_f1": 0.6123,
+        "hole_mae": 24.885,
+        "hole_psnr": 17.5291,
+        "background_motion_ratio": 0.863,
+        "temporal_diff_mae": 8.0742,
+        "gt_temporal_diff_mae": 9.3558
+      },
+      "v2": {
+        "ssim": 0.6879,
+        "psnr": 20.1702,
+        "edge_f1": 0.6121,
+        "hole_mae": 25.2254,
+        "hole_psnr": 17.5544,
+        "background_motion_ratio": 0.8675,
+        "temporal_diff_mae": 8.1159,
+        "gt_temporal_diff_mae": 9.3558
+      },
+      "v2_remove_prev": {
+        "ssim": 0.6889,
+        "psnr": 20.2488,
+        "edge_f1": 0.6112,
+        "hole_mae": 24.6734,
+        "hole_psnr": 17.7273,
+        "background_motion_ratio": 0.8653,
+        "temporal_diff_mae": 8.096,
+        "gt_temporal_diff_mae": 9.3558
+      },
+      "v2_shuffle_prev": {
+        "ssim": 0.6896,
+        "psnr": 20.352,
+        "edge_f1": 0.6115,
+        "hole_mae": 23.9217,
+        "hole_psnr": 17.9171,
+        "background_motion_ratio": 0.865,
+        "temporal_diff_mae": 8.0932,
+        "gt_temporal_diff_mae": 9.3558
+      },
+      "v2_noise0": {
+        "ssim": 0.6877,
+        "psnr": 20.1021,
+        "edge_f1": 0.6122,
+        "hole_mae": 25.6941,
+        "hole_psnr": 17.4331,
+        "background_motion_ratio": 0.8683,
+        "temporal_diff_mae": 8.124,
+        "gt_temporal_diff_mae": 9.3558
+      },
+      "v2_noise05": {
+        "ssim": 0.6885,
+        "psnr": 20.1972,
+        "edge_f1": 0.6121,
+        "hole_mae": 25.0164,
+        "hole_psnr": 17.5978,
+        "background_motion_ratio": 0.8684,
+        "temporal_diff_mae": 8.125,
+        "gt_temporal_diff_mae": 9.3558
+      },
+      "v2_all_remove": {
+        "ssim": 0.6884,
+        "psnr": 20.1599,
+        "edge_f1": 0.6119,
+        "hole_mae": 25.3333,
+        "hole_psnr": 17.5799,
+        "background_motion_ratio": 0.8651,
+        "temporal_diff_mae": 8.0937,
+        "gt_temporal_diff_mae": 9.3558
+      },
+      "v2_all_shuffle": {
+        "ssim": 0.6885,
+        "psnr": 20.2308,
+        "edge_f1": 0.6122,
+        "hole_mae": 24.7494,
+        "hole_psnr": 17.667,
+        "background_motion_ratio": 0.8675,
+        "temporal_diff_mae": 8.116,
+        "gt_temporal_diff_mae": 9.3558
+      },
+      "v2_remove_rgb": {
+        "ssim": 0.6886,
+        "psnr": 20.1885,
+        "edge_f1": 0.6121,
+        "hole_mae": 25.0662,
+        "hole_psnr": 17.6159,
+        "background_motion_ratio": 0.8659,
+        "temporal_diff_mae": 8.101,
+        "gt_temporal_diff_mae": 9.3558
+      },
+      "v2_shuffle_rgb": {
+        "ssim": 0.6884,
+        "psnr": 20.2281,
+        "edge_f1": 0.6123,
+        "hole_mae": 24.7845,
+        "hole_psnr": 17.6623,
+        "background_motion_ratio": 0.8675,
+        "temporal_diff_mae": 8.1157,
+        "gt_temporal_diff_mae": 9.3558
+      },
+      "v2_remove_depth_geom": {
+        "ssim": 0.6879,
+        "psnr": 20.1407,
+        "edge_f1": 0.6121,
+        "hole_mae": 25.4488,
+        "hole_psnr": 17.5042,
+        "background_motion_ratio": 0.8672,
+        "temporal_diff_mae": 8.1136,
+        "gt_temporal_diff_mae": 9.3558
+      },
+      "v2_shuffle_depth_geom": {
+        "ssim": 0.6878,
+        "psnr": 20.1663,
+        "edge_f1": 0.612,
+        "hole_mae": 25.2572,
+        "hole_psnr": 17.5486,
+        "background_motion_ratio": 0.8674,
+        "temporal_diff_mae": 8.1151,
+        "gt_temporal_diff_mae": 9.3558
+      },
+      "v2_remove_temporal": {
+        "ssim": 0.6879,
+        "psnr": 20.1721,
+        "edge_f1": 0.6119,
+        "hole_mae": 25.2047,
+        "hole_psnr": 17.558,
+        "background_motion_ratio": 0.8674,
+        "temporal_diff_mae": 8.1155,
+        "gt_temporal_diff_mae": 9.3558
+      },
+      "v2_shuffle_temporal": {
+        "ssim": 0.6879,
+        "psnr": 20.1696,
+        "edge_f1": 0.6121,
+        "hole_mae": 25.2356,
+        "hole_psnr": 17.5541,
+        "background_motion_ratio": 0.8675,
+        "temporal_diff_mae": 8.1158,
+        "gt_temporal_diff_mae": 9.3558
+      }
+    }
+  }
+}
