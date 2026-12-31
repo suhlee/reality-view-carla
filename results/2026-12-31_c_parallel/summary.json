@@ -1,0 +1,61 @@
+{
+ "width": 768,
+ "done_kst": "2026-12-31T18:19:17+09:00",
+ "next": "E_parallel",
+ "arms": {
+  "fusion_s0": {
+   "n": 15,
+   "ssim": 0.4343,
+   "psnr": 11.99,
+   "edge_f1": 0.1511,
+   "background_motion_ratio": 0.1509
+  },
+  "fusion_s1": {
+   "n": 15,
+   "ssim": 0.4318,
+   "psnr": 12.52,
+   "edge_f1": 0.0899,
+   "background_motion_ratio": 0.1549
+  },
+  "disp50_fusion": {
+   "n": 50,
+   "ssim": 0.3752,
+   "psnr": 10.99,
+   "edge_f1": 0.148,
+   "background_motion_ratio": 0.0199
+  },
+  "remove_raw": {
+   "n": 15,
+   "ssim": 0.4187
+  },
+  "shuffle_raw": {
+   "n": 15,
+   "ssim": 0.4342
+  },
+  "remove_geometry": {
+   "n": 15,
+   "ssim": 0.434
+  },
+  "shuffle_geometry": {
+   "n": 15,
+   "ssim": 0.4343
+  },
+  "remove_temporal": {
+   "n": 15,
+   "ssim": 0.4351
+  },
+  "shuffle_temporal": {
+   "n": 15,
+   "ssim": 0.4343
+  },
+  "remove_diagnostic": {
+   "n": 15,
+   "ssim": 0.4328
+  },
+  "shuffle_diagnostic": {
+   "n": 15,
+   "ssim": 0.4343
+  }
+ },
+ "input_use_evidence": false
+}
