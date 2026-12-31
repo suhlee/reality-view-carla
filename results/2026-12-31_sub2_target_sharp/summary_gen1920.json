@@ -1,0 +1,73 @@
+{
+ "arms": {
+  "s0_native1920": {
+   "eval15": {
+    "ssim_gt": 0.8044,
+    "psnr_gt": 20.406,
+    "edge_f1_gt": 0.3506
+   },
+   "disp50": {
+    "ssim_gt": 0.7807,
+    "psnr_gt": 20.5424,
+    "edge_f1_gt": 0.2768
+   }
+  },
+  "s0_down768": {
+   "eval15": {
+    "ssim_gt": 0.6932,
+    "psnr_gt": 20.3433,
+    "edge_f1_gt": 0.4667
+   },
+   "disp50": {
+    "ssim_gt": 0.7027,
+    "psnr_gt": 20.434,
+    "edge_f1_gt": 0.5678
+   }
+  },
+  "s1_native1920": {
+   "eval15": {
+    "ssim_gt": 0.8041,
+    "psnr_gt": 20.3787,
+    "edge_f1_gt": 0.351
+   },
+   "disp50": {
+    "ssim_gt": 0.7806,
+    "psnr_gt": 20.5396,
+    "edge_f1_gt": 0.2769
+   }
+  },
+  "s1_down768": {
+   "eval15": {
+    "ssim_gt": 0.6928,
+    "psnr_gt": 20.316,
+    "edge_f1_gt": 0.4641
+   },
+   "disp50": {
+    "ssim_gt": 0.7025,
+    "psnr_gt": 20.4322,
+    "edge_f1_gt": 0.5673
+   }
+  }
+ },
+ "input": {
+  "eval15": {
+   "ssim_gt": 0.6788,
+   "psnr_gt": 20.0127,
+   "edge_f1_gt": 0.5237
+  },
+  "disp50": {
+   "ssim_gt": 0.6891,
+   "psnr_gt": 20.1512,
+   "edge_f1_gt": 0.6123
+  }
+ },
+ "note": "768 cache upscaled; GT source1280x720; native1920 vs upscaled GT, down768 comparable",
+ "seed_avg_down768": {
+  "eval15": 0.693,
+  "disp50": 0.7026
+ },
+ "seed_avg_native1920": {
+  "eval15": 0.8043,
+  "disp50": 0.7806
+ }
+}
