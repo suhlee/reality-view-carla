@@ -15,3 +15,37 @@
 7. 기존 뒤 큐 보존: G2 FLUX 등 (위 항목 뒤)
 
 각 항목 완료 시 하나씩 점수·게이트·이유·사진·영상·의견 보고.
+
+## 2026-12-31 14:27 KST 순서 변경 (Lee)
+- stage d 셔플 대조군 중단 .
+  완료 체크포인트 channel_d/fusion_d/fusion_d_remove_box 보존.
+  stage d 셔플+최종 요약/사진/영상은 남은 큐 맨 앞.
+- U안 먼저 실행 (서브1): FLUX schnell 어댑터 상한 + 입력 사용 설계
+  (hard negative 대조, 초기·중간층 반복 주입, 인코더 dropout/bottleneck,
+  목표 지도 선명화, long-tail 데이터).
+- 그 뒤: stage d 셔플 마무리 → 아틀라스 범위 ±20m/2048 → 목표 지도 품질 개선 큐 → G2.
+
+## 2026-12-31 15:53 KST 큐 우선순위 재정렬 (Lee)
+1. U 병렬 인코더 구조 본실험 (제일 먼저)
+   - 원본 어안 RGB DINO+CNN branch / 깊이·기하 latent+마스크 branch /
+     시간 branch / 진단 입력 branch 병렬
+   - Spatial Adapter cross-attention 융합, 생성기 초기·중간·후기 반복 주입
+   - branch dropout, branch별 remove/shuffle
+   - 입력 사용 증거: fusion > remove AND fusion > shuffle 일 때만 인정
+2. T 입력 융합 부분만 병렬 인코더 + Spatial Adapter로 재실험
+   - 이유: stage a~c 전용 인코더 FiLM 융합은 remove/shuffle과 차이 없음.
+     병렬 branch + cross-attention이 조건 사용을 강제하는지 T에서 분리 검증.
+     U에서 구조가 검증되면 T 적용 근거가 생기고, U 실패 시 T 재실험으로
+     생성기 문제와 융합 문제 분리 가능.
+3. stage d 셔플 마무리 + 최종 요약/사진/영상
+   - 이유: 액터 박스 마지막 진단 완성, 체크포인트 3개 보존, 남은 팔 1개.
+     다만 stage a~c 패턴상 정보 가치는 낮아 병렬 구조 검증 뒤.
+4. 목표 지도 품질 개선 (동적 마스킹 재수집 → 데이터 확대 → 조건 드롭아웃 →
+   근거리 제한 합성 → 카메라 시맨틱 융합 재실행, 대조+차선 손실)
+   - 이유: 목표 품질은 모든 융합 실험의 공통 병목. 단 재수집 비용 큼.
+     병렬 구조가 조건을 읽는다는 증거가 먼저 있으면 투자 근거 강해짐.
+5. 아틀라스 범위 ±20m/2048 (범위만/해상도만 분리)
+   - 이유: 범위 확대는 맥락 증가 가능성 있으나 현재 병목은 조건 사용과
+     목표 품질. 셀 크기 동일 비교라 해석은 깨끗하나 우선순위 낮음.
+6. G2 FLUX
+   - 이유: G 렌더 보정, T/U 구조 검증과 독립. 기존 뒤 큐 보존.
