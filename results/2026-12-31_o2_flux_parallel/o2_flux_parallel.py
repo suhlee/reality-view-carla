@@ -1,0 +1,1308 @@
+#!/usr/bin/env python3
+"""O2 FLUX parallel-encoder + Spatial Adapter (sub2, run after V probe3).
+
+Lee instruction 2026-12-31: O2 FLUX must use the same parallel-encoder
+principle as V probe3 instead of adding inputs sequentially to a strong
+geometry/base screen. Multiple modality encoders run in parallel and a
+Spatial Adapter cross-attention repeatedly injects their tokens into the
+generator; no branch is the generator stem and no branch receives another
+branch's input (DINO does not receive everything).
+
+Branches (parallel, token dim 128, structure copied from V probe3
+build_model(torch, use_diag=True).branch_tokens so this file is
+self-contained on sub2; only the branch encoders are kept, the V UNet
+generator/heads are not):
+  rgb        original fisheye RGB: frozen DINOv2 tokens (cached dino_tok)
+             + shared CNN on 256x144 fisheye RGB        -> 448 tokens
+  depth_geom fisheye depth CNN + geometry/mask latent CNN
+             (mask/hole/lod/dist/prev_hole; no base/g RGB shortcut)
+                                                          -> 736 tokens
+  temporal   prev_hole + hole change + blurred base change CNN
+                                                          -> 288 tokens
+  diag       diagnostic camera-semantic embedding+CNN (camera semantic is
+             a diagnostic added input, not a real-car input; map /
+             instance / actor-box are not in this cache, not included)
+                                                          -> 448 tokens
+Branch tokens carry camera-pose, grid-xy, modality and (temporal) time
+embeddings, exactly as in V probe3. Total 1920 tokens.
+
+Generator: FLUX.1 schnell (unsloth/FLUX.1-schnell mirror, hash-verified
+against black-forest-labs/FLUX.1-schnell on 2026-12-29) via
+FluxInpaintPipeline, frozen. Existing O2 recipe unchanged at inference:
+base_pre 768x432, repair mask = hole dilate9, strength 0.3, steps 4,
+guidance 0, seed 0 per frame, feather48_a30 composite + Model3 ego.
+
+Spatial Adapter: one cross-attention module per injection site, hooked
+into FLUX double blocks early/mid/late and single blocks early/mid/late
+(6 sites). Query = image tokens of that block, key/value = projected
+branch tokens. Adapter output projection is zero-initialised, so at
+initialisation the model is exactly the frozen FLUX (no-adapter arm is
+therefore also the step-0 model). Only branch encoders + adapter train.
+
+Training: flow-matching velocity loss. The noisy latent is built from a
+mask composite latent (inside repair mask: base_pre latent, outside: GT
+latent), matching what FluxInpaintPipeline actually feeds the transformer
+at strength 0.3 (latent blending keeps outside-mask latents from the
+noised base). Target velocity = noise - GT latent. Sigma is sampled
+70% in [0.03, 0.55] (inference regime) and 30% in [0.55, 0.98] (learning
+signal). Loss is mask-weighted per packed token (w = 1 + 3*mask_frac).
+GT/base latents are cached (VAE mode, fp16 memmap); prompt embeddings
+are cached per weather and the text encoders are then deleted to save
+VRAM. Branch dropout p=0.15 per branch (learned null tokens).
+
+Controls (input-use evidence only if fusion > remove AND > shuffle):
+  eval15: input, flux_no_adapter, fusion, all_remove, all_shuffle,
+          per-branch remove and shuffle (rgb/depth_geom/temporal/diag)
+  disp50: fusion, all_remove, all_shuffle (+ input baseline, motion ratio)
+Shuffle = hard-negative scene (same run, frame gap > 60, closest hole
+ratio) branch tokens, same rule as V probe3.
+
+Server rules: start only when VRAM free >= 30% of total; pause while
+free < 6 GiB (guard). Additional safety: FLUX weights alone are ~24 GiB
+bf16, so loading also waits for --min-free-gb (default 36 GiB) free;
+the 30% rule is a minimum, never a reason to squeeze into other users'
+memory. Other users' jobs are never touched.
+
+Data: V probe3 pcache on sub2 (read-only here), pids order
+train o2best 600 + eval15 15 + disp50 50, verified against DONE.json.
+Outputs: summary.json, report.md (report material), contact sheet,
+GT|result videos (H.264 1024x288 yuv420p 10fps faststart), per-arm
+final PNGs, adapter checkpoint. Supervision/render 768x432 cache
+continuity, same as V probe3 / O2.
+"""
+import argparse
+import gc
+import json
+import math
+import os
+import re
+import subprocess
+import sys
+import time
+
+import cv2
+import numpy as np
+from PIL import Image, ImageDraw
+
+# ---------------------------------------------------------------- paths
+PCACHE_DEFAULT = ("/mnt/hdd/suhlee/v-orv-probe-20261231/"
+                  "probe3_parallel/pcache")
+OUT_DEFAULT = "/mnt/hdd/suhlee/o2-flux-parallel-20261231"
+FLUX_ROOT = "/mnt/hdd/suhlee/c-flux-sd3-20261229"
+MODEL_ID = "unsloth/FLUX.1-schnell"
+os.environ.setdefault("SSL_CERT_FILE",
+                      os.path.join(FLUX_ROOT, "ca-bundle-lge.pem"))
+os.environ.setdefault("REQUESTS_CA_BUNDLE",
+                      os.path.join(FLUX_ROOT, "ca-bundle-lge.pem"))
+os.environ.setdefault("HF_HOME", os.path.join(FLUX_ROOT, "hf-cache"))
+for _p in ["/mnt/hdd/suhlee/o-mesh-boundary-20261228/code",
+           os.path.expanduser("~/carla-work")]:
+    if _p not in sys.path:
+        sys.path.insert(0, _p)
+
+# ------------------------------------------------------------- constants
+W, H = 384, 216                 # weak/temporal/y cache size (V probe3)
+IMG_W, IMG_H = 768, 432         # base_pre / GT / render size
+POOL_W, POOL_H = 14, 8          # DINO token grid per camera
+TOK_CAM = POOL_W * POOL_H       # 112
+BRANCHES = ["rgb", "depth_geom", "temporal", "diag"]
+TOKEN_COUNTS = {"rgb": 4 * TOK_CAM, "depth_geom": 4 * TOK_CAM + 288,
+                "temporal": 288, "diag": 4 * TOK_CAM}
+EVAL15 = [("town15_clear", 10), ("town15_clear", 82), ("town15_clear", 124),
+          ("town15_clear", 163), ("town15_clear", 205), ("town15_clear", 247),
+          ("town10_rain", 10), ("town10_rain", 37), ("town10_rain", 64),
+          ("town10_rain", 94), ("town10_rain", 121), ("town10_rain", 154),
+          ("town10_clear", 10), ("town12_clear", 34), ("town12_cloudy", 199)]
+DISP = [("town10_disp", i) for i in range(30, 80)]
+
+# pcache arrays: name -> (shape tail, dtype); identical to V probe3 ARRAYS
+ARRAYS = {
+    "weak": ((5, H, W), np.float16),
+    "temporal": ((5, H, W), np.float16),
+    "y": ((3, H, W), np.float16),
+    "weight": ((H, W), np.float16),
+    "mask": ((H, W), np.float16),
+    "lod": ((H, W), np.float16),
+    "base": ((IMG_H, IMG_W, 3), np.uint8),
+    "gt": ((IMG_H, IMG_W, 3), np.uint8),
+    "hole": ((IMG_H, IMG_W), np.bool_),
+    "rgb_small": ((4, 144, 256, 3), np.uint8),
+    "dino_img": ((4, 406, 728, 3), np.uint8),
+    "depth_small": ((4, 144, 256), np.float16),
+    "sem_idx": ((4, 72, 128), np.uint8),
+    "cam_pose": ((4, 5), np.float32),
+    "plan": ((2,), np.float32),
+    "meta_num": ((4,), np.float32),  # plan_valid, sample_w, hole_ratio, idx
+}
+
+
+# ------------------------------------------------------------ VRAM rules
+def vram_free_mib():
+    out = subprocess.check_output(
+        ["nvidia-smi", "--query-gpu=memory.free,memory.total",
+         "--format=csv,noheader"], text=True)
+    free, total = [int(x) for x in re.findall(r"\d+", out)[:2]]
+    return free, total
+
+
+def wait_vram_start(min_free_gb=0.0, max_wait=3600):
+    """30% start rule; optionally also wait for an absolute free floor."""
+    t0 = time.time()
+    while True:
+        free, total = vram_free_mib()
+        ok = free >= 0.30 * total and free >= min_free_gb * 1024
+        print(f"VRAM free={free} total={total} frac={free/total:.3f} "
+              f"need_frac=0.300 need_gb={min_free_gb} ok={ok}", flush=True)
+        if ok:
+            return free, total
+        if time.time() - t0 > max_wait:
+            raise SystemExit("VRAM start rule not met within timeout "
+                             f"(free={free}MiB total={total}MiB)")
+        time.sleep(60)
+
+
+def guard(max_wait=1800):
+    """Pause our work while free VRAM < 6 GiB; never touch others' jobs."""
+    waited = 0
+    while vram_free_mib()[0] < 6144:
+        print("GUARD_WAIT free<6144MiB", waited, flush=True)
+        time.sleep(60)
+        waited += 60
+        if waited > max_wait:
+            raise SystemExit("GUARD_STOP timeout (free VRAM stayed <6GiB)")
+
+
+# ----------------------------------------------------------------- cache
+def parse_pid(pid):
+    m = re.match(r"(.+)_frame_(\d+)$", pid)
+    return m.group(1), int(m.group(2))
+
+
+def load_pcache(pcache):
+    """Open V probe3 pcache read-only and verify pid order/counts."""
+    with open(os.path.join(pcache, "DONE.json")) as f:
+        pids = json.load(f)["pids"]
+    eval_pids = [f"{r}_frame_{i:06d}" for r, i in EVAL15]
+    disp_pids = [f"{r}_frame_{i:06d}" for r, i in DISP]
+    n = len(pids)
+    if n != 665:
+        raise SystemExit(f"pcache pids={n}, expected 665 "
+                         "(600 train + 15 eval15 + 50 disp50)")
+    train_pids, tail_eval, tail_disp = pids[:600], pids[600:615], pids[615:]
+    if not all(p.startswith("o2best_") for p in train_pids):
+        raise SystemExit("pcache train pids are not all o2best_*")
+    if tail_eval != eval_pids or tail_disp != disp_pids:
+        raise SystemExit("pcache eval15/disp50 tail does not match the "
+                         f"expected order: eval={tail_eval} disp={tail_disp}")
+    mm = {}
+    for name, (tail, dtype) in ARRAYS.items():
+        mm[name] = np.lib.format.open_memmap(
+            os.path.join(pcache, name + ".npy"), mode="r",
+            dtype=dtype, shape=(n,) + tail)
+    dino_tok = np.lib.format.open_memmap(
+        os.path.join(pcache, "dino_tok.npy"), mode="r", dtype=np.float16,
+        shape=(n, 4, POOL_H, POOL_W, 384))
+    idx = {"train": list(range(600)), "eval15": list(range(600, 615)),
+           "disp50": list(range(615, 665))}
+    return pids, mm, dino_tok, idx
+
+
+def batch_tensors(torch, mm, dino_tok, idxs, src_idxs=None):
+    """Branch inputs for idxs; src_idxs swaps branch inputs (shuffle).
+
+    No flip augmentation: flipping would also have to flip the FLUX
+    latents, and the VAE is not flip-equivariant, so training uses the
+    cache orientation only (documented difference from V probe3).
+    """
+    rows = []
+    for j, i in enumerate(idxs):
+        src = int(src_idxs[j]) if src_idxs is not None else int(i)
+        rows.append({
+            "weak": np.asarray(mm["weak"][src], np.float32),
+            "temporal": np.asarray(mm["temporal"][src], np.float32),
+            "dino": np.asarray(dino_tok[src], np.float32),
+            "rgb": np.asarray(mm["rgb_small"][src]),
+            "depth": np.asarray(mm["depth_small"][src], np.float32),
+            "sem": np.asarray(mm["sem_idx"][src]),
+            "cam_pose": np.asarray(mm["cam_pose"][src], np.float32),
+        })
+    return {k: torch.as_tensor(np.stack([r[k] for r in rows]), device="cuda")
+            for k in rows[0]}
+
+
+def repair_mask(hole):
+    return cv2.dilate(hole.astype(np.uint8), np.ones((9, 9), np.uint8)) > 0
+
+
+def prompt_for(pid):
+    if "rain" in pid:
+        w = "rainy day, wet road"
+    elif "cloudy" in pid:
+        w = "cloudy day"
+    elif "sunset" in pid:
+        w = "sunset"
+    else:
+        w = "clear sunny day"
+    return ("third person view of a car driving on a city street, seen "
+            f"from behind and above, photorealistic, {w}")
+
+
+def weather_key(pid):
+    for k in ("rain", "cloudy", "sunset"):
+        if k in pid:
+            return k
+    return "clear"
+
+
+# ------------------------------------------------------- branch encoders
+def build_branch_model(torch):
+    """Parallel branch encoders; branch_tokens identical in structure,
+    shapes and embeddings to V probe3 build_model(use_diag=True)."""
+    nn = torch.nn
+    F = torch.nn.functional
+
+    def down_cnn(in_ch, chans=(32, 64, 128)):
+        layers, c = [], in_ch
+        for oc in chans:
+            layers += [nn.Conv2d(c, oc, 3, stride=2, padding=1),
+                       nn.GroupNorm(8, oc), nn.SiLU(),
+                       nn.Conv2d(oc, oc, 3, padding=1),
+                       nn.GroupNorm(8, oc), nn.SiLU()]
+            c = oc
+        return nn.Sequential(*layers)
+
+    class BranchEncoders(nn.Module):
+        def __init__(self):
+            super().__init__()
+            self.branches = list(BRANCHES)
+            # RGB branch: DINO proj + token-grid CNN + image CNN
+            self.dino_proj = nn.Linear(384, 128)
+            self.dino_norm = nn.LayerNorm(128)
+            self.dino_cnn = nn.Sequential(
+                nn.Conv2d(128, 128, 3, padding=1, groups=128),
+                nn.Conv2d(128, 128, 1), nn.SiLU())
+            self.rgb_cnn = down_cnn(3)
+            self.rgb_proj = nn.Conv2d(128, 128, 1)
+            # Depth/geometry branch
+            self.depth_cnn = down_cnn(1)
+            self.depth_proj = nn.Conv2d(128, 128, 1)
+            self.geom_cnn = down_cnn(5, (32, 64, 128))
+            self.geom_proj = nn.Conv2d(128, 128, 1)
+            # Temporal branch
+            self.temp_cnn = down_cnn(5, (32, 64, 128))
+            self.temp_proj = nn.Conv2d(128, 128, 1)
+            # Diagnostic camera-semantic branch
+            self.sem_embed = nn.Embedding(32, 64)
+            self.sem_cnn = down_cnn(64, (64, 128, 128))
+            self.sem_proj = nn.Conv2d(128, 128, 1)
+            # Position / modality / null embeddings
+            self.cam_pose_mlp = nn.Sequential(
+                nn.Linear(5, 128), nn.SiLU(), nn.Linear(128, 128))
+            self.modality = nn.Parameter(torch.zeros(4, 1, 128))
+            nn.init.normal_(self.modality, std=0.02)
+            self.null_tok = nn.Parameter(torch.zeros(4, 1, 128))
+            nn.init.normal_(self.null_tok, std=0.02)
+            self.time_embed = nn.Parameter(torch.zeros(1, 1, 128))
+            nn.init.normal_(self.time_embed, std=0.02)
+            xy = []
+            for yy in range(POOL_H):
+                for xx in range(POOL_W):
+                    xy.append([xx / max(POOL_W - 1, 1) * 2 - 1,
+                               yy / max(POOL_H - 1, 1) * 2 - 1])
+            self.register_buffer("xy_cam",
+                                 torch.tensor(xy, dtype=torch.float32))
+            xy2 = []
+            for yy in range(12):
+                for xx in range(24):
+                    xy2.append([xx / 23 * 2 - 1, yy / 11 * 2 - 1])
+            self.register_buffer("xy_map",
+                                 torch.tensor(xy2, dtype=torch.float32))
+            self.xy_mlp = nn.Sequential(nn.Linear(2, 128), nn.SiLU(),
+                                        nn.Linear(128, 128))
+
+        def cam_tokens(self, feat, cam_pose, modality_idx):
+            # feat B,4,128,POOL_H,POOL_W -> B,4*TOK_CAM,128
+            b = feat.shape[0]
+            t = feat.permute(0, 1, 3, 4, 2).reshape(b, 4, TOK_CAM, 128)
+            pose = self.cam_pose_mlp(cam_pose.float())[:, :, None, :]
+            xy = self.xy_mlp(self.xy_cam)[None, None]
+            t = t + pose + xy + self.modality[modality_idx]
+            return t.reshape(b, 4 * TOK_CAM, 128)
+
+        def map_tokens(self, feat, modality_idx, temporal=False):
+            # feat B,128,h,w -> B,288,128
+            f = F.adaptive_avg_pool2d(feat, (12, 24))
+            t = f.flatten(2).transpose(1, 2)
+            t = t + self.xy_mlp(self.xy_map)[None] \
+                + self.modality[modality_idx]
+            if temporal:
+                t = t + self.time_embed
+            return t
+
+        def branch_tokens(self, bt):
+            b = bt["dino"].shape[0]
+            out = {}
+            # RGB: DINO + CNN
+            dino = self.dino_norm(self.dino_proj(bt["dino"].float()))
+            dino = dino.permute(0, 1, 4, 2, 3)  # B,4,128,POOL_H,POOL_W
+            dino = dino.reshape(b * 4, 128, POOL_H, POOL_W)
+            dino = dino + self.dino_cnn(dino)
+            dino = dino.reshape(b, 4, 128, POOL_H, POOL_W)
+            rgb = bt["rgb"].float() / 127.5 - 1.0
+            rgb = rgb.reshape(b * 4, 3, 144, 256)
+            rgb_f = self.rgb_proj(self.rgb_cnn(rgb))
+            rgb_f = F.adaptive_avg_pool2d(rgb_f, (POOL_H, POOL_W))
+            rgb_f = rgb_f.reshape(b, 4, 128, POOL_H, POOL_W)
+            out["rgb"] = self.cam_tokens(dino + rgb_f, bt["cam_pose"], 0)
+            # Depth + geometry
+            dep = bt["depth"].float().reshape(b * 4, 1, 144, 256)
+            dep_f = self.depth_proj(self.depth_cnn(dep))
+            dep_f = F.adaptive_avg_pool2d(dep_f, (POOL_H, POOL_W))
+            dep_f = dep_f.reshape(b, 4, 128, POOL_H, POOL_W)
+            geom_f = self.geom_proj(self.geom_cnn(bt["weak"].float()))
+            out["depth_geom"] = torch.cat([
+                self.cam_tokens(dep_f, bt["cam_pose"], 1),
+                self.map_tokens(geom_f, 1)], dim=1)
+            # Temporal
+            temp_f = self.temp_proj(self.temp_cnn(bt["temporal"].float()))
+            out["temporal"] = self.map_tokens(temp_f, 2, temporal=True)
+            # Diagnostic semantic
+            sem = self.sem_embed(bt["sem"].long().clamp(0, 31))
+            sem = sem.permute(0, 1, 4, 2, 3).reshape(b * 4, 64, 72, 128)
+            sem_f = self.sem_proj(self.sem_cnn(sem))
+            sem_f = F.adaptive_avg_pool2d(sem_f, (POOL_H, POOL_W))
+            sem_f = sem_f.reshape(b, 4, 128, POOL_H, POOL_W)
+            out["diag"] = self.cam_tokens(sem_f, bt["cam_pose"], 3)
+            return out
+
+    return BranchEncoders().cuda()
+
+
+# -------------------------------------------------------- spatial adapter
+class AdapterState:
+    """Mutable slot the block hooks read; set before every FLUX forward."""
+
+    def __init__(self):
+        self.tokens = None      # projected branch tokens B,1920,512
+        self.txt_len = None     # text token count in single blocks
+        self.img_len = None     # image token count (1296 for 768x432)
+        self.enabled = False
+
+
+def build_adapter(torch, flux_dim, inner=1024, tok_dim=512, heads=8):
+    nn = torch.nn
+    F = torch.nn.functional
+
+    class CrossInject(nn.Module):
+        """Cross-attention: FLUX image tokens query branch tokens."""
+
+        def __init__(self):
+            super().__init__()
+            self.norm = nn.LayerNorm(flux_dim)
+            self.q = nn.Linear(flux_dim, inner)
+            self.k = nn.Linear(tok_dim, inner)
+            self.v = nn.Linear(tok_dim, inner)
+            self.out = nn.Linear(inner, flux_dim)
+            nn.init.zeros_(self.out.weight)   # step 0 == frozen FLUX
+            nn.init.zeros_(self.out.bias)
+            self.gate = nn.Parameter(torch.tensor(0.5))
+            self.heads = heads
+
+        def forward(self, x, tokens):
+            # x B,img_len,flux_dim (bf16 from FLUX); adapter runs fp32
+            dtype = x.dtype
+            xf = self.norm(x.float())
+            b, n, _ = xf.shape
+            hd = inner // self.heads
+            q = self.q(xf).reshape(b, n, self.heads, hd).transpose(1, 2)
+            k = self.k(tokens).reshape(
+                b, tokens.shape[1], self.heads, hd).transpose(1, 2)
+            v = self.v(tokens).reshape(
+                b, tokens.shape[1], self.heads, hd).transpose(1, 2)
+            att = F.scaled_dot_product_attention(q, k, v)
+            att = att.transpose(1, 2).reshape(b, n, inner)
+            return (self.gate * self.out(att)).to(dtype)
+
+    class SpatialAdapter(nn.Module):
+        def __init__(self, n_sites):
+            super().__init__()
+            self.tok_proj = nn.Linear(128, tok_dim)
+            self.tok_norm = nn.LayerNorm(tok_dim)
+            self.sites = nn.ModuleList(
+                [CrossInject() for _ in range(n_sites)])
+
+        def project(self, tokens128):
+            return self.tok_norm(self.tok_proj(tokens128.float()))
+
+    return SpatialAdapter
+
+
+def pick_sites(n_blocks):
+    """Early/mid/late block indices for a stack of n_blocks."""
+    idx = sorted({max(0, int(round(f * (n_blocks - 1))))
+                  for f in (0.10, 0.50, 0.85)})
+    return idx
+
+
+def install_hooks(transformer, adapter, state):
+    """Hook adapter into double blocks early/mid/late + single ditto.
+
+    Double block output is (encoder_hidden_states, hidden_states);
+    single block output is hidden_states over [text; image] tokens, and
+    only the image part is modified. Returns (handles, site_info).
+    """
+    import torch
+    double_idx = pick_sites(len(transformer.transformer_blocks))
+    single_idx = pick_sites(len(transformer.single_transformer_blocks))
+    site_info = {"double_blocks": double_idx, "single_blocks": single_idx,
+                 "n_double": len(transformer.transformer_blocks),
+                 "n_single": len(transformer.single_transformer_blocks)}
+    handles = []
+    site_no = 0
+
+    def check_img(hid):
+        if state.img_len is not None and hid.shape[1] != state.img_len:
+            raise RuntimeError(
+                f"adapter hook image tokens {hid.shape[1]} != expected "
+                f"{state.img_len}; image size or txt_len mismatch")
+
+    for bi in double_idx:
+        site = adapter.sites[site_no]
+        site_no += 1
+
+        def double_hook(module, inputs, output, site=site):
+            if not state.enabled or state.tokens is None:
+                return output
+            enc, hid = output
+            check_img(hid)
+            return (enc, hid + site(hid, state.tokens))
+
+        handles.append(transformer.transformer_blocks[bi]
+                       .register_forward_hook(double_hook))
+    for bi in single_idx:
+        site = adapter.sites[site_no]
+        site_no += 1
+
+        def single_hook(module, inputs, output, site=site):
+            if not state.enabled or state.tokens is None:
+                return output
+            hid = output
+            txt = state.txt_len
+            if txt is None or hid.shape[1] <= txt:
+                raise RuntimeError("adapter hook: txt_len not set or "
+                                   f"seq {hid.shape[1]} <= txt {txt}")
+            img = hid[:, txt:]
+            check_img(img)
+            return torch.cat([hid[:, :txt],
+                              img + site(img, state.tokens)], dim=1)
+
+        handles.append(transformer.single_transformer_blocks[bi]
+                       .register_forward_hook(single_hook))
+    assert site_no == len(adapter.sites), (site_no, len(adapter.sites))
+    return handles, site_info
+
+
+def assemble_tokens(branch_model, adapter, bt, drop=(), override=None,
+                    drop_mask=None):
+    """Branch tokens -> projected adapter tokens.
+
+    drop: branch names replaced by learned null tokens (remove control).
+    override: dict branch -> tokens from another scene (shuffle control).
+    drop_mask: dict branch -> bool tensor B (training branch dropout).
+    """
+    import torch
+    toks = branch_model.branch_tokens(bt)
+    parts = []
+    for bi, name in enumerate(BRANCHES):
+        t = toks[name]
+        if override is not None and name in override:
+            t = override[name]
+        if name in drop:
+            t = branch_model.null_tok[bi].expand_as(t)
+        elif drop_mask is not None and name in drop_mask:
+            null = branch_model.null_tok[bi].expand_as(t)
+            m = drop_mask[name].float().view(-1, 1, 1)
+            t = t * (1 - m) + null * m
+        parts.append(t)
+    return adapter.project(torch.cat(parts, dim=1))
+
+
+# ------------------------------------------------------------- FLUX side
+def pack_latents(lat):
+    """B,16,54,96 -> B,1296,64 (diffusers _pack_latents order)."""
+    b, c, h, w = lat.shape
+    lat = lat.view(b, c, h // 2, 2, w // 2, 2)
+    lat = lat.permute(0, 2, 4, 1, 3, 5)
+    return lat.reshape(b, (h // 2) * (w // 2), c * 4)
+
+
+def load_flux(torch, out_dir, grad_ckpt=True):
+    """Load schnell, cache prompt embeds, delete text encoders.
+
+    Prompt encoding runs once (4 weather prompts) while the transformer
+    is still on CPU; text encoders are then deleted and only
+    transformer + VAE occupy VRAM for training/inference.
+    """
+    from diffusers import FluxInpaintPipeline
+    cache_path = os.path.join(out_dir, "prompt_embeds.pt")
+    pipe = FluxInpaintPipeline.from_pretrained(
+        MODEL_ID, torch_dtype=torch.bfloat16)
+    pipe.set_progress_bar_config(disable=True)
+    prompts = {k: prompt_for("x_" + k if k != "clear" else "x_clear")
+               for k in ("clear", "rain", "cloudy", "sunset")}
+    if os.path.exists(cache_path):
+        blob = torch.load(cache_path, map_location="cpu", weights_only=True)
+        embeds = blob["embeds"]
+        print("prompt embed cache reuse", list(embeds), flush=True)
+    else:
+        # encode on GPU while the transformer is still on CPU, so peak
+        # VRAM is text encoders only (~10 GiB), then delete them
+        pipe.text_encoder.to("cuda")
+        pipe.text_encoder_2.to("cuda")
+        embeds = {}
+        with torch.no_grad():
+            for key, prompt in prompts.items():
+                pe, pooled, txt_ids = pipe.encode_prompt(
+                    prompt=prompt, prompt_2=prompt, device="cuda",
+                    num_images_per_prompt=1, max_sequence_length=256)
+                embeds[key] = {"prompt_embeds": pe.cpu(),
+                               "pooled_prompt_embeds": pooled.cpu(),
+                               "txt_ids": txt_ids.cpu()}
+                print("prompt cached", key, tuple(pe.shape),
+                      tuple(pooled.shape), flush=True)
+        torch.save({"embeds": embeds, "prompts": prompts}, cache_path)
+    # text encoders offload: delete, inference passes cached embeds
+    for attr in ("text_encoder", "text_encoder_2", "tokenizer",
+                 "tokenizer_2"):
+        if hasattr(pipe, attr):
+            setattr(pipe, attr, None)
+    gc.collect()
+    torch.cuda.empty_cache()
+    pipe.transformer.to("cuda")
+    pipe.vae.to("cuda")
+    in_ch = pipe.transformer.config.in_channels
+    if in_ch != 64:
+        raise SystemExit(
+            f"transformer in_channels={in_ch}, expected 64 for schnell; "
+            "a Fill-style mask-channel model needs different training "
+            "inputs and is out of scope for this script")
+    for p in pipe.transformer.parameters():
+        p.requires_grad_(False)
+    for p in pipe.vae.parameters():
+        p.requires_grad_(False)
+    pipe.vae.eval()
+    # train mode so gradient checkpointing is active; weights are frozen
+    pipe.transformer.train()
+    if grad_ckpt:
+        try:
+            pipe.transformer.enable_gradient_checkpointing()
+            print("gradient checkpointing on", flush=True)
+        except Exception as e:  # noqa: BLE001 - log and continue
+            print("gradient checkpointing failed:", repr(e), flush=True)
+    for key in embeds:
+        for name in embeds[key]:
+            embeds[key][name] = embeds[key][name].to("cuda")
+    img_h, img_w = IMG_H // 16, IMG_W // 16     # packed token grid 27x48
+    yy, xx = torch.meshgrid(torch.arange(img_h), torch.arange(img_w),
+                            indexing="ij")
+    img_ids = torch.stack([torch.zeros_like(yy), yy, xx], dim=-1)
+    img_ids = img_ids.reshape(-1, 3).float().cuda()
+    info = {"in_channels": in_ch,
+            "guidance_embeds": bool(
+                getattr(pipe.transformer.config, "guidance_embeds", False)),
+            "flux_dim": pipe.transformer.config.num_attention_heads
+            * pipe.transformer.config.attention_head_dim,
+            "prompts": prompts}
+    print("FLUX loaded", info, "img_tokens", img_ids.shape[0], flush=True)
+    return pipe, embeds, img_ids, info
+
+
+def build_latent_cache(torch, pipe, mm, pids, out_dir):
+    """GT + base_pre VAE latents (mode, scaled), fp16 memmap cache."""
+    n = len(pids)
+    lat_h, lat_w = IMG_H // 8, IMG_W // 8       # 54x96
+    shape = (n, 16, lat_h, lat_w)
+    paths = {k: os.path.join(out_dir, f"latent_{k}.npy")
+             for k in ("gt", "base")}
+    marker = os.path.join(out_dir, "LATENT_DONE.json")
+    if os.path.exists(marker) and all(os.path.exists(p)
+                                      for p in paths.values()):
+        with open(marker) as f:
+            if json.load(f).get("pids") == pids:
+                print("latent cache reuse", flush=True)
+                return {k: np.lib.format.open_memmap(
+                    p, mode="r", dtype=np.float16, shape=shape)
+                    for k, p in paths.items()}, 0.0
+    outs = {k: np.lib.format.open_memmap(p, mode="w+", dtype=np.float16,
+                                         shape=shape)
+            for k, p in paths.items()}
+    scale = pipe.vae.config.scaling_factor
+    shift = getattr(pipe.vae.config, "shift_factor", 0.0)
+    t0 = time.time()
+    with torch.no_grad():
+        for s in range(0, n, 8):
+            if s % 160 == 0:
+                guard()
+            for key, arr in (("gt", mm["gt"]), ("base", mm["base"])):
+                x = np.asarray(arr[s:s + 8])
+                x = torch.from_numpy(np.ascontiguousarray(x)).cuda()
+                x = x.permute(0, 3, 1, 2).float() / 127.5 - 1.0
+                lat = pipe.vae.encode(
+                    x.to(torch.bfloat16)).latent_dist.mode().float()
+                lat = (lat - shift) * scale
+                outs[key][s:s + 8] = lat.cpu().half().numpy()
+            if s % 160 == 0:
+                print(f"latent cache {min(s + 8, n)}/{n} "
+                      f"sec={time.time() - t0:.1f}", flush=True)
+    for o in outs.values():
+        o.flush()
+    with open(marker, "w") as f:
+        json.dump({"pids": pids, "scaling_factor": scale,
+                   "shift_factor": shift}, f)
+    print(f"latent cache done sec={time.time() - t0:.1f}", flush=True)
+    return outs, time.time() - t0
+
+
+def hard_negative_map(mm, pids, idxs, pool):
+    """Same rule as V probe3: same run, frame gap > 60 (train pool) or
+    any other frame (eval pool), closest hole ratio."""
+    runs = [parse_pid(p)[0] for p in pids]
+    frames = np.asarray(mm["meta_num"][:, 3], np.float64)
+    hole_ratio = np.asarray(mm["meta_num"][:, 2], np.float64)
+    out = {}
+    for i in idxs:
+        cands = [j for j in pool if j != i and runs[j] == runs[i]
+                 and abs(frames[j] - frames[i]) > 60]
+        if not cands:
+            cands = [j for j in pool if j != i]
+        out[i] = min(cands, key=lambda j: abs(hole_ratio[j] - hole_ratio[i]))
+    return out
+
+
+def save_checkpoint(torch, path, branch_model, adapter, step, hist, args):
+    torch.save({"branch": branch_model.state_dict(),
+                "adapter": adapter.state_dict(), "step": step,
+                "hist": hist, "branches": BRANCHES,
+                "args": {k: getattr(args, k) for k in
+                         ("steps", "accum", "lr_branch", "lr_adapter",
+                          "dropout", "seed")}}, path)
+    print("checkpoint", path, "step", step, flush=True)
+
+
+def train(torch, pipe, embeds, img_ids, flux_info, branch_model, adapter,
+          state, mm, dino_tok, latents, pids, train_idx, args, out_dir,
+          start_step=0, hist=None):
+    hist = hist or []
+    rng = np.random.default_rng(args.seed + start_step)
+    torch.manual_seed(args.seed + start_step)
+    probs = np.asarray(mm["meta_num"][train_idx, 1], np.float64)
+    probs = probs / probs.sum()
+    opt = torch.optim.AdamW([
+        {"params": branch_model.parameters(), "lr": args.lr_branch},
+        {"params": adapter.parameters(), "lr": args.lr_adapter}],
+        weight_decay=1e-4)
+    total = args.steps
+
+    def lr_at(step):
+        warm = min(1.0, step / 50.0)
+        cos = 0.5 * (1 + math.cos(math.pi * min(step, total) / total))
+        return warm * (0.1 + 0.9 * cos)
+
+    base_lrs = [args.lr_branch, args.lr_adapter]
+    t0 = time.time()
+    agg = {"loss": 0.0, "loss_unweighted": 0.0, "sigma": 0.0, "n": 0}
+    for step in range(start_step + 1, total + 1):
+        if step % 10 == 1:
+            guard()
+        for group, base_lr in zip(opt.param_groups, base_lrs):
+            group["lr"] = base_lr * lr_at(step)
+        opt.zero_grad()
+        for _ in range(args.accum):
+            pos = int(rng.choice(len(train_idx), p=probs))
+            i = train_idx[pos]
+            bt = batch_tensors(torch, mm, dino_tok, [i])
+            drop_mask = {name: torch.as_tensor(
+                [rng.random() < args.dropout], device="cuda")
+                for name in BRANCHES}
+            tokens = assemble_tokens(branch_model, adapter, bt,
+                                     drop_mask=drop_mask)
+            gt_lat = torch.from_numpy(
+                np.asarray(latents["gt"][i], np.float32)).cuda()[None]
+            base_lat = torch.from_numpy(
+                np.asarray(latents["base"][i], np.float32)).cuda()[None]
+            mask = repair_mask(np.asarray(mm["hole"][i]))
+            mask_lat = cv2.resize(mask.astype(np.float32), (IMG_W // 8,
+                                  IMG_H // 8), interpolation=cv2.INTER_AREA)
+            mask_lat = torch.from_numpy(mask_lat).cuda()[None, None]
+            comp_lat = mask_lat * base_lat + (1 - mask_lat) * gt_lat
+            if rng.random() < 0.7:
+                sigma = float(rng.uniform(0.03, 0.55))
+            else:
+                sigma = float(rng.uniform(0.55, 0.98))
+            noise = torch.randn_like(gt_lat)
+            x_t = (1 - sigma) * comp_lat + sigma * noise
+            target = noise - gt_lat
+            packed = pack_latents(x_t).to(torch.bfloat16)
+            packed.requires_grad_(True)  # grad-checkpointing entry
+            emb = embeds[weather_key(pids[i])]
+            state.tokens = tokens
+            state.txt_len = emb["prompt_embeds"].shape[1]
+            state.img_len = packed.shape[1]
+            state.enabled = True
+            kwargs = {}
+            if flux_info["guidance_embeds"]:
+                kwargs["guidance"] = torch.zeros(
+                    1, device="cuda", dtype=torch.bfloat16)
+            # NOTE: state stays enabled until after backward, because
+            # gradient-checkpointing recompute during backward must see
+            # the same adapter tokens as the forward pass.
+            pred = pipe.transformer(
+                hidden_states=packed,
+                timestep=torch.tensor([sigma], device="cuda",
+                                      dtype=torch.bfloat16),
+                pooled_projections=emb["pooled_prompt_embeds"],
+                encoder_hidden_states=emb["prompt_embeds"],
+                txt_ids=emb["txt_ids"].reshape(-1, 3),
+                img_ids=img_ids, return_dict=False, **kwargs)[0]
+            err = (pred.float() - pack_latents(target)) ** 2
+            per_token = err.mean(dim=2)                 # B,1296
+            mask_tok = cv2.resize(mask.astype(np.float32),
+                                  (IMG_W // 16, IMG_H // 16),
+                                  interpolation=cv2.INTER_AREA)
+            w_tok = torch.from_numpy(
+                (1.0 + 3.0 * mask_tok).reshape(1, -1)).cuda()
+            loss = (w_tok * per_token).sum() / w_tok.sum()
+            (loss / args.accum).backward()
+            state.enabled = False
+            state.tokens = None
+            agg["loss"] += float(loss.detach()) / args.accum
+            agg["loss_unweighted"] += float(per_token.mean().detach()) \
+                / args.accum
+            agg["sigma"] += sigma / args.accum
+            agg["n"] += 1
+            del bt, tokens, packed, pred, loss
+        torch.nn.utils.clip_grad_norm_(
+            list(branch_model.parameters()) + list(adapter.parameters()),
+            1.0)
+        opt.step()
+        if step % 25 == 0 or step == total:
+            n = max(agg["n"] // args.accum, 1)
+            row = {"step": step, "loss": round(agg["loss"] / n, 5),
+                   "loss_unweighted": round(
+                       agg["loss_unweighted"] / n, 5),
+                   "sigma_mean": round(agg["sigma"] / n, 3),
+                   "lr_branch": opt.param_groups[0]["lr"],
+                   "sec": round(time.time() - t0, 1)}
+            hist.append(row)
+            print("train", row, flush=True)
+            agg = {"loss": 0.0, "loss_unweighted": 0.0, "sigma": 0.0,
+                   "n": 0}
+        if step % args.save_every == 0 or step == total:
+            save_checkpoint(torch, os.path.join(
+                out_dir, f"adapter_step{step:04d}.pt"),
+                branch_model, adapter, step, hist, args)
+    save_checkpoint(torch, os.path.join(out_dir, "adapter_final.pt"),
+                    branch_model, adapter, total, hist, args)
+    return hist, time.time() - t0
+
+
+# --------------------------------------------------------------- metrics
+def box_blur(x, win=7):
+    pad = win // 2
+    xp = np.pad(x, pad, mode="reflect")
+    c = np.cumsum(np.cumsum(xp, axis=0), axis=1)
+    c = np.pad(c, ((1, 0), (1, 0)), mode="constant")
+    h, w = x.shape
+    return (c[win:win + h, win:win + w] - c[0:h, win:win + w]
+            - c[win:win + h, 0:w] + c[0:h, 0:w]) / (win * win)
+
+
+def ssim_gray(a, b):
+    a = a.astype(np.float64)
+    b = b.astype(np.float64)
+    c1, c2 = (0.01 * 255) ** 2, (0.03 * 255) ** 2
+    mu_a, mu_b = box_blur(a), box_blur(b)
+    var_a = np.maximum(box_blur(a * a) - mu_a ** 2, 0)
+    var_b = np.maximum(box_blur(b * b) - mu_b ** 2, 0)
+    cov = box_blur(a * b) - mu_a * mu_b
+    return float(np.mean((2 * mu_a * mu_b + c1) * (2 * cov + c2) /
+                         ((mu_a ** 2 + mu_b ** 2 + c1)
+                          * (var_a + var_b + c2))))
+
+
+def edge_f1(gen, gt, tol=2):
+    eg = cv2.Canny(cv2.cvtColor(gen, cv2.COLOR_RGB2GRAY), 100, 200) > 0
+    et = cv2.Canny(cv2.cvtColor(gt, cv2.COLOR_RGB2GRAY), 100, 200) > 0
+    if eg.sum() == 0 or et.sum() == 0:
+        return 0.0
+    k = np.ones((2 * tol + 1, 2 * tol + 1), np.uint8)
+    prec = float((eg & (cv2.dilate(et.astype(np.uint8), k) > 0)).sum()
+                 / eg.sum())
+    rec = float((et & (cv2.dilate(eg.astype(np.uint8), k) > 0)).sum()
+                / et.sum())
+    return 0.0 if prec + rec == 0 else 2 * prec * rec / (prec + rec)
+
+
+def metrics(final, gt, hole):
+    mse = float(np.mean((final.astype(np.float64)
+                         - gt.astype(np.float64)) ** 2))
+    out = {"ssim": ssim_gray(final.mean(-1), gt.mean(-1)),
+           "psnr": 10 * math.log10(255 ** 2 / max(mse, 1e-9)),
+           "edge_f1": edge_f1(final, gt)}
+    if hole.any():
+        d = final[hole].astype(np.float64) - gt[hole].astype(np.float64)
+        out["hole_mae"] = float(np.abs(d).mean())
+        out["hole_psnr"] = 10 * math.log10(
+            255 ** 2 / max(float((d ** 2).mean()), 1e-9))
+    return out
+
+
+def aggregate(rows):
+    return {k: round(float(np.mean([r[k] for r in rows])), 4)
+            for k in rows[0]}
+
+
+def load_apply_ego():
+    try:
+        from geo_depth_o_boundary_color import apply_ego
+        return apply_ego, True
+    except Exception as e:  # noqa: BLE001 - flagged in summary/report
+        print("WARNING apply_ego import failed, ego composite skipped:",
+              repr(e), flush=True)
+        return (lambda img: img), False
+
+
+def composite_feather48_a30(base, cand, mask):
+    dm = cv2.distanceTransform(mask.astype(np.uint8), cv2.DIST_L2, 5)
+    alpha = np.clip(dm / 48.0, 0, 1) * 0.30
+    comp = base.astype(np.float32) + alpha[..., None] * (
+        cand.astype(np.float32) - base.astype(np.float32))
+    return np.clip(np.round(comp), 0, 255).astype(np.uint8)
+
+
+# ------------------------------------------------------------------ eval
+def generate_arm(torch, pipe, embeds, branch_model, adapter, state, mm,
+                 dino_tok, pids, idxs, hard_map, apply_ego, arm,
+                 drop=(), shuffle=(), use_adapter=True, save_dir=None):
+    """One arm over idxs with the existing O2 recipe; returns finals."""
+    finals, raws = {}, {}
+    t0 = time.time()
+    branch_model.eval()
+    adapter.eval()
+    with torch.no_grad():
+        for n, i in enumerate(idxs):
+            if n % 5 == 0:
+                guard()
+            base = np.asarray(mm["base"][i])
+            hole = np.asarray(mm["hole"][i])
+            mask = repair_mask(hole)
+            if use_adapter:
+                bt = batch_tensors(torch, mm, dino_tok, [i])
+                override = None
+                if shuffle:
+                    bt_h = batch_tensors(torch, mm, dino_tok, [i],
+                                         src_idxs=[hard_map[i]])
+                    toks_h = branch_model.branch_tokens(bt_h)
+                    override = {name: toks_h[name] for name in shuffle}
+                state.tokens = assemble_tokens(
+                    branch_model, adapter, bt, drop=drop,
+                    override=override)
+                emb = embeds[weather_key(pids[i])]
+                state.txt_len = emb["prompt_embeds"].shape[1]
+                state.img_len = (IMG_H // 16) * (IMG_W // 16)
+                state.enabled = True
+            else:
+                emb = embeds[weather_key(pids[i])]
+                state.enabled = False
+                state.tokens = None
+            try:
+                gen = pipe(
+                    prompt_embeds=emb["prompt_embeds"],
+                    pooled_prompt_embeds=emb["pooled_prompt_embeds"],
+                    image=Image.fromarray(base),
+                    mask_image=Image.fromarray(
+                        (mask * 255).astype(np.uint8)),
+                    height=IMG_H, width=IMG_W,
+                    num_inference_steps=4, guidance_scale=0.0,
+                    max_sequence_length=256, strength=0.3,
+                    generator=torch.Generator("cuda").manual_seed(0),
+                ).images[0]
+            finally:
+                state.enabled = False
+                state.tokens = None
+            cand = np.asarray(gen.resize((IMG_W, IMG_H)))
+            final = apply_ego(composite_feather48_a30(base, cand, mask))
+            finals[i] = final
+            raws[i] = cand
+            if save_dir:
+                Image.fromarray(final).save(os.path.join(
+                    save_dir, f"{pids[i]}_{arm}.png"))
+            if n % 10 == 0:
+                print(f"eval {arm} {n + 1}/{len(idxs)} "
+                      f"sec={time.time() - t0:.1f}", flush=True)
+    return finals, raws, (time.time() - t0) / max(len(idxs), 1)
+
+
+def label(img, text):
+    pil = Image.fromarray(img.copy())
+    dr = ImageDraw.Draw(pil)
+    dr.rectangle([0, 0, 8 + 7 * len(text), 18], fill=(0, 0, 0))
+    dr.text((4, 3), text, fill=(255, 255, 0))
+    return np.asarray(pil)
+
+
+def make_media(mm, pids, idx, final_imgs, media_dir):
+    rep = [idx["eval15"][k] for k in (0, 3, 6, 9, 12, 14)]
+    arms_media = ["input", "flux_no_adapter", "fusion", "all_remove",
+                  "all_shuffle"]
+    rows = []
+    for i in rep:
+        cells = [label(cv2.resize(np.asarray(mm["gt"][i]), (256, 144)),
+                       "GT " + pids[i])]
+        for arm in arms_media:
+            cells.append(label(cv2.resize(
+                final_imgs["eval15"][arm][i], (256, 144)), arm))
+        rows.append(np.concatenate(cells, axis=1))
+    contact = os.path.join(media_dir, "contact_o2_flux_parallel.jpg")
+    Image.fromarray(np.concatenate(rows, axis=0)).save(contact, quality=90)
+    videos = []
+    for arm in ("fusion", "all_remove", "all_shuffle"):
+        frames_dir = os.path.join(media_dir, f"frames_{arm}")
+        os.makedirs(frames_dir, exist_ok=True)
+        for k, i in enumerate(idx["disp50"]):
+            gt = cv2.resize(np.asarray(mm["gt"][i]), (512, 288))
+            pr = cv2.resize(final_imgs["disp50"][arm][i], (512, 288))
+            frame = np.concatenate([label(gt, "GT"), label(pr, arm)],
+                                   axis=1)
+            Image.fromarray(frame).save(
+                os.path.join(frames_dir, f"{k:03d}.png"))
+        video = os.path.join(media_dir, f"gt_vs_{arm}.mp4")
+        subprocess.run(
+            ["ffmpeg", "-y", "-framerate", "10", "-i",
+             os.path.join(frames_dir, "%03d.png"), "-c:v", "libx264",
+             "-pix_fmt", "yuv420p", "-movflags", "+faststart", video],
+            check=True, capture_output=True)
+        videos.append(video)
+    return contact, videos
+
+
+# ---------------------------------------------------------------- report
+def write_report(path, summary):
+    arms = summary["arms"]
+    lines = []
+    lines.append("# O2 FLUX 병렬 인코더 + Spatial Adapter 결과 재료\n")
+    lines.append("## 쉬운 설명\n")
+    lines.append(
+        "- 병렬 인코더: 어안 RGB, 깊이·기하, 시간, 진단용 카메라 "
+        "semantic을 각각 따로 읽는 4개 branch가 동시에 동작한다. "
+        "어느 branch도 다른 branch 입력을 받지 않는다.\n"
+        "- Spatial Adapter: branch 토큰을 FLUX 내부 블록 6곳"
+        "(double early/mid/late + single early/mid/late)에 "
+        "cross-attention으로 반복 주입하는 작은 학습 모듈이다. "
+        "FLUX 본체는 frozen(학습 안 함)이다.\n"
+        "- remove 대조군: branch 토큰을 학습된 빈 토큰으로 교체. "
+        "shuffle 대조군: 다른 장면의 branch 토큰으로 교체. "
+        "fusion이 둘 다 이겨야 그 입력을 실제로 쓴다는 증거다.\n"
+        "- diag branch의 camera semantic은 실차 입력이 아닌 진단용 "
+        "추가 입력이다. map/instance/actor-box는 캐시에 없어 포함하지 "
+        "않았다.\n")
+    lines.append("## 조건\n")
+    for k, v in summary["conditions"].items():
+        lines.append(f"- {k}: {v}\n")
+    for set_name in ("eval15", "disp50"):
+        lines.append(f"\n## {set_name} 지표 (768x432, feather48_a30 + ego)\n")
+        lines.append("| arm | SSIM | PSNR | edge F1 | hole PSNR |"
+                     " motion ratio |\n|---|---|---|---|---|---|\n")
+        for arm, agg in arms[set_name].items():
+            lines.append(
+                f"| {arm} | {agg.get('ssim')} | {agg.get('psnr')} | "
+                f"{agg.get('edge_f1')} | {agg.get('hole_psnr')} | "
+                f"{agg.get('background_motion_ratio', '-')} |\n")
+    lines.append("\n## 대조군 차이 (eval15 SSIM, fusion - 대조군)\n")
+    for k, v in summary["control_deltas_eval15"].items():
+        lines.append(f"- {k}: {v:+.4f}\n")
+    lines.append("\n## 게이트 점검 (기존 O2 게이트)\n")
+    for k, v in summary["gate_check"].items():
+        lines.append(f"- {k}: {v}\n")
+    lines.append(
+        "\n## 해석 시 주의\n"
+        "- 점수 이득이 흐림(blur)으로 산 것인지 edge F1과 영상의 "
+        "배경 움직임(motion ratio)을 같이 봐야 한다.\n"
+        "- strength 0.3 + feather48_a30 합성은 생성본을 30%까지만 "
+        "섞으므로, adapter 효과가 점수에 작게 나타날 수 있다. "
+        "raw 생성본은 fusion arm PNG와 별도로 저장했다.\n"
+        "- 학습 sigma 분포는 추론 구간(낮은 sigma)에 70%를 둔 "
+        "설계 선택이다. 균일 sigma와의 비교는 별도 팔이 필요하다.\n")
+    lines.append("\n## 파일\n")
+    for f in summary["files"]:
+        lines.append(f"- {f}\n")
+    with open(path, "w") as fh:
+        fh.writelines(lines)
+
+
+# ------------------------------------------------------------------ main
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--pcache", default=PCACHE_DEFAULT)
+    ap.add_argument("--out", default=OUT_DEFAULT)
+    ap.add_argument("--steps", type=int, default=1000,
+                    help="optimizer steps (microbatch 1 x accum)")
+    ap.add_argument("--accum", type=int, default=2)
+    ap.add_argument("--lr-branch", type=float, default=2e-4)
+    ap.add_argument("--lr-adapter", type=float, default=1e-4)
+    ap.add_argument("--dropout", type=float, default=0.15,
+                    help="per-branch dropout probability")
+    ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--save-every", type=int, default=250)
+    ap.add_argument("--min-free-gb", type=float, default=36.0,
+                    help="extra absolute free-VRAM floor before loading "
+                         "FLUX (30%% rule still applies first)")
+    ap.add_argument("--max-wait-sec", type=int, default=3600)
+    ap.add_argument("--resume", default=None,
+                    help="checkpoint .pt to resume/continue from")
+    ap.add_argument("--eval-only", action="store_true",
+                    help="skip training (requires --resume)")
+    ap.add_argument("--skip-eval", action="store_true")
+    ap.add_argument("--no-grad-ckpt", action="store_true")
+    ap.add_argument("--dry-run", action="store_true",
+                    help="verify cache + print plan, no GPU/torch")
+    args = ap.parse_args()
+
+    pids, mm, dino_tok, idx = load_pcache(args.pcache)
+    print("pcache ok train/eval15/disp50",
+          len(idx["train"]), len(idx["eval15"]), len(idx["disp50"]),
+          "first train", pids[0], "first eval", pids[600], flush=True)
+    if args.dry_run:
+        print("DRY RUN plan: branches", BRANCHES, "tokens", TOKEN_COUNTS,
+              "total", sum(TOKEN_COUNTS.values()),
+              "steps", args.steps, "accum", args.accum,
+              "dropout", args.dropout, "out", args.out, flush=True)
+        return
+    if args.eval_only and not args.resume:
+        raise SystemExit("--eval-only requires --resume <checkpoint>")
+
+    os.makedirs(args.out, exist_ok=True)
+    media_dir = os.path.join(args.out, "media")
+    finals_dir = os.path.join(args.out, "finals")
+    os.makedirs(media_dir, exist_ok=True)
+    os.makedirs(finals_dir, exist_ok=True)
+
+    free, total = wait_vram_start(min_free_gb=args.min_free_gb,
+                                  max_wait=args.max_wait_sec)
+    import torch
+    print("torch", torch.__version__, "cuda", torch.cuda.is_available(),
+          torch.cuda.get_device_name(0), flush=True)
+    if not torch.cuda.is_available():
+        raise SystemExit("CUDA not available")
+    torch.manual_seed(args.seed)
+    np.random.seed(args.seed)
+
+    pipe, embeds, img_ids, flux_info = load_flux(
+        torch, args.out, grad_ckpt=not args.no_grad_ckpt)
+    latents, latent_sec = build_latent_cache(torch, pipe, mm, pids,
+                                             args.out)
+
+    branch_model = build_branch_model(torch)
+    # count injection sites before building the adapter
+    n_sites = len(pick_sites(len(pipe.transformer.transformer_blocks))) \
+        + len(pick_sites(len(pipe.transformer.single_transformer_blocks)))
+    adapter_cls = build_adapter(torch, flux_info["flux_dim"])
+    adapter = adapter_cls(n_sites).cuda()
+    state = AdapterState()
+    handles, site_info = install_hooks(pipe.transformer, adapter, state)
+    n_branch = sum(p.numel() for p in branch_model.parameters())
+    n_adapter = sum(p.numel() for p in adapter.parameters())
+    print("params branch", n_branch, "adapter", n_adapter,
+          "sites", site_info, flush=True)
+
+    start_step, hist = 0, []
+    if args.resume:
+        ckpt = torch.load(args.resume, map_location="cuda",
+                          weights_only=False)
+        branch_model.load_state_dict(ckpt["branch"])
+        adapter.load_state_dict(ckpt["adapter"])
+        start_step = int(ckpt.get("step", 0))
+        hist = ckpt.get("hist", [])
+        print("resumed", args.resume, "step", start_step, flush=True)
+
+    train_sec = 0.0
+    if not args.eval_only:
+        if start_step >= args.steps:
+            print("start_step >= steps, training skipped", flush=True)
+        else:
+            hist, train_sec = train(
+                torch, pipe, embeds, img_ids, flux_info, branch_model,
+                adapter, state, mm, dino_tok, latents, pids, idx["train"],
+                args, args.out, start_step=start_step, hist=hist)
+    if args.skip_eval:
+        print("SKIP_EVAL done", flush=True)
+        return
+
+    # inference: no gradient checkpointing, eval mode
+    pipe.transformer.eval()
+    try:
+        pipe.transformer.disable_gradient_checkpointing()
+    except Exception as e:  # noqa: BLE001
+        print("disable gradient checkpointing failed:", repr(e),
+              flush=True)
+    apply_ego, ego_ok = load_apply_ego()
+    hard_eval = hard_negative_map(mm, pids, idx["eval15"], idx["eval15"])
+    hard_disp = hard_negative_map(mm, pids, idx["disp50"], idx["disp50"])
+
+    # eval15: all controls; disp50: fusion/all_remove/all_shuffle
+    eval_arms = [("flux_no_adapter", dict(use_adapter=False)),
+                 ("fusion", {}),
+                 ("all_remove", dict(drop=tuple(BRANCHES))),
+                 ("all_shuffle", dict(shuffle=tuple(BRANCHES)))]
+    for branch in BRANCHES:
+        eval_arms.append((f"remove_{branch}", dict(drop=(branch,))))
+        eval_arms.append((f"shuffle_{branch}", dict(shuffle=(branch,))))
+    disp_arms = [("fusion", {}),
+                 ("all_remove", dict(drop=tuple(BRANCHES))),
+                 ("all_shuffle", dict(shuffle=tuple(BRANCHES)))]
+
+    final_imgs = {"eval15": {}, "disp50": {}}
+    infer_sec = {}
+    for set_name, arms, hard in (("eval15", eval_arms, hard_eval),
+                                 ("disp50", disp_arms, hard_disp)):
+        idxs = idx[set_name]
+        final_imgs[set_name]["input"] = {
+            i: apply_ego(np.asarray(mm["base"][i]).copy()) for i in idxs}
+        for arm, kw in arms:
+            guard()
+            finals, raws, sec = generate_arm(
+                torch, pipe, embeds, branch_model, adapter, state, mm,
+                dino_tok, pids, idxs, hard, apply_ego, arm,
+                save_dir=finals_dir, **kw)
+            final_imgs[set_name][arm] = finals
+            infer_sec[f"{set_name}_{arm}"] = round(sec, 3)
+            if arm == "fusion":
+                raw_dir = os.path.join(args.out, "raw_cand")
+                os.makedirs(raw_dir, exist_ok=True)
+                for i in idxs:
+                    Image.fromarray(raws[i]).save(os.path.join(
+                        raw_dir, f"{pids[i]}_{set_name}_fusion_raw.png"))
+    for h in handles:
+        h.remove()
+
+    summary = {
+        "probe": "O2 FLUX parallel-encoder + Spatial Adapter",
+        "conditions": {
+            "server": "sub2",
+            "vram_free_start_mib": free, "vram_total_mib": total,
+            "vram_rule": "start free>=30% total and >=min_free_gb; "
+                         "guard pause free<6GiB",
+            "min_free_gb": args.min_free_gb,
+            "model": MODEL_ID + " (mirror, hash-verified 2026-12-29)",
+            "flux_frozen": True,
+            "inference_recipe": "base_pre 768x432, repair mask hole "
+                                "dilate9, strength0.3, steps4, "
+                                "guidance0, seed0/frame, "
+                                "feather48_a30 + Model3 ego",
+            "ego_applied": ego_ok,
+            "branches": {
+                "rgb": "fisheye DINOv2 cached tokens + shared CNN "
+                       "256x144 RGB",
+                "depth_geom": "fisheye depth CNN + geometry/mask CNN "
+                              "(mask/hole/lod/dist/prev_hole)",
+                "temporal": "prev_hole + hole change + blurred base "
+                            "change CNN",
+                "diag": "camera semantic embedding+CNN, diagnostic "
+                        "added input only; map/instance/actor-box "
+                        "not included",
+            },
+            "token_counts": TOKEN_COUNTS,
+            "adapter": "Spatial Adapter cross-attention, double "
+                       "early/mid/late + single early/mid/late hooks, "
+                       "zero-init output, gate init 0.5",
+            "sites": site_info,
+            "params_branch": n_branch, "params_adapter": n_adapter,
+            "training": "flow-matching velocity, mask-composite latent "
+                        "(base inside mask / GT outside), target "
+                        "noise-GT, sigma 70% U[0.03,0.55] + 30% "
+                        "U[0.55,0.98], mask token weight 1+3*frac, "
+                        "branch dropout 0.15, GT/base latent cache, "
+                        "prompt embed cache, text encoders deleted",
+            "steps": args.steps, "accum": args.accum,
+            "lr_branch": args.lr_branch, "lr_adapter": args.lr_adapter,
+            "dropout": args.dropout, "seed": args.seed,
+            "train_frames": len(idx["train"]),
+            "latent_cache_sec": round(latent_sec, 1),
+            "train_sec": round(train_sec, 1),
+            "infer_sec_per_frame": infer_sec,
+            "pcache": args.pcache,
+            "supervision_render": "768x432 cache continuity",
+        },
+        "hist": hist,
+        "gates": [round(float(s.gate.detach()), 4)
+                  for s in adapter.sites],
+        "arms": {},
+    }
+    for set_name in ("eval15", "disp50"):
+        idxs = idx[set_name]
+        summary["arms"][set_name] = {}
+        for arm, imgs in final_imgs[set_name].items():
+            rows = [metrics(imgs[i], np.asarray(mm["gt"][i]),
+                            np.asarray(mm["hole"][i])) for i in idxs]
+            agg = aggregate(rows)
+            if set_name == "disp50":
+                gt_motion = np.mean([
+                    np.abs(np.asarray(mm["gt"][idxs[k + 1]]).astype(float)
+                           - np.asarray(mm["gt"][idxs[k]]).astype(float)
+                           ).mean() for k in range(len(idxs) - 1)])
+                motion = np.mean([
+                    np.abs(imgs[idxs[k + 1]].astype(float)
+                           - imgs[idxs[k]].astype(float)).mean()
+                    for k in range(len(idxs) - 1)])
+                agg["background_motion_ratio"] = round(
+                    float(motion / gt_motion), 4)
+            summary["arms"][set_name][arm] = agg
+            print(set_name, arm, agg, flush=True)
+
+    ev = summary["arms"]["eval15"]
+    summary["control_deltas_eval15"] = {
+        "fusion-input": round(ev["fusion"]["ssim"]
+                              - ev["input"]["ssim"], 4),
+        "fusion-flux_no_adapter": round(
+            ev["fusion"]["ssim"] - ev["flux_no_adapter"]["ssim"], 4),
+        "fusion-all_remove": round(ev["fusion"]["ssim"]
+                                   - ev["all_remove"]["ssim"], 4),
+        "fusion-all_shuffle": round(ev["fusion"]["ssim"]
+                                    - ev["all_shuffle"]["ssim"], 4),
+    }
+    for branch in BRANCHES:
+        summary["control_deltas_eval15"][f"fusion-remove_{branch}"] = \
+            round(ev["fusion"]["ssim"] - ev[f"remove_{branch}"]["ssim"], 4)
+        summary["control_deltas_eval15"][f"fusion-shuffle_{branch}"] = \
+            round(ev["fusion"]["ssim"]
+                  - ev[f"shuffle_{branch}"]["ssim"], 4)
+    disp = summary["arms"]["disp50"]
+    summary["gate_check"] = {
+        "eval15_delta_ssim_vs_input_ge_0.01":
+            bool(ev["fusion"]["ssim"] - ev["input"]["ssim"] >= 0.01),
+        "eval15_edge_retention_vs_input_ge_0.80":
+            bool(ev["fusion"]["edge_f1"]
+                 >= 0.80 * ev["input"]["edge_f1"]),
+        "disp50_ssim_not_below_input":
+            bool(disp["fusion"]["ssim"] >= disp["input"]["ssim"]),
+        "fusion_beats_all_remove_and_all_shuffle_eval15":
+            bool(ev["fusion"]["ssim"] > ev["all_remove"]["ssim"]
+                 and ev["fusion"]["ssim"] > ev["all_shuffle"]["ssim"]),
+    }
+
+    contact, videos = make_media(mm, pids, idx, final_imgs, media_dir)
+    summary["files"] = [contact] + videos + [
+        args.resume or os.path.join(args.out, "adapter_final.pt"),
+        os.path.join(args.out, "summary.json"),
+        os.path.join(args.out, "report.md"),
+        finals_dir, os.path.join(args.out, "raw_cand")]
+    with open(os.path.join(args.out, "summary.json"), "w") as f:
+        json.dump(summary, f, indent=2, ensure_ascii=False)
+    write_report(os.path.join(args.out, "report.md"), summary)
+    print("DONE", json.dumps(summary["arms"], indent=2), flush=True)
+    print("DELTAS", summary["control_deltas_eval15"], flush=True)
+    print("GATE", summary["gate_check"], flush=True)
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,613 @@
+{
+  "probe": "V ORV probe3 parallel-encoder redesign (not official ORV)",
+  "stopped_probe2": "weak_channel trained; weak_fusion stopped at 1750/2000 steps by Lee instruction 2026-12-31 15:51 KST; no probe2 eval scores",
+  "conditions": {
+    "server": "sub2",
+    "vram_free_start_mib": 48724,
+    "vram_total_mib": 97887,
+    "steps_per_arm": 2000,
+    "batch": 8,
+    "train_frames": 600,
+    "branches": {
+      "rgb": "fisheye 1920x1080 DINOv2 ViT-S/14 (728x406 resize, pooled 8x14/camera) + shared CNN on 256x144 RGB",
+      "depth_geom": "fisheye depth CNN (log depth) + geometry/mask CNN (mask/hole/lod/dist/prev_hole)",
+      "temporal": "prev_hole + hole change + blurred base change CNN",
+      "diag": "camera semantic embedding+CNN, parallel_diag only; map/instance/actor-box not included"
+    },
+    "adapter": "Spatial Adapter cross-attention e2/e3/e4/d3/d2, camera-pose + grid-xy + modality + time embeddings, gate init 0.5",
+    "generator_stem": "coordinate grid + mask + hole only",
+    "branch_dropout": 0.15,
+    "contrastive": "all-branch hard-negative shuffle margin0.02 weight2.0",
+    "semantic_target_input": false,
+    "supervision_render": "768x432 cache continuity; 1920 scores are upscaled-GT diagnostic only",
+    "composite": "feather48_a30 + Model3 ego",
+    "heads": [
+      "generation residual",
+      "Gaussian-proxy opacity/scale/color",
+      "planner displacement"
+    ],
+    "cache_sec": 0.0,
+    "dino_sec": 0.0,
+    "train_sec": {
+      "parallel": 3197.5,
+      "parallel_diag": 2932.6
+    },
+    "infer_sec_per_frame_model_only": {
+      "eval15_parallel": 0.9405,
+      "eval15_parallel_diag": 0.0408,
+      "disp50_parallel": 0.6255,
+      "disp50_parallel_diag": 0.0395
+    }
+  },
+  "hist": {
+    "parallel": [
+      {
+        "step": 250,
+        "loss": 0.182,
+        "l1": 0.09862,
+        "contrast": 0.02399,
+        "gap": 0.0093,
+        "planner": 0.01901,
+        "sec": 617.3
+      },
+      {
+        "step": 500,
+        "loss": 0.13142,
+        "l1": 0.0832,
+        "contrast": 0.00353,
+        "gap": 0.04224,
+        "planner": 0.01468,
+        "sec": 895.3
+      },
+      {
+        "step": 750,
+        "loss": 0.13604,
+        "l1": 0.08809,
+        "contrast": 0.00835,
+        "gap": 0.04674,
+        "planner": 0.00377,
+        "sec": 1212.7
+      },
+      {
+        "step": 1000,
+        "loss": 0.12988,
+        "l1": 0.08338,
+        "contrast": 0.01191,
+        "gap": 0.03177,
+        "planner": 0.0068,
+        "sec": 1470.8
+      },
+      {
+        "step": 1250,
+        "loss": 0.12656,
+        "l1": 0.09101,
+        "contrast": 0.0,
+        "gap": 0.03382,
+        "planner": 0.00728,
+        "sec": 1806.7
+      },
+      {
+        "step": 1500,
+        "loss": 0.10944,
+        "l1": 0.07531,
+        "contrast": 0.0054,
+        "gap": 0.02557,
+        "planner": 0.00113,
+        "sec": 2557.6
+      },
+      {
+        "step": 1750,
+        "loss": 0.1068,
+        "l1": 0.07594,
+        "contrast": 0.00191,
+        "gap": 0.02939,
+        "planner": 0.00122,
+        "sec": 2907.1
+      },
+      {
+        "step": 2000,
+        "loss": 0.10693,
+        "l1": 0.07767,
+        "contrast": 0.0,
+        "gap": 0.06674,
+        "planner": 0.00215,
+        "sec": 3197.4
+      }
+    ],
+    "parallel_diag": [
+      {
+        "step": 250,
+        "loss": 0.17675,
+        "l1": 0.09468,
+        "contrast": 0.02146,
+        "gap": 0.01245,
+        "planner": 0.04007,
+        "sec": 745.4
+      },
+      {
+        "step": 500,
+        "loss": 0.1375,
+        "l1": 0.08388,
+        "contrast": 0.00995,
+        "gap": 0.03616,
+        "planner": 0.01308,
+        "sec": 1090.6
+      },
+      {
+        "step": 750,
+        "loss": 0.13515,
+        "l1": 0.08613,
+        "contrast": 0.00935,
+        "gap": 0.05257,
+        "planner": 0.00765,
+        "sec": 1443.2
+      },
+      {
+        "step": 1000,
+        "loss": 0.1213,
+        "l1": 0.08022,
+        "contrast": 0.00733,
+        "gap": 0.03818,
+        "planner": 0.00575,
+        "sec": 1778.8
+      },
+      {
+        "step": 1250,
+        "loss": 0.12808,
+        "l1": 0.09155,
+        "contrast": 0.00038,
+        "gap": 0.03302,
+        "planner": 0.01077,
+        "sec": 2065.3
+      },
+      {
+        "step": 1500,
+        "loss": 0.10705,
+        "l1": 0.07436,
+        "contrast": 0.00372,
+        "gap": 0.02506,
+        "planner": 0.00106,
+        "sec": 2353.2
+      },
+      {
+        "step": 1750,
+        "loss": 0.11021,
+        "l1": 0.0753,
+        "contrast": 0.00586,
+        "gap": 0.02795,
+        "planner": 0.00175,
+        "sec": 2639.9
+      },
+      {
+        "step": 2000,
+        "loss": 0.10785,
+        "l1": 0.07805,
+        "contrast": 0.0,
+        "gap": 0.06421,
+        "planner": 0.004,
+        "sec": 2932.2
+      }
+    ]
+  },
+  "gates": {
+    "parallel": {
+      "inject2": 0.52503,
+      "inject3": 0.51297,
+      "inject4": 0.50764,
+      "injectd3": 0.51333,
+      "injectd2": 0.52762
+    },
+    "parallel_diag": {
+      "inject2": 0.52026,
+      "inject3": 0.51144,
+      "inject4": 0.50577,
+      "injectd3": 0.52313,
+      "injectd2": 0.52636
+    }
+  },
+  "arms": {
+    "eval15": {
+      "input": {
+        "ssim": 0.6788,
+        "psnr": 20.013,
+        "edge_f1": 0.5237,
+        "hole_mae": 22.8467,
+        "hole_psnr": 18.51,
+        "ssim1920_upscaled_gt": 0.8005,
+        "psnr1920_upscaled_gt": 20.1802
+      },
+      "parallel": {
+        "ssim": 0.6802,
+        "psnr": 20.2258,
+        "edge_f1": 0.5238,
+        "hole_mae": 22.002,
+        "hole_psnr": 18.787,
+        "ssim1920_upscaled_gt": 0.8017,
+        "psnr1920_upscaled_gt": 20.4013
+      },
+      "parallel_all_remove": {
+        "ssim": 0.6806,
+        "psnr": 20.2415,
+        "edge_f1": 0.5234,
+        "hole_mae": 22.1083,
+        "hole_psnr": 18.7964,
+        "ssim1920_upscaled_gt": 0.802,
+        "psnr1920_upscaled_gt": 20.4165
+      },
+      "parallel_all_shuffle": {
+        "ssim": 0.6803,
+        "psnr": 20.2286,
+        "edge_f1": 0.5251,
+        "hole_mae": 22.0234,
+        "hole_psnr": 18.7829,
+        "ssim1920_upscaled_gt": 0.8018,
+        "psnr1920_upscaled_gt": 20.4038
+      },
+      "parallel_remove_rgb": {
+        "ssim": 0.6805,
+        "psnr": 20.2328,
+        "edge_f1": 0.5239,
+        "hole_mae": 22.1426,
+        "hole_psnr": 18.7914,
+        "ssim1920_upscaled_gt": 0.8019,
+        "psnr1920_upscaled_gt": 20.4074
+      },
+      "parallel_shuffle_rgb": {
+        "ssim": 0.6803,
+        "psnr": 20.2291,
+        "edge_f1": 0.5243,
+        "hole_mae": 22.0217,
+        "hole_psnr": 18.7836,
+        "ssim1920_upscaled_gt": 0.8018,
+        "psnr1920_upscaled_gt": 20.4042
+      },
+      "parallel_remove_depth_geom": {
+        "ssim": 0.6804,
+        "psnr": 20.246,
+        "edge_f1": 0.5233,
+        "hole_mae": 21.9585,
+        "hole_psnr": 18.8098,
+        "ssim1920_upscaled_gt": 0.8019,
+        "psnr1920_upscaled_gt": 20.4222
+      },
+      "parallel_shuffle_depth_geom": {
+        "ssim": 0.6802,
+        "psnr": 20.2254,
+        "edge_f1": 0.524,
+        "hole_mae": 22.0029,
+        "hole_psnr": 18.7867,
+        "ssim1920_upscaled_gt": 0.8018,
+        "psnr1920_upscaled_gt": 20.4009
+      },
+      "parallel_remove_temporal": {
+        "ssim": 0.6801,
+        "psnr": 20.2093,
+        "edge_f1": 0.5238,
+        "hole_mae": 22.04,
+        "hole_psnr": 18.7684,
+        "ssim1920_upscaled_gt": 0.8016,
+        "psnr1920_upscaled_gt": 20.3845
+      },
+      "parallel_shuffle_temporal": {
+        "ssim": 0.6802,
+        "psnr": 20.2247,
+        "edge_f1": 0.5239,
+        "hole_mae": 22.0064,
+        "hole_psnr": 18.7856,
+        "ssim1920_upscaled_gt": 0.8017,
+        "psnr1920_upscaled_gt": 20.4003
+      },
+      "parallel_diag": {
+        "ssim": 0.6801,
+        "psnr": 20.2013,
+        "edge_f1": 0.524,
+        "hole_mae": 22.1728,
+        "hole_psnr": 18.76,
+        "ssim1920_upscaled_gt": 0.8016,
+        "psnr1920_upscaled_gt": 20.3756
+      },
+      "parallel_diag_all_remove": {
+        "ssim": 0.6801,
+        "psnr": 20.1794,
+        "edge_f1": 0.5235,
+        "hole_mae": 22.2737,
+        "hole_psnr": 18.732,
+        "ssim1920_upscaled_gt": 0.8015,
+        "psnr1920_upscaled_gt": 20.3529
+      },
+      "parallel_diag_all_shuffle": {
+        "ssim": 0.68,
+        "psnr": 20.1773,
+        "edge_f1": 0.5233,
+        "hole_mae": 22.2873,
+        "hole_psnr": 18.7288,
+        "ssim1920_upscaled_gt": 0.8015,
+        "psnr1920_upscaled_gt": 20.3504
+      },
+      "parallel_diag_remove_rgb": {
+        "ssim": 0.68,
+        "psnr": 20.1676,
+        "edge_f1": 0.524,
+        "hole_mae": 22.4037,
+        "hole_psnr": 18.7129,
+        "ssim1920_upscaled_gt": 0.8015,
+        "psnr1920_upscaled_gt": 20.3402
+      },
+      "parallel_diag_shuffle_rgb": {
+        "ssim": 0.68,
+        "psnr": 20.1783,
+        "edge_f1": 0.523,
+        "hole_mae": 22.2779,
+        "hole_psnr": 18.7306,
+        "ssim1920_upscaled_gt": 0.8015,
+        "psnr1920_upscaled_gt": 20.3515
+      },
+      "parallel_diag_remove_depth_geom": {
+        "ssim": 0.68,
+        "psnr": 20.1959,
+        "edge_f1": 0.5234,
+        "hole_mae": 22.1925,
+        "hole_psnr": 18.7531,
+        "ssim1920_upscaled_gt": 0.8016,
+        "psnr1920_upscaled_gt": 20.3699
+      },
+      "parallel_diag_shuffle_depth_geom": {
+        "ssim": 0.6801,
+        "psnr": 20.2014,
+        "edge_f1": 0.5243,
+        "hole_mae": 22.1726,
+        "hole_psnr": 18.7601,
+        "ssim1920_upscaled_gt": 0.8016,
+        "psnr1920_upscaled_gt": 20.3756
+      },
+      "parallel_diag_remove_temporal": {
+        "ssim": 0.6801,
+        "psnr": 20.2027,
+        "edge_f1": 0.5239,
+        "hole_mae": 22.1587,
+        "hole_psnr": 18.7605,
+        "ssim1920_upscaled_gt": 0.8016,
+        "psnr1920_upscaled_gt": 20.377
+      },
+      "parallel_diag_shuffle_temporal": {
+        "ssim": 0.6801,
+        "psnr": 20.2017,
+        "edge_f1": 0.5236,
+        "hole_mae": 22.1724,
+        "hole_psnr": 18.7604,
+        "ssim1920_upscaled_gt": 0.8016,
+        "psnr1920_upscaled_gt": 20.3759
+      },
+      "parallel_diag_remove_diag": {
+        "ssim": 0.6801,
+        "psnr": 20.1942,
+        "edge_f1": 0.5238,
+        "hole_mae": 22.1896,
+        "hole_psnr": 18.7491,
+        "ssim1920_upscaled_gt": 0.8016,
+        "psnr1920_upscaled_gt": 20.3682
+      },
+      "parallel_diag_shuffle_diag": {
+        "ssim": 0.6801,
+        "psnr": 20.2016,
+        "edge_f1": 0.5237,
+        "hole_mae": 22.1738,
+        "hole_psnr": 18.7606,
+        "ssim1920_upscaled_gt": 0.8016,
+        "psnr1920_upscaled_gt": 20.3759
+      }
+    },
+    "disp50": {
+      "input": {
+        "ssim": 0.6891,
+        "psnr": 20.1511,
+        "edge_f1": 0.6123,
+        "hole_mae": 24.885,
+        "hole_psnr": 17.5291,
+        "ssim1920_upscaled_gt": 0.7797,
+        "psnr1920_upscaled_gt": 20.4236,
+        "background_motion_ratio": 0.863
+      },
+      "parallel": {
+        "ssim": 0.6896,
+        "psnr": 20.3818,
+        "edge_f1": 0.6118,
+        "hole_mae": 23.5855,
+        "hole_psnr": 17.967,
+        "ssim1920_upscaled_gt": 0.7802,
+        "psnr1920_upscaled_gt": 20.6693,
+        "background_motion_ratio": 0.8644
+      },
+      "parallel_all_remove": {
+        "ssim": 0.6893,
+        "psnr": 20.29,
+        "edge_f1": 0.6122,
+        "hole_mae": 24.1388,
+        "hole_psnr": 17.8018,
+        "ssim1920_upscaled_gt": 0.7799,
+        "psnr1920_upscaled_gt": 20.5715,
+        "background_motion_ratio": 0.8641
+      },
+      "parallel_all_shuffle": {
+        "ssim": 0.6897,
+        "psnr": 20.383,
+        "edge_f1": 0.6118,
+        "hole_mae": 23.5577,
+        "hole_psnr": 17.9709,
+        "ssim1920_upscaled_gt": 0.7803,
+        "psnr1920_upscaled_gt": 20.6704,
+        "background_motion_ratio": 0.8657
+      },
+      "parallel_remove_rgb": {
+        "ssim": 0.6892,
+        "psnr": 20.282,
+        "edge_f1": 0.6123,
+        "hole_mae": 24.2753,
+        "hole_psnr": 17.7853,
+        "ssim1920_upscaled_gt": 0.7798,
+        "psnr1920_upscaled_gt": 20.5629,
+        "background_motion_ratio": 0.8647
+      },
+      "parallel_shuffle_rgb": {
+        "ssim": 0.6897,
+        "psnr": 20.383,
+        "edge_f1": 0.6118,
+        "hole_mae": 23.5587,
+        "hole_psnr": 17.9708,
+        "ssim1920_upscaled_gt": 0.7803,
+        "psnr1920_upscaled_gt": 20.6704,
+        "background_motion_ratio": 0.8657
+      },
+      "parallel_remove_depth_geom": {
+        "ssim": 0.6896,
+        "psnr": 20.3868,
+        "edge_f1": 0.6116,
+        "hole_mae": 23.536,
+        "hole_psnr": 17.9748,
+        "ssim1920_upscaled_gt": 0.7803,
+        "psnr1920_upscaled_gt": 20.6745,
+        "background_motion_ratio": 0.8646
+      },
+      "parallel_shuffle_depth_geom": {
+        "ssim": 0.6896,
+        "psnr": 20.3819,
+        "edge_f1": 0.6118,
+        "hole_mae": 23.5856,
+        "hole_psnr": 17.9671,
+        "ssim1920_upscaled_gt": 0.7802,
+        "psnr1920_upscaled_gt": 20.6693,
+        "background_motion_ratio": 0.8644
+      },
+      "parallel_remove_temporal": {
+        "ssim": 0.6896,
+        "psnr": 20.3795,
+        "edge_f1": 0.6118,
+        "hole_mae": 23.606,
+        "hole_psnr": 17.9626,
+        "ssim1920_upscaled_gt": 0.7802,
+        "psnr1920_upscaled_gt": 20.6667,
+        "background_motion_ratio": 0.8644
+      },
+      "parallel_shuffle_temporal": {
+        "ssim": 0.6896,
+        "psnr": 20.3817,
+        "edge_f1": 0.6118,
+        "hole_mae": 23.5873,
+        "hole_psnr": 17.9668,
+        "ssim1920_upscaled_gt": 0.7802,
+        "psnr1920_upscaled_gt": 20.6692,
+        "background_motion_ratio": 0.8644
+      },
+      "parallel_diag": {
+        "ssim": 0.6895,
+        "psnr": 20.3346,
+        "edge_f1": 0.612,
+        "hole_mae": 23.7467,
+        "hole_psnr": 17.8717,
+        "ssim1920_upscaled_gt": 0.7802,
+        "psnr1920_upscaled_gt": 20.6188,
+        "background_motion_ratio": 0.8643
+      },
+      "parallel_diag_all_remove": {
+        "ssim": 0.6892,
+        "psnr": 20.2612,
+        "edge_f1": 0.6122,
+        "hole_mae": 24.3831,
+        "hole_psnr": 17.7467,
+        "ssim1920_upscaled_gt": 0.7798,
+        "psnr1920_upscaled_gt": 20.5409,
+        "background_motion_ratio": 0.8638
+      },
+      "parallel_diag_all_shuffle": {
+        "ssim": 0.6895,
+        "psnr": 20.3328,
+        "edge_f1": 0.6121,
+        "hole_mae": 23.7577,
+        "hole_psnr": 17.869,
+        "ssim1920_upscaled_gt": 0.7802,
+        "psnr1920_upscaled_gt": 20.617,
+        "background_motion_ratio": 0.8653
+      },
+      "parallel_diag_remove_rgb": {
+        "ssim": 0.6892,
+        "psnr": 20.2651,
+        "edge_f1": 0.6121,
+        "hole_mae": 24.4197,
+        "hole_psnr": 17.7576,
+        "ssim1920_upscaled_gt": 0.7797,
+        "psnr1920_upscaled_gt": 20.545,
+        "background_motion_ratio": 0.8648
+      },
+      "parallel_diag_shuffle_rgb": {
+        "ssim": 0.6896,
+        "psnr": 20.3339,
+        "edge_f1": 0.6121,
+        "hole_mae": 23.7478,
+        "hole_psnr": 17.8706,
+        "ssim1920_upscaled_gt": 0.7802,
+        "psnr1920_upscaled_gt": 20.6181,
+        "background_motion_ratio": 0.8645
+      },
+      "parallel_diag_remove_depth_geom": {
+        "ssim": 0.6895,
+        "psnr": 20.3329,
+        "edge_f1": 0.6122,
+        "hole_mae": 23.7569,
+        "hole_psnr": 17.8688,
+        "ssim1920_upscaled_gt": 0.7802,
+        "psnr1920_upscaled_gt": 20.6171,
+        "background_motion_ratio": 0.8643
+      },
+      "parallel_diag_shuffle_depth_geom": {
+        "ssim": 0.6895,
+        "psnr": 20.3345,
+        "edge_f1": 0.612,
+        "hole_mae": 23.7467,
+        "hole_psnr": 17.8717,
+        "ssim1920_upscaled_gt": 0.7802,
+        "psnr1920_upscaled_gt": 20.6188,
+        "background_motion_ratio": 0.8643
+      },
+      "parallel_diag_remove_temporal": {
+        "ssim": 0.6896,
+        "psnr": 20.3413,
+        "edge_f1": 0.612,
+        "hole_mae": 23.687,
+        "hole_psnr": 17.8837,
+        "ssim1920_upscaled_gt": 0.7802,
+        "psnr1920_upscaled_gt": 20.626,
+        "background_motion_ratio": 0.864
+      },
+      "parallel_diag_shuffle_temporal": {
+        "ssim": 0.6895,
+        "psnr": 20.3329,
+        "edge_f1": 0.6119,
+        "hole_mae": 23.762,
+        "hole_psnr": 17.8689,
+        "ssim1920_upscaled_gt": 0.7802,
+        "psnr1920_upscaled_gt": 20.617,
+        "background_motion_ratio": 0.865
+      },
+      "parallel_diag_remove_diag": {
+        "ssim": 0.6896,
+        "psnr": 20.3324,
+        "edge_f1": 0.612,
+        "hole_mae": 23.7527,
+        "hole_psnr": 17.8652,
+        "ssim1920_upscaled_gt": 0.7802,
+        "psnr1920_upscaled_gt": 20.6164,
+        "background_motion_ratio": 0.8646
+      },
+      "parallel_diag_shuffle_diag": {
+        "ssim": 0.6895,
+        "psnr": 20.3346,
+        "edge_f1": 0.612,
+        "hole_mae": 23.7467,
+        "hole_psnr": 17.8717,
+        "ssim1920_upscaled_gt": 0.7802,
+        "psnr1920_upscaled_gt": 20.6188,
+        "background_motion_ratio": 0.8643
+      }
+    }
+  }
+}
