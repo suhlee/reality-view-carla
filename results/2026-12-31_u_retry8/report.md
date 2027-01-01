@@ -33,7 +33,7 @@ remove/shuffle이 fusion 이상이라 입력 사용 증거 없음) U를 보강�
 3. seg8_all_rms005 (전체 사이트, RMS 0.05)
 
 ## 시작 확인
-- 서브1 <host>, 21:14:00 KST 시작, 러너 PID 2547674
+- 서브1 sub-server, 21:14:00 KST 시작, 러너 PID 2547674
   (21:14:58 실측 실행 중), 시작 VRAM free 65,455MiB/97,287MiB
   (67%, 30% 규칙 충족), 다른 사용자 작업 무간섭.
 - smoke 2스텝 통과: hook RMS d0/d6/d12/s0/s12 모두 정확히 0.05,
@@ -54,3 +54,10 @@ remove/shuffle이 fusion 이상이라 입력 사용 증거 없음) U를 보강�
 - 기존 코드가 완성된 첫 팔 체크포인트(seg8_earlymid_rms005.pt)를 불러와 학습을 건너뛰고 평가부터 재개한다. 이어서 seg8_earlymid_rms015, seg8_all_rms005 팔을 각 1500스텝 학습+평가한다.
 - 재개 러너 PID 2626779 (서브1), 로그 out_retry8/logs/retry8_resume_20261231_2241.log, 요약 out_retry8/summary_retry8.json.
 - 완료 시 팔마다 대표15/표시50(구간8·1프레임·최신 층 주입), remove/shuffle 입력 사용 증거, 게이트, 사진/동영상을 따로 보고한다.
+
+## Final result (checked 2027-01-01)
+- All 3 arms done. Gate F2 eval15 0.6230+0.01, disp50 0.5883: all missed.
+- seg8_earlymid_rms005: eval15 0.2860; disp50 seg8 0.3616, frame1 0.4046, layerwise 0.3617, remove 0.3598, shuffle 0.3621.
+- seg8_earlymid_rms015: eval15 0.2800; disp50 seg8 0.2981, frame1 0.3679, layerwise 0.2982, remove 0.3023, shuffle 0.2992.
+- seg8_all_rms005: eval15 0.3596; disp50 seg8 0.3783, frame1 0.4112, layerwise 0.3788, remove 0.3786, shuffle 0.3784.
+- No input-use evidence; seg8 worse than frame1, layerwise ~no change. Media in media/ per arm (contact segment8 + gt_vs segment8/frame1/layerwise, H.264 1024x288 yuv420p 10fps 50f).

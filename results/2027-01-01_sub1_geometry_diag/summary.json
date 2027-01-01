@@ -1,0 +1,779 @@
+{
+ "experiment": "sub1 pre-training geometry token distinction + branch gradient diagnostic (not main training)",
+ "instruction": "Lee 2027-01-01 07:55 KST",
+ "server": "sub1 sub-server, account suhlee",
+ "vram_free_start_bytes": 74582130688,
+ "vram_total_bytes": 102012944384,
+ "vram_free_frac_start": 0.7311,
+ "our_memory_cap_frac": 0.08,
+ "cache": "U cache 264 train frames; cond atlas-derived 384x384x45, fish 4x144x256, DINO tokens 4x18x24x384, GT 512x288 downsampled 256x144 for surrogate decoder; not native 1920, not output-aligned depth projection",
+ "branches": "raw DINO+fisheye CNN (432 tokens) + geometry (576 tokens); diagnostic channels 9:45 unused; previous screen unused",
+ "far_shuffle": "different run scene",
+ "pass_criteria_proposed_by_assistant": {
+  "geometry_cosine_max": 0.95,
+  "geometry_over_raw_grad_ratio_range": [
+   0.2,
+   5.0
+  ],
+  "attention_entropy_norm_max": 0.95,
+  "overfit_drop_frac_min": 0.3,
+  "overfit_geometry_shuffle_gap_min": 0.005
+ },
+ "idx8": [
+  5,
+  35,
+  135,
+  125,
+  75,
+  95,
+  195,
+  175
+ ],
+ "far8": [
+  178,
+  191,
+  177,
+  91,
+  227,
+  202,
+  144,
+  63
+ ],
+ "variants": {
+  "baseline_maskonly": {
+   "init": {
+    "cosine": {
+     "raw": 0.69202,
+     "geometry": 0.99735,
+     "all": 0.69321,
+     "adapter_out": 0.99973,
+     "attention_entropy": 6.9048,
+     "attention_entropy_max": 6.9157,
+     "attention_entropy_norm": 0.9984,
+     "inject_rms_ratio": 0.64436
+    },
+    "gradient": {
+     "main_loss": {
+      "raw": 0.00633,
+      "geometry": 0.00041,
+      "adapter": 0.00726,
+      "geometry_over_raw": 0.0651,
+      "loss_main": 0.38249,
+      "loss_aux": 0.0,
+      "loss_contrastive": 0.0
+     },
+     "total_loss": {
+      "raw": 0.00633,
+      "geometry": 0.00041,
+      "adapter": 0.00726,
+      "geometry_over_raw": 0.0651,
+      "loss_main": 0.38249,
+      "loss_aux": 0.0,
+      "loss_contrastive": 0.0
+     }
+    }
+   },
+   "short_train400": [
+    {
+     "step": 0,
+     "total": 0.35661,
+     "main": 0.35661,
+     "aux": 0.0,
+     "contrastive": 0.0
+    },
+    {
+     "step": 100,
+     "total": 0.29054,
+     "main": 0.29054,
+     "aux": 0.0,
+     "contrastive": 0.0
+    },
+    {
+     "step": 200,
+     "total": 0.24786,
+     "main": 0.24786,
+     "aux": 0.0,
+     "contrastive": 0.0
+    },
+    {
+     "step": 300,
+     "total": 0.22333,
+     "main": 0.22333,
+     "aux": 0.0,
+     "contrastive": 0.0
+    },
+    {
+     "step": 399,
+     "total": 0.21091,
+     "main": 0.21091,
+     "aux": 0.0,
+     "contrastive": 0.0
+    }
+   ],
+   "post400": {
+    "cosine": {
+     "raw": 0.78574,
+     "geometry": 0.42526,
+     "all": 0.77941,
+     "adapter_out": 0.81622,
+     "attention_entropy": 6.0013,
+     "attention_entropy_max": 6.9157,
+     "attention_entropy_norm": 0.8678,
+     "inject_rms_ratio": 2.76411
+    },
+    "gradient": {
+     "main_loss": {
+      "raw": 0.07297,
+      "geometry": 0.004,
+      "adapter": 0.08068,
+      "geometry_over_raw": 0.0548,
+      "loss_main": 0.22566,
+      "loss_aux": 0.0,
+      "loss_contrastive": 0.0
+     },
+     "total_loss": {
+      "raw": 0.07297,
+      "geometry": 0.004,
+      "adapter": 0.08068,
+      "geometry_over_raw": 0.0548,
+      "loss_main": 0.22566,
+      "loss_aux": 0.0,
+      "loss_contrastive": 0.0
+     }
+    }
+   },
+   "overfit8_150": {
+    "loss0": 0.26831,
+    "loss150": 0.0972,
+    "drop_frac": 0.6377,
+    "geometry_shuffle_loss": 0.12688,
+    "geometry_shuffle_gap": 0.02968,
+    "geometry_remove_loss": 0.11164,
+    "geometry_remove_gap": 0.01443,
+    "all_shuffle_loss": 0.20588,
+    "all_shuffle_gap": 0.10868
+   },
+   "pass": {
+    "geometry_cosine": true,
+    "grad_ratio": false,
+    "entropy": true,
+    "overfit_drop": true,
+    "overfit_geometry_shuffle_gap": true,
+    "all": false
+   }
+  },
+  "geom_rgb_xy_norm_center": {
+   "init": {
+    "cosine": {
+     "raw": 0.70635,
+     "geometry": 0.83782,
+     "all": 0.74987,
+     "adapter_out": 0.98156,
+     "attention_entropy": 6.8768,
+     "attention_entropy_max": 6.9157,
+     "attention_entropy_norm": 0.9944,
+     "inject_rms_ratio": 1.00321
+    },
+    "gradient": {
+     "main_loss": {
+      "raw": 0.00628,
+      "geometry": 0.00249,
+      "adapter": 0.00814,
+      "geometry_over_raw": 0.3961,
+      "loss_main": 0.38646,
+      "loss_aux": 0.0,
+      "loss_contrastive": 0.0
+     },
+     "total_loss": {
+      "raw": 0.00628,
+      "geometry": 0.00249,
+      "adapter": 0.00814,
+      "geometry_over_raw": 0.3961,
+      "loss_main": 0.38646,
+      "loss_aux": 0.0,
+      "loss_contrastive": 0.0
+     }
+    }
+   },
+   "short_train400": [
+    {
+     "step": 0,
+     "total": 0.36086,
+     "main": 0.36086,
+     "aux": 0.0,
+     "contrastive": 0.0
+    },
+    {
+     "step": 100,
+     "total": 0.28938,
+     "main": 0.28938,
+     "aux": 0.0,
+     "contrastive": 0.0
+    },
+    {
+     "step": 200,
+     "total": 0.24223,
+     "main": 0.24223,
+     "aux": 0.0,
+     "contrastive": 0.0
+    },
+    {
+     "step": 300,
+     "total": 0.21955,
+     "main": 0.21955,
+     "aux": 0.0,
+     "contrastive": 0.0
+    },
+    {
+     "step": 399,
+     "total": 0.21751,
+     "main": 0.21751,
+     "aux": 0.0,
+     "contrastive": 0.0
+    }
+   ],
+   "post400": {
+    "cosine": {
+     "raw": 0.74276,
+     "geometry": 0.74406,
+     "all": 0.74233,
+     "adapter_out": 0.84491,
+     "attention_entropy": 5.605,
+     "attention_entropy_max": 6.9157,
+     "attention_entropy_norm": 0.8105,
+     "inject_rms_ratio": 3.08496
+    },
+    "gradient": {
+     "main_loss": {
+      "raw": 0.15015,
+      "geometry": 0.01867,
+      "adapter": 0.15421,
+      "geometry_over_raw": 0.1243,
+      "loss_main": 0.23564,
+      "loss_aux": 0.0,
+      "loss_contrastive": 0.0
+     },
+     "total_loss": {
+      "raw": 0.15015,
+      "geometry": 0.01867,
+      "adapter": 0.15421,
+      "geometry_over_raw": 0.1243,
+      "loss_main": 0.23564,
+      "loss_aux": 0.0,
+      "loss_contrastive": 0.0
+     }
+    }
+   },
+   "overfit8_150": {
+    "loss0": 0.27153,
+    "loss150": 0.10657,
+    "drop_frac": 0.6075,
+    "geometry_shuffle_loss": 0.12019,
+    "geometry_shuffle_gap": 0.01362,
+    "geometry_remove_loss": 0.15872,
+    "geometry_remove_gap": 0.05215,
+    "all_shuffle_loss": 0.2096,
+    "all_shuffle_gap": 0.10303
+   },
+   "pass": {
+    "geometry_cosine": true,
+    "grad_ratio": false,
+    "entropy": true,
+    "overfit_drop": true,
+    "overfit_geometry_shuffle_gap": true,
+    "all": false
+   }
+  },
+  "geom_strengthened_aux_contrastive": {
+   "init": {
+    "cosine": {
+     "raw": 0.70635,
+     "geometry": 0.83782,
+     "all": 0.74987,
+     "adapter_out": 0.98156,
+     "attention_entropy": 6.8768,
+     "attention_entropy_max": 6.9157,
+     "attention_entropy_norm": 0.9944,
+     "inject_rms_ratio": 1.00321
+    },
+    "gradient": {
+     "main_loss": {
+      "raw": 0.00628,
+      "geometry": 0.00249,
+      "adapter": 0.00814,
+      "geometry_over_raw": 0.3961,
+      "loss_main": 0.38646,
+      "loss_aux": 0.45101,
+      "loss_contrastive": 1.86028
+     },
+     "total_loss": {
+      "raw": 0.00628,
+      "geometry": 4.6551,
+      "adapter": 0.00814,
+      "geometry_over_raw": 741.5578,
+      "loss_main": 0.38646,
+      "loss_aux": 0.45101,
+      "loss_contrastive": 1.86028
+     }
+    }
+   },
+   "short_train400": [
+    {
+     "step": 0,
+     "total": 1.70127,
+     "main": 0.36086,
+     "aux": 0.44207,
+     "contrastive": 1.79666
+    },
+    {
+     "step": 100,
+     "total": 0.49818,
+     "main": 0.28785,
+     "aux": 0.06202,
+     "contrastive": 0.29662
+    },
+    {
+     "step": 200,
+     "total": 0.34252,
+     "main": 0.25165,
+     "aux": 0.04648,
+     "contrastive": 0.08879
+    },
+    {
+     "step": 300,
+     "total": 0.35402,
+     "main": 0.22497,
+     "aux": 0.06251,
+     "contrastive": 0.13308
+    },
+    {
+     "step": 399,
+     "total": 0.35404,
+     "main": 0.22958,
+     "aux": 0.05362,
+     "contrastive": 0.14167
+    }
+   ],
+   "post400": {
+    "cosine": {
+     "raw": 0.80945,
+     "geometry": 0.64551,
+     "all": 0.78886,
+     "adapter_out": 0.91852,
+     "attention_entropy": 5.9185,
+     "attention_entropy_max": 6.9157,
+     "attention_entropy_norm": 0.8558,
+     "inject_rms_ratio": 4.79654
+    },
+    "gradient": {
+     "main_loss": {
+      "raw": 0.08511,
+      "geometry": 0.04075,
+      "adapter": 0.11508,
+      "geometry_over_raw": 0.4788,
+      "loss_main": 0.23821,
+      "loss_aux": 0.04034,
+      "loss_contrastive": 0.12615
+     },
+     "total_loss": {
+      "raw": 0.08511,
+      "geometry": 2.80198,
+      "adapter": 0.11508,
+      "geometry_over_raw": 32.9217,
+      "loss_main": 0.23821,
+      "loss_aux": 0.04034,
+      "loss_contrastive": 0.12615
+     }
+    }
+   },
+   "overfit8_150": {
+    "loss0": 0.27153,
+    "loss150": 0.09406,
+    "drop_frac": 0.6536,
+    "geometry_shuffle_loss": 0.09834,
+    "geometry_shuffle_gap": 0.00428,
+    "geometry_remove_loss": 0.09861,
+    "geometry_remove_gap": 0.00455,
+    "all_shuffle_loss": 0.19663,
+    "all_shuffle_gap": 0.10257
+   },
+   "pass": {
+    "geometry_cosine": true,
+    "grad_ratio": true,
+    "entropy": true,
+    "overfit_drop": true,
+    "overfit_geometry_shuffle_gap": false,
+    "all": false
+   }
+  },
+  "geom_aux03_con01": {
+   "init": {
+    "cosine": {
+     "raw": 0.70635,
+     "geometry": 0.83782,
+     "all": 0.74987,
+     "adapter_out": 0.98156,
+     "attention_entropy": 6.8768,
+     "attention_entropy_max": 6.9157,
+     "attention_entropy_norm": 0.9944,
+     "inject_rms_ratio": 1.00321
+    },
+    "gradient": {
+     "main_loss": {
+      "raw": 0.00628,
+      "geometry": 0.00249,
+      "adapter": 0.00814,
+      "geometry_over_raw": 0.3961,
+      "loss_main": 0.38646,
+      "loss_aux": 0.45101,
+      "loss_contrastive": 1.86028
+     },
+     "total_loss": {
+      "raw": 0.00628,
+      "geometry": 1.27702,
+      "adapter": 0.00814,
+      "geometry_over_raw": 203.4288,
+      "loss_main": 0.38646,
+      "loss_aux": 0.45101,
+      "loss_contrastive": 1.86028
+     }
+    }
+   },
+   "short_train400": [
+    {
+     "step": 0,
+     "total": 0.67315,
+     "main": 0.36086,
+     "aux": 0.44207,
+     "contrastive": 1.79666
+    },
+    {
+     "step": 100,
+     "total": 0.32697,
+     "main": 0.28181,
+     "aux": 0.05857,
+     "contrastive": 0.27588
+    },
+    {
+     "step": 200,
+     "total": 0.2836,
+     "main": 0.2522,
+     "aux": 0.04439,
+     "contrastive": 0.18079
+    },
+    {
+     "step": 300,
+     "total": 0.24529,
+     "main": 0.22396,
+     "aux": 0.0577,
+     "contrastive": 0.04017
+    },
+    {
+     "step": 399,
+     "total": 0.24115,
+     "main": 0.21433,
+     "aux": 0.05003,
+     "contrastive": 0.11804
+    }
+   ],
+   "post400": {
+    "cosine": {
+     "raw": 0.75256,
+     "geometry": 0.59899,
+     "all": 0.73018,
+     "adapter_out": 0.88209,
+     "attention_entropy": 6.0921,
+     "attention_entropy_max": 6.9157,
+     "attention_entropy_norm": 0.8809,
+     "inject_rms_ratio": 3.71471
+    },
+    "gradient": {
+     "main_loss": {
+      "raw": 0.12226,
+      "geometry": 0.03761,
+      "adapter": 0.12271,
+      "geometry_over_raw": 0.3077,
+      "loss_main": 0.24097,
+      "loss_aux": 0.03689,
+      "loss_contrastive": 0.11885
+     },
+     "total_loss": {
+      "raw": 0.12226,
+      "geometry": 0.58664,
+      "adapter": 0.12271,
+      "geometry_over_raw": 4.7984,
+      "loss_main": 0.24097,
+      "loss_aux": 0.03689,
+      "loss_contrastive": 0.11885
+     }
+    }
+   },
+   "overfit8_150": {
+    "loss0": 0.27153,
+    "loss150": 0.09698,
+    "drop_frac": 0.6429,
+    "geometry_shuffle_loss": 0.10174,
+    "geometry_shuffle_gap": 0.00476,
+    "geometry_remove_loss": 0.10563,
+    "geometry_remove_gap": 0.00865,
+    "all_shuffle_loss": 0.19995,
+    "all_shuffle_gap": 0.10297
+   },
+   "pass": {
+    "geometry_cosine": true,
+    "grad_ratio": true,
+    "entropy": true,
+    "overfit_drop": true,
+    "overfit_geometry_shuffle_gap": false,
+    "all": false
+   }
+  },
+  "geom_contrastive_only": {
+   "init": {
+    "cosine": {
+     "raw": 0.70635,
+     "geometry": 0.83782,
+     "all": 0.74987,
+     "adapter_out": 0.98156,
+     "attention_entropy": 6.8768,
+     "attention_entropy_max": 6.9157,
+     "attention_entropy_norm": 0.9944,
+     "inject_rms_ratio": 1.00321
+    },
+    "gradient": {
+     "main_loss": {
+      "raw": 0.00628,
+      "geometry": 0.00249,
+      "adapter": 0.00814,
+      "geometry_over_raw": 0.3961,
+      "loss_main": 0.38646,
+      "loss_aux": 0.45101,
+      "loss_contrastive": 1.86028
+     },
+     "total_loss": {
+      "raw": 0.00628,
+      "geometry": 2.39461,
+      "adapter": 0.00814,
+      "geometry_over_raw": 381.4616,
+      "loss_main": 0.38646,
+      "loss_aux": 0.45101,
+      "loss_contrastive": 1.86028
+     }
+    }
+   },
+   "short_train400": [
+    {
+     "step": 0,
+     "total": 1.25919,
+     "main": 0.36086,
+     "aux": 0.44207,
+     "contrastive": 1.79666
+    },
+    {
+     "step": 100,
+     "total": 0.45378,
+     "main": 0.28671,
+     "aux": 0.39451,
+     "contrastive": 0.33415
+    },
+    {
+     "step": 200,
+     "total": 0.26782,
+     "main": 0.24364,
+     "aux": 0.41484,
+     "contrastive": 0.04835
+    },
+    {
+     "step": 300,
+     "total": 0.26032,
+     "main": 0.20902,
+     "aux": 0.39277,
+     "contrastive": 0.10261
+    },
+    {
+     "step": 399,
+     "total": 0.27899,
+     "main": 0.21081,
+     "aux": 0.43791,
+     "contrastive": 0.13637
+    }
+   ],
+   "post400": {
+    "cosine": {
+     "raw": 0.6195,
+     "geometry": 0.55019,
+     "all": 0.59838,
+     "adapter_out": 0.83758,
+     "attention_entropy": 5.3632,
+     "attention_entropy_max": 6.9157,
+     "attention_entropy_norm": 0.7755,
+     "inject_rms_ratio": 4.80613
+    },
+    "gradient": {
+     "main_loss": {
+      "raw": 0.0999,
+      "geometry": 0.05543,
+      "adapter": 0.0889,
+      "geometry_over_raw": 0.5549,
+      "loss_main": 0.22494,
+      "loss_aux": 0.4414,
+      "loss_contrastive": 0.11007
+     },
+     "total_loss": {
+      "raw": 0.0999,
+      "geometry": 2.96599,
+      "adapter": 0.0889,
+      "geometry_over_raw": 29.6897,
+      "loss_main": 0.22494,
+      "loss_aux": 0.4414,
+      "loss_contrastive": 0.11007
+     }
+    }
+   },
+   "overfit8_150": {
+    "loss0": 0.27153,
+    "loss150": 0.0966,
+    "drop_frac": 0.6442,
+    "geometry_shuffle_loss": 0.15384,
+    "geometry_shuffle_gap": 0.05724,
+    "geometry_remove_loss": 0.18626,
+    "geometry_remove_gap": 0.08966,
+    "all_shuffle_loss": 0.19375,
+    "all_shuffle_gap": 0.09715
+   },
+   "pass": {
+    "geometry_cosine": true,
+    "grad_ratio": true,
+    "entropy": true,
+    "overfit_drop": true,
+    "overfit_geometry_shuffle_gap": true,
+    "all": true
+   }
+  },
+  "geom_aux_only03": {
+   "init": {
+    "cosine": {
+     "raw": 0.70635,
+     "geometry": 0.83782,
+     "all": 0.74987,
+     "adapter_out": 0.98156,
+     "attention_entropy": 6.8768,
+     "attention_entropy_max": 6.9157,
+     "attention_entropy_norm": 0.9944,
+     "inject_rms_ratio": 1.00321
+    },
+    "gradient": {
+     "main_loss": {
+      "raw": 0.00628,
+      "geometry": 0.00249,
+      "adapter": 0.00814,
+      "geometry_over_raw": 0.3961,
+      "loss_main": 0.38646,
+      "loss_aux": 0.45101,
+      "loss_contrastive": 1.86028
+     },
+     "total_loss": {
+      "raw": 0.00628,
+      "geometry": 1.15597,
+      "adapter": 0.00814,
+      "geometry_over_raw": 184.1456,
+      "loss_main": 0.38646,
+      "loss_aux": 0.45101,
+      "loss_contrastive": 1.86028
+     }
+    }
+   },
+   "short_train400": [
+    {
+     "step": 0,
+     "total": 0.49348,
+     "main": 0.36086,
+     "aux": 0.44207,
+     "contrastive": 1.79666
+    },
+    {
+     "step": 100,
+     "total": 0.29408,
+     "main": 0.27896,
+     "aux": 0.0504,
+     "contrastive": 2.073
+    },
+    {
+     "step": 200,
+     "total": 0.26044,
+     "main": 0.24899,
+     "aux": 0.03816,
+     "contrastive": 2.07339
+    },
+    {
+     "step": 300,
+     "total": 0.23414,
+     "main": 0.2183,
+     "aux": 0.05281,
+     "contrastive": 2.07439
+    },
+    {
+     "step": 399,
+     "total": 0.22486,
+     "main": 0.21031,
+     "aux": 0.0485,
+     "contrastive": 2.07495
+    }
+   ],
+   "post400": {
+    "cosine": {
+     "raw": 0.62336,
+     "geometry": 0.91032,
+     "all": 0.6301,
+     "adapter_out": 0.79468,
+     "attention_entropy": 5.7159,
+     "attention_entropy_max": 6.9157,
+     "attention_entropy_norm": 0.8265,
+     "inject_rms_ratio": 4.05521
+    },
+    "gradient": {
+     "main_loss": {
+      "raw": 0.1146,
+      "geometry": 0.00125,
+      "adapter": 0.09447,
+      "geometry_over_raw": 0.0109,
+      "loss_main": 0.22715,
+      "loss_aux": 0.02959,
+      "loss_contrastive": 2.07558
+     },
+     "total_loss": {
+      "raw": 0.1146,
+      "geometry": 0.04409,
+      "adapter": 0.09447,
+      "geometry_over_raw": 0.3847,
+      "loss_main": 0.22715,
+      "loss_aux": 0.02959,
+      "loss_contrastive": 2.07558
+     }
+    }
+   },
+   "overfit8_150": {
+    "loss0": 0.27153,
+    "loss150": 0.09648,
+    "drop_frac": 0.6447,
+    "geometry_shuffle_loss": 0.09648,
+    "geometry_shuffle_gap": 0.0,
+    "geometry_remove_loss": 0.09656,
+    "geometry_remove_gap": 8e-05,
+    "all_shuffle_loss": 0.21089,
+    "all_shuffle_gap": 0.11441
+   },
+   "pass": {
+    "geometry_cosine": true,
+    "grad_ratio": false,
+    "entropy": true,
+    "overfit_drop": true,
+    "overfit_geometry_shuffle_gap": false,
+    "all": false
+   }
+  }
+ },
+ "elapsed_sec": 112.4,
+ "vram_free_end_bytes": 73741172736,
+ "our_peak_alloc_bytes": 1005452800
+}
