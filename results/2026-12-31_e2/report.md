@@ -16,7 +16,7 @@
 
 ## 시작 상태
 
-- 메인 `<host>`, 계정 `suhyung`.
+- 메인 `main-server`, 계정 `suhyung`.
 - 코드: 메인 `~/carla-work/e2_experiment.py`, SHA-256 `cb2a7f44f6541ae0cefac23a243a45570d86b53cbbfc87f6dd177e2766a68c7a`.
 - 러너: 메인 `~/carla-work/run_e2_20261231.sh`, 출력 `/mnt/data/e2-20261231/`.
 - 생성 768 smoke는 CUDA OOM으로 측정 실패했습니다. 그래서 규칙대로 512 fallback으로 낮췄고, 이는 메인 8GB 제한 라벨이며 1920이 아닙니다.
@@ -35,3 +35,9 @@
 ## 다음 순서
 
 학습 후 대표15/표시50에서 1프레임, seg8, seg8+latest를 비교하고, raw/geometry/all remove+far-shuffle과 prev remove/shuffle/nowarp 대조군을 평가합니다. 완료 시 팔마다 점수, 게이트, 미달 이유, 사진, 동영상, 의견을 따로 보고해야 합니다.
+
+## Final result (checked 2027-01-01)
+- Done 2027-01-01 00:57 KST, generation 512 fallback (768 OOM measured), not 1920.
+- Eval15: 1frame seed0 0.5662, seed1 0.5650, seg8 0.5650, seg8+latest 0.5661. Disp50: 1frame 0.5914, seg8 0.5916, seg8+latest 0.5914.
+- Controls eval15: remove_all 0.5701, shuffle_all 0.5662, prev_remove 0.5674, prev_shuffle 0.5661, prev_nowarp 0.5665. No branch/prev input-use evidence; gate missed vs E 0.5646+0.01.
+- Media: media/contact_e2.jpg, media/gt_vs_e2.mp4 (H.264 1024x288 yuv420p 10fps 50f).
