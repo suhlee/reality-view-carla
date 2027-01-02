@@ -1,0 +1,25 @@
+C2_RERUN_START nointerp_hole_zeroed 2027-01-02T19:57:33+09:00 pid=3747988 design=c_posloss_unobserved_sep_raw_geometry_timepose_layer_on_off_ego_separate_hole_boundary gen768_first_not1920 gate_rep15_0.5589_edge80_disp50_nodrop
+C2_WAIT_IDLE 2027-01-02T19:57:33+09:00 carla=0 exp_py=0 gpu_free_mib=9999FailedtoinitializeNVML:Driver/libraryversionmismatch
+NVMLlibraryversion:580.196 waited_s=0
+C2_WAIT_IDLE 2027-01-02T19:58:03+09:00 carla=0 exp_py=0 gpu_free_mib=9999FailedtoinitializeNVML:Driver/libraryversionmismatch
+NVMLlibraryversion:580.196 waited_s=30
+C2_ALREADY_RUNNING 2027-01-02T19:58:18+09:00
+C2_RERUN_START nointerp_hole_zeroed 2027-01-02T19:59:14+09:00 pid=3748838 design=c_posloss_unobserved_sep_raw_geometry_timepose_layer_on_off_ego_separate_hole_boundary gen768_first_not1920 gate_rep15_0.5589_edge80_disp50_nodrop
+C2_IDLE_CONFIRMED 2027-01-02T19:59:14+09:00 gpu_free_mib=9999
+ITEM_START semantic_diag 2027-01-02T19:59:14+09:00
+ITEM_EXIT semantic_diag 3 2027-01-02T19:59:14+09:00
+C2_SEMANTIC_DIAG_EXIT 3 recorded_blocked_if_3 2027-01-02T19:59:14+09:00
+ITEM_START diag768 2027-01-02T19:59:14+09:00
+ITEM_EXIT diag768 0 2027-01-02T19:59:27+09:00
+C2_IDLE_CONFIRMED 2027-01-02T19:59:27+09:00 gpu_free_mib=9999
+ITEM_START smoke768_on_train 2027-01-02T19:59:27+09:00
+ITEM_EXIT smoke768_on_train 0 2027-01-02T19:59:45+09:00
+ITEM_START smoke768_on_eval 2027-01-02T19:59:45+09:00
+ITEM_EXIT smoke768_on_eval 0 2027-01-02T20:00:32+09:00
+ITEM_START train768_on 2027-01-02T20:00:32+09:00
+ITEM_EXIT train768_on 0 2027-01-02T21:26:25+09:00
+ITEM_START eval768_on_fusion_s0 2027-01-02T21:26:25+09:00
+ITEM_EXIT eval768_on_fusion_s0 0 2027-01-02T21:29:14+09:00
+ITEM_START eval768_on_fusion_s1 2027-01-02T21:29:14+09:00
+ITEM_EXIT eval768_on_fusion_s1 0 2027-01-02T21:32:02+09:00
+ITEM_START disp768_on_fusion 2027-01-02T21:32:02+09:00

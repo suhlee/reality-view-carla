@@ -1,0 +1,38 @@
+WARNING[XFORMERS]: xformers.ops.memory_efficient_attention and the related symbols are unavailable because mslk could not be imported: No module named 'mslk'
+  Install mslk from the PyTorch index matching your PyTorch build, e.g.:
+    pip install -U mslk --index-url https://download.pytorch.org/whl/cu132
+  See https://github.com/meta-pytorch/MSLK#release-compatibility-table
+eval pairs: ['town15_clear_frame_000010', 'town15_clear_frame_000082', 'town15_clear_frame_000124', 'town15_clear_frame_000163', 'town15_clear_frame_000205', 'town15_clear_frame_000247', 'town10_rain_frame_000010', 'town10_rain_frame_000037', 'town10_rain_frame_000064', 'town10_rain_frame_000094', 'town10_rain_frame_000121', 'town10_rain_frame_000154', 'town10_clear_frame_000010', 'town12_clear_frame_000034', 'town12_cloudy_frame_000199']
+scale pairs: [(0.6, 0.3)]
+static done 4s peak 5437MiB
+cn0.6 enc0.3 town15_clear_frame_000010 denoised 20s peak 5437MiB
+cn0.6 enc0.3 town15_clear_frame_000082 denoised 36s peak 5437MiB
+cn0.6 enc0.3 town15_clear_frame_000124 denoised 52s peak 5437MiB
+cn0.6 enc0.3 town15_clear_frame_000163 denoised 67s peak 5437MiB
+cn0.6 enc0.3 town15_clear_frame_000205 denoised 83s peak 5437MiB
+cn0.6 enc0.3 town15_clear_frame_000247 denoised 99s peak 5437MiB
+cn0.6 enc0.3 town10_rain_frame_000010 denoised 114s peak 5437MiB
+cn0.6 enc0.3 town10_rain_frame_000037 denoised 130s peak 5437MiB
+cn0.6 enc0.3 town10_rain_frame_000064 denoised 145s peak 5437MiB
+cn0.6 enc0.3 town10_rain_frame_000094 denoised 161s peak 5437MiB
+cn0.6 enc0.3 town10_rain_frame_000121 denoised 177s peak 5437MiB
+cn0.6 enc0.3 town10_rain_frame_000154 denoised 192s peak 5437MiB
+cn0.6 enc0.3 town10_clear_frame_000010 denoised 208s peak 5437MiB
+cn0.6 enc0.3 town12_clear_frame_000034 denoised 223s peak 5437MiB
+cn0.6 enc0.3 town12_cloudy_frame_000199 denoised 239s peak 5437MiB
+cn0.6 enc0.3 town15_clear_frame_000010 {'ssim_gt': 0.4455, 'psnr_gt': 15.2, 'edge_f1_gt': 0.4335, 'hist_corr_gt': 0.8341, 'ssim_bev': 0.4251, 'infer_s': 15.79}
+cn0.6 enc0.3 town15_clear_frame_000082 {'ssim_gt': 0.4796, 'psnr_gt': 15.7, 'edge_f1_gt': 0.3915, 'hist_corr_gt': 0.9182, 'ssim_bev': 0.4327, 'infer_s': 15.69}
+cn0.6 enc0.3 town15_clear_frame_000124 {'ssim_gt': 0.4485, 'psnr_gt': 15.68, 'edge_f1_gt': 0.3517, 'hist_corr_gt': 0.7093, 'ssim_bev': 0.4213, 'infer_s': 15.6}
+cn0.6 enc0.3 town15_clear_frame_000163 {'ssim_gt': 0.4496, 'psnr_gt': 16.2, 'edge_f1_gt': 0.3032, 'hist_corr_gt': 0.4696, 'ssim_bev': 0.4266, 'infer_s': 15.8}
+cn0.6 enc0.3 town15_clear_frame_000205 {'ssim_gt': 0.4492, 'psnr_gt': 16.28, 'edge_f1_gt': 0.2789, 'hist_corr_gt': 0.3579, 'ssim_bev': 0.4144, 'infer_s': 15.59}
+cn0.6 enc0.3 town15_clear_frame_000247 {'ssim_gt': 0.4626, 'psnr_gt': 16.4, 'edge_f1_gt': 0.2531, 'hist_corr_gt': 0.3075, 'ssim_bev': 0.4234, 'infer_s': 15.69}
+cn0.6 enc0.3 town10_rain_frame_000010 {'ssim_gt': 0.5125, 'psnr_gt': 16.88, 'edge_f1_gt': 0.224, 'hist_corr_gt': 0.6822, 'ssim_bev': 0.2981, 'infer_s': 15.58}
+cn0.6 enc0.3 town10_rain_frame_000037 {'ssim_gt': 0.5162, 'psnr_gt': 17.74, 'edge_f1_gt': 0.3496, 'hist_corr_gt': 0.8212, 'ssim_bev': 0.3137, 'infer_s': 15.67}
+cn0.6 enc0.3 town10_rain_frame_000064 {'ssim_gt': 0.5276, 'psnr_gt': 17.86, 'edge_f1_gt': 0.2715, 'hist_corr_gt': 0.7851, 'ssim_bev': 0.3384, 'infer_s': 15.58}
+cn0.6 enc0.3 town10_rain_frame_000094 {'ssim_gt': 0.4996, 'psnr_gt': 17.57, 'edge_f1_gt': 0.3122, 'hist_corr_gt': 0.9169, 'ssim_bev': 0.3348, 'infer_s': 15.76}
+cn0.6 enc0.3 town10_rain_frame_000121 {'ssim_gt': 0.5155, 'psnr_gt': 17.69, 'edge_f1_gt': 0.2788, 'hist_corr_gt': 0.9208, 'ssim_bev': 0.3202, 'infer_s': 15.49}
+cn0.6 enc0.3 town10_rain_frame_000154 {'ssim_gt': 0.5226, 'psnr_gt': 17.83, 'edge_f1_gt': 0.2754, 'hist_corr_gt': 0.7829, 'ssim_bev': 0.3299, 'infer_s': 15.56}
+cn0.6 enc0.3 town10_clear_frame_000010 {'ssim_gt': 0.419, 'psnr_gt': 16.6, 'edge_f1_gt': 0.3299, 'hist_corr_gt': 0.7957, 'ssim_bev': 0.4261, 'infer_s': 15.65}
+cn0.6 enc0.3 town12_clear_frame_000034 {'ssim_gt': 0.5174, 'psnr_gt': 15.96, 'edge_f1_gt': 0.4261, 'hist_corr_gt': 0.9816, 'ssim_bev': 0.4453, 'infer_s': 15.62}
+cn0.6 enc0.3 town12_cloudy_frame_000199 {'ssim_gt': 0.4891, 'psnr_gt': 19.82, 'edge_f1_gt': 0.2774, 'hist_corr_gt': 0.8846, 'ssim_bev': 0.4969, 'infer_s': 15.51}
+{"cn0.6-enc0.3": {"ssim_gt": 0.4836, "psnr_gt": 16.894, "edge_f1_gt": 0.3171, "hist_corr_gt": 0.7445, "infer_s": 15.6387, "ssim_town15": 0.4558, "n_town15": 6, "ssim_rain": 0.5157, "n_rain": 6, "ssim_train": 0.4752, "n_train": 3}}

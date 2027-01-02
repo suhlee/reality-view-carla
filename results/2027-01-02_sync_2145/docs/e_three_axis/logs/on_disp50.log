@@ -1,0 +1,108 @@
+WARNING[XFORMERS]: xformers.ops.memory_efficient_attention and the related symbols are unavailable because mslk could not be imported: No module named 'mslk'
+  Install mslk from the PyTorch index matching your PyTorch build, e.g.:
+    pip install -U mslk --index-url https://download.pytorch.org/whl/cu132
+  See https://github.com/meta-pytorch/MSLK#release-compatibility-table
+eval pairs: ['town10_disp_frame_000030', 'town10_disp_frame_000031', 'town10_disp_frame_000032', 'town10_disp_frame_000033', 'town10_disp_frame_000034', 'town10_disp_frame_000035', 'town10_disp_frame_000036', 'town10_disp_frame_000037', 'town10_disp_frame_000038', 'town10_disp_frame_000039', 'town10_disp_frame_000040', 'town10_disp_frame_000041', 'town10_disp_frame_000042', 'town10_disp_frame_000043', 'town10_disp_frame_000044', 'town10_disp_frame_000045', 'town10_disp_frame_000046', 'town10_disp_frame_000047', 'town10_disp_frame_000048', 'town10_disp_frame_000049', 'town10_disp_frame_000050', 'town10_disp_frame_000051', 'town10_disp_frame_000052', 'town10_disp_frame_000053', 'town10_disp_frame_000054', 'town10_disp_frame_000055', 'town10_disp_frame_000056', 'town10_disp_frame_000057', 'town10_disp_frame_000058', 'town10_disp_frame_000059', 'town10_disp_frame_000060', 'town10_disp_frame_000061', 'town10_disp_frame_000062', 'town10_disp_frame_000063', 'town10_disp_frame_000064', 'town10_disp_frame_000065', 'town10_disp_frame_000066', 'town10_disp_frame_000067', 'town10_disp_frame_000068', 'town10_disp_frame_000069', 'town10_disp_frame_000070', 'town10_disp_frame_000071', 'town10_disp_frame_000072', 'town10_disp_frame_000073', 'town10_disp_frame_000074', 'town10_disp_frame_000075', 'town10_disp_frame_000076', 'town10_disp_frame_000077', 'town10_disp_frame_000078', 'town10_disp_frame_000079']
+scale pairs: [(0.6, 0.3)]
+static done 6s peak 5726MiB
+cn0.6 enc0.3 town10_disp_frame_000030 denoised 23s peak 5726MiB
+cn0.6 enc0.3 town10_disp_frame_000031 denoised 40s peak 5726MiB
+cn0.6 enc0.3 town10_disp_frame_000032 denoised 56s peak 5726MiB
+cn0.6 enc0.3 town10_disp_frame_000033 denoised 73s peak 5726MiB
+cn0.6 enc0.3 town10_disp_frame_000034 denoised 90s peak 5726MiB
+cn0.6 enc0.3 town10_disp_frame_000035 denoised 106s peak 5726MiB
+cn0.6 enc0.3 town10_disp_frame_000036 denoised 123s peak 5726MiB
+cn0.6 enc0.3 town10_disp_frame_000037 denoised 140s peak 5726MiB
+cn0.6 enc0.3 town10_disp_frame_000038 denoised 156s peak 5726MiB
+cn0.6 enc0.3 town10_disp_frame_000039 denoised 173s peak 5726MiB
+cn0.6 enc0.3 town10_disp_frame_000040 denoised 189s peak 5726MiB
+cn0.6 enc0.3 town10_disp_frame_000041 denoised 206s peak 5726MiB
+cn0.6 enc0.3 town10_disp_frame_000042 denoised 223s peak 5726MiB
+cn0.6 enc0.3 town10_disp_frame_000043 denoised 239s peak 5726MiB
+cn0.6 enc0.3 town10_disp_frame_000044 denoised 256s peak 5726MiB
+cn0.6 enc0.3 town10_disp_frame_000045 denoised 272s peak 5726MiB
+cn0.6 enc0.3 town10_disp_frame_000046 denoised 289s peak 5726MiB
+cn0.6 enc0.3 town10_disp_frame_000047 denoised 306s peak 5726MiB
+cn0.6 enc0.3 town10_disp_frame_000048 denoised 322s peak 5726MiB
+cn0.6 enc0.3 town10_disp_frame_000049 denoised 339s peak 5726MiB
+cn0.6 enc0.3 town10_disp_frame_000050 denoised 355s peak 5726MiB
+cn0.6 enc0.3 town10_disp_frame_000051 denoised 372s peak 5726MiB
+cn0.6 enc0.3 town10_disp_frame_000052 denoised 388s peak 5726MiB
+cn0.6 enc0.3 town10_disp_frame_000053 denoised 405s peak 5726MiB
+cn0.6 enc0.3 town10_disp_frame_000054 denoised 421s peak 5726MiB
+cn0.6 enc0.3 town10_disp_frame_000055 denoised 438s peak 5726MiB
+cn0.6 enc0.3 town10_disp_frame_000056 denoised 455s peak 5726MiB
+cn0.6 enc0.3 town10_disp_frame_000057 denoised 472s peak 5726MiB
+cn0.6 enc0.3 town10_disp_frame_000058 denoised 488s peak 5726MiB
+cn0.6 enc0.3 town10_disp_frame_000059 denoised 506s peak 5726MiB
+cn0.6 enc0.3 town10_disp_frame_000060 denoised 522s peak 5726MiB
+cn0.6 enc0.3 town10_disp_frame_000061 denoised 539s peak 5726MiB
+cn0.6 enc0.3 town10_disp_frame_000062 denoised 556s peak 5726MiB
+cn0.6 enc0.3 town10_disp_frame_000063 denoised 573s peak 5726MiB
+cn0.6 enc0.3 town10_disp_frame_000064 denoised 590s peak 5726MiB
+cn0.6 enc0.3 town10_disp_frame_000065 denoised 606s peak 5726MiB
+cn0.6 enc0.3 town10_disp_frame_000066 denoised 623s peak 5726MiB
+cn0.6 enc0.3 town10_disp_frame_000067 denoised 640s peak 5726MiB
+cn0.6 enc0.3 town10_disp_frame_000068 denoised 657s peak 5726MiB
+cn0.6 enc0.3 town10_disp_frame_000069 denoised 674s peak 5726MiB
+cn0.6 enc0.3 town10_disp_frame_000070 denoised 691s peak 5726MiB
+cn0.6 enc0.3 town10_disp_frame_000071 denoised 707s peak 5726MiB
+cn0.6 enc0.3 town10_disp_frame_000072 denoised 724s peak 5726MiB
+cn0.6 enc0.3 town10_disp_frame_000073 denoised 741s peak 5726MiB
+cn0.6 enc0.3 town10_disp_frame_000074 denoised 758s peak 5726MiB
+cn0.6 enc0.3 town10_disp_frame_000075 denoised 775s peak 5726MiB
+cn0.6 enc0.3 town10_disp_frame_000076 denoised 792s peak 5726MiB
+cn0.6 enc0.3 town10_disp_frame_000077 denoised 808s peak 5726MiB
+cn0.6 enc0.3 town10_disp_frame_000078 denoised 825s peak 5726MiB
+cn0.6 enc0.3 town10_disp_frame_000079 denoised 842s peak 5726MiB
+cn0.6 enc0.3 town10_disp_frame_000030 {'ssim_gt': 0.4265, 'psnr_gt': 16.08, 'edge_f1_gt': 0.3917, 'hist_corr_gt': 0.72, 'ssim_bev': 0.3712, 'infer_s': 17.28}
+cn0.6 enc0.3 town10_disp_frame_000031 {'ssim_gt': 0.4272, 'psnr_gt': 15.92, 'edge_f1_gt': 0.3984, 'hist_corr_gt': 0.7501, 'ssim_bev': 0.3653, 'infer_s': 16.7}
+cn0.6 enc0.3 town10_disp_frame_000032 {'ssim_gt': 0.4159, 'psnr_gt': 15.76, 'edge_f1_gt': 0.33, 'hist_corr_gt': 0.7509, 'ssim_bev': 0.3608, 'infer_s': 16.7}
+cn0.6 enc0.3 town10_disp_frame_000033 {'ssim_gt': 0.4245, 'psnr_gt': 15.92, 'edge_f1_gt': 0.3607, 'hist_corr_gt': 0.8266, 'ssim_bev': 0.3678, 'infer_s': 16.72}
+cn0.6 enc0.3 town10_disp_frame_000034 {'ssim_gt': 0.4216, 'psnr_gt': 15.68, 'edge_f1_gt': 0.3607, 'hist_corr_gt': 0.8091, 'ssim_bev': 0.3643, 'infer_s': 16.44}
+cn0.6 enc0.3 town10_disp_frame_000035 {'ssim_gt': 0.427, 'psnr_gt': 16.07, 'edge_f1_gt': 0.3419, 'hist_corr_gt': 0.8133, 'ssim_bev': 0.3662, 'infer_s': 16.8}
+cn0.6 enc0.3 town10_disp_frame_000036 {'ssim_gt': 0.4169, 'psnr_gt': 15.89, 'edge_f1_gt': 0.3306, 'hist_corr_gt': 0.8335, 'ssim_bev': 0.3579, 'infer_s': 16.8}
+cn0.6 enc0.3 town10_disp_frame_000037 {'ssim_gt': 0.4205, 'psnr_gt': 15.92, 'edge_f1_gt': 0.3631, 'hist_corr_gt': 0.7743, 'ssim_bev': 0.3659, 'infer_s': 16.69}
+cn0.6 enc0.3 town10_disp_frame_000038 {'ssim_gt': 0.4259, 'psnr_gt': 15.49, 'edge_f1_gt': 0.3712, 'hist_corr_gt': 0.8302, 'ssim_bev': 0.3639, 'infer_s': 16.56}
+cn0.6 enc0.3 town10_disp_frame_000039 {'ssim_gt': 0.4346, 'psnr_gt': 16.1, 'edge_f1_gt': 0.3756, 'hist_corr_gt': 0.7318, 'ssim_bev': 0.3702, 'infer_s': 16.58}
+cn0.6 enc0.3 town10_disp_frame_000040 {'ssim_gt': 0.4322, 'psnr_gt': 16.02, 'edge_f1_gt': 0.3374, 'hist_corr_gt': 0.8034, 'ssim_bev': 0.3691, 'infer_s': 16.42}
+cn0.6 enc0.3 town10_disp_frame_000041 {'ssim_gt': 0.4252, 'psnr_gt': 15.79, 'edge_f1_gt': 0.3816, 'hist_corr_gt': 0.7604, 'ssim_bev': 0.364, 'infer_s': 16.71}
+cn0.6 enc0.3 town10_disp_frame_000042 {'ssim_gt': 0.4225, 'psnr_gt': 16.07, 'edge_f1_gt': 0.3108, 'hist_corr_gt': 0.8528, 'ssim_bev': 0.3681, 'infer_s': 16.48}
+cn0.6 enc0.3 town10_disp_frame_000043 {'ssim_gt': 0.4308, 'psnr_gt': 16.02, 'edge_f1_gt': 0.3585, 'hist_corr_gt': 0.8119, 'ssim_bev': 0.3661, 'infer_s': 16.53}
+cn0.6 enc0.3 town10_disp_frame_000044 {'ssim_gt': 0.4321, 'psnr_gt': 16.14, 'edge_f1_gt': 0.3544, 'hist_corr_gt': 0.822, 'ssim_bev': 0.3651, 'infer_s': 16.62}
+cn0.6 enc0.3 town10_disp_frame_000045 {'ssim_gt': 0.4236, 'psnr_gt': 15.94, 'edge_f1_gt': 0.3764, 'hist_corr_gt': 0.7536, 'ssim_bev': 0.3604, 'infer_s': 16.57}
+cn0.6 enc0.3 town10_disp_frame_000046 {'ssim_gt': 0.4261, 'psnr_gt': 16.04, 'edge_f1_gt': 0.3836, 'hist_corr_gt': 0.7558, 'ssim_bev': 0.3635, 'infer_s': 16.65}
+cn0.6 enc0.3 town10_disp_frame_000047 {'ssim_gt': 0.4302, 'psnr_gt': 16.14, 'edge_f1_gt': 0.3228, 'hist_corr_gt': 0.8144, 'ssim_bev': 0.3649, 'infer_s': 16.69}
+cn0.6 enc0.3 town10_disp_frame_000048 {'ssim_gt': 0.4146, 'psnr_gt': 15.95, 'edge_f1_gt': 0.3428, 'hist_corr_gt': 0.8013, 'ssim_bev': 0.3604, 'infer_s': 16.51}
+cn0.6 enc0.3 town10_disp_frame_000049 {'ssim_gt': 0.4157, 'psnr_gt': 16.18, 'edge_f1_gt': 0.3495, 'hist_corr_gt': 0.7968, 'ssim_bev': 0.3621, 'infer_s': 16.67}
+cn0.6 enc0.3 town10_disp_frame_000050 {'ssim_gt': 0.4253, 'psnr_gt': 15.81, 'edge_f1_gt': 0.3528, 'hist_corr_gt': 0.7924, 'ssim_bev': 0.3685, 'infer_s': 16.53}
+cn0.6 enc0.3 town10_disp_frame_000051 {'ssim_gt': 0.417, 'psnr_gt': 16.07, 'edge_f1_gt': 0.3274, 'hist_corr_gt': 0.8095, 'ssim_bev': 0.3639, 'infer_s': 16.52}
+cn0.6 enc0.3 town10_disp_frame_000052 {'ssim_gt': 0.4244, 'psnr_gt': 15.99, 'edge_f1_gt': 0.3529, 'hist_corr_gt': 0.8201, 'ssim_bev': 0.3724, 'infer_s': 16.42}
+cn0.6 enc0.3 town10_disp_frame_000053 {'ssim_gt': 0.4196, 'psnr_gt': 16.09, 'edge_f1_gt': 0.3514, 'hist_corr_gt': 0.798, 'ssim_bev': 0.3657, 'infer_s': 16.76}
+cn0.6 enc0.3 town10_disp_frame_000054 {'ssim_gt': 0.4254, 'psnr_gt': 16.01, 'edge_f1_gt': 0.3574, 'hist_corr_gt': 0.7902, 'ssim_bev': 0.3657, 'infer_s': 16.39}
+cn0.6 enc0.3 town10_disp_frame_000055 {'ssim_gt': 0.4192, 'psnr_gt': 16.13, 'edge_f1_gt': 0.3615, 'hist_corr_gt': 0.7958, 'ssim_bev': 0.3665, 'infer_s': 16.7}
+cn0.6 enc0.3 town10_disp_frame_000056 {'ssim_gt': 0.4136, 'psnr_gt': 15.99, 'edge_f1_gt': 0.3343, 'hist_corr_gt': 0.8021, 'ssim_bev': 0.3654, 'infer_s': 16.69}
+cn0.6 enc0.3 town10_disp_frame_000057 {'ssim_gt': 0.4219, 'psnr_gt': 15.94, 'edge_f1_gt': 0.3874, 'hist_corr_gt': 0.7722, 'ssim_bev': 0.3668, 'infer_s': 17.0}
+cn0.6 enc0.3 town10_disp_frame_000058 {'ssim_gt': 0.408, 'psnr_gt': 15.9, 'edge_f1_gt': 0.3772, 'hist_corr_gt': 0.6783, 'ssim_bev': 0.3638, 'infer_s': 16.66}
+cn0.6 enc0.3 town10_disp_frame_000059 {'ssim_gt': 0.412, 'psnr_gt': 16.03, 'edge_f1_gt': 0.3588, 'hist_corr_gt': 0.715, 'ssim_bev': 0.3695, 'infer_s': 17.06}
+cn0.6 enc0.3 town10_disp_frame_000060 {'ssim_gt': 0.409, 'psnr_gt': 16.11, 'edge_f1_gt': 0.3541, 'hist_corr_gt': 0.7225, 'ssim_bev': 0.3657, 'infer_s': 16.78}
+cn0.6 enc0.3 town10_disp_frame_000061 {'ssim_gt': 0.4254, 'psnr_gt': 16.04, 'edge_f1_gt': 0.3808, 'hist_corr_gt': 0.7592, 'ssim_bev': 0.373, 'infer_s': 16.83}
+cn0.6 enc0.3 town10_disp_frame_000062 {'ssim_gt': 0.4169, 'psnr_gt': 15.85, 'edge_f1_gt': 0.3822, 'hist_corr_gt': 0.7795, 'ssim_bev': 0.368, 'infer_s': 16.78}
+cn0.6 enc0.3 town10_disp_frame_000063 {'ssim_gt': 0.4115, 'psnr_gt': 15.89, 'edge_f1_gt': 0.4189, 'hist_corr_gt': 0.7582, 'ssim_bev': 0.3636, 'infer_s': 16.8}
+cn0.6 enc0.3 town10_disp_frame_000064 {'ssim_gt': 0.408, 'psnr_gt': 16.16, 'edge_f1_gt': 0.4053, 'hist_corr_gt': 0.7731, 'ssim_bev': 0.3599, 'infer_s': 16.93}
+cn0.6 enc0.3 town10_disp_frame_000065 {'ssim_gt': 0.4182, 'psnr_gt': 15.91, 'edge_f1_gt': 0.3722, 'hist_corr_gt': 0.753, 'ssim_bev': 0.3683, 'infer_s': 16.81}
+cn0.6 enc0.3 town10_disp_frame_000066 {'ssim_gt': 0.4143, 'psnr_gt': 15.85, 'edge_f1_gt': 0.3586, 'hist_corr_gt': 0.7715, 'ssim_bev': 0.3723, 'infer_s': 16.9}
+cn0.6 enc0.3 town10_disp_frame_000067 {'ssim_gt': 0.4046, 'psnr_gt': 15.64, 'edge_f1_gt': 0.3655, 'hist_corr_gt': 0.7898, 'ssim_bev': 0.365, 'infer_s': 16.71}
+cn0.6 enc0.3 town10_disp_frame_000068 {'ssim_gt': 0.4072, 'psnr_gt': 15.81, 'edge_f1_gt': 0.375, 'hist_corr_gt': 0.7544, 'ssim_bev': 0.3612, 'infer_s': 16.88}
+cn0.6 enc0.3 town10_disp_frame_000069 {'ssim_gt': 0.4091, 'psnr_gt': 15.68, 'edge_f1_gt': 0.3716, 'hist_corr_gt': 0.7385, 'ssim_bev': 0.3653, 'infer_s': 16.92}
+cn0.6 enc0.3 town10_disp_frame_000070 {'ssim_gt': 0.4055, 'psnr_gt': 15.85, 'edge_f1_gt': 0.3568, 'hist_corr_gt': 0.7441, 'ssim_bev': 0.3601, 'infer_s': 16.7}
+cn0.6 enc0.3 town10_disp_frame_000071 {'ssim_gt': 0.4068, 'psnr_gt': 16.02, 'edge_f1_gt': 0.3535, 'hist_corr_gt': 0.7719, 'ssim_bev': 0.3648, 'infer_s': 16.86}
+cn0.6 enc0.3 town10_disp_frame_000072 {'ssim_gt': 0.4047, 'psnr_gt': 15.62, 'edge_f1_gt': 0.3726, 'hist_corr_gt': 0.7732, 'ssim_bev': 0.3611, 'infer_s': 16.89}
+cn0.6 enc0.3 town10_disp_frame_000073 {'ssim_gt': 0.4092, 'psnr_gt': 15.73, 'edge_f1_gt': 0.3553, 'hist_corr_gt': 0.7767, 'ssim_bev': 0.3617, 'infer_s': 16.72}
+cn0.6 enc0.3 town10_disp_frame_000074 {'ssim_gt': 0.4045, 'psnr_gt': 15.71, 'edge_f1_gt': 0.3514, 'hist_corr_gt': 0.7921, 'ssim_bev': 0.3562, 'infer_s': 16.97}
+cn0.6 enc0.3 town10_disp_frame_000075 {'ssim_gt': 0.403, 'psnr_gt': 15.53, 'edge_f1_gt': 0.3362, 'hist_corr_gt': 0.8033, 'ssim_bev': 0.3611, 'infer_s': 16.76}
+cn0.6 enc0.3 town10_disp_frame_000076 {'ssim_gt': 0.4005, 'psnr_gt': 15.79, 'edge_f1_gt': 0.3446, 'hist_corr_gt': 0.7188, 'ssim_bev': 0.3549, 'infer_s': 17.02}
+cn0.6 enc0.3 town10_disp_frame_000077 {'ssim_gt': 0.3999, 'psnr_gt': 15.41, 'edge_f1_gt': 0.3718, 'hist_corr_gt': 0.7897, 'ssim_bev': 0.3493, 'infer_s': 16.7}
+cn0.6 enc0.3 town10_disp_frame_000078 {'ssim_gt': 0.4067, 'psnr_gt': 15.79, 'edge_f1_gt': 0.3991, 'hist_corr_gt': 0.7457, 'ssim_bev': 0.3546, 'infer_s': 16.97}
+cn0.6 enc0.3 town10_disp_frame_000079 {'ssim_gt': 0.4119, 'psnr_gt': 15.9, 'edge_f1_gt': 0.3514, 'hist_corr_gt': 0.7619, 'ssim_bev': 0.3608, 'infer_s': 16.7}
+{"cn0.6-enc0.3": {"ssim_gt": 0.4171, "psnr_gt": 15.9074, "edge_f1_gt": 0.3616, "hist_corr_gt": 0.7773, "infer_s": 16.7296}}

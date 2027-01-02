@@ -1,0 +1,9 @@
+{
+ "contact": "/mnt/data/e-three-axis-20270102/media/contact_e_three_axis_on.jpg",
+ "video": "/mnt/data/e-three-axis-20270102/media/gt_vs_e_three_axis_on.mp4",
+ "disp50_bg_motion": {
+  "result_mad": 9.647,
+  "gt_mad": 7.604,
+  "ratio": 1.2686
+ }
+}

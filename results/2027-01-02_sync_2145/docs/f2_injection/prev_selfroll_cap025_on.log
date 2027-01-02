@@ -1,0 +1,48 @@
+/home/suhyung/carla-work/f2_experiment.py:53: RuntimeWarning: invalid value encountered in matmul
+  world_xy = pos_p + pts_prev[..., :2] @ basis_p.T
+/home/suhyung/carla-work/f2_experiment.py:58: RuntimeWarning: invalid value encountered in cast
+  iu = np.round(uu).astype(int).reshape(432, 768)
+/home/suhyung/carla-work/f2_experiment.py:59: RuntimeWarning: invalid value encountered in cast
+  iv = np.round(vv).astype(int).reshape(432, 768)
+/home/suhyung/carla-work/f2_experiment.py:52: RuntimeWarning: invalid value encountered in multiply
+  pts_prev = pos + depth[..., None] * ray
+/home/suhyung/carla-work/f2_experiment.py:54: RuntimeWarning: invalid value encountered in matmul
+  cur_xy = (world_xy - pos_c) @ basis_c
+F2_REDO_CONFIG {'arm': 'prev_selfroll_cap025_on', 'layer_inject': 'on', 'steps': 1500, 'hole_nointerp': True, 'dense_residual': 'e1+e2', 'branch_dropout': 0.25, 'active_branches': ['geometry', 'prev_hint'], 'inj_cap_eff': 0.25, 'self_rollout': True, 'train_n': 137, 'val_n': 29}
+/home/suhyung/carla-work/f2_injection_experiment.py:279: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  tot += float(l) / len(sel)
+DIAGNOSTICS {"pairs": 8, "cosine_pre": {"geometry": 0.95005, "prev_hint": 0.74152}, "cosine_post": {"geometry": 0.89814, "prev_hint": 0.62686}, "adapter_fused_cosine": 0.77217, "branch_grad_ratio": {"geometry": 0.16814, "prev_hint": 0.85458}, "attention_entropy_proxy": 0.99899, "far_shuffle_hole_gap": 0.03654, "overfit8_loss_first": 1.38585, "overfit8_loss_last": 0.27729, "overfit8_drop_pct": 79.99, "cosine_gate_pass": true, "attempt": 0}
+/home/suhyung/carla-work/f2_experiment.py:53: RuntimeWarning: invalid value encountered in matmul
+  world_xy = pos_p + pts_prev[..., :2] @ basis_p.T
+/home/suhyung/carla-work/f2_experiment.py:58: RuntimeWarning: invalid value encountered in cast
+  iu = np.round(uu).astype(int).reshape(432, 768)
+/home/suhyung/carla-work/f2_experiment.py:59: RuntimeWarning: invalid value encountered in cast
+  iv = np.round(vv).astype(int).reshape(432, 768)
+/home/suhyung/carla-work/f2_experiment.py:52: RuntimeWarning: invalid value encountered in multiply
+  pts_prev = pos + depth[..., None] * ray
+/home/suhyung/carla-work/f2_experiment.py:54: RuntimeWarning: invalid value encountered in matmul
+  cur_xy = (world_xy - pos_c) @ basis_c
+SELFROLL_REFRESH 137
+SELFROLL_REFRESH 137
+prev_selfroll_cap025_on {'step': 500, 'loss': 0.35244, 'val_ssim768': 0.6624, 'val_hole_l1': 0.08132, 'gap_recent': 0.00784, 'hole_gap_recent': 0.00259}
+/home/suhyung/carla-work/f2_experiment.py:53: RuntimeWarning: invalid value encountered in matmul
+  world_xy = pos_p + pts_prev[..., :2] @ basis_p.T
+/home/suhyung/carla-work/f2_experiment.py:58: RuntimeWarning: invalid value encountered in cast
+  iu = np.round(uu).astype(int).reshape(432, 768)
+/home/suhyung/carla-work/f2_experiment.py:59: RuntimeWarning: invalid value encountered in cast
+  iv = np.round(vv).astype(int).reshape(432, 768)
+/home/suhyung/carla-work/f2_experiment.py:52: RuntimeWarning: invalid value encountered in multiply
+  pts_prev = pos + depth[..., None] * ray
+/home/suhyung/carla-work/f2_experiment.py:54: RuntimeWarning: invalid value encountered in matmul
+  cur_xy = (world_xy - pos_c) @ basis_c
+SELFROLL_REFRESH 137
+SELFROLL_REFRESH 137
+prev_selfroll_cap025_on {'step': 1000, 'loss': 0.24999, 'val_ssim768': 0.6648, 'val_hole_l1': 0.07324, 'gap_recent': 0.01422, 'hole_gap_recent': 0.0047}
+SELFROLL_REFRESH 137
+prev_selfroll_cap025_on {'step': 1500, 'loss': 0.27235, 'val_ssim768': 0.6649, 'val_hole_l1': 0.07164, 'gap_recent': 0.01605, 'hole_gap_recent': 0.00531}
+ARM_DONE prev_selfroll_cap025_on {'n': 15, 'ssim': 0.6214, 'psnr': 19.8827, 'edge_f1': 0.2098, 'boundary_mae': 21.442, 'ssim_slope_per_frame': 0.000987, 'ssim_first10': 0.6161, 'ssim_last10': 0.6168, 'hole_l1': 0.09392, 'boundary_l1': 0.08116, 'observed_l1': 0.0716, 'raw_ssim_gt': 0.46767, 'raw_hole_l1': 0.09392} {'n': 50, 'ssim': 0.5868, 'psnr': 19.5982, 'edge_f1': 0.1659, 'boundary_mae': 30.848, 'ssim_slope_per_frame': -0.000634, 'ssim_first10': 0.5967, 'ssim_last10': 0.5755, 'hole_l1': 0.12819, 'boundary_l1': 0.11304, 'observed_l1': 0.0745, 'raw_ssim_gt': 0.47883, 'raw_hole_l1': 0.12819} {'result_mad': 3.734, 'gt_mad': 8.562, 'ratio': 0.436} evidence {'geometry': False, 'prev_hint': False, 'all': False} gate_pass False
+CONTROL geometry {'remove': (0.5869, 0.12817), 'far_shuffle': (0.5867, 0.12748)}
+CONTROL prev_hint {'remove': (0.5877, 0.12966), 'far_shuffle': (0.5874, 0.13214)}
+CONTROL all {'remove': (0.5877, 0.12972), 'far_shuffle': (0.5873, 0.13191)}
+CONTROL counterfactual_all (0.5873, 0.13167)

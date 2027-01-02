@@ -1,0 +1,20 @@
+{
+ "pairs": 8,
+ "cosine_pre": {
+  "geometry": 0.95005
+ },
+ "cosine_post": {
+  "geometry": 0.89812
+ },
+ "adapter_fused_cosine": 0.88781,
+ "branch_grad_ratio": {
+  "geometry": 0.59691
+ },
+ "attention_entropy_proxy": 0.99625,
+ "far_shuffle_hole_gap": 0.02327,
+ "overfit8_loss_first": 1.38585,
+ "overfit8_loss_last": 0.30066,
+ "overfit8_drop_pct": 78.3,
+ "cosine_gate_pass": true,
+ "attempt": 0
+}

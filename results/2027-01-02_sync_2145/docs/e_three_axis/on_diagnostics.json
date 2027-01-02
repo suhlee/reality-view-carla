@@ -1,0 +1,9 @@
+{
+  "layer_inject": "on",
+  "hole_nointerp": true,
+  "ego_separate": false,
+  "ego_note": "E whole-screen generation, ego separate composite not possible in this structure; recorded limitation",
+  "base_cosine": 0.3638341426849365,
+  "extra_cosine": 0.518665075302124,
+  "cosine_gate_pass": true
+}

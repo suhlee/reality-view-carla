@@ -1,0 +1,1 @@
+C2_SEMANTIC_DIAG_BLOCKED no aligned semantic/instance/actor-box cache for this dataset; missing=/mnt/data/c-parallel-20261231/cache/semantic.npy,/mnt/data/c-parallel-20261231/cache/instance.npy,/mnt/data/c-parallel-20261231/cache/actor_box.json (diagnostic arm only, main C2 unaffected)
