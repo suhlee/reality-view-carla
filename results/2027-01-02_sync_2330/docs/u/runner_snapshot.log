@@ -1,0 +1,5 @@
+RUNNER_START 2027-01-02T23:24:48+09:00 pid=1726138
+DESIGN U mainline rerun sub2: prev generated screen ego-motion warp + noise-mix generator start/hint only never adapter, fisheye raw + output-aligned geometry dedicated encoders additive dense residual spatial channel direct layer injection (common rule 2027-01-02: spatial channel, shortcut removal observed fixed hole+boundary only ego separate harmonic/feather removed, perturbation controls in eval, diagnostic gate), layer ON/OFF, inj cap 0.05/0.15/0.30, 500steps accum2 seed1 dropout0.25 rgb1.0 geom2.0 composite=no_feather, branch remove/far-shuffle/perturb eval controls, diagnostic3 BLOCKED sub2 no aligned cache semantic-only not substituted U diagnostic arm stays sub1, gate dSSIM>=0.01 edge>=80 disp50 no-drop hole metrics, 768x432 cache NOT native1920, output home NVMe
+ARM_START prev_on layer=on cap=0.15 2027-01-02T23:24:48+09:00
+ARM_EXIT prev_on 0 2027-01-02T23:34:39+09:00
+ARM_START prev_off layer=off cap=0.15 2027-01-02T23:34:39+09:00

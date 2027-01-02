@@ -1,0 +1,15 @@
+RUNNER_START 2027-01-02T20:59:50+09:00 pid=1692906
+DESIGN AD redo three arms memory_only(never-seen gray127, gen OFF)/gen_only(no memory fill/branch/hint, whole hole gen)/combined(memory fill+never-seen gen) x layer ON/OFF, 500steps accum2 seed1 dropout0.25 parts both rgb1.0 geom2.0 composite=no_feather observed fixed ego separate harmonic/feather removed, spatial channel memory/geometry, controls branch remove/far-shuffle in eval arms, gate eval15 0.6888 edge80 disp50 no-drop, never-seen handling+ratio recorded per arm, diagnostic3 BLOCKED sub2 no aligned cache (semantic-only not substituted), 768x432 cache NOT native1920, output home NVMe
+ARM_START memory_only layer=on 2027-01-02T20:59:51+09:00
+ARM_EXIT memory_only on 0 2027-01-02T21:06:46+09:00
+ARM_START memory_only layer=off 2027-01-02T21:06:47+09:00
+ARM_EXIT memory_only off 0 2027-01-02T21:09:37+09:00
+ARM_START gen_only layer=on 2027-01-02T21:09:38+09:00
+ARM_EXIT gen_only on 0 2027-01-02T21:20:25+09:00
+ARM_START gen_only layer=off 2027-01-02T21:20:26+09:00
+ARM_EXIT gen_only off 0 2027-01-02T21:30:31+09:00
+ARM_START combined layer=on 2027-01-02T21:30:32+09:00
+ARM_EXIT combined on 0 2027-01-02T21:42:01+09:00
+ARM_START combined layer=off 2027-01-02T21:42:02+09:00
+ARM_EXIT combined off 0 2027-01-02T21:52:23+09:00
+RUNNER_DONE 2027-01-02T21:52:23+09:00
