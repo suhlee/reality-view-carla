@@ -1,0 +1,62 @@
+{
+ "big_town10_clear_s20_frame_000065": {
+  "align_dist_m": 0.0,
+  "boxes_n": 21,
+  "diag_valid": true
+ },
+ "big_town10_clear_s20_frame_000045": {
+  "align_dist_m": 0.0,
+  "boxes_n": 21,
+  "diag_valid": true
+ },
+ "big_town10_clear_s20_frame_000085": {
+  "align_dist_m": 0.0,
+  "boxes_n": 21,
+  "diag_valid": true
+ },
+ "big_town10_clear_s20_frame_000144": {
+  "align_dist_m": 0.0,
+  "boxes_n": 21,
+  "diag_valid": true
+ },
+ "big_town10_clear_s20_frame_000125": {
+  "align_dist_m": 0.0,
+  "boxes_n": 21,
+  "diag_valid": true
+ },
+ "big_town10_clear_s20_frame_000204": {
+  "align_dist_m": 0.0,
+  "boxes_n": 21,
+  "diag_valid": true
+ },
+ "big_town10_clear_s20_frame_000224": {
+  "align_dist_m": 0.0,
+  "boxes_n": 21,
+  "diag_valid": true
+ },
+ "big_town10_cloudy_s40_frame_000045": {
+  "align_dist_m": 0.0,
+  "boxes_n": 21,
+  "diag_valid": true
+ },
+ "big_town10_cloudy_s40_frame_000065": {
+  "align_dist_m": 0.0,
+  "boxes_n": 21,
+  "diag_valid": true
+ },
+ "big_town10_clear_s20_frame_000105": {
+  "align_dist_m": 0.0,
+  "boxes_n": 21,
+  "diag_valid": true
+ },
+ "big_town10_clear_s20_frame_000184": {
+  "align_dist_m": 0.0,
+  "boxes_n": 21,
+  "diag_valid": true
+ },
+ "big_town10_clear_s20_frame_000164": {
+  "align_dist_m": 0.0,
+  "boxes_n": 21,
+  "diag_valid": true
+ }
+}
