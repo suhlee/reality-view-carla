@@ -1,0 +1,55 @@
+{
+  "scenes": [
+    233,
+    251,
+    68,
+    268,
+    173,
+    185,
+    203,
+    279
+  ],
+  "adapter_output_correct_vs_far_shuffle_raw_cosine": 0.9935,
+  "adapter_output_correct_vs_far_shuffle_geometry_cosine": 0.9882,
+  "adapter_output_correct_vs_far_shuffle_pose_cosine": 1.0,
+  "adapter_output_correct_vs_far_shuffle_all_cosine": 0.9681,
+  "branch_token_raw_cosine_before_centering": 0.9651,
+  "branch_token_geometry_cosine_before_centering": 0.8799,
+  "branch_token_pose_cosine_before_centering": 0.9996,
+  "branch_token_raw_cosine_after_centering": 0.9257,
+  "branch_token_geometry_cosine_after_centering": 0.3866,
+  "branch_token_pose_cosine_after_centering": 0.9548,
+  "attention_entropy": 8.362723350524902,
+  "attention_entropy_normalized": 0.9963,
+  "branch_gradient_ratios_vs_raw_dino": {
+    "raw_dino": 1.0,
+    "raw_cnn": 0.6393,
+    "geometry_lat": 2.382,
+    "pose_branch": 0.0048,
+    "geo_proj": 0.0,
+    "pos_proj": 0.2188
+  },
+  "far_shuffle_gap_l1_first": 0.007505,
+  "context_rms": 0.019017256796360016,
+  "residual_rms": [
+    0.012390336021780968,
+    0.012220694683492184,
+    0.012150058522820473,
+    0.016454093158245087,
+    0.023374618962407112,
+    0.023370500653982162,
+    0.015784041956067085,
+    0.022589577361941338,
+    0.022081222385168076
+  ],
+  "branch_gradient_norms": {
+    "raw_dino": 0.003327,
+    "raw_cnn": 0.002127,
+    "geometry_lat": 0.007925,
+    "pose_branch": 1.6e-05,
+    "geo_proj": 0.0,
+    "pos_proj": 0.000728
+  },
+  "overfit_probe_8scene_gap_first": 0.007505,
+  "overfit_probe_8scene_gap_last": 0.341808
+}

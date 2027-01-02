@@ -1,0 +1,7 @@
+WARNING[XFORMERS]: xformers.ops.memory_efficient_attention and the related symbols are unavailable because mslk could not be imported: No module named 'mslk'
+  Install mslk from the PyTorch index matching your PyTorch build, e.g.:
+    pip install -U mslk --index-url https://download.pytorch.org/whl/cu132
+  See https://github.com/meta-pytorch/MSLK#release-compatibility-table
+/home/suhyung/carla-work/c2_rerun_experiment.py:482: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:208.)
+  return {k: torch.from_numpy(np.ascontiguousarray(v)).cuda()
+/mnt/data/c2-rerun-20270102/eval768-on-shuffle-all {"mode": "shuffle_all", "layer_inject": "on", "width": 768, "seed": 0, "n": 15, "ssim": 0.553, "psnr": 17.79, "edge_f1": 0.2138, "hist_corr": 0.7891, "raw_ssim": 0.3839, "hole_mae": 47.97, "boundary_mae": 46.053, "background_motion_ratio": 0.785, "elapsed_s": 159.2}

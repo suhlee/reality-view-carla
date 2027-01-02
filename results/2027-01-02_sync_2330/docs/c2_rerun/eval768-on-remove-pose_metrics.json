@@ -1,0 +1,320 @@
+{
+  "summary": {
+    "mode": "remove_pose",
+    "layer_inject": "on",
+    "width": 768,
+    "seed": 0,
+    "n": 15,
+    "ssim": 0.5532,
+    "psnr": 17.8,
+    "edge_f1": 0.2138,
+    "hist_corr": 0.7888,
+    "raw_ssim": 0.3843,
+    "hole_mae": 47.804,
+    "boundary_mae": 46.018,
+    "background_motion_ratio": 0.7846,
+    "elapsed_s": 158.5
+  },
+  "pairs": [
+    {
+      "id": "town15_clear_frame_000010",
+      "split": "eval",
+      "map": "Town15",
+      "weather": "ClearNoon",
+      "after": {
+        "ssim_gt": 0.4368,
+        "psnr_gt": 15.83,
+        "edge_f1_gt": 0.1812,
+        "hist_corr_gt": 0.8923,
+        "ssim_bev": 0.4502,
+        "raw_ssim_gt": 0.3801,
+        "hole_mae": 54.24,
+        "boundary_mae": 49.392,
+        "observed_mae": 28.108,
+        "hole_frac": 0.1234,
+        "infer_s": 4.98,
+        "image_std": 50.49
+      }
+    },
+    {
+      "id": "town15_clear_frame_000082",
+      "split": "eval",
+      "map": "Town15",
+      "weather": "ClearNoon",
+      "after": {
+        "ssim_gt": 0.5357,
+        "psnr_gt": 17.5,
+        "edge_f1_gt": 0.1742,
+        "hist_corr_gt": 0.9596,
+        "ssim_bev": 0.4869,
+        "raw_ssim_gt": 0.3812,
+        "hole_mae": 50.195,
+        "boundary_mae": 44.897,
+        "observed_mae": 21.321,
+        "hole_frac": 0.0623,
+        "infer_s": 4.29,
+        "image_std": 51.48
+      }
+    },
+    {
+      "id": "town15_clear_frame_000124",
+      "split": "eval",
+      "map": "Town15",
+      "weather": "ClearNoon",
+      "after": {
+        "ssim_gt": 0.492,
+        "psnr_gt": 16.09,
+        "edge_f1_gt": 0.1713,
+        "hist_corr_gt": 0.498,
+        "ssim_bev": 0.4774,
+        "raw_ssim_gt": 0.3724,
+        "hole_mae": 52.476,
+        "boundary_mae": 45.283,
+        "observed_mae": 27.656,
+        "hole_frac": 0.0885,
+        "infer_s": 4.31,
+        "image_std": 51.05
+      }
+    },
+    {
+      "id": "town15_clear_frame_000163",
+      "split": "eval",
+      "map": "Town15",
+      "weather": "ClearNoon",
+      "after": {
+        "ssim_gt": 0.4837,
+        "psnr_gt": 16.04,
+        "edge_f1_gt": 0.2131,
+        "hist_corr_gt": 0.5538,
+        "ssim_bev": 0.4835,
+        "raw_ssim_gt": 0.3923,
+        "hole_mae": 53.11,
+        "boundary_mae": 49.759,
+        "observed_mae": 28.09,
+        "hole_frac": 0.1039,
+        "infer_s": 4.29,
+        "image_std": 50.72
+      }
+    },
+    {
+      "id": "town15_clear_frame_000205",
+      "split": "eval",
+      "map": "Town15",
+      "weather": "ClearNoon",
+      "after": {
+        "ssim_gt": 0.5026,
+        "psnr_gt": 16.19,
+        "edge_f1_gt": 0.2471,
+        "hist_corr_gt": 0.6241,
+        "ssim_bev": 0.4871,
+        "raw_ssim_gt": 0.3657,
+        "hole_mae": 55.722,
+        "boundary_mae": 54.215,
+        "observed_mae": 28.566,
+        "hole_frac": 0.0667,
+        "infer_s": 4.29,
+        "image_std": 52.02
+      }
+    },
+    {
+      "id": "town15_clear_frame_000247",
+      "split": "eval",
+      "map": "Town15",
+      "weather": "ClearNoon",
+      "after": {
+        "ssim_gt": 0.5273,
+        "psnr_gt": 17.23,
+        "edge_f1_gt": 0.3273,
+        "hist_corr_gt": 0.6962,
+        "ssim_bev": 0.4853,
+        "raw_ssim_gt": 0.3984,
+        "hole_mae": 52.37,
+        "boundary_mae": 58.273,
+        "observed_mae": 23.098,
+        "hole_frac": 0.0685,
+        "infer_s": 4.31,
+        "image_std": 52.54
+      }
+    },
+    {
+      "id": "town10_rain_frame_000010",
+      "split": "eval",
+      "map": "Town10HD_Opt",
+      "weather": "MidRainyNoon",
+      "after": {
+        "ssim_gt": 0.5735,
+        "psnr_gt": 17.9,
+        "edge_f1_gt": 0.1901,
+        "hist_corr_gt": 0.8707,
+        "ssim_bev": 0.3296,
+        "raw_ssim_gt": 0.3823,
+        "hole_mae": 42.819,
+        "boundary_mae": 47.646,
+        "observed_mae": 25.017,
+        "hole_frac": 0.0223,
+        "infer_s": 4.29,
+        "image_std": 49.35
+      }
+    },
+    {
+      "id": "town10_rain_frame_000037",
+      "split": "eval",
+      "map": "Town10HD_Opt",
+      "weather": "MidRainyNoon",
+      "after": {
+        "ssim_gt": 0.5578,
+        "psnr_gt": 18.34,
+        "edge_f1_gt": 0.1582,
+        "hist_corr_gt": 0.8982,
+        "ssim_bev": 0.343,
+        "raw_ssim_gt": 0.3794,
+        "hole_mae": 44.753,
+        "boundary_mae": 43.361,
+        "observed_mae": 23.643,
+        "hole_frac": 0.0118,
+        "infer_s": 4.3,
+        "image_std": 49.57
+      }
+    },
+    {
+      "id": "town10_rain_frame_000064",
+      "split": "eval",
+      "map": "Town10HD_Opt",
+      "weather": "MidRainyNoon",
+      "after": {
+        "ssim_gt": 0.6106,
+        "psnr_gt": 18.66,
+        "edge_f1_gt": 0.168,
+        "hist_corr_gt": 0.8508,
+        "ssim_bev": 0.3866,
+        "raw_ssim_gt": 0.4002,
+        "hole_mae": 36.053,
+        "boundary_mae": 33.407,
+        "observed_mae": 23.094,
+        "hole_frac": 0.0152,
+        "infer_s": 4.28,
+        "image_std": 49.66
+      }
+    },
+    {
+      "id": "town10_rain_frame_000094",
+      "split": "eval",
+      "map": "Town10HD_Opt",
+      "weather": "MidRainyNoon",
+      "after": {
+        "ssim_gt": 0.5847,
+        "psnr_gt": 18.03,
+        "edge_f1_gt": 0.1729,
+        "hist_corr_gt": 0.9089,
+        "ssim_bev": 0.3708,
+        "raw_ssim_gt": 0.3838,
+        "hole_mae": 30.458,
+        "boundary_mae": 30.453,
+        "observed_mae": 24.465,
+        "hole_frac": 0.0238,
+        "infer_s": 4.32,
+        "image_std": 49.21
+      }
+    },
+    {
+      "id": "town10_rain_frame_000121",
+      "split": "eval",
+      "map": "Town10HD_Opt",
+      "weather": "MidRainyNoon",
+      "after": {
+        "ssim_gt": 0.5884,
+        "psnr_gt": 18.37,
+        "edge_f1_gt": 0.1848,
+        "hist_corr_gt": 0.9503,
+        "ssim_bev": 0.3548,
+        "raw_ssim_gt": 0.3872,
+        "hole_mae": 43.742,
+        "boundary_mae": 40.4,
+        "observed_mae": 22.797,
+        "hole_frac": 0.02,
+        "infer_s": 4.28,
+        "image_std": 48.94
+      }
+    },
+    {
+      "id": "town10_rain_frame_000154",
+      "split": "eval",
+      "map": "Town10HD_Opt",
+      "weather": "MidRainyNoon",
+      "after": {
+        "ssim_gt": 0.5783,
+        "psnr_gt": 18.0,
+        "edge_f1_gt": 0.1403,
+        "hist_corr_gt": 0.9019,
+        "ssim_bev": 0.3437,
+        "raw_ssim_gt": 0.3947,
+        "hole_mae": 59.649,
+        "boundary_mae": 52.522,
+        "observed_mae": 24.327,
+        "hole_frac": 0.0151,
+        "infer_s": 4.28,
+        "image_std": 49.08
+      }
+    },
+    {
+      "id": "town10_clear_frame_000010",
+      "split": "train",
+      "map": "Town10HD_Opt",
+      "weather": "ClearNoon",
+      "after": {
+        "ssim_gt": 0.6275,
+        "psnr_gt": 20.7,
+        "edge_f1_gt": 0.2526,
+        "hist_corr_gt": 0.9475,
+        "ssim_bev": 0.4951,
+        "raw_ssim_gt": 0.332,
+        "hole_mae": 43.184,
+        "boundary_mae": 44.951,
+        "observed_mae": 13.934,
+        "hole_frac": 0.0187,
+        "infer_s": 4.31,
+        "image_std": 55.3
+      }
+    },
+    {
+      "id": "town12_clear_frame_000034",
+      "split": "train",
+      "map": "Town12",
+      "weather": "ClearNoon",
+      "after": {
+        "ssim_gt": 0.591,
+        "psnr_gt": 17.22,
+        "edge_f1_gt": 0.4022,
+        "hist_corr_gt": 0.4555,
+        "ssim_bev": 0.5069,
+        "raw_ssim_gt": 0.4184,
+        "hole_mae": 57.364,
+        "boundary_mae": 55.288,
+        "observed_mae": 18.337,
+        "hole_frac": 0.1322,
+        "infer_s": 4.3,
+        "image_std": 52.28
+      }
+    },
+    {
+      "id": "town12_cloudy_frame_000199",
+      "split": "train",
+      "map": "Town12",
+      "weather": "CloudyNoon",
+      "after": {
+        "ssim_gt": 0.6079,
+        "psnr_gt": 20.9,
+        "edge_f1_gt": 0.2236,
+        "hist_corr_gt": 0.8242,
+        "ssim_bev": 0.5442,
+        "raw_ssim_gt": 0.3963,
+        "hole_mae": 40.919,
+        "boundary_mae": 40.416,
+        "observed_mae": 14.939,
+        "hole_frac": 0.0406,
+        "infer_s": 4.3,
+        "image_std": 44.1
+      }
+    }
+  ]
+}

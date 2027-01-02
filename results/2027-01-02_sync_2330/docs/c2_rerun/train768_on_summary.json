@@ -1,0 +1,88 @@
+{
+  "arm": "c2_posloss_unobserved_raw_geometry_pose_layeron",
+  "width": 768,
+  "height": 432,
+  "steps": 2424,
+  "train_pairs": 303,
+  "branch_dropout": 0.25,
+  "contrastive": "one branch per step, far-shuffle hard-negative branch, detached shuffled loss, margin 0.03 weight 2.0, C position-loss (1+18lane+9canny, sem_tag missing->canny) x hole/boundary-weighted MSE, hole+boundary gated residuals, geometry baseRGB+xy+LN+centering+farInfoNCE0.5 no aux, layer_inject=on, ego-region loss weight 0 (surroundings only)",
+  "branch_counts": {
+    "raw": 808,
+    "geometry": 808,
+    "pose": 808
+  },
+  "token_counts": {
+    "raw": 3120,
+    "geometry": 1296,
+    "pose": 5
+  },
+  "adapter_params": 18845824,
+  "lora_params": 29573760,
+  "correct_mse_first100": 0.1424,
+  "correct_mse_last100": 0.0986,
+  "shuffled_mse_last100": 0.0986,
+  "gap_last100": -0.0,
+  "hinge_active_last100": 1.0,
+  "elapsed_s": 5149.3,
+  "peak_vram_mib": 5772,
+  "supervision_render": "768x432 (main 8GB labelled limit, not 1920)",
+  "branches": "raw fisheye DINOv2+RGB CNN / geometry dense residual (output-aligned projected RGB+observed/hole masks+height+distance, xy+LN+centering, baseRGB+farInfoNCE0.5, no aux) / time+pose global tokens separate; semantic+instance+actor-box diagnostic arm only, BLOCKED no aligned cache for this dataset",
+  "ego": "ego rendered separately (composite_ego_opaque at eval); surroundings only generated; ego latent loss weight 0",
+  "gate": "rep15>=0.5589 (C 0.5489+0.01), edge retention>=80%, disp50 no drop; fusion>remove and >far-shuffle only counts as input-use evidence",
+  "adapter_delivery": "patch xy/camera ray/camera offset/yaw sin-cos/ego pose sin-cos; output-view geometry; far-shuffle; RMS ratios",
+  "diagnostics": {
+    "scenes": [
+      233,
+      251,
+      68,
+      268,
+      173,
+      185,
+      203,
+      279
+    ],
+    "adapter_output_correct_vs_far_shuffle_raw_cosine": 0.9935,
+    "adapter_output_correct_vs_far_shuffle_geometry_cosine": 0.9882,
+    "adapter_output_correct_vs_far_shuffle_pose_cosine": 1.0,
+    "adapter_output_correct_vs_far_shuffle_all_cosine": 0.9681,
+    "branch_token_raw_cosine_before_centering": 0.9651,
+    "branch_token_geometry_cosine_before_centering": 0.8799,
+    "branch_token_pose_cosine_before_centering": 0.9996,
+    "branch_token_raw_cosine_after_centering": 0.9257,
+    "branch_token_geometry_cosine_after_centering": 0.3866,
+    "branch_token_pose_cosine_after_centering": 0.9548,
+    "attention_entropy": 8.362723350524902,
+    "attention_entropy_normalized": 0.9963,
+    "branch_gradient_ratios_vs_raw_dino": {
+      "raw_dino": 1.0,
+      "raw_cnn": 0.6393,
+      "geometry_lat": 2.382,
+      "pose_branch": 0.0048,
+      "geo_proj": 0.0,
+      "pos_proj": 0.2188
+    },
+    "far_shuffle_gap_l1_first": 0.007505,
+    "context_rms": 0.019017256796360016,
+    "residual_rms": [
+      0.012390336021780968,
+      0.012220694683492184,
+      0.012150058522820473,
+      0.016454093158245087,
+      0.023374618962407112,
+      0.023370500653982162,
+      0.015784041956067085,
+      0.022589577361941338,
+      0.022081222385168076
+    ],
+    "branch_gradient_norms": {
+      "raw_dino": 0.003327,
+      "raw_cnn": 0.002127,
+      "geometry_lat": 0.007925,
+      "pose_branch": 1.6e-05,
+      "geo_proj": 0.0,
+      "pos_proj": 0.000728
+    },
+    "overfit_probe_8scene_gap_first": 0.007505,
+    "overfit_probe_8scene_gap_last": 0.320705
+  }
+}

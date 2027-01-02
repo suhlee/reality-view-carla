@@ -1,0 +1,34 @@
+{
+  "arm": "c2_posloss_unobserved_raw_geometry_pose_layeroff",
+  "width": 768,
+  "height": 432,
+  "steps": 2,
+  "train_pairs": 303,
+  "branch_dropout": 0.25,
+  "contrastive": "one branch per step, far-shuffle hard-negative branch, detached shuffled loss, margin 0.03 weight 2.0, C position-loss (1+18lane+9canny, sem_tag missing->canny) x hole/boundary-weighted MSE, hole+boundary gated residuals, geometry baseRGB+xy+LN+centering+farInfoNCE0.5 no aux, layer_inject=off, ego-region loss weight 0 (surroundings only)",
+  "branch_counts": {
+    "raw": 1,
+    "geometry": 1,
+    "pose": 0
+  },
+  "token_counts": {
+    "raw": 3120,
+    "geometry": 1296,
+    "pose": 5
+  },
+  "adapter_params": 18845824,
+  "lora_params": 29573760,
+  "correct_mse_first100": 0.2524,
+  "correct_mse_last100": 0.2524,
+  "shuffled_mse_last100": 0.2525,
+  "gap_last100": 0.0,
+  "hinge_active_last100": 1.0,
+  "elapsed_s": 14.2,
+  "peak_vram_mib": 5773,
+  "supervision_render": "768x432 (main 8GB labelled limit, not 1920)",
+  "branches": "raw fisheye DINOv2+RGB CNN / geometry dense residual (output-aligned projected RGB+observed/hole masks+height+distance, xy+LN+centering, baseRGB+farInfoNCE0.5, no aux) / time+pose global tokens separate; semantic+instance+actor-box diagnostic arm only, BLOCKED no aligned cache for this dataset",
+  "ego": "ego rendered separately (composite_ego_opaque at eval); surroundings only generated; ego latent loss weight 0",
+  "gate": "rep15>=0.5589 (C 0.5489+0.01), edge retention>=80%, disp50 no drop; fusion>remove and >far-shuffle only counts as input-use evidence",
+  "adapter_delivery": "patch xy/camera ray/camera offset/yaw sin-cos/ego pose sin-cos; output-view geometry; far-shuffle; RMS ratios",
+  "diagnostics": null
+}
