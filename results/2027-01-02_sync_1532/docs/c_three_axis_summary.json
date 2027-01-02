@@ -1,0 +1,581 @@
+{
+  "arms": {
+    "off-disp50": {
+      "agg": {
+        "n": 50,
+        "ssim": 0.3197,
+        "psnr": 10.7828,
+        "edge_f1": 0.2865,
+        "hist_corr": -0.0095,
+        "groups_ssim": {}
+      },
+      "extra": {
+        "control": "none",
+        "layer_inject": "off",
+        "hole_nointerp": true,
+        "extra_scale": 1.0,
+        "base_scale": 1.0,
+        "seed": 0,
+        "pair_set": "disp50",
+        "raw_only": true,
+        "observed_fix": false,
+        "ego_separate": false,
+        "cond_hole_frac_mean": 0.3477,
+        "hole_l1_screen": null,
+        "hole_l1_note": "C 구조에 화면 공간 hole mask/투영 캐시 없음, 측정 불가로 기록(대체값 사용 금지)"
+      }
+    },
+    "off-eval15-s0": {
+      "agg": {
+        "n": 15,
+        "ssim": 0.355,
+        "psnr": 11.014,
+        "edge_f1": 0.2681,
+        "hist_corr": 0.1461,
+        "groups_ssim": {
+          "town15": 0.365,
+          "rain": 0.3406,
+          "train3": 0.3638
+        }
+      },
+      "extra": {
+        "control": "none",
+        "layer_inject": "off",
+        "hole_nointerp": true,
+        "extra_scale": 1.0,
+        "base_scale": 1.0,
+        "seed": 0,
+        "pair_set": "eval15",
+        "raw_only": true,
+        "observed_fix": false,
+        "ego_separate": false,
+        "cond_hole_frac_mean": 0.5716,
+        "hole_l1_screen": null,
+        "hole_l1_note": "C 구조에 화면 공간 hole mask/투영 캐시 없음, 측정 불가로 기록(대체값 사용 금지)"
+      }
+    },
+    "off-eval15-s1": {
+      "agg": {
+        "n": 15,
+        "ssim": 0.3548,
+        "psnr": 10.174,
+        "edge_f1": 0.2003,
+        "hist_corr": -0.0792,
+        "groups_ssim": {
+          "town15": 0.371,
+          "rain": 0.3413,
+          "train3": 0.3496
+        }
+      },
+      "extra": {
+        "control": "none",
+        "layer_inject": "off",
+        "hole_nointerp": true,
+        "extra_scale": 1.0,
+        "base_scale": 1.0,
+        "seed": 1,
+        "pair_set": "eval15",
+        "raw_only": true,
+        "observed_fix": false,
+        "ego_separate": false,
+        "cond_hole_frac_mean": 0.5716,
+        "hole_l1_screen": null,
+        "hole_l1_note": "C 구조에 화면 공간 hole mask/투영 캐시 없음, 측정 불가로 기록(대체값 사용 금지)"
+      }
+    },
+    "on-disp50": {
+      "agg": {
+        "n": 50,
+        "ssim": 0.3863,
+        "psnr": 14.0012,
+        "edge_f1": 0.1869,
+        "hist_corr": 0.1052,
+        "groups_ssim": {}
+      },
+      "extra": {
+        "control": "none",
+        "layer_inject": "on",
+        "hole_nointerp": true,
+        "extra_scale": 1.0,
+        "base_scale": 1.0,
+        "seed": 0,
+        "pair_set": "disp50",
+        "raw_only": true,
+        "observed_fix": false,
+        "ego_separate": false,
+        "cond_hole_frac_mean": 0.3477,
+        "hole_l1_screen": null,
+        "hole_l1_note": "C 구조에 화면 공간 hole mask/투영 캐시 없음, 측정 불가로 기록(대체값 사용 금지)"
+      }
+    },
+    "on-eval15-s0": {
+      "agg": {
+        "n": 15,
+        "ssim": 0.4581,
+        "psnr": 14.462,
+        "edge_f1": 0.1415,
+        "hist_corr": 0.409,
+        "groups_ssim": {
+          "town15": 0.4289,
+          "rain": 0.4971,
+          "train3": 0.4384
+        }
+      },
+      "extra": {
+        "control": "none",
+        "layer_inject": "on",
+        "hole_nointerp": true,
+        "extra_scale": 1.0,
+        "base_scale": 1.0,
+        "seed": 0,
+        "pair_set": "eval15",
+        "raw_only": true,
+        "observed_fix": false,
+        "ego_separate": false,
+        "cond_hole_frac_mean": 0.5716,
+        "hole_l1_screen": null,
+        "hole_l1_note": "C 구조에 화면 공간 hole mask/투영 캐시 없음, 측정 불가로 기록(대체값 사용 금지)"
+      }
+    },
+    "on-eval15-s1": {
+      "agg": {
+        "n": 15,
+        "ssim": 0.4838,
+        "psnr": 14.17,
+        "edge_f1": 0.0755,
+        "hist_corr": 0.2658,
+        "groups_ssim": {
+          "town15": 0.445,
+          "rain": 0.5309,
+          "train3": 0.4674
+        }
+      },
+      "extra": {
+        "control": "none",
+        "layer_inject": "on",
+        "hole_nointerp": true,
+        "extra_scale": 1.0,
+        "base_scale": 1.0,
+        "seed": 1,
+        "pair_set": "eval15",
+        "raw_only": true,
+        "observed_fix": false,
+        "ego_separate": false,
+        "cond_hole_frac_mean": 0.5716,
+        "hole_l1_screen": null,
+        "hole_l1_note": "C 구조에 화면 공간 hole mask/투영 캐시 없음, 측정 불가로 기록(대체값 사용 금지)"
+      }
+    },
+    "on-fusion0.5": {
+      "agg": {
+        "n": 15,
+        "ssim": 0.412,
+        "psnr": 13.276,
+        "edge_f1": 0.225,
+        "hist_corr": 0.3528,
+        "groups_ssim": {
+          "town15": 0.3889,
+          "rain": 0.4408,
+          "train3": 0.4006
+        }
+      },
+      "extra": {
+        "control": "none",
+        "layer_inject": "on",
+        "hole_nointerp": true,
+        "extra_scale": 0.5,
+        "base_scale": 1.0,
+        "seed": 0,
+        "pair_set": "eval15",
+        "raw_only": true,
+        "observed_fix": false,
+        "ego_separate": false,
+        "cond_hole_frac_mean": 0.5716,
+        "hole_l1_screen": null,
+        "hole_l1_note": "C 구조에 화면 공간 hole mask/투영 캐시 없음, 측정 불가로 기록(대체값 사용 금지)"
+      }
+    },
+    "on-fusion1.5": {
+      "agg": {
+        "n": 15,
+        "ssim": 0.4771,
+        "psnr": 15.2673,
+        "edge_f1": 0.1123,
+        "hist_corr": 0.4654,
+        "groups_ssim": {
+          "town15": 0.4365,
+          "rain": 0.5286,
+          "train3": 0.4552
+        }
+      },
+      "extra": {
+        "control": "none",
+        "layer_inject": "on",
+        "hole_nointerp": true,
+        "extra_scale": 1.5,
+        "base_scale": 1.0,
+        "seed": 0,
+        "pair_set": "eval15",
+        "raw_only": true,
+        "observed_fix": false,
+        "ego_separate": false,
+        "cond_hole_frac_mean": 0.5716,
+        "hole_l1_screen": null,
+        "hole_l1_note": "C 구조에 화면 공간 hole mask/투영 캐시 없음, 측정 불가로 기록(대체값 사용 금지)"
+      }
+    },
+    "on-shuffle_base15": {
+      "agg": {
+        "n": 15,
+        "ssim": 0.461,
+        "psnr": 14.6387,
+        "edge_f1": 0.1463,
+        "hist_corr": 0.4306,
+        "groups_ssim": {
+          "town15": 0.4321,
+          "rain": 0.5017,
+          "train3": 0.4374
+        }
+      },
+      "extra": {
+        "control": "shuffle_base",
+        "layer_inject": "on",
+        "hole_nointerp": true,
+        "extra_scale": 1.0,
+        "base_scale": 1.0,
+        "seed": 0,
+        "pair_set": "eval15",
+        "raw_only": true,
+        "observed_fix": false,
+        "ego_separate": false,
+        "cond_hole_frac_mean": 0.4822,
+        "hole_l1_screen": null,
+        "hole_l1_note": "C 구조에 화면 공간 hole mask/투영 캐시 없음, 측정 불가로 기록(대체값 사용 금지)"
+      }
+    },
+    "on-shuffle_extra15": {
+      "agg": {
+        "n": 15,
+        "ssim": 0.4587,
+        "psnr": 14.5353,
+        "edge_f1": 0.1408,
+        "hist_corr": 0.4277,
+        "groups_ssim": {
+          "town15": 0.4309,
+          "rain": 0.4969,
+          "train3": 0.4379
+        }
+      },
+      "extra": {
+        "control": "shuffle_extra",
+        "layer_inject": "on",
+        "hole_nointerp": true,
+        "extra_scale": 1.0,
+        "base_scale": 1.0,
+        "seed": 0,
+        "pair_set": "eval15",
+        "raw_only": true,
+        "observed_fix": false,
+        "ego_separate": false,
+        "cond_hole_frac_mean": 0.5716,
+        "hole_l1_screen": null,
+        "hole_l1_note": "C 구조에 화면 공간 hole mask/투영 캐시 없음, 측정 불가로 기록(대체값 사용 금지)"
+      }
+    },
+    "on-zero_base15": {
+      "agg": {
+        "n": 15,
+        "ssim": 0.4697,
+        "psnr": 14.8647,
+        "edge_f1": 0.1304,
+        "hist_corr": 0.4696,
+        "groups_ssim": {
+          "town15": 0.4391,
+          "rain": 0.5113,
+          "train3": 0.4475
+        }
+      },
+      "extra": {
+        "control": "zero_base",
+        "layer_inject": "on",
+        "hole_nointerp": true,
+        "extra_scale": 1.0,
+        "base_scale": 1.0,
+        "seed": 0,
+        "pair_set": "eval15",
+        "raw_only": true,
+        "observed_fix": false,
+        "ego_separate": false,
+        "cond_hole_frac_mean": 1.0,
+        "hole_l1_screen": null,
+        "hole_l1_note": "C 구조에 화면 공간 hole mask/투영 캐시 없음, 측정 불가로 기록(대체값 사용 금지)"
+      }
+    },
+    "on-zero_extra15": {
+      "agg": {
+        "n": 15,
+        "ssim": 0.4595,
+        "psnr": 14.5707,
+        "edge_f1": 0.1324,
+        "hist_corr": 0.4273,
+        "groups_ssim": {
+          "town15": 0.4326,
+          "rain": 0.4966,
+          "train3": 0.4391
+        }
+      },
+      "extra": {
+        "control": "zero_extra",
+        "layer_inject": "on",
+        "hole_nointerp": true,
+        "extra_scale": 1.0,
+        "base_scale": 1.0,
+        "seed": 0,
+        "pair_set": "eval15",
+        "raw_only": true,
+        "observed_fix": false,
+        "ego_separate": false,
+        "cond_hole_frac_mean": 0.5716,
+        "hole_l1_screen": null,
+        "hole_l1_note": "C 구조에 화면 공간 hole mask/투영 캐시 없음, 측정 불가로 기록(대체값 사용 금지)"
+      }
+    },
+    "shortcut-disp50": {
+      "agg": {
+        "n": 50,
+        "ssim": 0.3882,
+        "psnr": 13.8052,
+        "edge_f1": 0.1187,
+        "hist_corr": 0.1317,
+        "groups_ssim": {}
+      },
+      "extra": {
+        "control": "none",
+        "layer_inject": "on",
+        "hole_nointerp": true,
+        "extra_scale": 1.0,
+        "base_scale": 0.25,
+        "seed": 0,
+        "pair_set": "disp50",
+        "raw_only": true,
+        "observed_fix": false,
+        "ego_separate": false,
+        "cond_hole_frac_mean": 0.3477,
+        "hole_l1_screen": null,
+        "hole_l1_note": "C 구조에 화면 공간 hole mask/투영 캐시 없음, 측정 불가로 기록(대체값 사용 금지)"
+      }
+    },
+    "shortcut-eval15-s0": {
+      "agg": {
+        "n": 15,
+        "ssim": 0.4598,
+        "psnr": 14.4467,
+        "edge_f1": 0.1181,
+        "hist_corr": 0.4194,
+        "groups_ssim": {
+          "town15": 0.4376,
+          "rain": 0.487,
+          "train3": 0.4496
+        }
+      },
+      "extra": {
+        "control": "none",
+        "layer_inject": "on",
+        "hole_nointerp": true,
+        "extra_scale": 1.0,
+        "base_scale": 0.25,
+        "seed": 0,
+        "pair_set": "eval15",
+        "raw_only": true,
+        "observed_fix": false,
+        "ego_separate": false,
+        "cond_hole_frac_mean": 0.5716,
+        "hole_l1_screen": null,
+        "hole_l1_note": "C 구조에 화면 공간 hole mask/투영 캐시 없음, 측정 불가로 기록(대체값 사용 금지)"
+      }
+    },
+    "shortcut-eval15-s1": {
+      "agg": {
+        "n": 15,
+        "ssim": 0.4809,
+        "psnr": 14.152,
+        "edge_f1": 0.0796,
+        "hist_corr": 0.2609,
+        "groups_ssim": {
+          "town15": 0.4445,
+          "rain": 0.522,
+          "train3": 0.4714
+        }
+      },
+      "extra": {
+        "control": "none",
+        "layer_inject": "on",
+        "hole_nointerp": true,
+        "extra_scale": 1.0,
+        "base_scale": 0.25,
+        "seed": 1,
+        "pair_set": "eval15",
+        "raw_only": true,
+        "observed_fix": false,
+        "ego_separate": false,
+        "cond_hole_frac_mean": 0.5716,
+        "hole_l1_screen": null,
+        "hole_l1_note": "C 구조에 화면 공간 hole mask/투영 캐시 없음, 측정 불가로 기록(대체값 사용 금지)"
+      }
+    },
+    "shortcut-shuffle_base15": {
+      "agg": {
+        "n": 15,
+        "ssim": 0.4603,
+        "psnr": 14.4993,
+        "edge_f1": 0.1156,
+        "hist_corr": 0.4314,
+        "groups_ssim": {
+          "town15": 0.4365,
+          "rain": 0.4917,
+          "train3": 0.4448
+        }
+      },
+      "extra": {
+        "control": "shuffle_base",
+        "layer_inject": "on",
+        "hole_nointerp": true,
+        "extra_scale": 1.0,
+        "base_scale": 0.25,
+        "seed": 0,
+        "pair_set": "eval15",
+        "raw_only": true,
+        "observed_fix": false,
+        "ego_separate": false,
+        "cond_hole_frac_mean": 0.4822,
+        "hole_l1_screen": null,
+        "hole_l1_note": "C 구조에 화면 공간 hole mask/투영 캐시 없음, 측정 불가로 기록(대체값 사용 금지)"
+      }
+    },
+    "shortcut-shuffle_extra15": {
+      "agg": {
+        "n": 15,
+        "ssim": 0.4598,
+        "psnr": 14.434,
+        "edge_f1": 0.1331,
+        "hist_corr": 0.4268,
+        "groups_ssim": {
+          "town15": 0.4385,
+          "rain": 0.4879,
+          "train3": 0.4462
+        }
+      },
+      "extra": {
+        "control": "shuffle_extra",
+        "layer_inject": "on",
+        "hole_nointerp": true,
+        "extra_scale": 1.0,
+        "base_scale": 0.25,
+        "seed": 0,
+        "pair_set": "eval15",
+        "raw_only": true,
+        "observed_fix": false,
+        "ego_separate": false,
+        "cond_hole_frac_mean": 0.5716,
+        "hole_l1_screen": null,
+        "hole_l1_note": "C 구조에 화면 공간 hole mask/투영 캐시 없음, 측정 불가로 기록(대체값 사용 금지)"
+      }
+    },
+    "shortcut-zero_base15": {
+      "agg": {
+        "n": 15,
+        "ssim": 0.4636,
+        "psnr": 14.6367,
+        "edge_f1": 0.11,
+        "hist_corr": 0.4523,
+        "groups_ssim": {
+          "town15": 0.436,
+          "rain": 0.4979,
+          "train3": 0.4501
+        }
+      },
+      "extra": {
+        "control": "zero_base",
+        "layer_inject": "on",
+        "hole_nointerp": true,
+        "extra_scale": 1.0,
+        "base_scale": 0.25,
+        "seed": 0,
+        "pair_set": "eval15",
+        "raw_only": true,
+        "observed_fix": false,
+        "ego_separate": false,
+        "cond_hole_frac_mean": 1.0,
+        "hole_l1_screen": null,
+        "hole_l1_note": "C 구조에 화면 공간 hole mask/투영 캐시 없음, 측정 불가로 기록(대체값 사용 금지)"
+      }
+    },
+    "shortcut-zero_extra15": {
+      "agg": {
+        "n": 15,
+        "ssim": 0.4565,
+        "psnr": 14.3867,
+        "edge_f1": 0.1122,
+        "hist_corr": 0.4242,
+        "groups_ssim": {
+          "town15": 0.4361,
+          "rain": 0.484,
+          "train3": 0.4422
+        }
+      },
+      "extra": {
+        "control": "zero_extra",
+        "layer_inject": "on",
+        "hole_nointerp": true,
+        "extra_scale": 1.0,
+        "base_scale": 0.25,
+        "seed": 0,
+        "pair_set": "eval15",
+        "raw_only": true,
+        "observed_fix": false,
+        "ego_separate": false,
+        "cond_hole_frac_mean": 0.5716,
+        "hole_l1_screen": null,
+        "hole_l1_note": "C 구조에 화면 공간 hole mask/투영 캐시 없음, 측정 불가로 기록(대체값 사용 금지)"
+      }
+    },
+    "smoke-eval": {
+      "agg": {
+        "n": 2,
+        "ssim": 0.3606,
+        "psnr": 10.765,
+        "edge_f1": 0.2913,
+        "hist_corr": 0.1651,
+        "groups_ssim": {
+          "town15": 0.3606
+        }
+      },
+      "extra": {
+        "control": "none",
+        "layer_inject": "on",
+        "hole_nointerp": true,
+        "extra_scale": 1.0,
+        "seed": 0,
+        "pair_set": "eval15",
+        "raw_only": true,
+        "observed_fix": false,
+        "ego_separate": false,
+        "cond_hole_frac_mean": 0.5837,
+        "hole_l1_screen": null,
+        "hole_l1_note": "C 구조에 화면 공간 hole mask/투영 캐시 없음, 측정 불가로 기록(대체값 사용 금지)"
+      }
+    }
+  },
+  "gaps": {
+    "on_fusion_minus_zero_extra_ssim": -0.0014,
+    "on_fusion_minus_shuffle_extra_ssim": -0.0006,
+    "on_fusion_minus_zero_base_ssim": -0.0116,
+    "on_fusion_minus_shuffle_base_ssim": -0.0029,
+    "on_fusion0.5_minus_fusion1.0_ssim": -0.0461,
+    "on_fusion1.5_minus_fusion1.0_ssim": 0.019
+  },
+  "judgment": "fusion이 remove와 far-shuffle을 모두 이길 때만 입력 사용 증거. 화면 구멍 L1은 C 구조상 측정 불가, 구멍 proxy gap은 train_summary 참조",
+  "raw_only": true,
+  "observed_fix": false,
+  "ego_separate": false
+}
