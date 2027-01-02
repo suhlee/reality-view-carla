@@ -1,0 +1,7 @@
+RUNNER_START 2027-01-02T17:39:17+09:00 pid=1646599
+DESIGN AD observed-memory priority (queue AA/AD common conditions, after AA done 2027-01-02 17:34:55): past same-run observed base renders lookback8 ECC ego-warped, warped-observed validity only, deterministic memory fill of hole&valid first, never-seen hole+boundary(dilate9) only generation, memory dedicated encoder RGB/valid/never-seen/hole 448 tokens + geometry dense x2 FiLM + pose separate + register + time, prev/generated screen not used as memory (no GT), layer ON then OFF 500steps accum2 seed1 dropout0.25 parts both memory_weight1.0 geom2.0 composite=no_feather observed+memory fixed ego separate no harmonic/feather; controls memory remove/far-shuffle disable/shuffle fill+branch, all remove/far-shuffle, branch remove/far-shuffle; judgement hole L1+gap primary evidence only fusion>remove AND >far-shuffle gate eval15 0.6888 edge80 disp50 no-drop; diagnostic gate cosine<=0.95 target >=0.99 abort adapter-output cosine injection RMS logged; semantic diagnostic-only instance/actor BLOCKED; 768x432 cache NOT native1920; output home NVMe HDD queue-append only VRAM 30pct rule other users untouched
+ARM_START ad layer=on 2027-01-02T17:39:17+09:00
+ARM_EXIT ad on 0 2027-01-02T17:52:34+09:00
+ARM_START ad layer=off 2027-01-02T17:52:35+09:00
+ARM_EXIT ad off 0 2027-01-02T18:04:14+09:00
+RUNNER_DONE 2027-01-02T18:04:14+09:00

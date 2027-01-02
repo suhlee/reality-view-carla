@@ -1,0 +1,7 @@
+RUNNER_START 2027-01-02T16:54:12+09:00 pid=1624561
+DESIGN AA fisheye BEV-query deformable atlas (queue AA common conditions, after X rerun done 2027-01-02 16:35:58): BEV 28x16=448 cell queries x_fwd[-14,18] y_lat[-14,14] z=0 project via camera ray (cam_pose xyz approx m/yaw sin-cos/pitch, fisheye az95 el scale) + learned deformable offsets tanh0.15, grid_sample DINO+RGB+depth per-camera atlas 18x32, validity-masked camera attention; pose branch separate yaw sin/cos+plan, pose/ray perturb control perturb_pose_ray yaw+15deg+pos shift, geometry dense x2+FiLM condsep middle, register over BEV tokens, time branch, prev generator-start only never adapter; arms layer ON then OFF 500steps accum2 seed1 dropout0.25 parts both bev_weight1.0 geom2.0 composite=no_feather observed fixed hole+boundary gen100% ego separate no harmonic/feather; judgement hole L1+remove/far-shuffle gap primary, evidence only fusion>remove AND >far-shuffle, gate eval15 0.6888 edge80 disp50 no-drop; token-collapse diag cosine<=0.95 target >=0.99 abort (pose rig-constant excluded), adapter-output cosine, injection RMS cap0.15 logged; semantic diagnostic-only instance/actor BLOCKED; 768x432 cache NOT native1920; output home NVMe, HDD write queue-append only, VRAM 30pct start rule torch-measured in code, other users untouched
+ARM_START aa layer=on 2027-01-02T16:54:14+09:00
+ARM_EXIT aa on 0 2027-01-02T17:24:39+09:00
+ARM_START aa layer=off 2027-01-02T17:24:40+09:00
+ARM_EXIT aa off 0 2027-01-02T17:34:55+09:00
+RUNNER_DONE 2027-01-02T17:34:55+09:00

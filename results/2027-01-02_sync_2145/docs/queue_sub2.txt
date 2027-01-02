@@ -1,0 +1,3 @@
+2027-01-02 2027-01-02T07:55:33+09:00 sub2 V3 unobserved-separation reduced probe START queue: v3_on,v3_off 500steps gate0.6902 out=~/suhlee/v3-unobserved-20270102 (HDD append only, /mnt/hdd 13G)
+2027-01-02 2027-01-02T08:25:53+09:00 sub2 V3 DONE exit0 out=~/suhlee/v3-unobserved-20270102/out/summary.json
+2027-01-02 AC redesign START runner pid1666896 python pid1666900 layerON-then-OFF stage1-FM6000 stage2-MeanFlow6000 effbatch16 gate0.6888 out=~/suhlee/ac-redesign-20270102 (AD done 18:04, idle confirmed, VRAM free 99.4pct)

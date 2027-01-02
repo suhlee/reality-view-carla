@@ -1,0 +1,483 @@
+X_RERUN composite no_feather parts both layer off rgb_weight 0.0 geom_weight 2.0 branches ['raw', 'geometry', 'pose', 'register', 'time'] diag BLOCKED: aligned 3-diagnostic cache absent (no READY_3DIAG_ALIGNED); diagnostic arm not run, no partial/substitute data
+LESSONS_CHECKPOINT G1 token-collapse diag gate cos>=0.99 ban, geom<=0.95 target; G2 adapter-not-read dense FiLM+raw-eval; G3 feather dilution raw/hole/boundary metrics; G4 geom zero-init base-RGB channel check; G5 entropy normalised log; G6/G7 diag 3-cache BLOCKED no partial; G8 CARLA driver not used; fusion>remove AND >far-shuffle only evidence; prev generator-start only; observed fixed hole+boundary only; ego separate; layer ON/OFF both; 768 cache not native1920
+pcache ok train/eval15/disp50 600 15 50 first train o2best_town12_s3000_frame_000040 first eval town15_clear_frame_000010
+VRAM nvidia-smi failed (CalledProcessError(18, ['nvidia-smi', '--query-gpu=memory.free,memory.total', '--format=csv,noheader'])); using torch.cuda.mem_get_info
+VRAM free=96152 total=97238 frac=0.989 need_frac=0.300 need_gb=36.0 ok=True
+torch 2.16.0+cu132 cuda True NVIDIA RTX PRO 6000 Blackwell Workstation Edition
+/home/suhlee/carla-work/venv-sdxl/lib/python3.11/site-packages/diffusers/utils/deprecation_utils.py:23: FutureWarning: `torch_dtype` is deprecated and will be removed in version 1.0.0. Please use `dtype` instead.
+  deprecate("torch_dtype", "1.0.0", _TORCH_DTYPE_DEPRECATION_MESSAGE)
+Loading pipeline components...:   0%|          | 0/7 [00:00<?, ?it/s]
+Loading weights:   0%|          | 0/196 [00:00<?, ?it/s][ALoading weights: 100%|██████████| 196/196 [00:00<00:00, 11563.01it/s]
+Loading pipeline components...:  29%|██▊       | 2/7 [00:00<00:00, 12.69it/s]
+Loading weights:   0%|          | 0/219 [00:00<?, ?it/s][ALoading weights: 100%|██████████| 219/219 [00:00<00:00, 12556.42it/s]
+Loading pipeline components...:  71%|███████▏  | 5/7 [00:00<00:00, 12.87it/s]
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s][ALoading checkpoint shards: 100%|██████████| 3/3 [00:00<00:00, 91.71it/s]
+Loading pipeline components...: 100%|██████████| 7/7 [00:00<00:00, 14.63it/s]
+prompt embed cache reuse ['clear', 'rain', 'cloudy', 'sunset']
+gradient checkpointing on
+FLUX loaded {'in_channels': 64, 'guidance_embeds': False, 'flux_dim': 3072, 'prompts': {'clear': 'third person view of a car driving on a city street, seen from behind and above, photorealistic, clear sunny day', 'rain': 'third person view of a car driving on a city street, seen from behind and above, photorealistic, rainy day, wet road', 'cloudy': 'third person view of a car driving on a city street, seen from behind and above, photorealistic, cloudy day', 'sunset': 'third person view of a car driving on a city street, seen from behind and above, photorealistic, sunset'}} img_tokens 1296
+latent cache reuse
+params branch 1380256 adapter 47074822 sites {'double_blocks': [2, 9, 15], 'single_blocks': [4, 18, 31], 'n_double': 19, 'n_single': 38}
+prev cache reuse 0.8995
+GEOM_COSINE_ATTEMPT {'attempt': 0, 'cosine_geometry': 0.9716322422027588, 'base_rgb_channel_scale_cum': 1.0}
+GEOM_COSINE_ATTEMPT {'attempt': 1, 'cosine_geometry': 0.9597281813621521, 'base_rgb_channel_scale_cum': 2.0}
+GEOM_COSINE_ATTEMPT {'attempt': 2, 'cosine_geometry': 0.941148042678833, 'base_rgb_channel_scale_cum': 4.0}
+PRETRAIN_DIAGNOSTICS {"geometry_cosine_attempts": [{"attempt": 0, "cosine_geometry": 0.9716322422027588, "base_rgb_channel_scale_cum": 1.0}, {"attempt": 1, "cosine_geometry": 0.9597281813621521, "base_rgb_channel_scale_cum": 2.0}, {"attempt": 2, "cosine_geometry": 0.941148042678833, "base_rgb_channel_scale_cum": 4.0}], "geometry_cosine_target_le_0.95": true, "diagnostic_arm": "BLOCKED: aligned 3-diagnostic cache absent (no READY_3DIAG_ALIGNED); diagnostic arm not run, no partial/substitute data", "rgb_weight": 0.0, "geom_weight": 2.0, "cosine_raw": 0.9152235984802246, "far_gap_raw": 0.23904529213905334, "cosine_geometry": 0.941148042678833, "far_gap_geometry": 0.17346151173114777, "cosine_pose": 0.999863862991333, "far_gap_pose": 0.010927722789347172, "cosine_register": 0.8121711611747742, "far_gap_register": 0.35695087909698486, "cosine_time": 0.8220885396003723, "far_gap_time": 0.27896130084991455, "grad_raw": 0.0, "grad_geometry": 0.0011211455643366853, "grad_register": 0.0, "grad_pose": 3.2038987565306e-05, "grad_time": 0.00021319676345688804, "grad_ratio_geometry_over_raw": null, "grad_note": "rgb_weight=0 arm: raw/register gradient 0 by design (channel closed), not a collapse", "attention_entropy": null, "overfit8_loss_first": 0.1991402506828308, "overfit8_loss_last": 0.12021960318088531, "overfit8_reduction_frac": 0.39630686027227024, "attention_entropy_proxy": 3.695169687271118, "attention_entropy_proxy_normalised": 0.5054571280052478}
+VRAM nvidia-smi failed (CalledProcessError(18, ['nvidia-smi', '--query-gpu=memory.free,memory.total', '--format=csv,noheader'])); using torch.cuda.mem_get_info
+VRAM nvidia-smi failed (CalledProcessError(18, ['nvidia-smi', '--query-gpu=memory.free,memory.total', '--format=csv,noheader'])); using torch.cuda.mem_get_info
+VRAM nvidia-smi failed (CalledProcessError(18, ['nvidia-smi', '--query-gpu=memory.free,memory.total', '--format=csv,noheader'])); using torch.cuda.mem_get_info
+train {'step': 25, 'loss': 1.00707, 'loss_unweighted': 0.96052, 'sigma_mean': 0.4, 'infonce_mean': 1.46446, 'lr_branch': 9.94459753267812e-05, 'rms_ratio_sites': [0.0, 0.0, 0.0, 0.0, 0.0, 0.0], 'attn_entropy_sites': [0.0, 0.0, 0.0, 0.0, 0.0, 0.0], 'attn_entropy_normalised_sites': [0.0, 0.0, 0.0, 0.0, 0.0, 0.0], 'film_rms_ratio': 0.0, 'sec': 16.7}
+VRAM nvidia-smi failed (CalledProcessError(18, ['nvidia-smi', '--query-gpu=memory.free,memory.total', '--format=csv,noheader'])); using torch.cuda.mem_get_info
+VRAM nvidia-smi failed (CalledProcessError(18, ['nvidia-smi', '--query-gpu=memory.free,memory.total', '--format=csv,noheader'])); using torch.cuda.mem_get_info
+train {'step': 50, 'loss': 1.01371, 'loss_unweighted': 0.96551, 'sigma_mean': 0.394, 'infonce_mean': 0.7652, 'lr_branch': 0.00019559508646656385, 'rms_ratio_sites': [0.0, 0.0, 0.0, 0.0, 0.0, 0.0], 'attn_entropy_sites': [0.0, 0.0, 0.0, 0.0, 0.0, 0.0], 'attn_entropy_normalised_sites': [0.0, 0.0, 0.0, 0.0, 0.0, 0.0], 'film_rms_ratio': 0.0, 'sec': 33.7}
+VRAM nvidia-smi failed (CalledProcessError(18, ['nvidia-smi', '--query-gpu=memory.free,memory.total', '--format=csv,noheader'])); using torch.cuda.mem_get_info
+VRAM nvidia-smi failed (CalledProcessError(18, ['nvidia-smi', '--query-gpu=memory.free,memory.total', '--format=csv,noheader'])); using torch.cuda.mem_get_info
+VRAM nvidia-smi failed (CalledProcessError(18, ['nvidia-smi', '--query-gpu=memory.free,memory.total', '--format=csv,noheader'])); using torch.cuda.mem_get_info
+train {'step': 75, 'loss': 1.02661, 'loss_unweighted': 0.97702, 'sigma_mean': 0.391, 'infonce_mean': 0.49503, 'lr_branch': 0.0001901905871769531, 'rms_ratio_sites': [0.0, 0.0, 0.0, 0.0, 0.0, 0.0], 'attn_entropy_sites': [0.0, 0.0, 0.0, 0.0, 0.0, 0.0], 'attn_entropy_normalised_sites': [0.0, 0.0, 0.0, 0.0, 0.0, 0.0], 'film_rms_ratio': 0.0, 'sec': 50.5}
+VRAM nvidia-smi failed (CalledProcessError(18, ['nvidia-smi', '--query-gpu=memory.free,memory.total', '--format=csv,noheader'])); using torch.cuda.mem_get_info
+VRAM nvidia-smi failed (CalledProcessError(18, ['nvidia-smi', '--query-gpu=memory.free,memory.total', '--format=csv,noheader'])); using torch.cuda.mem_get_info
+train {'step': 100, 'loss': 0.97172, 'loss_unweighted': 0.92371, 'sigma_mean': 0.402, 'infonce_mean': 0.41496, 'lr_branch': 0.00018281152949374527, 'rms_ratio_sites': [0.0, 0.0, 0.0, 0.0, 0.0, 0.0], 'attn_entropy_sites': [0.0, 0.0, 0.0, 0.0, 0.0, 0.0], 'attn_entropy_normalised_sites': [0.0, 0.0, 0.0, 0.0, 0.0, 0.0], 'film_rms_ratio': 0.0, 'sec': 67.4}
+VRAM nvidia-smi failed (CalledProcessError(18, ['nvidia-smi', '--query-gpu=memory.free,memory.total', '--format=csv,noheader'])); using torch.cuda.mem_get_info
+VRAM nvidia-smi failed (CalledProcessError(18, ['nvidia-smi', '--query-gpu=memory.free,memory.total', '--format=csv,noheader'])); using torch.cuda.mem_get_info
+VRAM nvidia-smi failed (CalledProcessError(18, ['nvidia-smi', '--query-gpu=memory.free,memory.total', '--format=csv,noheader'])); using torch.cuda.mem_get_info
+train {'step': 125, 'loss': 0.99591, 'loss_unweighted': 0.94596, 'sigma_mean': 0.4, 'infonce_mean': 0.32907, 'lr_branch': 0.00017363961030678927, 'rms_ratio_sites': [0.0, 0.0, 0.0, 0.0, 0.0, 0.0], 'attn_entropy_sites': [0.0, 0.0, 0.0, 0.0, 0.0, 0.0], 'attn_entropy_normalised_sites': [0.0, 0.0, 0.0, 0.0, 0.0, 0.0], 'film_rms_ratio': 0.0, 'sec': 84.5}
+VRAM nvidia-smi failed (CalledProcessError(18, ['nvidia-smi', '--query-gpu=memory.free,memory.total', '--format=csv,noheader'])); using torch.cuda.mem_get_info
+VRAM nvidia-smi failed (CalledProcessError(18, ['nvidia-smi', '--query-gpu=memory.free,memory.total', '--format=csv,noheader'])); using torch.cuda.mem_get_info
+train {'step': 150, 'loss': 0.95741, 'loss_unweighted': 0.91323, 'sigma_mean': 0.411, 'infonce_mean': 0.2639, 'lr_branch': 0.0001629006727063226, 'rms_ratio_sites': [0.0, 0.0, 0.0, 0.0, 0.0, 0.0], 'attn_entropy_sites': [0.0, 0.0, 0.0, 0.0, 0.0, 0.0], 'attn_entropy_normalised_sites': [0.0, 0.0, 0.0, 0.0, 0.0, 0.0], 'film_rms_ratio': 0.0, 'sec': 101.5}
+VRAM nvidia-smi failed (CalledProcessError(18, ['nvidia-smi', '--query-gpu=memory.free,memory.total', '--format=csv,noheader'])); using torch.cuda.mem_get_info
+VRAM nvidia-smi failed (CalledProcessError(18, ['nvidia-smi', '--query-gpu=memory.free,memory.total', '--format=csv,noheader'])); using torch.cuda.mem_get_info
+VRAM nvidia-smi failed (CalledProcessError(18, ['nvidia-smi', '--query-gpu=memory.free,memory.total', '--format=csv,noheader'])); using torch.cuda.mem_get_info
+train {'step': 175, 'loss': 0.95413, 'loss_unweighted': 0.90562, 'sigma_mean': 0.407, 'infonce_mean': 0.26757, 'lr_branch': 0.00015085914497655923, 'rms_ratio_sites': [0.0, 0.0, 0.0, 0.0, 0.0, 0.0], 'attn_entropy_sites': [0.0, 0.0, 0.0, 0.0, 0.0, 0.0], 'attn_entropy_normalised_sites': [0.0, 0.0, 0.0, 0.0, 0.0, 0.0], 'film_rms_ratio': 0.0, 'sec': 118.7}
+VRAM nvidia-smi failed (CalledProcessError(18, ['nvidia-smi', '--query-gpu=memory.free,memory.total', '--format=csv,noheader'])); using torch.cuda.mem_get_info
+VRAM nvidia-smi failed (CalledProcessError(18, ['nvidia-smi', '--query-gpu=memory.free,memory.total', '--format=csv,noheader'])); using torch.cuda.mem_get_info
+train {'step': 200, 'loss': 0.98026, 'loss_unweighted': 0.93875, 'sigma_mean': 0.405, 'infonce_mean': 0.26216, 'lr_branch': 0.00013781152949374526, 'rms_ratio_sites': [0.0, 0.0, 0.0, 0.0, 0.0, 0.0], 'attn_entropy_sites': [0.0, 0.0, 0.0, 0.0, 0.0, 0.0], 'attn_entropy_normalised_sites': [0.0, 0.0, 0.0, 0.0, 0.0, 0.0], 'film_rms_ratio': 0.0, 'sec': 135.8}
+VRAM nvidia-smi failed (CalledProcessError(18, ['nvidia-smi', '--query-gpu=memory.free,memory.total', '--format=csv,noheader'])); using torch.cuda.mem_get_info
+VRAM nvidia-smi failed (CalledProcessError(18, ['nvidia-smi', '--query-gpu=memory.free,memory.total', '--format=csv,noheader'])); using torch.cuda.mem_get_info
+VRAM nvidia-smi failed (CalledProcessError(18, ['nvidia-smi', '--query-gpu=memory.free,memory.total', '--format=csv,noheader'])); using torch.cuda.mem_get_info
+train {'step': 225, 'loss': 0.9912, 'loss_unweighted': 0.94568, 'sigma_mean': 0.398, 'infonce_mean': 0.25506, 'lr_branch': 0.00012407910185362078, 'rms_ratio_sites': [0.0, 0.0, 0.0, 0.0, 0.0, 0.0], 'attn_entropy_sites': [0.0, 0.0, 0.0, 0.0, 0.0, 0.0], 'attn_entropy_normalised_sites': [0.0, 0.0, 0.0, 0.0, 0.0, 0.0], 'film_rms_ratio': 0.0, 'sec': 153.0}
+VRAM nvidia-smi failed (CalledProcessError(18, ['nvidia-smi', '--query-gpu=memory.free,memory.total', '--format=csv,noheader'])); using torch.cuda.mem_get_info
+VRAM nvidia-smi failed (CalledProcessError(18, ['nvidia-smi', '--query-gpu=memory.free,memory.total', '--format=csv,noheader'])); using torch.cuda.mem_get_info
+train {'step': 250, 'loss': 0.99019, 'loss_unweighted': 0.94185, 'sigma_mean': 0.398, 'infonce_mean': 0.22496, 'lr_branch': 0.00011000000000000002, 'rms_ratio_sites': [0.0, 0.0, 0.0, 0.0, 0.0, 0.0], 'attn_entropy_sites': [0.0, 0.0, 0.0, 0.0, 0.0, 0.0], 'attn_entropy_normalised_sites': [0.0, 0.0, 0.0, 0.0, 0.0, 0.0], 'film_rms_ratio': 0.0, 'sec': 170.2}
+checkpoint /home/suhlee/suhlee/x-reinforce-rerun-20270102/out_rgb0_off_nofeather/adapter_step0250.pt step 250
+VRAM nvidia-smi failed (CalledProcessError(18, ['nvidia-smi', '--query-gpu=memory.free,memory.total', '--format=csv,noheader'])); using torch.cuda.mem_get_info
+VRAM nvidia-smi failed (CalledProcessError(18, ['nvidia-smi', '--query-gpu=memory.free,memory.total', '--format=csv,noheader'])); using torch.cuda.mem_get_info
+VRAM nvidia-smi failed (CalledProcessError(18, ['nvidia-smi', '--query-gpu=memory.free,memory.total', '--format=csv,noheader'])); using torch.cuda.mem_get_info
+train {'step': 275, 'loss': 0.98706, 'loss_unweighted': 0.94067, 'sigma_mean': 0.392, 'infonce_mean': 0.18507, 'lr_branch': 9.592089814637924e-05, 'rms_ratio_sites': [0.0, 0.0, 0.0, 0.0, 0.0, 0.0], 'attn_entropy_sites': [0.0, 0.0, 0.0, 0.0, 0.0, 0.0], 'attn_entropy_normalised_sites': [0.0, 0.0, 0.0, 0.0, 0.0, 0.0], 'film_rms_ratio': 0.0, 'sec': 187.5}
+VRAM nvidia-smi failed (CalledProcessError(18, ['nvidia-smi', '--query-gpu=memory.free,memory.total', '--format=csv,noheader'])); using torch.cuda.mem_get_info
+VRAM nvidia-smi failed (CalledProcessError(18, ['nvidia-smi', '--query-gpu=memory.free,memory.total', '--format=csv,noheader'])); using torch.cuda.mem_get_info
+train {'step': 300, 'loss': 0.98587, 'loss_unweighted': 0.94405, 'sigma_mean': 0.4, 'infonce_mean': 0.16663, 'lr_branch': 8.218847050625476e-05, 'rms_ratio_sites': [0.0, 0.0, 0.0, 0.0, 0.0, 0.0], 'attn_entropy_sites': [0.0, 0.0, 0.0, 0.0, 0.0, 0.0], 'attn_entropy_normalised_sites': [0.0, 0.0, 0.0, 0.0, 0.0, 0.0], 'film_rms_ratio': 0.0, 'sec': 204.7}
+VRAM nvidia-smi failed (CalledProcessError(18, ['nvidia-smi', '--query-gpu=memory.free,memory.total', '--format=csv,noheader'])); using torch.cuda.mem_get_info
+VRAM nvidia-smi failed (CalledProcessError(18, ['nvidia-smi', '--query-gpu=memory.free,memory.total', '--format=csv,noheader'])); using torch.cuda.mem_get_info
+VRAM nvidia-smi failed (CalledProcessError(18, ['nvidia-smi', '--query-gpu=memory.free,memory.total', '--format=csv,noheader'])); using torch.cuda.mem_get_info
+train {'step': 325, 'loss': 1.01587, 'loss_unweighted': 0.96968, 'sigma_mean': 0.381, 'infonce_mean': 0.18489, 'lr_branch': 6.91408550234408e-05, 'rms_ratio_sites': [0.0, 0.0, 0.0, 0.0, 0.0, 0.0], 'attn_entropy_sites': [0.0, 0.0, 0.0, 0.0, 0.0, 0.0], 'attn_entropy_normalised_sites': [0.0, 0.0, 0.0, 0.0, 0.0, 0.0], 'film_rms_ratio': 0.0, 'sec': 222.0}
+VRAM nvidia-smi failed (CalledProcessError(18, ['nvidia-smi', '--query-gpu=memory.free,memory.total', '--format=csv,noheader'])); using torch.cuda.mem_get_info
+VRAM nvidia-smi failed (CalledProcessError(18, ['nvidia-smi', '--query-gpu=memory.free,memory.total', '--format=csv,noheader'])); using torch.cuda.mem_get_info
+train {'step': 350, 'loss': 0.95719, 'loss_unweighted': 0.91466, 'sigma_mean': 0.392, 'infonce_mean': 0.17416, 'lr_branch': 5.709932729367744e-05, 'rms_ratio_sites': [0.0, 0.0, 0.0, 0.0, 0.0, 0.0], 'attn_entropy_sites': [0.0, 0.0, 0.0, 0.0, 0.0, 0.0], 'attn_entropy_normalised_sites': [0.0, 0.0, 0.0, 0.0, 0.0, 0.0], 'film_rms_ratio': 0.0, 'sec': 239.2}
+VRAM nvidia-smi failed (CalledProcessError(18, ['nvidia-smi', '--query-gpu=memory.free,memory.total', '--format=csv,noheader'])); using torch.cuda.mem_get_info
+VRAM nvidia-smi failed (CalledProcessError(18, ['nvidia-smi', '--query-gpu=memory.free,memory.total', '--format=csv,noheader'])); using torch.cuda.mem_get_info
+VRAM nvidia-smi failed (CalledProcessError(18, ['nvidia-smi', '--query-gpu=memory.free,memory.total', '--format=csv,noheader'])); using torch.cuda.mem_get_info
+train {'step': 375, 'loss': 1.01599, 'loss_unweighted': 0.97256, 'sigma_mean': 0.373, 'infonce_mean': 0.15988, 'lr_branch': 4.6360389693210735e-05, 'rms_ratio_sites': [0.0, 0.0, 0.0, 0.0, 0.0, 0.0], 'attn_entropy_sites': [0.0, 0.0, 0.0, 0.0, 0.0, 0.0], 'attn_entropy_normalised_sites': [0.0, 0.0, 0.0, 0.0, 0.0, 0.0], 'film_rms_ratio': 0.0, 'sec': 256.4}
+VRAM nvidia-smi failed (CalledProcessError(18, ['nvidia-smi', '--query-gpu=memory.free,memory.total', '--format=csv,noheader'])); using torch.cuda.mem_get_info
+VRAM nvidia-smi failed (CalledProcessError(18, ['nvidia-smi', '--query-gpu=memory.free,memory.total', '--format=csv,noheader'])); using torch.cuda.mem_get_info
+train {'step': 400, 'loss': 0.96254, 'loss_unweighted': 0.92007, 'sigma_mean': 0.395, 'infonce_mean': 0.16459, 'lr_branch': 3.718847050625475e-05, 'rms_ratio_sites': [0.0, 0.0, 0.0, 0.0, 0.0, 0.0], 'attn_entropy_sites': [0.0, 0.0, 0.0, 0.0, 0.0, 0.0], 'attn_entropy_normalised_sites': [0.0, 0.0, 0.0, 0.0, 0.0, 0.0], 'film_rms_ratio': 0.0, 'sec': 273.6}
+VRAM nvidia-smi failed (CalledProcessError(18, ['nvidia-smi', '--query-gpu=memory.free,memory.total', '--format=csv,noheader'])); using torch.cuda.mem_get_info
+VRAM nvidia-smi failed (CalledProcessError(18, ['nvidia-smi', '--query-gpu=memory.free,memory.total', '--format=csv,noheader'])); using torch.cuda.mem_get_info
+VRAM nvidia-smi failed (CalledProcessError(18, ['nvidia-smi', '--query-gpu=memory.free,memory.total', '--format=csv,noheader'])); using torch.cuda.mem_get_info
+train {'step': 425, 'loss': 0.93345, 'loss_unweighted': 0.89115, 'sigma_mean': 0.419, 'infonce_mean': 0.1654, 'lr_branch': 2.98094128230469e-05, 'rms_ratio_sites': [0.0, 0.0, 0.0, 0.0, 0.0, 0.0], 'attn_entropy_sites': [0.0, 0.0, 0.0, 0.0, 0.0, 0.0], 'attn_entropy_normalised_sites': [0.0, 0.0, 0.0, 0.0, 0.0, 0.0], 'film_rms_ratio': 0.0, 'sec': 290.8}
+VRAM nvidia-smi failed (CalledProcessError(18, ['nvidia-smi', '--query-gpu=memory.free,memory.total', '--format=csv,noheader'])); using torch.cuda.mem_get_info
+VRAM nvidia-smi failed (CalledProcessError(18, ['nvidia-smi', '--query-gpu=memory.free,memory.total', '--format=csv,noheader'])); using torch.cuda.mem_get_info
+train {'step': 450, 'loss': 0.97798, 'loss_unweighted': 0.93296, 'sigma_mean': 0.388, 'infonce_mean': 0.165, 'lr_branch': 2.4404913533436186e-05, 'rms_ratio_sites': [0.0, 0.0, 0.0, 0.0, 0.0, 0.0], 'attn_entropy_sites': [0.0, 0.0, 0.0, 0.0, 0.0, 0.0], 'attn_entropy_normalised_sites': [0.0, 0.0, 0.0, 0.0, 0.0, 0.0], 'film_rms_ratio': 0.0, 'sec': 308.1}
+VRAM nvidia-smi failed (CalledProcessError(18, ['nvidia-smi', '--query-gpu=memory.free,memory.total', '--format=csv,noheader'])); using torch.cuda.mem_get_info
+VRAM nvidia-smi failed (CalledProcessError(18, ['nvidia-smi', '--query-gpu=memory.free,memory.total', '--format=csv,noheader'])); using torch.cuda.mem_get_info
+VRAM nvidia-smi failed (CalledProcessError(18, ['nvidia-smi', '--query-gpu=memory.free,memory.total', '--format=csv,noheader'])); using torch.cuda.mem_get_info
+train {'step': 475, 'loss': 0.93903, 'loss_unweighted': 0.89905, 'sigma_mean': 0.404, 'infonce_mean': 0.12992, 'lr_branch': 2.1108049346437613e-05, 'rms_ratio_sites': [0.0, 0.0, 0.0, 0.0, 0.0, 0.0], 'attn_entropy_sites': [0.0, 0.0, 0.0, 0.0, 0.0, 0.0], 'attn_entropy_normalised_sites': [0.0, 0.0, 0.0, 0.0, 0.0, 0.0], 'film_rms_ratio': 0.0, 'sec': 325.3}
+VRAM nvidia-smi failed (CalledProcessError(18, ['nvidia-smi', '--query-gpu=memory.free,memory.total', '--format=csv,noheader'])); using torch.cuda.mem_get_info
+VRAM nvidia-smi failed (CalledProcessError(18, ['nvidia-smi', '--query-gpu=memory.free,memory.total', '--format=csv,noheader'])); using torch.cuda.mem_get_info
+train {'step': 500, 'loss': 0.94016, 'loss_unweighted': 0.90062, 'sigma_mean': 0.405, 'infonce_mean': 0.12727, 'lr_branch': 2e-05, 'rms_ratio_sites': [0.0, 0.0, 0.0, 0.0, 0.0, 0.0], 'attn_entropy_sites': [0.0, 0.0, 0.0, 0.0, 0.0, 0.0], 'attn_entropy_normalised_sites': [0.0, 0.0, 0.0, 0.0, 0.0, 0.0], 'film_rms_ratio': 0.0, 'sec': 342.6}
+checkpoint /home/suhlee/suhlee/x-reinforce-rerun-20270102/out_rgb0_off_nofeather/adapter_step0500.pt step 500
+checkpoint /home/suhlee/suhlee/x-reinforce-rerun-20270102/out_rgb0_off_nofeather/adapter_final.pt step 500
+VRAM nvidia-smi failed (CalledProcessError(18, ['nvidia-smi', '--query-gpu=memory.free,memory.total', '--format=csv,noheader'])); using torch.cuda.mem_get_info
+VRAM nvidia-smi failed (CalledProcessError(18, ['nvidia-smi', '--query-gpu=memory.free,memory.total', '--format=csv,noheader'])); using torch.cuda.mem_get_info
+eval prev_none 1/15 sec=0.5
+VRAM nvidia-smi failed (CalledProcessError(18, ['nvidia-smi', '--query-gpu=memory.free,memory.total', '--format=csv,noheader'])); using torch.cuda.mem_get_info
+VRAM nvidia-smi failed (CalledProcessError(18, ['nvidia-smi', '--query-gpu=memory.free,memory.total', '--format=csv,noheader'])); using torch.cuda.mem_get_info
+eval prev_none 11/15 sec=4.9
+VRAM nvidia-smi failed (CalledProcessError(18, ['nvidia-smi', '--query-gpu=memory.free,memory.total', '--format=csv,noheader'])); using torch.cuda.mem_get_info
+VRAM nvidia-smi failed (CalledProcessError(18, ['nvidia-smi', '--query-gpu=memory.free,memory.total', '--format=csv,noheader'])); using torch.cuda.mem_get_info
+eval prev_warp_no_adapter 1/15 sec=0.4
+VRAM nvidia-smi failed (CalledProcessError(18, ['nvidia-smi', '--query-gpu=memory.free,memory.total', '--format=csv,noheader'])); using torch.cuda.mem_get_info
+VRAM nvidia-smi failed (CalledProcessError(18, ['nvidia-smi', '--query-gpu=memory.free,memory.total', '--format=csv,noheader'])); using torch.cuda.mem_get_info
+eval prev_warp_no_adapter 11/15 sec=4.9
+VRAM nvidia-smi failed (CalledProcessError(18, ['nvidia-smi', '--query-gpu=memory.free,memory.total', '--format=csv,noheader'])); using torch.cuda.mem_get_info
+VRAM nvidia-smi failed (CalledProcessError(18, ['nvidia-smi', '--query-gpu=memory.free,memory.total', '--format=csv,noheader'])); using torch.cuda.mem_get_info
+eval prev_warp_s03 1/15 sec=0.5
+VRAM nvidia-smi failed (CalledProcessError(18, ['nvidia-smi', '--query-gpu=memory.free,memory.total', '--format=csv,noheader'])); using torch.cuda.mem_get_info
+VRAM nvidia-smi failed (CalledProcessError(18, ['nvidia-smi', '--query-gpu=memory.free,memory.total', '--format=csv,noheader'])); using torch.cuda.mem_get_info
+eval prev_warp_s03 11/15 sec=5.0
+VRAM nvidia-smi failed (CalledProcessError(18, ['nvidia-smi', '--query-gpu=memory.free,memory.total', '--format=csv,noheader'])); using torch.cuda.mem_get_info
+VRAM nvidia-smi failed (CalledProcessError(18, ['nvidia-smi', '--query-gpu=memory.free,memory.total', '--format=csv,noheader'])); using torch.cuda.mem_get_info
+eval all_remove 1/15 sec=0.5
+VRAM nvidia-smi failed (CalledProcessError(18, ['nvidia-smi', '--query-gpu=memory.free,memory.total', '--format=csv,noheader'])); using torch.cuda.mem_get_info
+VRAM nvidia-smi failed (CalledProcessError(18, ['nvidia-smi', '--query-gpu=memory.free,memory.total', '--format=csv,noheader'])); using torch.cuda.mem_get_info
+eval all_remove 11/15 sec=5.0
+VRAM nvidia-smi failed (CalledProcessError(18, ['nvidia-smi', '--query-gpu=memory.free,memory.total', '--format=csv,noheader'])); using torch.cuda.mem_get_info
+VRAM nvidia-smi failed (CalledProcessError(18, ['nvidia-smi', '--query-gpu=memory.free,memory.total', '--format=csv,noheader'])); using torch.cuda.mem_get_info
+eval all_shuffle 1/15 sec=0.5
+VRAM nvidia-smi failed (CalledProcessError(18, ['nvidia-smi', '--query-gpu=memory.free,memory.total', '--format=csv,noheader'])); using torch.cuda.mem_get_info
+VRAM nvidia-smi failed (CalledProcessError(18, ['nvidia-smi', '--query-gpu=memory.free,memory.total', '--format=csv,noheader'])); using torch.cuda.mem_get_info
+eval all_shuffle 11/15 sec=5.0
+VRAM nvidia-smi failed (CalledProcessError(18, ['nvidia-smi', '--query-gpu=memory.free,memory.total', '--format=csv,noheader'])); using torch.cuda.mem_get_info
+VRAM nvidia-smi failed (CalledProcessError(18, ['nvidia-smi', '--query-gpu=memory.free,memory.total', '--format=csv,noheader'])); using torch.cuda.mem_get_info
+eval remove_register 1/15 sec=0.5
+VRAM nvidia-smi failed (CalledProcessError(18, ['nvidia-smi', '--query-gpu=memory.free,memory.total', '--format=csv,noheader'])); using torch.cuda.mem_get_info
+VRAM nvidia-smi failed (CalledProcessError(18, ['nvidia-smi', '--query-gpu=memory.free,memory.total', '--format=csv,noheader'])); using torch.cuda.mem_get_info
+eval remove_register 11/15 sec=4.9
+VRAM nvidia-smi failed (CalledProcessError(18, ['nvidia-smi', '--query-gpu=memory.free,memory.total', '--format=csv,noheader'])); using torch.cuda.mem_get_info
+VRAM nvidia-smi failed (CalledProcessError(18, ['nvidia-smi', '--query-gpu=memory.free,memory.total', '--format=csv,noheader'])); using torch.cuda.mem_get_info
+eval shuffle_register 1/15 sec=0.5
+VRAM nvidia-smi failed (CalledProcessError(18, ['nvidia-smi', '--query-gpu=memory.free,memory.total', '--format=csv,noheader'])); using torch.cuda.mem_get_info
+VRAM nvidia-smi failed (CalledProcessError(18, ['nvidia-smi', '--query-gpu=memory.free,memory.total', '--format=csv,noheader'])); using torch.cuda.mem_get_info
+eval shuffle_register 11/15 sec=5.0
+VRAM nvidia-smi failed (CalledProcessError(18, ['nvidia-smi', '--query-gpu=memory.free,memory.total', '--format=csv,noheader'])); using torch.cuda.mem_get_info
+VRAM nvidia-smi failed (CalledProcessError(18, ['nvidia-smi', '--query-gpu=memory.free,memory.total', '--format=csv,noheader'])); using torch.cuda.mem_get_info
+eval remove_geometry 1/15 sec=0.4
+VRAM nvidia-smi failed (CalledProcessError(18, ['nvidia-smi', '--query-gpu=memory.free,memory.total', '--format=csv,noheader'])); using torch.cuda.mem_get_info
+VRAM nvidia-smi failed (CalledProcessError(18, ['nvidia-smi', '--query-gpu=memory.free,memory.total', '--format=csv,noheader'])); using torch.cuda.mem_get_info
+eval remove_geometry 11/15 sec=4.9
+VRAM nvidia-smi failed (CalledProcessError(18, ['nvidia-smi', '--query-gpu=memory.free,memory.total', '--format=csv,noheader'])); using torch.cuda.mem_get_info
+VRAM nvidia-smi failed (CalledProcessError(18, ['nvidia-smi', '--query-gpu=memory.free,memory.total', '--format=csv,noheader'])); using torch.cuda.mem_get_info
+eval shuffle_geometry 1/15 sec=0.5
+VRAM nvidia-smi failed (CalledProcessError(18, ['nvidia-smi', '--query-gpu=memory.free,memory.total', '--format=csv,noheader'])); using torch.cuda.mem_get_info
+VRAM nvidia-smi failed (CalledProcessError(18, ['nvidia-smi', '--query-gpu=memory.free,memory.total', '--format=csv,noheader'])); using torch.cuda.mem_get_info
+eval shuffle_geometry 11/15 sec=5.0
+VRAM nvidia-smi failed (CalledProcessError(18, ['nvidia-smi', '--query-gpu=memory.free,memory.total', '--format=csv,noheader'])); using torch.cuda.mem_get_info
+VRAM nvidia-smi failed (CalledProcessError(18, ['nvidia-smi', '--query-gpu=memory.free,memory.total', '--format=csv,noheader'])); using torch.cuda.mem_get_info
+eval prev_shuffle 1/15 sec=0.5
+VRAM nvidia-smi failed (CalledProcessError(18, ['nvidia-smi', '--query-gpu=memory.free,memory.total', '--format=csv,noheader'])); using torch.cuda.mem_get_info
+VRAM nvidia-smi failed (CalledProcessError(18, ['nvidia-smi', '--query-gpu=memory.free,memory.total', '--format=csv,noheader'])); using torch.cuda.mem_get_info
+eval prev_shuffle 11/15 sec=4.9
+VRAM nvidia-smi failed (CalledProcessError(18, ['nvidia-smi', '--query-gpu=memory.free,memory.total', '--format=csv,noheader'])); using torch.cuda.mem_get_info
+VRAM nvidia-smi failed (CalledProcessError(18, ['nvidia-smi', '--query-gpu=memory.free,memory.total', '--format=csv,noheader'])); using torch.cuda.mem_get_info
+eval remove_raw 1/15 sec=0.5
+VRAM nvidia-smi failed (CalledProcessError(18, ['nvidia-smi', '--query-gpu=memory.free,memory.total', '--format=csv,noheader'])); using torch.cuda.mem_get_info
+VRAM nvidia-smi failed (CalledProcessError(18, ['nvidia-smi', '--query-gpu=memory.free,memory.total', '--format=csv,noheader'])); using torch.cuda.mem_get_info
+eval remove_raw 11/15 sec=4.9
+VRAM nvidia-smi failed (CalledProcessError(18, ['nvidia-smi', '--query-gpu=memory.free,memory.total', '--format=csv,noheader'])); using torch.cuda.mem_get_info
+VRAM nvidia-smi failed (CalledProcessError(18, ['nvidia-smi', '--query-gpu=memory.free,memory.total', '--format=csv,noheader'])); using torch.cuda.mem_get_info
+eval shuffle_raw 1/15 sec=0.5
+VRAM nvidia-smi failed (CalledProcessError(18, ['nvidia-smi', '--query-gpu=memory.free,memory.total', '--format=csv,noheader'])); using torch.cuda.mem_get_info
+VRAM nvidia-smi failed (CalledProcessError(18, ['nvidia-smi', '--query-gpu=memory.free,memory.total', '--format=csv,noheader'])); using torch.cuda.mem_get_info
+eval shuffle_raw 11/15 sec=5.0
+VRAM nvidia-smi failed (CalledProcessError(18, ['nvidia-smi', '--query-gpu=memory.free,memory.total', '--format=csv,noheader'])); using torch.cuda.mem_get_info
+VRAM nvidia-smi failed (CalledProcessError(18, ['nvidia-smi', '--query-gpu=memory.free,memory.total', '--format=csv,noheader'])); using torch.cuda.mem_get_info
+eval remove_pose 1/15 sec=0.5
+VRAM nvidia-smi failed (CalledProcessError(18, ['nvidia-smi', '--query-gpu=memory.free,memory.total', '--format=csv,noheader'])); using torch.cuda.mem_get_info
+VRAM nvidia-smi failed (CalledProcessError(18, ['nvidia-smi', '--query-gpu=memory.free,memory.total', '--format=csv,noheader'])); using torch.cuda.mem_get_info
+eval remove_pose 11/15 sec=5.0
+VRAM nvidia-smi failed (CalledProcessError(18, ['nvidia-smi', '--query-gpu=memory.free,memory.total', '--format=csv,noheader'])); using torch.cuda.mem_get_info
+VRAM nvidia-smi failed (CalledProcessError(18, ['nvidia-smi', '--query-gpu=memory.free,memory.total', '--format=csv,noheader'])); using torch.cuda.mem_get_info
+eval shuffle_pose 1/15 sec=0.5
+VRAM nvidia-smi failed (CalledProcessError(18, ['nvidia-smi', '--query-gpu=memory.free,memory.total', '--format=csv,noheader'])); using torch.cuda.mem_get_info
+VRAM nvidia-smi failed (CalledProcessError(18, ['nvidia-smi', '--query-gpu=memory.free,memory.total', '--format=csv,noheader'])); using torch.cuda.mem_get_info
+eval shuffle_pose 11/15 sec=5.0
+VRAM nvidia-smi failed (CalledProcessError(18, ['nvidia-smi', '--query-gpu=memory.free,memory.total', '--format=csv,noheader'])); using torch.cuda.mem_get_info
+VRAM nvidia-smi failed (CalledProcessError(18, ['nvidia-smi', '--query-gpu=memory.free,memory.total', '--format=csv,noheader'])); using torch.cuda.mem_get_info
+eval remove_time 1/15 sec=0.5
+VRAM nvidia-smi failed (CalledProcessError(18, ['nvidia-smi', '--query-gpu=memory.free,memory.total', '--format=csv,noheader'])); using torch.cuda.mem_get_info
+VRAM nvidia-smi failed (CalledProcessError(18, ['nvidia-smi', '--query-gpu=memory.free,memory.total', '--format=csv,noheader'])); using torch.cuda.mem_get_info
+eval remove_time 11/15 sec=4.9
+VRAM nvidia-smi failed (CalledProcessError(18, ['nvidia-smi', '--query-gpu=memory.free,memory.total', '--format=csv,noheader'])); using torch.cuda.mem_get_info
+VRAM nvidia-smi failed (CalledProcessError(18, ['nvidia-smi', '--query-gpu=memory.free,memory.total', '--format=csv,noheader'])); using torch.cuda.mem_get_info
+eval shuffle_time 1/15 sec=0.5
+VRAM nvidia-smi failed (CalledProcessError(18, ['nvidia-smi', '--query-gpu=memory.free,memory.total', '--format=csv,noheader'])); using torch.cuda.mem_get_info
+VRAM nvidia-smi failed (CalledProcessError(18, ['nvidia-smi', '--query-gpu=memory.free,memory.total', '--format=csv,noheader'])); using torch.cuda.mem_get_info
+eval shuffle_time 11/15 sec=5.1
+VRAM nvidia-smi failed (CalledProcessError(18, ['nvidia-smi', '--query-gpu=memory.free,memory.total', '--format=csv,noheader'])); using torch.cuda.mem_get_info
+VRAM nvidia-smi failed (CalledProcessError(18, ['nvidia-smi', '--query-gpu=memory.free,memory.total', '--format=csv,noheader'])); using torch.cuda.mem_get_info
+eval prev_warp_s03 1/50 sec=0.4
+VRAM nvidia-smi failed (CalledProcessError(18, ['nvidia-smi', '--query-gpu=memory.free,memory.total', '--format=csv,noheader'])); using torch.cuda.mem_get_info
+VRAM nvidia-smi failed (CalledProcessError(18, ['nvidia-smi', '--query-gpu=memory.free,memory.total', '--format=csv,noheader'])); using torch.cuda.mem_get_info
+eval prev_warp_s03 11/50 sec=5.0
+VRAM nvidia-smi failed (CalledProcessError(18, ['nvidia-smi', '--query-gpu=memory.free,memory.total', '--format=csv,noheader'])); using torch.cuda.mem_get_info
+VRAM nvidia-smi failed (CalledProcessError(18, ['nvidia-smi', '--query-gpu=memory.free,memory.total', '--format=csv,noheader'])); using torch.cuda.mem_get_info
+eval prev_warp_s03 21/50 sec=9.5
+VRAM nvidia-smi failed (CalledProcessError(18, ['nvidia-smi', '--query-gpu=memory.free,memory.total', '--format=csv,noheader'])); using torch.cuda.mem_get_info
+VRAM nvidia-smi failed (CalledProcessError(18, ['nvidia-smi', '--query-gpu=memory.free,memory.total', '--format=csv,noheader'])); using torch.cuda.mem_get_info
+eval prev_warp_s03 31/50 sec=14.0
+VRAM nvidia-smi failed (CalledProcessError(18, ['nvidia-smi', '--query-gpu=memory.free,memory.total', '--format=csv,noheader'])); using torch.cuda.mem_get_info
+VRAM nvidia-smi failed (CalledProcessError(18, ['nvidia-smi', '--query-gpu=memory.free,memory.total', '--format=csv,noheader'])); using torch.cuda.mem_get_info
+eval prev_warp_s03 41/50 sec=18.5
+VRAM nvidia-smi failed (CalledProcessError(18, ['nvidia-smi', '--query-gpu=memory.free,memory.total', '--format=csv,noheader'])); using torch.cuda.mem_get_info
+VRAM nvidia-smi failed (CalledProcessError(18, ['nvidia-smi', '--query-gpu=memory.free,memory.total', '--format=csv,noheader'])); using torch.cuda.mem_get_info
+VRAM nvidia-smi failed (CalledProcessError(18, ['nvidia-smi', '--query-gpu=memory.free,memory.total', '--format=csv,noheader'])); using torch.cuda.mem_get_info
+eval all_remove 1/50 sec=0.4
+VRAM nvidia-smi failed (CalledProcessError(18, ['nvidia-smi', '--query-gpu=memory.free,memory.total', '--format=csv,noheader'])); using torch.cuda.mem_get_info
+VRAM nvidia-smi failed (CalledProcessError(18, ['nvidia-smi', '--query-gpu=memory.free,memory.total', '--format=csv,noheader'])); using torch.cuda.mem_get_info
+eval all_remove 11/50 sec=5.1
+VRAM nvidia-smi failed (CalledProcessError(18, ['nvidia-smi', '--query-gpu=memory.free,memory.total', '--format=csv,noheader'])); using torch.cuda.mem_get_info
+VRAM nvidia-smi failed (CalledProcessError(18, ['nvidia-smi', '--query-gpu=memory.free,memory.total', '--format=csv,noheader'])); using torch.cuda.mem_get_info
+eval all_remove 21/50 sec=9.6
+VRAM nvidia-smi failed (CalledProcessError(18, ['nvidia-smi', '--query-gpu=memory.free,memory.total', '--format=csv,noheader'])); using torch.cuda.mem_get_info
+VRAM nvidia-smi failed (CalledProcessError(18, ['nvidia-smi', '--query-gpu=memory.free,memory.total', '--format=csv,noheader'])); using torch.cuda.mem_get_info
+eval all_remove 31/50 sec=14.1
+VRAM nvidia-smi failed (CalledProcessError(18, ['nvidia-smi', '--query-gpu=memory.free,memory.total', '--format=csv,noheader'])); using torch.cuda.mem_get_info
+VRAM nvidia-smi failed (CalledProcessError(18, ['nvidia-smi', '--query-gpu=memory.free,memory.total', '--format=csv,noheader'])); using torch.cuda.mem_get_info
+eval all_remove 41/50 sec=18.6
+VRAM nvidia-smi failed (CalledProcessError(18, ['nvidia-smi', '--query-gpu=memory.free,memory.total', '--format=csv,noheader'])); using torch.cuda.mem_get_info
+VRAM nvidia-smi failed (CalledProcessError(18, ['nvidia-smi', '--query-gpu=memory.free,memory.total', '--format=csv,noheader'])); using torch.cuda.mem_get_info
+VRAM nvidia-smi failed (CalledProcessError(18, ['nvidia-smi', '--query-gpu=memory.free,memory.total', '--format=csv,noheader'])); using torch.cuda.mem_get_info
+eval all_shuffle 1/50 sec=0.5
+VRAM nvidia-smi failed (CalledProcessError(18, ['nvidia-smi', '--query-gpu=memory.free,memory.total', '--format=csv,noheader'])); using torch.cuda.mem_get_info
+VRAM nvidia-smi failed (CalledProcessError(18, ['nvidia-smi', '--query-gpu=memory.free,memory.total', '--format=csv,noheader'])); using torch.cuda.mem_get_info
+eval all_shuffle 11/50 sec=5.1
+VRAM nvidia-smi failed (CalledProcessError(18, ['nvidia-smi', '--query-gpu=memory.free,memory.total', '--format=csv,noheader'])); using torch.cuda.mem_get_info
+VRAM nvidia-smi failed (CalledProcessError(18, ['nvidia-smi', '--query-gpu=memory.free,memory.total', '--format=csv,noheader'])); using torch.cuda.mem_get_info
+eval all_shuffle 21/50 sec=9.7
+VRAM nvidia-smi failed (CalledProcessError(18, ['nvidia-smi', '--query-gpu=memory.free,memory.total', '--format=csv,noheader'])); using torch.cuda.mem_get_info
+VRAM nvidia-smi failed (CalledProcessError(18, ['nvidia-smi', '--query-gpu=memory.free,memory.total', '--format=csv,noheader'])); using torch.cuda.mem_get_info
+eval all_shuffle 31/50 sec=14.2
+VRAM nvidia-smi failed (CalledProcessError(18, ['nvidia-smi', '--query-gpu=memory.free,memory.total', '--format=csv,noheader'])); using torch.cuda.mem_get_info
+VRAM nvidia-smi failed (CalledProcessError(18, ['nvidia-smi', '--query-gpu=memory.free,memory.total', '--format=csv,noheader'])); using torch.cuda.mem_get_info
+eval all_shuffle 41/50 sec=18.7
+VRAM nvidia-smi failed (CalledProcessError(18, ['nvidia-smi', '--query-gpu=memory.free,memory.total', '--format=csv,noheader'])); using torch.cuda.mem_get_info
+eval15 input {'ssim': 0.6788, 'psnr': 20.013, 'edge_f1': 0.5237, 'hole_ssim': 0.5867, 'boundary_ssim': 0.6051, 'hole_mae': 22.8467, 'hole_psnr': 18.51}
+eval15 prev_none {'ssim': 0.6428, 'psnr': 19.7529, 'edge_f1': 0.5322, 'hole_ssim': 0.5531, 'boundary_ssim': 0.5141, 'hole_mae': 23.2877, 'hole_psnr': 18.3927}
+eval15 prev_warp_no_adapter {'ssim': 0.5919, 'psnr': 18.6159, 'edge_f1': 0.4924, 'hole_ssim': 0.4916, 'boundary_ssim': 0.4267, 'hole_mae': 26.6796, 'hole_psnr': 17.2625}
+eval15 prev_warp_s03 {'ssim': 0.6001, 'psnr': 18.787, 'edge_f1': 0.4809, 'hole_ssim': 0.504, 'boundary_ssim': 0.4346, 'hole_mae': 26.1752, 'hole_psnr': 17.463}
+eval15 all_remove {'ssim': 0.5918, 'psnr': 18.6167, 'edge_f1': 0.4923, 'hole_ssim': 0.4915, 'boundary_ssim': 0.4267, 'hole_mae': 26.6999, 'hole_psnr': 17.2619}
+eval15 all_shuffle {'ssim': 0.6002, 'psnr': 18.7847, 'edge_f1': 0.4807, 'hole_ssim': 0.5039, 'boundary_ssim': 0.4351, 'hole_mae': 26.1836, 'hole_psnr': 17.4575}
+eval15 remove_register {'ssim': 0.6001, 'psnr': 18.787, 'edge_f1': 0.4809, 'hole_ssim': 0.504, 'boundary_ssim': 0.4346, 'hole_mae': 26.1752, 'hole_psnr': 17.463}
+eval15 shuffle_register {'ssim': 0.6001, 'psnr': 18.787, 'edge_f1': 0.4809, 'hole_ssim': 0.504, 'boundary_ssim': 0.4346, 'hole_mae': 26.1752, 'hole_psnr': 17.463}
+eval15 remove_geometry {'ssim': 0.5947, 'psnr': 18.7349, 'edge_f1': 0.4849, 'hole_ssim': 0.497, 'boundary_ssim': 0.429, 'hole_mae': 26.35, 'hole_psnr': 17.3992}
+eval15 shuffle_geometry {'ssim': 0.6, 'psnr': 18.7851, 'edge_f1': 0.4796, 'hole_ssim': 0.5038, 'boundary_ssim': 0.4346, 'hole_mae': 26.1885, 'hole_psnr': 17.4585}
+eval15 prev_shuffle {'ssim': 0.5623, 'psnr': 17.7034, 'edge_f1': 0.4351, 'hole_ssim': 0.4559, 'boundary_ssim': 0.3609, 'hole_mae': 29.9245, 'hole_psnr': 16.3957}
+eval15 remove_raw {'ssim': 0.6001, 'psnr': 18.787, 'edge_f1': 0.4809, 'hole_ssim': 0.504, 'boundary_ssim': 0.4346, 'hole_mae': 26.1752, 'hole_psnr': 17.463}
+eval15 shuffle_raw {'ssim': 0.6001, 'psnr': 18.787, 'edge_f1': 0.4809, 'hole_ssim': 0.504, 'boundary_ssim': 0.4346, 'hole_mae': 26.1752, 'hole_psnr': 17.463}
+eval15 remove_pose {'ssim': 0.6001, 'psnr': 18.7822, 'edge_f1': 0.4817, 'hole_ssim': 0.504, 'boundary_ssim': 0.4347, 'hole_mae': 26.2026, 'hole_psnr': 17.4558}
+eval15 shuffle_pose {'ssim': 0.6001, 'psnr': 18.783, 'edge_f1': 0.4804, 'hole_ssim': 0.504, 'boundary_ssim': 0.4347, 'hole_mae': 26.1911, 'hole_psnr': 17.4569}
+eval15 remove_time {'ssim': 0.5973, 'psnr': 18.6732, 'edge_f1': 0.4828, 'hole_ssim': 0.4986, 'boundary_ssim': 0.4327, 'hole_mae': 26.5303, 'hole_psnr': 17.3239}
+eval15 shuffle_time {'ssim': 0.6003, 'psnr': 18.7832, 'edge_f1': 0.48, 'hole_ssim': 0.5043, 'boundary_ssim': 0.435, 'hole_mae': 26.1884, 'hole_psnr': 17.4576}
+disp50 input {'ssim': 0.6891, 'psnr': 20.1511, 'edge_f1': 0.6123, 'hole_ssim': 0.5924, 'boundary_ssim': 0.6169, 'hole_mae': 24.885, 'hole_psnr': 17.5291, 'background_motion_ratio': 0.863}
+disp50 prev_warp_s03 {'ssim': 0.5265, 'psnr': 14.5351, 'edge_f1': 0.6038, 'hole_ssim': 0.277, 'boundary_ssim': 0.2973, 'hole_mae': 60.8997, 'hole_psnr': 10.8903, 'background_motion_ratio': 1.1932}
+disp50 all_remove {'ssim': 0.5207, 'psnr': 14.2455, 'edge_f1': 0.5945, 'hole_ssim': 0.2736, 'boundary_ssim': 0.2831, 'hole_mae': 61.1915, 'hole_psnr': 10.7123, 'background_motion_ratio': 1.273}
+disp50 all_shuffle {'ssim': 0.5249, 'psnr': 14.7452, 'edge_f1': 0.6034, 'hole_ssim': 0.2827, 'boundary_ssim': 0.2919, 'hole_mae': 56.325, 'hole_psnr': 11.2805, 'background_motion_ratio': 1.2334}
+RAW eval15 prev_none {'ssim': 0.6391, 'psnr': 19.716, 'edge_f1': 0.5212, 'hole_ssim': 0.5531, 'boundary_ssim': 0.5104, 'hole_mae': 23.2877, 'hole_psnr': 18.3927}
+RAW eval15 prev_warp_no_adapter {'ssim': 0.5876, 'psnr': 18.5775, 'edge_f1': 0.4823, 'hole_ssim': 0.4916, 'boundary_ssim': 0.4225, 'hole_mae': 26.6796, 'hole_psnr': 17.2625}
+RAW eval15 prev_warp_s03 {'ssim': 0.5958, 'psnr': 18.749, 'edge_f1': 0.4686, 'hole_ssim': 0.504, 'boundary_ssim': 0.4305, 'hole_mae': 26.1752, 'hole_psnr': 17.463}
+RAW eval15 all_remove {'ssim': 0.5874, 'psnr': 18.5776, 'edge_f1': 0.4825, 'hole_ssim': 0.4915, 'boundary_ssim': 0.4224, 'hole_mae': 26.6999, 'hole_psnr': 17.2619}
+RAW eval15 all_shuffle {'ssim': 0.5959, 'psnr': 18.7465, 'edge_f1': 0.4688, 'hole_ssim': 0.5039, 'boundary_ssim': 0.4309, 'hole_mae': 26.1836, 'hole_psnr': 17.4575}
+RAW eval15 remove_register {'ssim': 0.5958, 'psnr': 18.749, 'edge_f1': 0.4686, 'hole_ssim': 0.504, 'boundary_ssim': 0.4305, 'hole_mae': 26.1752, 'hole_psnr': 17.463}
+RAW eval15 shuffle_register {'ssim': 0.5958, 'psnr': 18.749, 'edge_f1': 0.4686, 'hole_ssim': 0.504, 'boundary_ssim': 0.4305, 'hole_mae': 26.1752, 'hole_psnr': 17.463}
+RAW eval15 remove_geometry {'ssim': 0.5903, 'psnr': 18.6957, 'edge_f1': 0.4741, 'hole_ssim': 0.497, 'boundary_ssim': 0.4245, 'hole_mae': 26.35, 'hole_psnr': 17.3992}
+RAW eval15 shuffle_geometry {'ssim': 0.5957, 'psnr': 18.747, 'edge_f1': 0.467, 'hole_ssim': 0.5038, 'boundary_ssim': 0.4304, 'hole_mae': 26.1885, 'hole_psnr': 17.4585}
+RAW eval15 prev_shuffle {'ssim': 0.5574, 'psnr': 17.6569, 'edge_f1': 0.4191, 'hole_ssim': 0.4559, 'boundary_ssim': 0.3565, 'hole_mae': 29.9245, 'hole_psnr': 16.3957}
+RAW eval15 remove_raw {'ssim': 0.5958, 'psnr': 18.749, 'edge_f1': 0.4686, 'hole_ssim': 0.504, 'boundary_ssim': 0.4305, 'hole_mae': 26.1752, 'hole_psnr': 17.463}
+RAW eval15 shuffle_raw {'ssim': 0.5958, 'psnr': 18.749, 'edge_f1': 0.4686, 'hole_ssim': 0.504, 'boundary_ssim': 0.4305, 'hole_mae': 26.1752, 'hole_psnr': 17.463}
+RAW eval15 remove_pose {'ssim': 0.5958, 'psnr': 18.7439, 'edge_f1': 0.4691, 'hole_ssim': 0.504, 'boundary_ssim': 0.4305, 'hole_mae': 26.2026, 'hole_psnr': 17.4558}
+RAW eval15 shuffle_pose {'ssim': 0.5959, 'psnr': 18.7452, 'edge_f1': 0.4684, 'hole_ssim': 0.504, 'boundary_ssim': 0.4306, 'hole_mae': 26.1911, 'hole_psnr': 17.4569}
+RAW eval15 remove_time {'ssim': 0.5931, 'psnr': 18.6335, 'edge_f1': 0.4728, 'hole_ssim': 0.4986, 'boundary_ssim': 0.4287, 'hole_mae': 26.5303, 'hole_psnr': 17.3239}
+RAW eval15 shuffle_time {'ssim': 0.596, 'psnr': 18.7451, 'edge_f1': 0.4672, 'hole_ssim': 0.5043, 'boundary_ssim': 0.4309, 'hole_mae': 26.1884, 'hole_psnr': 17.4576}
+RAW disp50 prev_warp_s03 {'ssim': 0.5174, 'psnr': 14.4933, 'edge_f1': 0.5944, 'hole_ssim': 0.277, 'boundary_ssim': 0.2891, 'hole_mae': 60.8997, 'hole_psnr': 10.8903}
+RAW disp50 all_remove {'ssim': 0.5114, 'psnr': 14.1859, 'edge_f1': 0.5864, 'hole_ssim': 0.2736, 'boundary_ssim': 0.2748, 'hole_mae': 61.1915, 'hole_psnr': 10.7123}
+RAW disp50 all_shuffle {'ssim': 0.5153, 'psnr': 14.6881, 'edge_f1': 0.5947, 'hole_ssim': 0.2827, 'boundary_ssim': 0.2833, 'hole_mae': 56.325, 'hole_psnr': 11.2805}
+DONE {
+  "eval15": {
+    "input": {
+      "ssim": 0.6788,
+      "psnr": 20.013,
+      "edge_f1": 0.5237,
+      "hole_ssim": 0.5867,
+      "boundary_ssim": 0.6051,
+      "hole_mae": 22.8467,
+      "hole_psnr": 18.51
+    },
+    "prev_none": {
+      "ssim": 0.6428,
+      "psnr": 19.7529,
+      "edge_f1": 0.5322,
+      "hole_ssim": 0.5531,
+      "boundary_ssim": 0.5141,
+      "hole_mae": 23.2877,
+      "hole_psnr": 18.3927
+    },
+    "prev_warp_no_adapter": {
+      "ssim": 0.5919,
+      "psnr": 18.6159,
+      "edge_f1": 0.4924,
+      "hole_ssim": 0.4916,
+      "boundary_ssim": 0.4267,
+      "hole_mae": 26.6796,
+      "hole_psnr": 17.2625
+    },
+    "prev_warp_s03": {
+      "ssim": 0.6001,
+      "psnr": 18.787,
+      "edge_f1": 0.4809,
+      "hole_ssim": 0.504,
+      "boundary_ssim": 0.4346,
+      "hole_mae": 26.1752,
+      "hole_psnr": 17.463
+    },
+    "all_remove": {
+      "ssim": 0.5918,
+      "psnr": 18.6167,
+      "edge_f1": 0.4923,
+      "hole_ssim": 0.4915,
+      "boundary_ssim": 0.4267,
+      "hole_mae": 26.6999,
+      "hole_psnr": 17.2619
+    },
+    "all_shuffle": {
+      "ssim": 0.6002,
+      "psnr": 18.7847,
+      "edge_f1": 0.4807,
+      "hole_ssim": 0.5039,
+      "boundary_ssim": 0.4351,
+      "hole_mae": 26.1836,
+      "hole_psnr": 17.4575
+    },
+    "remove_register": {
+      "ssim": 0.6001,
+      "psnr": 18.787,
+      "edge_f1": 0.4809,
+      "hole_ssim": 0.504,
+      "boundary_ssim": 0.4346,
+      "hole_mae": 26.1752,
+      "hole_psnr": 17.463
+    },
+    "shuffle_register": {
+      "ssim": 0.6001,
+      "psnr": 18.787,
+      "edge_f1": 0.4809,
+      "hole_ssim": 0.504,
+      "boundary_ssim": 0.4346,
+      "hole_mae": 26.1752,
+      "hole_psnr": 17.463
+    },
+    "remove_geometry": {
+      "ssim": 0.5947,
+      "psnr": 18.7349,
+      "edge_f1": 0.4849,
+      "hole_ssim": 0.497,
+      "boundary_ssim": 0.429,
+      "hole_mae": 26.35,
+      "hole_psnr": 17.3992
+    },
+    "shuffle_geometry": {
+      "ssim": 0.6,
+      "psnr": 18.7851,
+      "edge_f1": 0.4796,
+      "hole_ssim": 0.5038,
+      "boundary_ssim": 0.4346,
+      "hole_mae": 26.1885,
+      "hole_psnr": 17.4585
+    },
+    "prev_shuffle": {
+      "ssim": 0.5623,
+      "psnr": 17.7034,
+      "edge_f1": 0.4351,
+      "hole_ssim": 0.4559,
+      "boundary_ssim": 0.3609,
+      "hole_mae": 29.9245,
+      "hole_psnr": 16.3957
+    },
+    "remove_raw": {
+      "ssim": 0.6001,
+      "psnr": 18.787,
+      "edge_f1": 0.4809,
+      "hole_ssim": 0.504,
+      "boundary_ssim": 0.4346,
+      "hole_mae": 26.1752,
+      "hole_psnr": 17.463
+    },
+    "shuffle_raw": {
+      "ssim": 0.6001,
+      "psnr": 18.787,
+      "edge_f1": 0.4809,
+      "hole_ssim": 0.504,
+      "boundary_ssim": 0.4346,
+      "hole_mae": 26.1752,
+      "hole_psnr": 17.463
+    },
+    "remove_pose": {
+      "ssim": 0.6001,
+      "psnr": 18.7822,
+      "edge_f1": 0.4817,
+      "hole_ssim": 0.504,
+      "boundary_ssim": 0.4347,
+      "hole_mae": 26.2026,
+      "hole_psnr": 17.4558
+    },
+    "shuffle_pose": {
+      "ssim": 0.6001,
+      "psnr": 18.783,
+      "edge_f1": 0.4804,
+      "hole_ssim": 0.504,
+      "boundary_ssim": 0.4347,
+      "hole_mae": 26.1911,
+      "hole_psnr": 17.4569
+    },
+    "remove_time": {
+      "ssim": 0.5973,
+      "psnr": 18.6732,
+      "edge_f1": 0.4828,
+      "hole_ssim": 0.4986,
+      "boundary_ssim": 0.4327,
+      "hole_mae": 26.5303,
+      "hole_psnr": 17.3239
+    },
+    "shuffle_time": {
+      "ssim": 0.6003,
+      "psnr": 18.7832,
+      "edge_f1": 0.48,
+      "hole_ssim": 0.5043,
+      "boundary_ssim": 0.435,
+      "hole_mae": 26.1884,
+      "hole_psnr": 17.4576
+    }
+  },
+  "disp50": {
+    "input": {
+      "ssim": 0.6891,
+      "psnr": 20.1511,
+      "edge_f1": 0.6123,
+      "hole_ssim": 0.5924,
+      "boundary_ssim": 0.6169,
+      "hole_mae": 24.885,
+      "hole_psnr": 17.5291,
+      "background_motion_ratio": 0.863
+    },
+    "prev_warp_s03": {
+      "ssim": 0.5265,
+      "psnr": 14.5351,
+      "edge_f1": 0.6038,
+      "hole_ssim": 0.277,
+      "boundary_ssim": 0.2973,
+      "hole_mae": 60.8997,
+      "hole_psnr": 10.8903,
+      "background_motion_ratio": 1.1932
+    },
+    "all_remove": {
+      "ssim": 0.5207,
+      "psnr": 14.2455,
+      "edge_f1": 0.5945,
+      "hole_ssim": 0.2736,
+      "boundary_ssim": 0.2831,
+      "hole_mae": 61.1915,
+      "hole_psnr": 10.7123,
+      "background_motion_ratio": 1.273
+    },
+    "all_shuffle": {
+      "ssim": 0.5249,
+      "psnr": 14.7452,
+      "edge_f1": 0.6034,
+      "hole_ssim": 0.2827,
+      "boundary_ssim": 0.2919,
+      "hole_mae": 56.325,
+      "hole_psnr": 11.2805,
+      "background_motion_ratio": 1.2334
+    }
+  }
+}
+DELTAS {'prev_warp_s03-input': -0.0787, 'prev_warp_s03-prev_none': -0.0427, 'prev_warp_s03-prev_warp_no_adapter': 0.0082, 'prev_warp_s03-all_remove': 0.0083, 'prev_warp_s03-all_shuffle': -0.0001, 'prev_warp_s03-remove_register': 0.0, 'prev_warp_s03-shuffle_register': 0.0, 'prev_warp_s03-remove_geometry': 0.0054, 'prev_warp_s03-shuffle_geometry': 0.0001, 'prev_warp_s03-prev_shuffle': 0.0378, 'prev_warp_s03-remove_raw': 0.0, 'prev_warp_s03-shuffle_raw': 0.0, 'prev_warp_s03-remove_pose': 0.0, 'prev_warp_s03-shuffle_pose': 0.0, 'prev_warp_s03-remove_time': 0.0028, 'prev_warp_s03-shuffle_time': -0.0002}
+GATE {'eval15_delta_ssim_vs_input_ge_0.01': False, 'eval15_delta_ssim_vs_prev_none_ge_0.01': False, 'eval15_edge_retention_vs_input_ge_0.80': True, 'disp50_ssim_not_below_input': False, 'prev_beats_remove_and_far_shuffle_eval15': False, 'prev_beats_remove_and_far_shuffle_disp50': False, 'fusion_beats_all_remove_and_all_shuffle_eval15': False}

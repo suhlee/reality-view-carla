@@ -1,0 +1,15 @@
+RUNNER_START 2027-01-02T20:33:50+09:00 pid=1683779
+DESIGN Azz AF hole+boundary Gaussian params, observed atlas fixed copy, ego Model3 in base composite separate, harmonic/feather removed; AB depth-anchor fixed center+dxyz residual+time/pose FiLM+prev ego-motion warp approx(cam_pose rig diff, no velocity cache)+anchor axis 96x54 vs 192x108; AE prev Gaussian state(color/occ/dyn/lifespan cap0.85 decay) dedicated encoder; parallel dedicated encoders spatial-channel maps, LN->centering->xy, injection cap sweep 0.25/0.5/1.0 RMS ratio recorded, layer ON/OFF, branch dropout; diag gate cosine<=0.95 abort>=0.99 (geometry rig-constant 0.9998 excluded labeled), entropy/overfit8/far-gap recorded; evidence fusion>remove AND >far-shuffle, hole L1/gap, gate rep15 0.7385 edge/disp50 in summary; semantic diag-only separate arm, instance/actor BLOCKED no sub2 aligned cache, sub1 cache not mixed; pcache 768x432 not native1920; output home NVMe, gru untouched, expandable_segments unset
+ARM_START cap05_on 2027-01-02T20:33:50+09:00
+ARM_EXIT cap05_on 0 2027-01-02T20:34:29+09:00
+ARM_START cap025_on 2027-01-02T20:34:29+09:00
+ARM_EXIT cap025_on 0 2027-01-02T20:35:07+09:00
+ARM_START cap10_on 2027-01-02T20:35:07+09:00
+ARM_EXIT cap10_on 0 2027-01-02T20:35:46+09:00
+ARM_START cap05_off 2027-01-02T20:35:46+09:00
+ARM_EXIT cap05_off 0 2027-01-02T20:36:20+09:00
+ARM_START anchor192_cap05_on 2027-01-02T20:36:20+09:00
+ARM_EXIT anchor192_cap05_on 0 2027-01-02T20:37:10+09:00
+ARM_START semdiag_cap05_on 2027-01-02T20:37:10+09:00
+ARM_EXIT semdiag_cap05_on 0 2027-01-02T20:37:49+09:00
+RUNNER_DONE 2027-01-02T20:37:49+09:00

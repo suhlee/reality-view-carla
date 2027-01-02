@@ -1,0 +1,19 @@
+RUNNER_START 2027-01-02T18:37:23+09:00 pid=1665807
+DESIGN AC redesign: effbatch16(micro8xaccum2) lr-probe(5e-4/1e-3/2e-3) stage0 8scene-overfit70pct-gate(no-main-if-fail) stage1 flow-matching6000 -> stage2 MeanFlow6000 exact-JVP pseudo-Huber warmup/cosine EMA0.998 clip1.0 InfoNCE-separated-projhead diag-gate(cosine>=0.99 abort,target<=0.95,entropy) gate0.6888 edge80 fusion>remove&shuffle 384only 512/768-only-after-hole_l1<0.05&eval15>0.55 layerON-then-OFF no_feather/no_harmonic observed-fixed hole+boundary semantic-diagnostic-only instance/actor BLOCKED ego-mask-absent pcache768-not-native1920 official-weights-unverified VRAM30pct-rule other-users-untouched X2-auto-forbidden next-queue-AE/Azz-order-check-needed
+ARM_START layer=on 2027-01-02T18:37:23+09:00
+RESTART $(date -Is) killed own runner pid1665807/1665813 at stage1 step~700: InfoNCE pinned ln32 (mean-pool after centering=0), fixed RMS pooling, sha ae97b374
+RUNNER_START 2027-01-02T18:40:02+09:00 pid=1666896
+DESIGN AC redesign: effbatch16(micro8xaccum2) lr-probe(5e-4/1e-3/2e-3) stage0 8scene-overfit70pct-gate(no-main-if-fail) stage1 flow-matching6000 -> stage2 MeanFlow6000 exact-JVP pseudo-Huber warmup/cosine EMA0.998 clip1.0 InfoNCE-separated-projhead diag-gate(cosine>=0.99 abort,target<=0.95,entropy) gate0.6888 edge80 fusion>remove&shuffle 384only 512/768-only-after-hole_l1<0.05&eval15>0.55 layerON-then-OFF no_feather/no_harmonic observed-fixed hole+boundary semantic-diagnostic-only instance/actor BLOCKED ego-mask-absent pcache768-not-native1920 official-weights-unverified VRAM30pct-rule other-users-untouched X2-auto-forbidden next-queue-AE/Azz-order-check-needed
+ARM_START layer=on 2027-01-02T18:40:02+09:00
+ARM_EXIT layer=on 1 2027-01-02T18:47:48+09:00
+ARM_START layer=off 2027-01-02T18:47:48+09:00
+ARM_EXIT layer=off 1 2027-01-02T18:53:31+09:00
+RUNNER_DONE 2027-01-02T18:53:31+09:00
+RESUME_RUNNER_START 2027-01-02T19:49:59+09:00 pid=1674835 fix=math-sdpa-forwardAD resume-stage1 stage2-6000+eval
+RESUME_ARM_START layer=on 2027-01-02T19:49:59+09:00
+RESUME_RUNNER_START 2027-01-02T19:50:53+09:00 pid=1675418 fix=math-sdpa-forwardAD resume-stage1 stage2-6000+eval
+RESUME_ARM_START layer=on 2027-01-02T19:50:53+09:00
+RESUME_ARM_EXIT layer=on 0 2027-01-02T20:14:03+09:00
+RESUME_ARM_START layer=off 2027-01-02T20:14:03+09:00
+RESUME_ARM_EXIT layer=off 0 2027-01-02T20:27:57+09:00
+RESUME_RUNNER_DONE 2027-01-02T20:27:57+09:00
